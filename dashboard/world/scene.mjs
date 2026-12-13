@@ -55,6 +55,7 @@ export function validateManifest(manifest) {
             'Room art must match the grid');
         for (const [mountId, mount] of entries(room.mounts ?? {}, 'room mounts')) {
             check(identifier(mountId) && record(mount) && ['wall', 'tabletop'].includes(mount.type)
+                && (mount.max_width === undefined || integer(mount.max_width, 1, room.width))
                 && identifier(mount.station_id) && Array.isArray(mount.anchor) && mount.anchor.length === 2
                 && integer(mount.anchor[0], 0, room.width - 1) && integer(mount.anchor[1], 0, room.height - 1)
                 && (mount.type === 'tabletop' ? identifier(mount.host) : mount.host === undefined),
@@ -192,10 +193,11 @@ export function compileScene(scene, manifest) {
         check(record(prop) && identifier(prop.id) && !placedProps.has(prop.id), 'Invalid or duplicate prop id');
         const slot = lookup(room.slots, prop.slot_id, 'prop slot');
         const asset = lookup(manifest.props, prop.asset_id, 'prop asset');
+        const maxWidth = roomAsset.mounts?.[prop.slot_id]?.max_width ?? slot.width * manifest.tile_size;
         check(!occupied.has(prop.slot_id) && asset.slot_type === slot.type
             && (!asset.slot_id || asset.slot_id === prop.slot_id)
             && (!dedicated.has(prop.slot_id) || dedicated.get(prop.slot_id) === prop.asset_id)
-            && asset.width <= slot.width * manifest.tile_size, `Prop does not fit slot: ${prop.id}`);
+            && asset.width <= maxWidth, `Prop does not fit slot: ${prop.id}`);
         occupied.add(prop.slot_id);
         placedProps.set(prop.id, {id: prop.id, asset, slot});
         if (prop.slot_id.startsWith('floor-')) {

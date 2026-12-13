@@ -48,8 +48,9 @@ def _distances(start, open_tiles):
     return distances
 
 
-def _fits_slot(asset, slot, tile_size):
-    if asset["slot_type"] != slot["type"] or asset["width"] > slot["width"] * tile_size:
+def _fits_slot(asset, slot, tile_size, mount=None):
+    limit = (mount or {}).get("max_width", slot["width"] * tile_size)
+    if asset["slot_type"] != slot["type"] or asset["width"] > limit:
         return False
     if "anchor" in slot:
         x, y = slot["anchor"]
@@ -65,6 +66,7 @@ def _slot_tiles(slot):
 
 def _mount_slot(mount):
     slot = {"x": 0, "y": 0, "width": 1, "height": 1, **mount}
+    slot.pop("max_width", None)  # Display limit only, never part of the saved footprint.
     slot.pop("station", None)  # A new station is recorded separately in the placement.
     return slot
 
@@ -116,7 +118,7 @@ def _placement_candidates(room, manifest, mounts, props, available_props, floor_
             for slot_id, mount in mounts.items():
                 slot = _mount_slot(mount)
                 if (slot_id in room["slots"] or not _slot_matches(asset_id, asset, slot_id, dedicated)
-                        or not _fits_slot(asset, slot, manifest["tile_size"])):
+                        or not _fits_slot(asset, slot, manifest["tile_size"], mounts.get(slot_id))):
                     continue
                 station_id = mount["station_id"]
                 if "host" in mount and props.get(mount["host"], {}).get("station_id") != station_id:
@@ -191,7 +193,7 @@ def _scene_catalog(scene, manifest, assets_dir):
         slot, asset = room["slots"][slot_id], manifest["props"][prop["asset_id"]]
         if (prop_id in props or slot_id in occupied
                 or not _slot_matches(prop["asset_id"], asset, slot_id, dedicated)
-                or not _fits_slot(asset, slot, manifest["tile_size"])):
+                or not _fits_slot(asset, slot, manifest["tile_size"], mounts.get(slot_id))):
             raise ValueError(f"场景物件与槽位不兼容：{prop_id}")
         occupied.add(slot_id)
         open_tiles.difference_update(footprints[slot_id])
@@ -226,7 +228,7 @@ def _scene_catalog(scene, manifest, assets_dir):
         choices = {
             asset_id: asset["interactions"] for asset_id, asset in manifest["props"].items()
             if (_slot_matches(asset_id, asset, slot_id, dedicated)
-                and _fits_slot(asset, slot, manifest["tile_size"])
+                and _fits_slot(asset, slot, manifest["tile_size"], mounts.get(slot_id))
                 and asset.get("footprint", [1, 1])[1] <= slot["height"]
                 and (assets_dir / asset["src"]).is_file())
         }

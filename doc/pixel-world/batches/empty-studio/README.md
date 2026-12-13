@@ -5,9 +5,8 @@ Baseline main a22f9a6 at ~/Developer/mindraft. Branch codex/empty-studio in
 window, keep both outside windows, all curtains, trim, floor and mat. Start new rooms
 empty. Preserve existing saves, character, catalog IDs and evolution.
 Replace the 41×27 baked shelf with wall-bookshelf for books kept within reach.
-Use read at the upper-left wall, no floor footprint. One row should be no more
-than 32% of the three-row bookshelf height and 65% of its width. A 16×11 canvas
-fits the existing one-tile wall convention. Contract fixed before sprite production.
+Use read at the upper-left wall, no floor footprint. The revised shelf measures 20×13 logical pixels. Its single mount allows
+20 pixels of display width while retaining the saved one-tile anchor record.
 Source in source/, exports in dashboard/assets/, evidence in doc/screenshots/empty-studio/.
 
 **Last verified** · shared scale check, independent review, live director, desktop,
@@ -21,8 +20,8 @@ as reference and transparent backgrounds. Exact prompts have the same stem.
 Source and exported art are dedicated under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 The export takes plaster from the generated room and matches the original wall
 palette inside two masks, carrying adjacent wood trim over the old brackets.
-The shelf crop (252,196), 1032×667, becomes 64×41 with a 150 alpha cutoff and
-3px top padding. Runtime anchor (24,26), station (1,3), interaction read.
+The shelf crop (252,196), 1032×667, becomes 80×52 with a 150 alpha cutoff and
+no padding. Runtime anchor (24,26), station (1,3), interaction read.
 The station is added only when free and reachable. A blocked point suppresses
 the candidate. The independent reviewer confirmed zero changed pixels outside
 the repair areas. The plant is more prominent than individual books at 390px.
@@ -52,8 +51,8 @@ PYTHONPATH=. python "$D/director.py"
 ## Results
 
 - [Scale report](../../../screenshots/empty-studio/pixel-world-preflight.txt) PASS.
-  16×10.25 visible, ratios .615/.270 against .65/.32. Sheet uses Arial for ×
-  with identical checker report. No sprite corrections requested.
+  20×13 visible, ratios .769/.342 against .78/.35. Sheet uses Arial for ×
+  with identical checker report. Previous source retained.
 - 119 Python, 15 Node, thread tray preflight and Chrome 800/1200 smoke passed.
   Tests cover blocked or occupied mounts, furniture prerequisites, old and
   new history replay, repeated inputs and unavailable images.
@@ -70,3 +69,13 @@ PYTHONPATH=. python "$D/director.py"
   One call, zero retries, selected wall-bookshelf, walked to at_wall_books and
   used read. Repeat input made no call. Public scene v1 and manifest 2.0.0 remain
   compatible. Internal state v1 retains its original furnished baseline, v2 starts empty.
+
+Owner revision — the 16×10.25 visible shelf in 9623982 was too small.
+The revised contract was set before re-export at 20×13 (25% wider).
+The anchor and reading station stay fixed. Both validators reject a 21px
+sprite. The original room PNG and empty and saved captures are byte-identical.
+
+Revision review PASS. Independent reviewer checked the full desktop, narrow
+and DPR 2 captures, then measured the sprite and verified its hash. Colored
+spines are clearer beside the plant and the shelf clears the trim, curtains
+and resident. No further corrections requested by reviewer.

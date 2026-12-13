@@ -75,7 +75,7 @@ test('new studios are empty and the wall shelf has its own reachable reading poi
     const plan = compileScene(empty, manifest);
     assert.deepEqual(plan.props, []);
     assert.ok(!plan.steps.some(step => step.animation === 'interact'));
-    const {station, ...slot} = manifest.rooms[empty.room.asset_id].mounts['wall-books'];
+    const {station, max_width, ...slot} = manifest.rooms[empty.room.asset_id].mounts['wall-books'];
     empty.room.stations[slot.station_id] = station;
     empty.room.slots['wall-books'] = {x: 0, y: 0, width: 1, height: 1, ...slot};
     empty.props.push({id: 'prop-wall-books', slot_id: 'wall-books', asset_id: 'wall-bookshelf'});
@@ -84,6 +84,10 @@ test('new studios are empty and the wall shelf has its own reachable reading poi
         {action: 'interact', prop_id: 'prop-wall-books', interaction: 'read', seconds: 3},
     ];
     assert.deepEqual(compileScene(empty, manifest).steps[1].point, [1, 3]);
+    assert.equal(max_width, 20);
+    const tooWide = structuredClone(manifest);
+    tooWide.props['wall-bookshelf'].width = max_width + 1;
+    assert.throws(() => compileScene(empty, tooWide), /Prop does not fit slot/);
     empty.room.stations[slot.station_id] = [2, 3];
     assert.throws(() => compileScene(empty, manifest), /Invalid mount station/);
     empty.room.stations[slot.station_id] = station;

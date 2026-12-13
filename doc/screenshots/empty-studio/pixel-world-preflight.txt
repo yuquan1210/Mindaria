@@ -3,10 +3,10 @@ Mindraft visible-sprite preflight v1
 Sprite scale: 4×. Visible alpha threshold: >8/255.
 New objects checked: wall-bookshelf
 
-wall-bookshelf: canvas approved 16×11; staged 16×11 logical px
-  Reference catalog ID bookshelf; approved maximum width ratio 0.65; approved maximum height ratio 0.32
-  PNG 64×44; SHA-256 0d764847f8f8fa484dd5bea71fac912635db8ff871286de824032bf76923b6f9
-  Visible 16×10.25 logical px; bookshelf 26×38
-  Visible width ratio 0.615 (max 0.65); height ratio 0.270 (max 0.32)
-  Maximum visible dimensions 16.9×12.16 logical px
+wall-bookshelf: canvas approved 20×13; staged 20×13 logical px
+  Reference catalog ID bookshelf; approved maximum width ratio 0.78; approved maximum height ratio 0.35
+  PNG 80×52; SHA-256 f15e51373d03f5e7516b5b8cd2f4cacf77802ce1490deadb7e36eac74abd0cec
+  Visible 20×13 logical px; bookshelf 26×38
+  Visible width ratio 0.769 (max 0.78); height ratio 0.342 (max 0.35)
+  Maximum visible dimensions 20.28×13.3 logical px
   Reference PNG SHA-256 2f8360d1acf788437ed70cbcb9e40607e68e6577d8194c9cecda60c59a39ec41

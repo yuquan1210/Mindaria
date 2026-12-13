@@ -461,7 +461,14 @@ def test_shelf_requires_a_free_reading_station_and_exclusive_mount(world):
     assert catalog["available_props"]["desk"]["assets"] == {"writing_desk": ["write"]}
     assert catalog["available_props"]["tea"]["assets"] == {"tea_table": ["sip"]}
     shelf = scene._resolve_addition({"asset_id": "wall-bookshelf"}, catalog)
+    assert shelf["placement"]["slot"]["width"] == 1
+    assert "max_width" not in shelf["placement"]["slot"]
     reading = scene._with_added_prop(empty, shelf)
+    manifest["props"]["wall-bookshelf"]["width"] = 21
+    assert "wall-bookshelf" not in scene._scene_catalog(empty, manifest, assets)[0]["candidate_props"]
+    with pytest.raises(ValueError, match="不兼容"):
+        scene._scene_catalog(reading, manifest, assets)
+    manifest["props"]["wall-bookshelf"]["width"] = 20
     with pytest.raises(ValueError, match="已存在"):
         scene._with_added_prop(reading, shelf)
     assert "wall-bookshelf" not in scene._scene_catalog(reading, manifest, assets)[0]["candidate_props"]
