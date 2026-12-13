@@ -461,6 +461,45 @@
       "interactions": [
         "plan"
       ]
+    },
+    "practice-drums": {
+      "src": "practice-drums.png",
+      "width": 36,
+      "height": 27,
+      "slot_type": "surface",
+      "interactions": [
+        "play"
+      ],
+      "footprint": [
+        3,
+        2
+      ]
+    },
+    "cello-stand": {
+      "src": "cello-stand.png",
+      "width": 16,
+      "height": 36,
+      "slot_type": "surface",
+      "interactions": [
+        "play"
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    "floor-harp": {
+      "src": "floor-harp.png",
+      "width": 22,
+      "height": 34,
+      "slot_type": "surface",
+      "interactions": [
+        "play"
+      ],
+      "footprint": [
+        2,
+        1
+      ]
     }
   }
 }

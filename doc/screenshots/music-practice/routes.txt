@@ -1,0 +1,9 @@
+desktop practice-drums [[7, 9], [7, 10], [6, 10], [5, 10], [4, 10], [3, 10]] {'animation': 'interact', 'point': [3, 10], 'seconds': 3}
+desktop cello-stand [[3, 10], [4, 10], [5, 10], [5, 9], [5, 8], [5, 7], [5, 6], [5, 5], [6, 5], [7, 5]] {'animation': 'interact', 'point': [7, 5], 'seconds': 3}
+desktop floor-harp [[7, 5], [8, 5], [9, 5], [10, 5], [11, 5]] {'animation': 'interact', 'point': [11, 5], 'seconds': 3}
+narrow practice-drums [[7, 9], [7, 10], [6, 10], [5, 10], [4, 10], [3, 10]] {'animation': 'interact', 'point': [3, 10], 'seconds': 3}
+narrow cello-stand [[3, 10], [4, 10], [5, 10], [5, 9], [5, 8], [5, 7], [5, 6], [5, 5], [6, 5], [7, 5]] {'animation': 'interact', 'point': [7, 5], 'seconds': 3}
+narrow floor-harp [[7, 5], [8, 5], [9, 5], [10, 5], [11, 5]] {'animation': 'interact', 'point': [11, 5], 'seconds': 3}
+retina practice-drums [[7, 9], [7, 10], [6, 10], [5, 10], [4, 10], [3, 10]] {'animation': 'interact', 'point': [3, 10], 'seconds': 3}
+retina cello-stand [[3, 10], [4, 10], [5, 10], [5, 9], [5, 8], [5, 7], [5, 6], [5, 5], [6, 5], [7, 5]] {'animation': 'interact', 'point': [7, 5], 'seconds': 3}
+retina floor-harp [[7, 5], [8, 5], [9, 5], [10, 5], [11, 5]] {'animation': 'interact', 'point': [11, 5], 'seconds': 3}
