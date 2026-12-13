@@ -20,13 +20,16 @@ def behavior(activity="writing", script=None, description="在窗边整理思路
     }
 
 
+def proposals(*keys):
+    return [{"asset_id": key, "purpose": scene.PURPOSE[key], "evidence": [1]} for key in keys]
+
+
 def bookshelf_response():
     return {
         **behavior("reflecting", [
-            {"action": "walk_to", "station_id": "at_east_wall"},
-            {"action": "interact", "prop_id": "prop-east_wall", "interaction": "read", "seconds": 3},
+            {"action": "use_asset", "asset_id": "bookshelf", "interaction": "read", "seconds": 3},
         ], "从书架挑一本书，翻读几页。"),
-        "add_prop": {"slot_id": "east_wall", "asset_id": "bookshelf"},
+        "add_props": proposals("bookshelf"),
     }
 
 
@@ -78,8 +81,9 @@ def test_director_generates_only_behavior(world, memory, result):
     assert state["revision"] == 1
     assert state["evolution_log"][0]["changes"] == result
     prompt = json.loads(director.chat_json.call_args.kwargs["user"])
-    assert set(prompt) == {"active_memory", "catalog", "current_behavior"}
-    assert prompt["active_memory"] == memory["active_memory"]
+    assert set(prompt) == {"observations", "catalog", "current_behavior"}
+    assert prompt["observations"][0]["id"] == 1
+    assert prompt["observations"][0]["text"] in str(memory["active_memory"])
     assert prompt["current_behavior"] is None
     assert ".png" not in json.dumps(prompt["catalog"])
 
@@ -133,7 +137,7 @@ def test_adds_one_prop_then_updates_behavior_and_restores_projection(world):
         assert evolved["scene"][field] == initial["scene"][field]
     assert evolved["scene"]["script"][-1]["prop_id"] == added["id"]
     assert evolved["evolution_log"][0] == initial["evolution_log"][0]
-    assert evolved["evolution_log"][1]["changes"]["add_prop"] == bookshelf_response()["add_prop"]
+    assert evolved["evolution_log"][1]["changes"]["add_props"] == [{"asset_id": "bookshelf", "slot_id": "east_wall"}]
     assert scene._read_json(export) == evolved["scene"]
 
     export.unlink()
@@ -146,9 +150,9 @@ def test_adds_one_prop_then_updates_behavior_and_restores_projection(world):
     scene.generate_scene(config, memory_for(value="看完几页，回到书桌补写。"))
     latest = scene._read_json(state_path)
     assert latest["scene"]["props"] == evolved["scene"]["props"]
-    assert "add_prop" not in latest["evolution_log"][-1]["changes"]
+    assert "add_props" not in latest["evolution_log"][-1]["changes"]
     context = json.loads(director.chat_json.call_args.kwargs["user"])
-    assert "add_prop" not in context["current_behavior"]
+    assert "add_props" not in context["current_behavior"]
     assert "bookshelf" not in context["catalog"]["candidate_props"]
     assert context["catalog"]["props"][added["id"]]["interactions"] == ["read"]
 
@@ -158,17 +162,17 @@ def test_filled_original_slots_keep_inventory_through_twenty_updates(world):
     props = {
         "desk": "writing_desk", "tea": "tea_table",
         "east_wall": "bookshelf",
-        "west_corner": "plant_stand",
-        "back_center": "reading-chair",
+        "west_corner": "practice-drums",
+        "back_center": "chess-table",
         "east_corner": "hiking-kit",
-        "west_wall": "laundry-basket",
-        "south_wall": "meditation-cushion",
+        "south_wall": "laundry-basket",
+        "west_wall": "meditation-cushion",
     }
     for slot_id, asset_id in props.items():
         addition = {"slot_id": slot_id, "asset_id": asset_id}
-        director.chat_json.return_value = {**behavior(), "add_prop": addition}
+        director.chat_json.return_value = {**behavior(), "add_props": proposals(asset_id)}
         scene.generate_scene(config, memory_for(value=f"最近的习惯：{asset_id}。"))
-        assert scene._read_json(state_path)["evolution_log"][-1]["changes"]["add_prop"] == addition
+        assert scene._read_json(state_path)["evolution_log"][-1]["changes"]["add_props"] == [addition]
     full = scene._read_json(state_path)
     assert len(full["scene"]["props"]) == len(full["scene"]["room"]["slots"])
 
@@ -184,7 +188,7 @@ def test_filled_original_slots_keep_inventory_through_twenty_updates(world):
         assert state["scene"]["props"] == full["scene"]["props"]
         assert set(state["evolution_log"][-1]["changes"]) == {"description"}
         catalog = json.loads(director.chat_json.call_args.kwargs["user"])["catalog"]
-        assert catalog["candidate_props"]["wall-photo"]["prop_id"] == "prop-wall-left"
+        assert catalog["candidate_props"]["wall-photo"]["purpose"] == "photo-display"
     assert director.chat_json.call_count == len(props) + 21
     assert state["evolution_log"][:len(props)] == full["evolution_log"]
     assert scene._read_json(export) == state["scene"]
@@ -194,23 +198,23 @@ def test_asset_only_additions_replay_mounts_and_extend_floor_capacity(world):
     config, state_path, export, director, factory = world
     for slot_id, asset_id in {
         "desk": "writing_desk", "tea": "tea_table",
-        "east_wall": "bookshelf", "west_corner": "plant_stand", "back_center": "reading-chair",
-        "east_corner": "hiking-kit", "west_wall": "laundry-basket", "south_wall": "meditation-cushion",
+        "east_wall": "bookshelf", "west_corner": "practice-drums", "back_center": "chess-table",
+        "east_corner": "hiking-kit", "south_wall": "laundry-basket", "west_wall": "meditation-cushion",
     }.items():
         director.chat_json.return_value = {
-            **behavior(), "add_prop": {"slot_id": slot_id, "asset_id": asset_id},
+            **behavior(), "add_props": proposals(asset_id),
         }
         scene.generate_scene(config, memory_for(value=asset_id))
     saved = scene._read_json(state_path)
     assert len(saved["scene"]["props"]) == 8
 
     for asset_id in ("desk-plant", "wall-photo", "wall-calendar", "cleaning-caddy"):
-        director.chat_json.return_value = {**behavior(), "add_prop": {"asset_id": asset_id}}
+        director.chat_json.return_value = {**behavior(), "add_props": proposals(asset_id)}
         memory = memory_for(value=asset_id)
         scene.generate_scene(config, memory)
         state = scene._read_json(state_path)
         assert state["scene"]["props"][-1]["asset_id"] == asset_id
-        assert "placement" in state["evolution_log"][-1]["changes"]["add_prop"]
+        assert "placement" in state["evolution_log"][-1]["changes"]["add_props"][0]
 
     assert len(state["scene"]["props"]) == 12
     assert state["evolution_log"][:8] == saved["evolution_log"]
@@ -324,7 +328,7 @@ def test_corrupt_or_incompatible_state_is_retained(world, problem, caplog):
         state["scene"]["props"][-1]["id"] = "replacement"
         utils.safe_write_json(state_path, state)
     elif problem == "changed history":
-        state["evolution_log"][0]["changes"]["add_prop"]["slot_id"] = "west_corner"
+        state["evolution_log"][0]["changes"]["add_props"][0]["slot_id"] = "west_corner"
         utils.safe_write_json(state_path, state)
     else:
         state["revision"] += 1
@@ -350,8 +354,8 @@ def test_interrupted_write_recovers_on_next_analysis(world, monkeypatch, failed_
             raise OSError("disk full")
         utils.safe_write_json(path, data)
 
-    director.chat_json.return_value = bookshelf_response()
-    changed = memory_for(value="每晚阅读。")
+    director.chat_json.return_value = {**bookshelf_response(), "add_props": proposals("bookshelf", "tea_table")}
+    changed = memory_for(value="每晚阅读和喝茶。")
     with monkeypatch.context() as patch:
         patch.setattr(scene, "safe_write_json", write)
         scene.generate_scene(config, changed)
@@ -361,8 +365,8 @@ def test_interrupted_write_recovers_on_next_analysis(world, monkeypatch, failed_
     scene.generate_scene(config, changed)
     assert scene._read_json(export) == scene._read_json(state_path)["scene"]
     assert scene._read_json(state_path)["revision"] == 2
-    assert len(scene._read_json(export)["props"]) == 1
-    assert scene._read_json(state_path)["evolution_log"][-1]["changes"]["add_prop"] == bookshelf_response()["add_prop"]
+    assert len(scene._read_json(export)["props"]) == 2
+    assert len(scene._read_json(state_path)["evolution_log"][-1]["changes"]["add_props"]) == 2
     assert director.chat_json.call_count == (3 if failed_target == "state" else 2)
 
 
@@ -402,7 +406,7 @@ def test_reset_world_allows_clean_restart_without_clearing_notes_or_memory(world
     assert all(path.read_text(encoding="utf-8") == content for path, content in paths.items())
 
 
-def test_empty_studio_furnishes_one_item_at_a_time(world):
+def test_empty_studio_supports_single_additions(world):
     config, state_path, export, director, _ = world
     scene.generate_scene(config, memory_for())
     assert scene._read_json(export)["props"] == []
@@ -422,10 +426,9 @@ def test_empty_studio_furnishes_one_item_at_a_time(world):
         assert candidates[asset]["prop_id"] == "prop-" + slot
         director.chat_json.return_value = {
             **behavior(script=[
-                {"action": "walk_to", "station_id": candidates[asset]["station_id"]},
-                {"action": "interact", "prop_id": "prop-" + slot, "interaction": action, "seconds": 2},
+                {"action": "use_asset", "asset_id": asset, "interaction": action, "seconds": 2},
             ]),
-            "add_prop": {"asset_id": asset},
+            "add_props": proposals(asset),
         }
         scene.generate_scene(config, memory_for(value=asset))
         placed.append(asset)
@@ -440,7 +443,7 @@ def test_legacy_history_replays_before_and_after_new_additions(world):
     old["schema_version"] = 1
     old["scene"]["props"] = scene._read_json(scene.DASHBOARD_DIR / "fixtures/studio-furnished-v1.json")["props"]
     utils.safe_write_json(state_path, old)
-    director.chat_json.return_value = {**behavior(), "add_prop": {"asset_id": "wall-bookshelf"}}
+    director.chat_json.return_value = {**behavior(), "add_props": proposals("wall-bookshelf")}
     reading = memory_for(value="每天从墙上小书架取书阅读。")
     scene.generate_scene(config, reading)
     current = scene._read_json(state_path)
@@ -483,3 +486,248 @@ def test_shelf_requires_a_free_reading_station_and_exclusive_mount(world):
     catalog, _ = scene._scene_catalog(occupied, manifest, assets)
     assert "wall-bookshelf" not in catalog["candidate_props"]
     assert "bookshelf" in catalog["candidate_props"]
+
+
+def test_two_habits_one_revision(world):
+    config, state_path, export, director, _ = world
+    memory = memory_for(value="每天写作，每晚喝茶，持续一年。")
+    director.chat_json.return_value = {
+        **behavior(), "add_props": [
+            {"asset_id": "writing_desk", "purpose": "writing", "evidence": [1]},
+            {"asset_id": "tea_table", "purpose": "tea", "evidence": [1]},
+        ],
+    }
+    scene.generate_scene(config, memory)
+    director.chat_json.assert_called_once()
+    state = scene._read_json(state_path)
+    assert state["revision"] == 1
+    assert [p["asset_id"] for p in state["scene"]["props"]] == ["writing_desk", "tea_table"]
+    assert [p["slot_id"] for p in state["evolution_log"][0]["changes"]["add_props"]] == ["desk", "tea"]
+    export.unlink()
+    scene.generate_scene(config, memory)
+    assert scene._read_json(export) == state["scene"]
+    assert scene._read_json(state_path) == state
+    director.chat_json.assert_called_once()
+
+
+def batch(keys, target=None, interaction="play"):
+    script = None if not target else [
+        {"action": "use_asset", "asset_id": target, "interaction": interaction, "seconds": 2}]
+    return {**behavior(script=script), "add_props": proposals(*keys)}
+
+
+def test_nine_choices_same_result_split_or_together(world):
+    config, state_path, export, director, _ = world
+    keys = ("writing_desk bookshelf tea_table practice-drums guitar-stand stretching-mat "
+            "wall-calendar desk-timer desk-plant").split()
+    director.chat_json.return_value = batch(keys, "guitar-stand")
+    scene.generate_scene(config, memory_for())
+    together = scene._read_json(export)
+    context = json.loads(director.chat_json.call_args.kwargs["user"])
+    assert context["catalog"]["candidate_props"]["desk-timer"]["requires"] == "writing_desk"
+    assert [p["asset_id"] for p in together["props"]] == keys[:-1]
+    assert together["script"][0]["station_id"] == "at_back_center"
+    assert together["script"][1]["prop_id"] == "prop-back_center"
+    split = {**config, "notes_vault_path": str(state_path.parent / "split")}
+    for index, group in enumerate((keys[:4], keys[4:])):
+        director.chat_json.return_value = batch(group, "guitar-stand" if index else None)
+        scene.generate_scene(split, memory_for(value=str(index)))
+    assert scene._read_json(export) == together
+    assert director.chat_json.call_count == 3
+
+
+def test_host_order_and_reading_synonyms(world):
+    config, _, export, director, _ = world
+    director.chat_json.return_value = batch(
+        ["desk-timer", "writing_desk", "wall-bookshelf", "bookshelf", "reading-chair"], "bookshelf", "read")
+    scene.generate_scene(config, memory_for())
+    room = scene._read_json(export)
+    assert [p["asset_id"] for p in room["props"]] == ["writing_desk", "desk-timer", "wall-bookshelf"]
+    assert room["script"][-1]["prop_id"] == "prop-wall-books"
+    director.chat_json.return_value = behavior()
+    scene.generate_scene(config, memory_for(value="仍在读书"))
+    offered = json.loads(director.chat_json.call_args.kwargs["user"])["catalog"]["candidate_props"]
+    assert not {"reading-chair", "bookshelf", "desk-plant"} & offered.keys()
+
+
+@pytest.mark.parametrize("invalid", [
+    proposals("tea_table", "tea_table"),
+    [{**proposals("tea_table")[0], "slot_id": "tea"}],
+    [{**proposals("tea_table")[0], "purpose": "coffee"}],
+    [{**proposals("tea_table")[0], "evidence": [2]}],
+    [{**proposals("tea_table")[0], "evidence": []}],
+    [{**proposals("tea_table")[0], "asset_id": "unknown"}],
+])
+def test_invalid_batch_retries_without_partial_state(world, invalid):
+    config, state_path, export, director, _ = world
+    director.chat_json.return_value = {**behavior(), "add_props": proposals("writing_desk") + invalid}
+    scene.generate_scene(config, memory_for())
+    assert director.chat_json.call_count == 2
+    assert not state_path.exists() and not export.exists()
+
+
+def test_no_host_and_blocked_drums_fall_back_without_retry(world):
+    config, state_path, export, director, _ = world
+    director.chat_json.return_value = batch(["desk-timer"], "desk-timer", "write")
+    scene.generate_scene(config, memory_for())
+    assert scene._read_json(export)["props"] == []
+    keys = ("writing_desk tea_table bookshelf stretching-mat kitchen-prep-cart keyboard-piano "
+            "laundry-basket meditation-cushion cleaning-caddy hiking-kit record-player "
+            "baking-station photography-kit practice-drums cello-stand").split()
+    director.chat_json.return_value = batch(keys, "practice-drums")
+    scene.generate_scene(config, memory_for(value="每天练鼓和大提琴"))
+    room = scene._read_json(export)
+    assert [p["asset_id"] for p in room["props"]] == keys[:-2] + ["cello-stand"]
+    assert room["script"] == [{"action": "wait", "seconds": 3}]
+    assert scene._read_json(state_path)["revision"] == director.chat_json.call_count == 2
+
+
+def test_nineteen_then_full_twenty_updates(world):
+    config, state_path, export, director, _ = world
+    keys = ("hiking-kit chess-table kitchen-prep-cart cello-stand reading-chair watercolor-set "
+            "reading-footstool seedling-tray wall-map pour-over-coffee knitting-basket floor-harp "
+            "tea_table baking-station wall-photo meditation-cushion photography-kit laundry-basket guitar-stand").split()
+    director.chat_json.return_value = batch(keys)
+    scene.generate_scene(config, memory_for())
+    full = scene._read_json(export)
+    assert [p["asset_id"] for p in full["props"]] == keys
+    for i in range(20):
+        director.chat_json.return_value = behavior(description=f"思考第{i}天。")
+        scene.generate_scene(config, memory_for(value=str(i)))
+        assert not json.loads(director.chat_json.call_args.kwargs["user"])["catalog"]["candidate_props"]
+    assert scene._read_json(state_path)["revision"] == director.chat_json.call_count == 21
+    assert scene._read_json(export)["props"] == full["props"]
+
+
+@pytest.mark.parametrize("version", [1, 2])
+def test_old_single_placement_and_new_batch_replay(world, version):
+    config, state_path, export, director, _ = world
+    director.chat_json.return_value = batch(["wall-calendar"])
+    scene.generate_scene(config, memory_for())
+    state = scene._read_json(state_path)
+    state["schema_version"] = version
+    if version == 1:
+        old = scene._read_json(scene.DASHBOARD_DIR / "fixtures/studio-furnished-v1.json")
+        state["scene"]["props"][:0] = old["props"]
+    changes = state["evolution_log"][0]["changes"]
+    changes["add_prop"] = changes.pop("add_props")[0]
+    utils.safe_write_json(state_path, state)
+    director.chat_json.return_value = batch(["cello-stand", "wall-map"])
+    memory = memory_for(value="每天拉琴，规划旅行。")
+    scene.generate_scene(config, memory)
+    updated = scene._read_json(state_path)
+    assert updated["evolution_log"][:-1] == state["evolution_log"]
+    assert updated["scene"]["props"][:-2] == state["scene"]["props"]
+    export.unlink()
+    scene.generate_scene(config, memory)
+    assert scene._read_json(export) == updated["scene"]
+    assert director.chat_json.call_count == 2
+
+
+def test_desk_lamp_and_catalog_coverage(world):
+    config, _, export, director, _ = world
+    manifest = scene._read_json(scene.DASHBOARD_DIR / "assets/assets_manifest.json")
+    assert scene.PURPOSE.keys() == manifest["props"].keys()
+    keys = ("writing_desk tea_table desk-plant wall-photo wall-calendar bookshelf pour-over-coffee "
+            "laptop-dock meditation-cushion bedtime-table laundry-basket").split()
+    director.chat_json.return_value = batch(keys)
+    scene.generate_scene(config, memory_for())
+    room = scene._read_json(export)
+    assert room["props"][-2]["slot_id"] == "south_wall"
+    assert room["props"][-1]["slot_id"] != "west_wall"
+
+
+def test_seeded_year_retains_early_habit_and_archive(world):
+    from scripts.memory import compress_memory, DOMAINS
+
+    config, _, export, director, _ = world
+    fixtures = scene.PROJECT_ROOT / "tests/fixtures/vaults"
+    memory = scene._read_json(fixtures / "seeded-history/.mindraft/memory.json")
+    archive = list(memory["history_archive"])
+    routines = memory["active_memory"]["life"]["current_routines"]
+    routines.extend([f"第{i}天，坚持每天练大提琴。" for i in range(100)])
+    routines.extend([f"第{i}天，整理记录。" for i in range(100, 365)])
+    compressor = Mock()
+    compressor.chat_json.return_value = {**dict.fromkeys(DOMAINS, ""), "life": "一直每天练大提琴。"}
+    assert compress_memory(memory, compressor, config)
+    assert memory["history_archive"][:-1] == archive
+    assert any("练大提琴" in str(call.kwargs["user"]) for call in compressor.chat_json.call_args_list)
+
+    def from_condensed(system, user):
+        rows = json.loads(user)["observations"]
+        evidence = next(row for row in rows if "练大提琴" in row["text"])
+        assert evidence["field"] == "_condensed"
+        result = batch(["cello-stand"], "cello-stand")
+        result["add_props"][0]["evidence"] = [evidence["id"]]
+        return result
+
+    director.chat_json.side_effect = from_condensed
+    scene.generate_scene(config, memory)
+    assert [p["asset_id"] for p in scene._read_json(export)["props"]] == ["cello-stand"]
+
+
+@pytest.mark.parametrize("name", ["empty", "everyday-mixed", "incremental"])
+def test_fixture_observations_rebuild(world, name):
+    config, _, export, director, _ = world
+    folder = scene.PROJECT_ROOT / "tests/fixtures/vaults" / name
+    memory = create_initial_memory()
+    for part in ("raw_notes", "next_notes"):
+        notes = sorted((folder / part).glob("*.md"))
+        memory["active_memory"]["life"]["current_routines"].extend(path.read_text() for path in notes)
+        scene.generate_scene(config, memory)
+        if export.exists():
+            export.unlink()
+            scene.generate_scene(config, memory)
+            assert scene._read_json(export)["props"] == []
+    assert director.chat_json.call_count == {"empty": 0, "everyday-mixed": 1, "incremental": 2}[name]
+
+
+def test_rules_and_prompt_invalidate_cache_without_phantom_revision(world, monkeypatch):
+    config, state_path, _, director, _ = world
+    memory = memory_for()
+    scene.generate_scene(config, memory)
+    initial = scene._read_json(state_path)
+    monkeypatch.setattr(scene, "DIRECTOR_RULES_VERSION", scene.DIRECTOR_RULES_VERSION + 1)
+    scene.generate_scene(config, memory)
+    monkeypatch.setattr(scene, "SCENE_DIRECTOR_ROLE", scene.SCENE_DIRECTOR_ROLE + "\n")
+    scene.generate_scene(config, memory)
+    scene.generate_scene(config, memory)
+    assert director.chat_json.call_count == 3
+    current = scene._read_json(state_path)
+    assert current["input_hash"] != initial["input_hash"]
+    assert current["evolution_log"] == initial["evolution_log"]
+
+
+def test_missing_target_does_not_hide_invalid_interaction(world):
+    config, state_path, _, director, _ = world
+    result = batch(["desk-timer"], "desk-timer", "write")
+    result["script"].append({"action": "interact", "prop_id": "fake", "interaction": "write", "seconds": 2})
+    director.chat_json.return_value = result
+    scene.generate_scene(config, memory_for())
+    assert director.chat_json.call_count == 2
+    assert not state_path.exists()
+
+
+def test_explicit_negative_clauses_do_not_furnish_or_hide_valid_habit(world):
+    config, _, export, director, _ = world
+    director.chat_json.return_value = batch(
+        ["baking-station", "floor-harp", "guitar-stand", "tea_table", "cello-stand"], "cello-stand")
+    scene.generate_scene(config, memory_for(value=(
+        "我想学烘焙，朋友每天弹竖琴，去年已停止练吉他。只去过一次茶馆。我每晚拉大提琴。")))
+    assert [p["asset_id"] for p in scene._read_json(export)["props"]] == ["cello-stand"]
+    director.chat_json.assert_called_once()
+
+
+def test_easel_cannot_hide_resident_at_back_center(world):
+    from scripts.studio import sprite, station_guard
+
+    assets = scene.DASHBOARD_DIR / "assets"
+    manifest = scene._read_json(assets / "assets_manifest.json")
+    room = scene._read_json(scene.DASHBOARD_DIR / "fixtures/studio-scene.json")["room"]
+    resident = manifest["characters"]["resident"]
+    stations = {k: tuple(v) for k, v in room["stations"].items()}
+    obscures = station_guard(resident, manifest, assets, stations, room, {}, {})
+    for x, expected in [(6, True), (8, False)]:
+        slot = dict(x=x, y=6, width=2, height=1)
+        art = sprite(manifest["props"]["sketching-easel"], slot, manifest, assets)
+        assert obscures(slot, art, None) is expected

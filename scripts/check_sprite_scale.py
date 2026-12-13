@@ -87,7 +87,7 @@ def write_sheet(path, rows, scale):
             sheet.paste(sprite.image, (middle - sprite.image.width // 2, floor - sprite.image.height),
                         sprite.image)
             width, height = (value / scale for value in sprite.visible)
-            label = f"{sprite.name}\n{width:g} × {height:g} visible"
+            label = f"{sprite.name}\n{width:g} x {height:g} visible"
             draw.multiline_text((middle, floor + 4), label, font=font, fill="#33271f", anchor="ma")
     sheet.save(path)
 

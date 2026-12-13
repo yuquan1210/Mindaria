@@ -130,21 +130,27 @@ def scene_director_schema(scene_schema: dict) -> dict:
         "emote": {"enum": ["bubble", "none"]},
         **{field: scene_schema["properties"][field] for field in ("description", "bubble", "script")},
     }
-    return {
-        "$schema": scene_schema["$schema"],
-        "$defs": scene_schema["$defs"],
-        "type": "object",
-        "additionalProperties": False,
-        "required": list(properties),
+    script = properties["script"]
+    use_asset = {
+        "type": "object", "additionalProperties": False,
+        "required": ["action", "asset_id", "interaction", "seconds"],
+        "properties": {"action": {"const": "use_asset"}, "asset_id": {"$ref": "#/$defs/id"},
+                       "interaction": {"$ref": "#/$defs/id"}, "seconds": {"$ref": "#/$defs/seconds"}},
+    }
+    properties["script"] = {**script, "items": {"oneOf": [*script["items"]["oneOf"], use_asset]}}
+    proposal = {
+        "type": "object", "additionalProperties": False,
+        "required": ["asset_id", "purpose", "evidence"],
         "properties": {
-            **properties,
-            "add_prop": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": ["asset_id"],
-                "properties": {field: {"$ref": "#/$defs/id"} for field in ("slot_id", "asset_id")},
-            },
+            "asset_id": {"$ref": "#/$defs/id"}, "purpose": {"$ref": "#/$defs/id"},
+            "evidence": {"type": "array", "minItems": 1, "uniqueItems": True,
+                         "items": {"type": "integer", "minimum": 1}},
         },
+    }
+    return {
+        "$schema": scene_schema["$schema"], "$defs": scene_schema["$defs"],
+        "type": "object", "additionalProperties": False, "required": list(properties),
+        "properties": {**properties, "add_props": {"type": "array", "items": proposal}},
     }
 
 

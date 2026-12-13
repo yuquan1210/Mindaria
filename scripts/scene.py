@@ -14,12 +14,13 @@ from scripts.memory import observations
 from scripts.prompts import SCENE_DIRECTOR_ROLE
 from scripts.schemas import scene_director_schema
 from scripts.skill_loader import build_system_prompt
+from scripts.studio import PURPOSE, USES, counterexample, overlap, sprite, station_guard
 from scripts.utils import PROJECT_ROOT, get_scene_state_path, pixel_world_enabled, safe_write_json
 
 logger = logging.getLogger("mindraft")
 
 DASHBOARD_DIR = PROJECT_ROOT / "dashboard"
-DIRECTOR_RULES_VERSION = 3
+DIRECTOR_RULES_VERSION = 4
 SCENE_STATE_VERSION = 2
 SCENE_BEHAVIOR_FIELDS = ("description", "bubble", "script")
 
@@ -75,7 +76,7 @@ def _slot_matches(asset_id, asset, slot_id, dedicated):
     return asset.get("slot_id", slot_id) == slot_id and dedicated.get(slot_id, asset_id) == asset_id
 
 
-def _floor_placement(size, room, free, open_tiles, stations, start):
+def _floor_placements(size, room, free, open_tiles, stations, start):
     width, depth = size
     room_width, room_height = len(room["grid"][0]), len(room["grid"])
     station_tiles = set(stations.values())
@@ -95,30 +96,27 @@ def _floor_placement(size, room, free, open_tiles, stations, start):
             continue
         reachable = _distances(stations[start], open_tiles - tiles)
         if (station_tiles | {station}) <= reachable.keys():
-            return {"slot_id": slot_id, "placement": {"slot": slot, "station": list(station)}}
-    return None
+            yield {"slot_id": slot_id, "placement": {"slot": slot, "station": list(station)}}
 
 
-def _placement_candidates(room, manifest, mounts, props, available_props, floor_options, assets_dir, dedicated):
+def _placement_candidates(room, manifest, mounts, props, available_props, floor_options, assets_dir, dedicated, character):
     free, open_tiles, stations, start = floor_options
-    existing = {}
-    for slot_id, entry in available_props.items():
-        for asset_id in entry["assets"]:
-            existing.setdefault(asset_id, slot_id)
+    placed = {PURPOSE.get(prop["asset_id"]) for prop in props.values()}
+    visible = {key: sprite(manifest["props"][prop["asset_id"]], room["slots"][prop["slot_id"]],
+                           manifest, assets_dir) for key, prop in props.items()}
     candidates = {}
     by_size = {}
-    placed_assets = {prop["asset_id"] for prop in props.values()}
+    obscures = station_guard(character, manifest, assets_dir, stations, room, props, visible)
     for asset_id, asset in manifest["props"].items():
-        if asset_id in placed_assets or not (assets_dir / asset["src"]).is_file():
+        if (asset_id not in PURPOSE or PURPOSE[asset_id] in placed
+                or not (assets_dir / asset["src"]).is_file()):
             continue
-        location = None
-        if asset_id in existing:
-            location = {"slot_id": existing[asset_id]}
-        elif asset["slot_type"] in {"tabletop", "wall"}:
+        options = [{"slot_id": key} for key, entry in available_props.items() if asset_id in entry["assets"]]
+        if asset["slot_type"] in {"tabletop", "wall"}:
             for slot_id, mount in mounts.items():
                 slot = _mount_slot(mount)
                 if (slot_id in room["slots"] or not _slot_matches(asset_id, asset, slot_id, dedicated)
-                        or not _fits_slot(asset, slot, manifest["tile_size"], mounts.get(slot_id))):
+                        or not _fits_slot(asset, slot, manifest["tile_size"], mount)):
                     continue
                 station_id = mount["station_id"]
                 if "host" in mount and props.get(mount["host"], {}).get("station_id") != station_id:
@@ -129,21 +127,31 @@ def _placement_candidates(room, manifest, mounts, props, available_props, floor_
                     if point not in free or point not in _distances(stations[start], open_tiles):
                         continue
                     placement["station"] = list(point)
-                location = {"slot_id": slot_id, "placement": placement}
-                break
+                options.append({"slot_id": slot_id, "placement": placement})
         elif "footprint" in asset and "slot_id" not in asset:
             size = tuple(asset["footprint"])
             if size not in by_size:
-                by_size[size] = _floor_placement(size, room, free, open_tiles, stations, start)
-            location = by_size[size]
-            if location and not _fits_slot(asset, location["placement"]["slot"], manifest["tile_size"]):
-                location = None
-        if location:
-            candidates[asset_id] = location
+                by_size[size] = list(_floor_placements(size, room, free, open_tiles, stations, start))
+            options.extend(by_size[size])
+
+        # Prefer an unobstructed preset, then clear dynamic locations. Tolerate
+        # small contacts, but reject the lamp/desk regression (~9% intersection).
+        best = 0.08
+        for location in options:
+            slot = (location["placement"]["slot"] if "placement" in location
+                    else room["slots"][location["slot_id"]])
+            if not _fits_slot(asset, slot, manifest["tile_size"], mounts.get(location["slot_id"])):
+                continue
+            art = sprite(asset, slot, manifest, assets_dir)
+            score = sum(overlap(art, other) for key, other in visible.items() if key != slot.get("host"))
+            if score < best and not obscures(slot, art, location.get("placement", {}).get("station")):
+                candidates[asset_id], best = location, score
+                if not score:
+                    break
     return candidates
 
 
-def _scene_catalog(scene, manifest, assets_dir):
+def _scene_catalog(scene, manifest, assets_dir, *, offer=True):
     """Validate the fixed room and derive the director's allowlist and walking distances."""
     if scene["manifest_version"] != manifest["version"]:
         raise ValueError("场景素材版本不兼容，请恢复兼容的素材清单或显式迁移")
@@ -220,6 +228,10 @@ def _scene_catalog(scene, manifest, assets_dir):
     walks = {source: {target: tiles[point] for target, point in stations.items()}
              for source, tiles in distances.items()}
 
+    catalog = {"start_station": start, "station_ids": list(stations), "props": props}
+    if not offer:
+        return catalog, walks
+
     available_props = {}
     for slot_id, slot in room["slots"].items():
         prop_id = f"prop-{slot_id}"
@@ -229,6 +241,7 @@ def _scene_catalog(scene, manifest, assets_dir):
             asset_id: asset["interactions"] for asset_id, asset in manifest["props"].items()
             if (_slot_matches(asset_id, asset, slot_id, dedicated)
                 and _fits_slot(asset, slot, manifest["tile_size"], mounts.get(slot_id))
+                and asset.get("footprint", [1, 1])[0] <= slot["width"]
                 and asset.get("footprint", [1, 1])[1] <= slot["height"]
                 and (assets_dir / asset["src"]).is_file())
         }
@@ -239,7 +252,7 @@ def _scene_catalog(scene, manifest, assets_dir):
                 "prop_id": prop_id, "station_id": slot["station_id"], "assets": choices,
             }
     options = floor - reserved - station_tiles, open_tiles, stations, start
-    locations = _placement_candidates(room, manifest, mounts, props, available_props, options, assets_dir, dedicated)
+    locations = _placement_candidates(room, manifest, mounts, props, available_props, options, assets_dir, dedicated, character_asset)
     recommendations = {}
     for asset_id, location in locations.items():
         slot_id = location["slot_id"]
@@ -249,7 +262,7 @@ def _scene_catalog(scene, manifest, assets_dir):
             "interactions": manifest["props"][asset_id]["interactions"],
         }
     return {
-        "start_station": start, "station_ids": list(stations), "props": props,
+        **catalog,
         "available_props": available_props,
         "candidate_props": recommendations, "_locations": locations,
     }, walks
@@ -281,10 +294,7 @@ def _with_added_prop(scene, addition):
 def _resolve_addition(addition, catalog):
     asset_id = addition["asset_id"]
     if "slot_id" in addition:
-        slot = catalog["available_props"].get(addition["slot_id"])
-        if slot and asset_id in slot["assets"]:
-            return addition
-        raise ValueError("新增物件必须使用空闲槽位中的可用素材")
+        raise ValueError("新物件由工作室分配槽位")
     if asset_id not in catalog["_locations"]:
         raise ValueError("新增物件必须选择可摆放的候选素材")
     return {"asset_id": asset_id, **catalog["_locations"][asset_id]}
@@ -317,7 +327,7 @@ def _validate_script(script, catalog, walks):
         raise ValueError("剧本含回程的播放时长必须大于 0 秒且不超过 60 秒")
 
 
-def _validate_behavior(behavior, catalog, walks):
+def _validate_behavior(behavior, catalog, walks, *, allow_empty=False):
     for field in ("description", "bubble"):
         text = behavior[field]
         text.encode("utf-8")
@@ -326,7 +336,10 @@ def _validate_behavior(behavior, catalog, walks):
     script = behavior["script"]
     if (behavior["emote"] == "bubble") != any(step["action"] == "emote" for step in script):
         raise ValueError("emote 字段与剧本气泡动作不一致")
-    _validate_script(script, catalog, walks)
+    if len(script) > 12:
+        raise ValueError("展开后的剧本超过 12 步")
+    if script or not allow_empty:
+        _validate_script(script, catalog, walks)
 
 
 def _behavior(state):
@@ -345,19 +358,23 @@ def _load_state(path, fixture, scene_schema, director_schema):
             raise
         return None
 
-    properties = director_schema["properties"]
+    properties = {key: director_schema["properties"][key] for key in ("activity", "emote")}
+    properties.update({key: scene_schema["properties"][key] for key in SCENE_BEHAVIOR_FIELDS})
     revision = {"type": "integer", "minimum": 1}
     input_hash = {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]+$"}
     generated_at = {"type": "string", "format": "date-time"}
     common = {"revision": revision, "input_hash": input_hash, "generated_at": generated_at}
-    addition = properties["add_prop"]
-    recorded_addition = {**addition, "required": ["asset_id", "slot_id"], "properties": {
-        **addition["properties"], "placement": {"$ref": "#/$defs/placement"},
+    recorded_addition = {
+        "type": "object", "additionalProperties": False, "required": ["asset_id", "slot_id"],
+        "properties": {"asset_id": {"$ref": "#/$defs/id"}, "slot_id": {"$ref": "#/$defs/id"},
+                       "placement": {"$ref": "#/$defs/placement"}},
+    }
+    entry = {**common, "changes": {
+        "type": "object", "minProperties": 1, "additionalProperties": False,
+        "not": {"required": ["add_prop", "add_props"]},
+        "properties": {**properties, "add_prop": recorded_addition,
+                       "add_props": {"type": "array", "minItems": 1, "items": recorded_addition}},
     }}
-    entry = {**common, "changes": {"type": "object", "minProperties": 1,
-                                   "additionalProperties": False, "properties": {
-                                       **properties, "add_prop": recorded_addition,
-                                   }}}
     fields = {
         **common,
         "schema_version": {"enum": [1, SCENE_STATE_VERSION]},
@@ -391,7 +408,9 @@ def _load_state(path, fixture, scene_schema, director_schema):
         changes = entry["changes"]
         if "add_prop" in changes:
             recorded_scene = _with_added_prop(recorded_scene, changes["add_prop"])
-        recorded.update((field, value) for field, value in changes.items() if field != "add_prop")
+        for addition in changes.get("add_props", []):
+            recorded_scene = _with_added_prop(recorded_scene, addition)
+        recorded.update((field, value) for field, value in changes.items() if field in properties)
     behavior = _behavior(state)
     if (len(log) != state["revision"] or log[-1]["generated_at"] != state["generated_at"]
             or recorded != behavior or any(recorded_scene[field] != scene[field] for field in ("room", "props"))):
@@ -413,6 +432,104 @@ def _has_observations(active):
             or any(value.strip() for value in active.get("_condensed", {}).values()))
 
 
+def _director_context(active, current, catalog, manifest, assets_dir):
+    rows = observations(active) + [(domain, "_condensed", text)
+                                   for domain, text in active.get("_condensed", {}).items()]
+    evidence = [{"domain": domain, "field": field, "text": text}
+                for domain, field, text in rows if text.strip()]
+    for index, item in enumerate(evidence, 1):
+        item["id"] = index
+    public = {key: catalog[key] for key in ("start_station", "station_ids", "props")}
+    candidates = {}
+    covered = {PURPOSE.get(prop["asset_id"]) for prop in catalog["props"].values()}
+    for key, asset in manifest["props"].items():
+        if key not in PURPOSE or PURPOSE[key] in covered:
+            continue
+        details = {"purpose": PURPOSE[key], "interactions": asset["interactions"]}
+        if key in catalog["_locations"]:
+            candidates[key] = details
+        elif (asset["slot_type"] == "tabletop" and "writing_desk" in catalog["_locations"]
+              and (assets_dir / asset["src"]).is_file()):
+            candidates[key] = {**details, "requires": "writing_desk"}
+    return {"observations": evidence, "catalog": {**public, "candidate_props": candidates},
+            "current_behavior": current}
+
+
+def _stage(result, context, room, catalog, walks, manifest, assets_dir, schema):
+    proposals = result.get("add_props", [])
+    offered = context["catalog"]["candidate_props"]
+    keys = set()
+    order = []
+    for item in proposals:
+        key = item["asset_id"]
+        if (key not in offered or key in keys or item["purpose"] != PURPOSE[key]
+                or max(item["evidence"]) > len(context["observations"])):
+            raise ValueError("新增物件、用途或观察引用无效")
+        keys.add(key)
+        texts = [context["observations"][int(ref) - 1]["text"] for ref in item["evidence"]]
+        if not counterexample(item["purpose"], texts):
+            order.append(key)
+
+    # Resolve the desk before its first dependent without promoting unrelated items.
+    if "writing_desk" in order:
+        first = next(i for i, key in enumerate(order) if key == "writing_desk" or "requires" in offered[key])
+        order.remove("writing_desk")
+        order.insert(first, "writing_desk")
+
+    additions = []
+    for key in order:
+        # A specifically requested desk accessory cannot turn into floor furniture.
+        alternatives = () if manifest["props"][key]["slot_type"] == "tabletop" else USES[PURPOSE[key]]
+        choice = next((k for k in (key, *alternatives) if k in catalog["_locations"]), None)
+        if choice is None:
+            continue
+        addition = _resolve_addition({"asset_id": choice}, catalog)
+        room = _with_added_prop(room, addition)
+        additions.append(addition)
+        catalog, walks = _scene_catalog(room, manifest, assets_dir)
+
+    behavior = _resolve_behavior(result, context, keys, catalog, walks)
+    room = {**room, **{field: behavior[field] for field in SCENE_BEHAVIOR_FIELDS}}
+    validate(room, schema)
+    return behavior, room, additions
+
+
+def _resolve_behavior(result, context, keys, catalog, walks):
+    original = context["catalog"]
+    offered = original["candidate_props"]
+    targets = {PURPOSE.get(p["asset_id"]): (pid, p) for pid, p in catalog["props"].items()}
+    script = []
+    missing = False
+    for step in result["script"]:
+        if step["action"] == "interact" and step["prop_id"] not in original["props"]:
+            raise ValueError("新增物件必须按素材引用")
+        if step["action"] == "walk_to" and step["station_id"] not in original["station_ids"]:
+            raise ValueError("剧本站点必须来自现有房间")
+        if step["action"] != "use_asset":
+            script.append(step)
+            continue
+        key = step["asset_id"]
+        if key not in keys or step["interaction"] not in offered[key]["interactions"]:
+            raise ValueError("候选交互无效")
+        if PURPOSE[key] not in targets:
+            missing = True
+            continue
+        pid, prop = targets[PURPOSE[key]]
+        script.extend([{"action": "walk_to", "station_id": prop["station_id"]},
+                       {"action": "interact", "prop_id": pid, "interaction": step["interaction"],
+                        "seconds": step["seconds"]}])
+    behavior = {**result, "script": script}
+    behavior.pop("add_props", None)
+    if missing:
+        # A missing target is normal. Still reject invalid text, emotes and
+        # unrelated interactions instead of letting fallback hide bad output.
+        _validate_behavior(behavior, catalog, walks, allow_empty=True)
+        behavior = {"activity": "idle", "emote": "none", "description": "停下脚步，静静想一会儿。",
+                    "bubble": "慢慢来。", "script": [{"action": "wait", "seconds": 3}]}
+    _validate_behavior(behavior, catalog, walks)
+    return behavior
+
+
 def generate_scene(config, memory, *, dry_run=False):
     """Run independently of the summaries cache and keep the last successful scene on failure."""
     if not pixel_world_enabled(config):
@@ -429,7 +546,7 @@ def generate_scene(config, memory, *, dry_run=False):
         manifest = _read_json(assets_dir / "assets_manifest.json")
         validate(fixture, scene_schema)
         validate(manifest, _read_json(schema_dir / "assets-manifest-v1.json"))
-        catalog, walks = _scene_catalog(fixture, manifest, assets_dir)
+        catalog, walks = _scene_catalog(fixture, manifest, assets_dir, offer=False)
         _validate_script(fixture["script"], catalog, walks)
     except (OSError, ValueError, KeyError, TypeError, SchemaError, ValidationError) as exc:
         logger.error("无法校验像素世界的基础场景或素材：%s", exc)
@@ -438,7 +555,7 @@ def generate_scene(config, memory, *, dry_run=False):
     try:
         state = _load_state(state_path, fixture, scene_schema, director_schema)
         if state:
-            catalog, walks = _scene_catalog(state["scene"], manifest, assets_dir)
+            catalog, walks = _scene_catalog(state["scene"], manifest, assets_dir, offer=False)
             _validate_behavior(_behavior(state), catalog, walks)
     except (OSError, ValueError, KeyError, TypeError, SchemaError, ValidationError) as exc:
         logger.error("无法读取场景状态 %s，已保留原文件：%s", state_path, exc)
@@ -459,37 +576,31 @@ def generate_scene(config, memory, *, dry_run=False):
 
         current = _behavior(state) if state else None
         current_scene = state["scene"] if state else fixture
-        public_catalog = {key: catalog[key] for key in ("start_station", "station_ids", "props", "candidate_props")}
-        context = {"active_memory": active, "catalog": public_catalog, "current_behavior": current}
+        catalog, walks = _scene_catalog(current_scene, manifest, assets_dir)
+        context = _director_context(active, current, catalog, manifest, assets_dir)
+        staged = None
 
         def validate_result(result):
-            if "add_prop" not in result:
-                _validate_behavior(result, catalog, walks)
-                return
-            addition = _resolve_addition(result["add_prop"], catalog)
-            next_scene = _with_added_prop(current_scene, addition)
-            next_catalog, next_walks = _scene_catalog(next_scene, manifest, assets_dir)
-            _validate_behavior(result, next_catalog, next_walks)
+            nonlocal staged
+            staged = _stage(result, context, current_scene, catalog, walks, manifest, assets_dir, scene_schema)
 
-        result = call_with_retry(
+        call_with_retry(
             get_llm(config), system, json.dumps(context, ensure_ascii=False), director_schema,
             validate_result=validate_result,
         )
+        result, scene, additions = staged
         if dry_run:
             logger.info("[DRY-RUN] 场景导演通过校验：%s，%d 步，新增物件 %d 件",
-                        result["activity"], len(result["script"]), int("add_prop" in result))
+                        result["activity"], len(result["script"]), len(additions))
             return
 
         changes = {field: value for field, value in result.items() if (current or {}).get(field) != value}
-        if "add_prop" in changes:
-            changes["add_prop"] = _resolve_addition(changes["add_prop"], catalog)
+        if additions:
+            changes["add_props"] = additions
         if changes:
             revision = state["revision"] + 1 if state else 1
             generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
             log = state["evolution_log"] if state else []
-            scene = {**current_scene, **{field: result[field] for field in SCENE_BEHAVIOR_FIELDS}}
-            if "add_prop" in changes:
-                scene = _with_added_prop(scene, changes["add_prop"])
             candidate = {
                 "schema_version": state["schema_version"] if state else SCENE_STATE_VERSION,
                 "revision": revision, "input_hash": input_hash,

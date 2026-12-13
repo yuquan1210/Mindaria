@@ -1,0 +1,264 @@
+PASS
+Mindraft visible-sprite preflight v1
+Sprite scale: 4×. Visible alpha threshold: >8/255.
+New objects checked: writing_desk, tea_table, bookshelf, plant_stand, reading-chair, record-player, stretching-mat, kitchen-prep-cart, pour-over-coffee, laundry-basket, cleaning-caddy, sketching-easel, sewing-station, guitar-stand, photography-kit, bedtime-table, baking-station, hiking-kit, watercolor-set, knitting-basket, chess-table, meditation-cushion, laptop-dock, keyboard-piano, seedling-tray, desk-notebook, thread-spool-tray, desk-plant, wall-photo, wall-calendar, reading-footstool, desk-timer, wall-map, practice-drums, cello-stand, floor-harp, wall-bookshelf
+
+writing_desk: canvas approved 34×35; staged 34×35 logical px
+  Reference catalog ID writing_desk; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 136×140; SHA-256 b2789367bec02f92ef631604f023a9b7ef59c5e12105d871102000e73c293bf1
+  Visible 34×34.5 logical px; writing_desk 34×34.5
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 34×34.5 logical px
+  Reference PNG SHA-256 b2789367bec02f92ef631604f023a9b7ef59c5e12105d871102000e73c293bf1
+tea_table: canvas approved 19×14; staged 19×14 logical px
+  Reference catalog ID tea_table; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 76×56; SHA-256 468658d1fb0ba19b09294c85418948104000af7412a7a15475dd7a91dc4128b0
+  Visible 18.75×14 logical px; tea_table 18.75×14
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 18.75×14 logical px
+  Reference PNG SHA-256 468658d1fb0ba19b09294c85418948104000af7412a7a15475dd7a91dc4128b0
+bookshelf: canvas approved 26×38; staged 26×38 logical px
+  Reference catalog ID bookshelf; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 104×152; SHA-256 2f8360d1acf788437ed70cbcb9e40607e68e6577d8194c9cecda60c59a39ec41
+  Visible 26×38 logical px; bookshelf 26×38
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 26×38 logical px
+  Reference PNG SHA-256 2f8360d1acf788437ed70cbcb9e40607e68e6577d8194c9cecda60c59a39ec41
+plant_stand: canvas approved 21×34; staged 21×34 logical px
+  Reference catalog ID plant_stand; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 84×136; SHA-256 5fd6dd297cd84af432e605383e98cab6f0ff1ced407f566c390f9bd3d8eda480
+  Visible 21×33.5 logical px; plant_stand 21×33.5
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 21×33.5 logical px
+  Reference PNG SHA-256 5fd6dd297cd84af432e605383e98cab6f0ff1ced407f566c390f9bd3d8eda480
+reading-chair: canvas approved 22×25; staged 22×25 logical px
+  Reference catalog ID reading-chair; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 88×100; SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb
+  Visible 21.5×25 logical px; reading-chair 21.5×25
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 21.5×25 logical px
+  Reference PNG SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb
+record-player: canvas approved 37×40; staged 37×40 logical px
+  Reference catalog ID record-player; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 148×160; SHA-256 e9dcd9cc272844ef23a8f7955689cc9a602efcf4cd3232b7c02c290026a79f17
+  Visible 37×40 logical px; record-player 37×40
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 37×40 logical px
+  Reference PNG SHA-256 e9dcd9cc272844ef23a8f7955689cc9a602efcf4cd3232b7c02c290026a79f17
+stretching-mat: canvas approved 42×24; staged 42×24 logical px
+  Reference catalog ID stretching-mat; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 168×96; SHA-256 9deac52a512af687a3dde666871ba23587b8144f80d97eca4d07054789aa96bd
+  Visible 41.25×24 logical px; stretching-mat 41.25×24
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 41.25×24 logical px
+  Reference PNG SHA-256 9deac52a512af687a3dde666871ba23587b8144f80d97eca4d07054789aa96bd
+kitchen-prep-cart: canvas approved 35×37; staged 35×37 logical px
+  Reference catalog ID kitchen-prep-cart; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 140×148; SHA-256 3b640db010657d90c3f9c1680ae1e31950e0162ec732f4d6fe9d7a67f2fe1655
+  Visible 35×36.75 logical px; kitchen-prep-cart 35×36.75
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 35×36.75 logical px
+  Reference PNG SHA-256 3b640db010657d90c3f9c1680ae1e31950e0162ec732f4d6fe9d7a67f2fe1655
+pour-over-coffee: canvas approved 32×28; staged 32×28 logical px
+  Reference catalog ID pour-over-coffee; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 128×112; SHA-256 2ccc4d0d581ba083d943cfb91a2e1f582c7dd8868225d5e34621d6ea9b6c80c4
+  Visible 32×27.5 logical px; pour-over-coffee 32×27.5
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 32×27.5 logical px
+  Reference PNG SHA-256 2ccc4d0d581ba083d943cfb91a2e1f582c7dd8868225d5e34621d6ea9b6c80c4
+laundry-basket: canvas approved 24×27; staged 24×27 logical px
+  Reference catalog ID laundry-basket; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 96×108; SHA-256 4fad51ff4ff21d7f6c1789bca35d29fdbc6d91856adf257275fe457ca977f75b
+  Visible 24×26.75 logical px; laundry-basket 24×26.75
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 24×26.75 logical px
+  Reference PNG SHA-256 4fad51ff4ff21d7f6c1789bca35d29fdbc6d91856adf257275fe457ca977f75b
+cleaning-caddy: canvas approved 20×21; staged 20×21 logical px
+  Reference catalog ID cleaning-caddy; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 80×84; SHA-256 ca1d45b4b952c716da92c380d12d50719e85024c36d5c0c4c3862a7884008637
+  Visible 19.75×21 logical px; cleaning-caddy 19.75×21
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 19.75×21 logical px
+  Reference PNG SHA-256 ca1d45b4b952c716da92c380d12d50719e85024c36d5c0c4c3862a7884008637
+sketching-easel: canvas approved 28×38; staged 28×38 logical px
+  Reference catalog ID sketching-easel; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 112×152; SHA-256 31daaaf50138bf0bf6eac3f1a89d004c1a343c213b7c82bba84f7deb519f23f4
+  Visible 27.5×38 logical px; sketching-easel 27.5×38
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 27.5×38 logical px
+  Reference PNG SHA-256 31daaaf50138bf0bf6eac3f1a89d004c1a343c213b7c82bba84f7deb519f23f4
+sewing-station: canvas approved 29×40; staged 29×40 logical px
+  Reference catalog ID sewing-station; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 116×160; SHA-256 e2029baf3f3cfd28544f47779f28415575a97f44ebee92f7fce16dcebfb10935
+  Visible 29×39.5 logical px; sewing-station 29×39.5
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 29×39.5 logical px
+  Reference PNG SHA-256 e2029baf3f3cfd28544f47779f28415575a97f44ebee92f7fce16dcebfb10935
+guitar-stand: canvas approved 15×36; staged 15×36 logical px
+  Reference catalog ID guitar-stand; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 60×144; SHA-256 cbe7a8a385d764241d266f4b0dbca8e38407c4ec7dc1ebf4f04963fbbc82d555
+  Visible 15×35.25 logical px; guitar-stand 15×35.25
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 15×35.25 logical px
+  Reference PNG SHA-256 cbe7a8a385d764241d266f4b0dbca8e38407c4ec7dc1ebf4f04963fbbc82d555
+photography-kit: canvas approved 30×24; staged 30×24 logical px
+  Reference catalog ID photography-kit; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 120×96; SHA-256 96cd5d2cd08d3efaca266d34e2ef1b584118957eb0e63045ab0f90549fecbe7c
+  Visible 30×23.5 logical px; photography-kit 30×23.5
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 30×23.5 logical px
+  Reference PNG SHA-256 96cd5d2cd08d3efaca266d34e2ef1b584118957eb0e63045ab0f90549fecbe7c
+bedtime-table: canvas approved 24×40; staged 24×40 logical px
+  Reference catalog ID bedtime-table; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 96×160; SHA-256 a917f8995cc703ac4e4042a118658d3079917f8df3e3afa74203ac3ebea7bc43
+  Visible 24×40 logical px; bedtime-table 24×40
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 24×40 logical px
+  Reference PNG SHA-256 a917f8995cc703ac4e4042a118658d3079917f8df3e3afa74203ac3ebea7bc43
+baking-station: canvas approved 38×28; staged 38×28 logical px
+  Reference catalog ID baking-station; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 152×112; SHA-256 b72e441641ae4f126ddbaf81de533e143c2d12b08a3de763925e94579af7e51c
+  Visible 38×28 logical px; baking-station 38×28
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 38×28 logical px
+  Reference PNG SHA-256 b72e441641ae4f126ddbaf81de533e143c2d12b08a3de763925e94579af7e51c
+hiking-kit: canvas approved 32×29; staged 32×29 logical px
+  Reference catalog ID hiking-kit; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 128×116; SHA-256 b1c6f275073f19903b29bdaaa6e0aed95a87ececa3cbbb64eea57415f653911d
+  Visible 31.5×29 logical px; hiking-kit 31.5×29
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 31.5×29 logical px
+  Reference PNG SHA-256 b1c6f275073f19903b29bdaaa6e0aed95a87ececa3cbbb64eea57415f653911d
+watercolor-set: canvas approved 32×32; staged 32×32 logical px
+  Reference catalog ID watercolor-set; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 128×128; SHA-256 16b12709a7647a84be51fd3e72da3a085469002aa5ca096b639436eee431e2d1
+  Visible 32×31.75 logical px; watercolor-set 32×31.75
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 32×31.75 logical px
+  Reference PNG SHA-256 16b12709a7647a84be51fd3e72da3a085469002aa5ca096b639436eee431e2d1
+knitting-basket: canvas approved 25×24; staged 25×24 logical px
+  Reference catalog ID knitting-basket; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 100×96; SHA-256 b5712b70e14be67901a6493a82adb15e76fb10144c3aedb0913746572ec6f93d
+  Visible 25×23.75 logical px; knitting-basket 25×23.75
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 25×23.75 logical px
+  Reference PNG SHA-256 b5712b70e14be67901a6493a82adb15e76fb10144c3aedb0913746572ec6f93d
+chess-table: canvas approved 31×34; staged 31×34 logical px
+  Reference catalog ID chess-table; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 124×136; SHA-256 2531048f38ce40533703b9b6dfbed3dbe1e048332de360fb83ace0f4963c8092
+  Visible 30.75×34 logical px; chess-table 30.75×34
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 30.75×34 logical px
+  Reference PNG SHA-256 2531048f38ce40533703b9b6dfbed3dbe1e048332de360fb83ace0f4963c8092
+meditation-cushion: canvas approved 31×19; staged 31×19 logical px
+  Reference catalog ID meditation-cushion; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 124×76; SHA-256 3396c6b9002d5d89d80d612156f3cf69b6726e88c51a34a92bed2a42cf4b3d96
+  Visible 31×19 logical px; meditation-cushion 31×19
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 31×19 logical px
+  Reference PNG SHA-256 3396c6b9002d5d89d80d612156f3cf69b6726e88c51a34a92bed2a42cf4b3d96
+laptop-dock: canvas approved 30×25; staged 30×25 logical px
+  Reference catalog ID laptop-dock; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 120×100; SHA-256 37e29624a4fdefdcbfb364ea6490842e2025c3b2a219b6ee64e7063c51707e99
+  Visible 29.75×25 logical px; laptop-dock 29.75×25
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 29.75×25 logical px
+  Reference PNG SHA-256 37e29624a4fdefdcbfb364ea6490842e2025c3b2a219b6ee64e7063c51707e99
+keyboard-piano: canvas approved 42×28; staged 42×28 logical px
+  Reference catalog ID keyboard-piano; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 168×112; SHA-256 a5b168eb972a48e2a6efbd75937a751614d860c3b9800177fc3f5d698515c292
+  Visible 41.5×28 logical px; keyboard-piano 41.5×28
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 41.5×28 logical px
+  Reference PNG SHA-256 a5b168eb972a48e2a6efbd75937a751614d860c3b9800177fc3f5d698515c292
+seedling-tray: canvas approved 27×23; staged 27×23 logical px
+  Reference catalog ID seedling-tray; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 108×92; SHA-256 35253cfbea931d872fe2f885f7e941fc47d96d3a7264f00ac8d09b647226ce3a
+  Visible 27×22.75 logical px; seedling-tray 27×22.75
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 27×22.75 logical px
+  Reference PNG SHA-256 35253cfbea931d872fe2f885f7e941fc47d96d3a7264f00ac8d09b647226ce3a
+desk-notebook: canvas approved 10×7; staged 10×7 logical px
+  Reference catalog ID desk-notebook; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 40×28; SHA-256 0038f5ae62b1034c4e07f78f48dc3392a1446e119ac81139e63cdda471baf5a6
+  Visible 9.75×7 logical px; desk-notebook 9.75×7
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 9.75×7 logical px
+  Reference PNG SHA-256 0038f5ae62b1034c4e07f78f48dc3392a1446e119ac81139e63cdda471baf5a6
+thread-spool-tray: canvas approved 11×6; staged 11×6 logical px
+  Reference catalog ID thread-spool-tray; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 44×24; SHA-256 d0e9b59db57f4793a8fe33de7132e04d840217c10caa4b06da6896dd6c7330d8
+  Visible 10×6 logical px; thread-spool-tray 10×6
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 10×6 logical px
+  Reference PNG SHA-256 d0e9b59db57f4793a8fe33de7132e04d840217c10caa4b06da6896dd6c7330d8
+desk-plant: canvas approved 8×11; staged 8×11 logical px
+  Reference catalog ID desk-plant; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 32×44; SHA-256 aaa9d21c000d331537b5c75a1574effaf5839d22741a82058a179014929e31f3
+  Visible 7.5×11 logical px; desk-plant 7.5×11
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 7.5×11 logical px
+  Reference PNG SHA-256 aaa9d21c000d331537b5c75a1574effaf5839d22741a82058a179014929e31f3
+wall-photo: canvas approved 14×11; staged 14×11 logical px
+  Reference catalog ID wall-photo; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 56×44; SHA-256 4e7b9a34fa57ab64cac0813959827a7a6922cbcc015b725d5a9a6b3bdf4b3608
+  Visible 14×11 logical px; wall-photo 14×11
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 14×11 logical px
+  Reference PNG SHA-256 4e7b9a34fa57ab64cac0813959827a7a6922cbcc015b725d5a9a6b3bdf4b3608
+wall-calendar: canvas approved 11×13; staged 11×13 logical px
+  Reference catalog ID wall-calendar; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 44×52; SHA-256 20e93b8340f0d536f3e6052efbe02a2133ab35b931dce561814e5ca4761e1a0c
+  Visible 11×12.25 logical px; wall-calendar 11×12.25
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 11×12.25 logical px
+  Reference PNG SHA-256 20e93b8340f0d536f3e6052efbe02a2133ab35b931dce561814e5ca4761e1a0c
+reading-footstool: canvas approved 15×11; staged 15×11 logical px
+  Reference catalog ID reading-footstool; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 60×44; SHA-256 9b233bfaf58b41d32b15eb26eb1b7e6872f3aa27e7ced1d64f879199c1263d69
+  Visible 15×7.75 logical px; reading-footstool 15×7.75
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 15×7.75 logical px
+  Reference PNG SHA-256 9b233bfaf58b41d32b15eb26eb1b7e6872f3aa27e7ced1d64f879199c1263d69
+desk-timer: canvas approved 8×7; staged 8×7 logical px
+  Reference catalog ID desk-timer; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 32×28; SHA-256 a787dc99b2a82f3a59fe0c8c1740fdc2e4fd223d969f9f4125dd8367ec000b95
+  Visible 6.25×7 logical px; desk-timer 6.25×7
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 6.25×7 logical px
+  Reference PNG SHA-256 a787dc99b2a82f3a59fe0c8c1740fdc2e4fd223d969f9f4125dd8367ec000b95
+wall-map: canvas approved 12×10; staged 12×10 logical px
+  Reference catalog ID wall-map; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 48×40; SHA-256 476aed6fdd0508d645d8037f6025e794e3cf8d39ad53defb7500db02ed44a4a9
+  Visible 12×9.25 logical px; wall-map 12×9.25
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 12×9.25 logical px
+  Reference PNG SHA-256 476aed6fdd0508d645d8037f6025e794e3cf8d39ad53defb7500db02ed44a4a9
+practice-drums: canvas approved 36×27; staged 36×27 logical px
+  Reference catalog ID practice-drums; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 144×108; SHA-256 7c7b4eebf4a83a7f89e97dedd5ef4c1bf93c36f31f57279ee1cc48d305a70cce
+  Visible 36×26.25 logical px; practice-drums 36×26.25
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 36×26.25 logical px
+  Reference PNG SHA-256 7c7b4eebf4a83a7f89e97dedd5ef4c1bf93c36f31f57279ee1cc48d305a70cce
+cello-stand: canvas approved 16×36; staged 16×36 logical px
+  Reference catalog ID cello-stand; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 64×144; SHA-256 0632de4a184a0ea5ce9434b8bed134746b57ad1bcb4b923b66fd3eebd7316083
+  Visible 11.75×35 logical px; cello-stand 11.75×35
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 11.75×35 logical px
+  Reference PNG SHA-256 0632de4a184a0ea5ce9434b8bed134746b57ad1bcb4b923b66fd3eebd7316083
+floor-harp: canvas approved 22×34; staged 22×34 logical px
+  Reference catalog ID floor-harp; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 88×136; SHA-256 8d66977a62cb35ecec1fabb2a7f294da925dea0ebcf40709624c78e3282ebe74
+  Visible 17×33 logical px; floor-harp 17×33
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 17×33 logical px
+  Reference PNG SHA-256 8d66977a62cb35ecec1fabb2a7f294da925dea0ebcf40709624c78e3282ebe74
+wall-bookshelf: canvas approved 23×15; staged 23×15 logical px
+  Reference catalog ID wall-bookshelf; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 92×60; SHA-256 1f1fa0283788434455be12b5bef0c878ac4acfe574c7f0a3c2fb09351ad107a0
+  Visible 23×15 logical px; wall-bookshelf 23×15
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 23×15 logical px
+  Reference PNG SHA-256 1f1fa0283788434455be12b5bef0c878ac4acfe574c7f0a3c2fb09351ad107a0
