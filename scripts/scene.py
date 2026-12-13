@@ -20,7 +20,7 @@ logger = logging.getLogger("mindraft")
 
 DASHBOARD_DIR = PROJECT_ROOT / "dashboard"
 DIRECTOR_RULES_VERSION = 3
-SCENE_STATE_VERSION = 1
+SCENE_STATE_VERSION = 2
 SCENE_BEHAVIOR_FIELDS = ("description", "bubble", "script")
 
 # Keep the playback timing in sync with dashboard/world/scene.mjs.
@@ -64,7 +64,13 @@ def _slot_tiles(slot):
 
 
 def _mount_slot(mount):
-    return {"x": 0, "y": 0, "width": 1, "height": 1, **mount}
+    slot = {"x": 0, "y": 0, "width": 1, "height": 1, **mount}
+    slot.pop("station", None)  # A new station is recorded separately in the placement.
+    return slot
+
+
+def _slot_matches(asset_id, asset, slot_id, dedicated):
+    return asset.get("slot_id", slot_id) == slot_id and dedicated.get(slot_id, asset_id) == asset_id
 
 
 def _floor_placement(size, room, free, open_tiles, stations, start):
@@ -91,7 +97,7 @@ def _floor_placement(size, room, free, open_tiles, stations, start):
     return None
 
 
-def _placement_candidates(room, manifest, mounts, props, available_props, floor_options, assets_dir):
+def _placement_candidates(room, manifest, mounts, props, available_props, floor_options, assets_dir, dedicated):
     free, open_tiles, stations, start = floor_options
     existing = {}
     for slot_id, entry in available_props.items():
@@ -109,13 +115,21 @@ def _placement_candidates(room, manifest, mounts, props, available_props, floor_
         elif asset["slot_type"] in {"tabletop", "wall"}:
             for slot_id, mount in mounts.items():
                 slot = _mount_slot(mount)
-                if (slot_id not in room["slots"] and mount["station_id"] in stations
-                        and ("host" not in mount
-                             or props.get(mount["host"], {}).get("station_id") == mount["station_id"])
-                        and _fits_slot(asset, slot, manifest["tile_size"])):
-                    location = {"slot_id": slot_id, "placement": {"slot": slot}}
-                    break
-        elif "footprint" in asset:
+                if (slot_id in room["slots"] or not _slot_matches(asset_id, asset, slot_id, dedicated)
+                        or not _fits_slot(asset, slot, manifest["tile_size"])):
+                    continue
+                station_id = mount["station_id"]
+                if "host" in mount and props.get(mount["host"], {}).get("station_id") != station_id:
+                    continue
+                placement = {"slot": slot}
+                if station_id not in stations:
+                    point = tuple(mount.get("station", ()))
+                    if point not in free or point not in _distances(stations[start], open_tiles):
+                        continue
+                    placement["station"] = list(point)
+                location = {"slot_id": slot_id, "placement": placement}
+                break
+        elif "footprint" in asset and "slot_id" not in asset:
             size = tuple(asset["footprint"])
             if size not in by_size:
                 by_size[size] = _floor_placement(size, room, free, open_tiles, stations, start)
@@ -135,6 +149,7 @@ def _scene_catalog(scene, manifest, assets_dir):
     room = scene["room"]
     room_asset = manifest["rooms"][room["asset_id"]]
     mounts = room_asset.get("mounts", {})
+    dedicated = {asset["slot_id"]: key for key, asset in manifest["props"].items() if "slot_id" in asset}
     character = scene["character"]
     character_asset = manifest["characters"][character["asset_id"]]
     for asset in manifest["characters"].values():
@@ -150,6 +165,9 @@ def _scene_catalog(scene, manifest, assets_dir):
         if slot["type"] in {"wall", "tabletop"}:
             if slot_id not in mounts or slot != _mount_slot(mounts[slot_id]) or slot["station_id"] not in stations:
                 raise ValueError(f"场景装饰锚点无效：{slot_id}")
+            point = mounts[slot_id].get("station")
+            if point is not None and tuple(point) != stations[slot["station_id"]]:
+                raise ValueError(f"场景装饰站点无效：{slot_id}")
             footprints[slot_id] = set()
             continue
         if "anchor" in slot or "host" in slot:
@@ -171,7 +189,9 @@ def _scene_catalog(scene, manifest, assets_dir):
     for prop in scene["props"]:
         prop_id, slot_id = prop["id"], prop["slot_id"]
         slot, asset = room["slots"][slot_id], manifest["props"][prop["asset_id"]]
-        if prop_id in props or slot_id in occupied or not _fits_slot(asset, slot, manifest["tile_size"]):
+        if (prop_id in props or slot_id in occupied
+                or not _slot_matches(prop["asset_id"], asset, slot_id, dedicated)
+                or not _fits_slot(asset, slot, manifest["tile_size"])):
             raise ValueError(f"场景物件与槽位不兼容：{prop_id}")
         occupied.add(slot_id)
         open_tiles.difference_update(footprints[slot_id])
@@ -205,7 +225,8 @@ def _scene_catalog(scene, manifest, assets_dir):
             continue
         choices = {
             asset_id: asset["interactions"] for asset_id, asset in manifest["props"].items()
-            if (_fits_slot(asset, slot, manifest["tile_size"])
+            if (_slot_matches(asset_id, asset, slot_id, dedicated)
+                and _fits_slot(asset, slot, manifest["tile_size"])
                 and asset.get("footprint", [1, 1])[1] <= slot["height"]
                 and (assets_dir / asset["src"]).is_file())
         }
@@ -216,7 +237,7 @@ def _scene_catalog(scene, manifest, assets_dir):
                 "prop_id": prop_id, "station_id": slot["station_id"], "assets": choices,
             }
     options = floor - reserved - station_tiles, open_tiles, stations, start
-    locations = _placement_candidates(room, manifest, mounts, props, available_props, options, assets_dir)
+    locations = _placement_candidates(room, manifest, mounts, props, available_props, options, assets_dir, dedicated)
     recommendations = {}
     for asset_id, location in locations.items():
         slot_id = location["slot_id"]
@@ -337,7 +358,7 @@ def _load_state(path, fixture, scene_schema, director_schema):
                                    }}}
     fields = {
         **common,
-        "schema_version": {"const": SCENE_STATE_VERSION},
+        "schema_version": {"enum": [1, SCENE_STATE_VERSION]},
         "activity": properties["activity"],
         "emote": properties["emote"],
         "scene": {"$ref": "#/$defs/scene"},
@@ -356,7 +377,10 @@ def _load_state(path, fixture, scene_schema, director_schema):
     if any(scene[field] != fixture[field] for field in ("schema_version", "character")):
         raise ValueError("场景状态与基础房间或角色不符")
     log = state["evolution_log"]
-    recorded_scene = fixture
+    # Version 1 seeded two props before the first logged change. Keep that
+    # baseline for its entire history, including future additions to old saves.
+    recorded_scene = (_read_json(DASHBOARD_DIR / "fixtures" / "studio-furnished-v1.json")
+                      if state["schema_version"] == 1 else fixture)
     recorded = {}
     for index, entry in enumerate(log, start=1):
         datetime.fromisoformat(entry["generated_at"])
@@ -465,7 +489,8 @@ def generate_scene(config, memory, *, dry_run=False):
             if "add_prop" in changes:
                 scene = _with_added_prop(scene, changes["add_prop"])
             candidate = {
-                "schema_version": SCENE_STATE_VERSION, "revision": revision, "input_hash": input_hash,
+                "schema_version": state["schema_version"] if state else SCENE_STATE_VERSION,
+                "revision": revision, "input_hash": input_hash,
                 "generated_at": generated_at, "activity": result["activity"], "emote": result["emote"],
                 "scene": scene, "evolution_log": [*log, {
                     "revision": revision, "input_hash": input_hash, "generated_at": generated_at, "changes": changes,

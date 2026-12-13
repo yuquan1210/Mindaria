@@ -7,7 +7,7 @@ from scripts import scene, utils
 from scripts.memory_state import create_initial_memory
 
 
-def behavior(activity="writing", script=None, description="在书桌前整理思路。"):
+def behavior(activity="writing", script=None, description="在窗边整理思路。"):
     return {
         "activity": activity,
         "emote": "none",
@@ -15,7 +15,7 @@ def behavior(activity="writing", script=None, description="在书桌前整理思
         "bubble": "慢慢来。",
         "script": script if script is not None else [
             {"action": "walk_to", "station_id": "at_desk"},
-            {"action": "interact", "prop_id": "prop-desk", "interaction": "write", "seconds": 2},
+            {"action": "wait", "seconds": 2},
         ],
     }
 
@@ -57,8 +57,8 @@ def memory_for(domain="work", field="current_focus", value="近期在整理项�
     (memory_for("wellbeing", "recovery_activities", ["午饭后喝茶休息。"]), behavior(
         "resting", [
             {"action": "walk_to", "station_id": "at_tea"},
-            {"action": "interact", "prop_id": "prop-tea", "interaction": "sip", "seconds": 2},
-        ], "喝口茶，歇一会儿。")),
+            {"action": "wait", "seconds": 2},
+        ], "走到窗前，歇一会儿。")),
     (memory_for("_condensed", "growth", "习惯停下来反思学到的内容。"), {
         **behavior("reflecting", [{"action": "wait", "seconds": 1}, {"action": "emote"}], "静静地回想。"),
         "emote": "bubble",
@@ -156,6 +156,7 @@ def test_adds_one_prop_then_updates_behavior_and_restores_projection(world):
 def test_filled_original_slots_keep_inventory_through_twenty_updates(world):
     config, state_path, export, director, _ = world
     props = {
+        "desk": "writing_desk", "tea": "tea_table",
         "east_wall": "bookshelf",
         "west_corner": "plant_stand",
         "back_center": "reading-chair",
@@ -192,6 +193,7 @@ def test_filled_original_slots_keep_inventory_through_twenty_updates(world):
 def test_asset_only_additions_replay_mounts_and_extend_floor_capacity(world):
     config, state_path, export, director, factory = world
     for slot_id, asset_id in {
+        "desk": "writing_desk", "tea": "tea_table",
         "east_wall": "bookshelf", "west_corner": "plant_stand", "back_center": "reading-chair",
         "east_corner": "hiking-kit", "west_wall": "laundry-basket", "south_wall": "meditation-cushion",
     }.items():
@@ -211,7 +213,7 @@ def test_asset_only_additions_replay_mounts_and_extend_floor_capacity(world):
         assert "placement" in state["evolution_log"][-1]["changes"]["add_prop"]
 
     assert len(state["scene"]["props"]) == 12
-    assert state["evolution_log"][:6] == saved["evolution_log"]
+    assert state["evolution_log"][:8] == saved["evolution_log"]
     assert state["scene"]["props"][:8] == saved["scene"]["props"]
     slots = state["scene"]["room"]["slots"]
     assert slots["desk-surface"]["host"] == "prop-desk"
@@ -276,7 +278,10 @@ def test_disconnected_fixed_room_is_rejected_before_call(world):
 def test_slot_that_would_block_a_station_is_not_offered(world):
     fixture = scene._read_json(scene.DASHBOARD_DIR / "fixtures" / "studio-scene.json")
     manifest = scene._read_json(scene.DASHBOARD_DIR / "assets" / "assets_manifest.json")
+    # The table blocks the southern exit. Without it the station remains reachable.
     fixture["room"]["grid"][5] = "#.........#.#..#"
+    assert "east_wall" in scene._scene_catalog(fixture, manifest, scene.DASHBOARD_DIR / "assets")[0]["available_props"]
+    fixture = scene._with_added_prop(fixture, {"asset_id": "tea_table", "slot_id": "tea"})
     catalog, _ = scene._scene_catalog(fixture, manifest, scene.DASHBOARD_DIR / "assets")
     assert "east_wall" not in catalog["available_props"]
     assert "west_corner" in catalog["available_props"]
@@ -356,7 +361,7 @@ def test_interrupted_write_recovers_on_next_analysis(world, monkeypatch, failed_
     scene.generate_scene(config, changed)
     assert scene._read_json(export) == scene._read_json(state_path)["scene"]
     assert scene._read_json(state_path)["revision"] == 2
-    assert len(scene._read_json(export)["props"]) == 3
+    assert len(scene._read_json(export)["props"]) == 1
     assert scene._read_json(state_path)["evolution_log"][-1]["changes"]["add_prop"] == bookshelf_response()["add_prop"]
     assert director.chat_json.call_count == (3 if failed_target == "state" else 2)
 
@@ -395,3 +400,79 @@ def test_reset_world_allows_clean_restart_without_clearing_notes_or_memory(world
     assert scene._read_json(state_path)["revision"] == 1
     assert json.loads(director.chat_json.call_args.kwargs["user"])["current_behavior"] is None
     assert all(path.read_text(encoding="utf-8") == content for path, content in paths.items())
+
+
+def test_empty_studio_furnishes_one_item_at_a_time(world):
+    config, state_path, export, director, _ = world
+    scene.generate_scene(config, memory_for())
+    assert scene._read_json(export)["props"] == []
+    assert scene._read_json(state_path)["schema_version"] == 2
+    placed = []
+    for asset, slot, action in [
+        ("wall-bookshelf", "wall-books", "read"),
+        ("tea_table", "tea", "sip"),
+        ("writing_desk", "desk", "write"),
+        ("desk-notebook", "desk-surface", "write"),
+    ]:
+        catalog, _ = scene._scene_catalog(scene._read_json(export),
+            scene._read_json(scene.DASHBOARD_DIR / "assets/assets_manifest.json"), scene.DASHBOARD_DIR / "assets")
+        candidates = catalog["candidate_props"]
+        assert ("desk-notebook" in candidates) == ("writing_desk" in placed)
+        assert not set(placed).intersection(candidates)
+        assert candidates[asset]["prop_id"] == "prop-" + slot
+        director.chat_json.return_value = {
+            **behavior(script=[
+                {"action": "walk_to", "station_id": candidates[asset]["station_id"]},
+                {"action": "interact", "prop_id": "prop-" + slot, "interaction": action, "seconds": 2},
+            ]),
+            "add_prop": {"asset_id": asset},
+        }
+        scene.generate_scene(config, memory_for(value=asset))
+        placed.append(asset)
+        assert [p["asset_id"] for p in scene._read_json(export)["props"]] == placed
+    assert scene._read_json(export)["room"]["stations"]["at_wall_books"] == [1, 3]
+
+
+def test_legacy_history_replays_before_and_after_new_additions(world):
+    config, state_path, export, director, _ = world
+    scene.generate_scene(config, memory_for())
+    old = scene._read_json(state_path)
+    old["schema_version"] = 1
+    old["scene"]["props"] = scene._read_json(scene.DASHBOARD_DIR / "fixtures/studio-furnished-v1.json")["props"]
+    utils.safe_write_json(state_path, old)
+    director.chat_json.return_value = {**behavior(), "add_prop": {"asset_id": "wall-bookshelf"}}
+    reading = memory_for(value="每天从墙上小书架取书阅读。")
+    scene.generate_scene(config, reading)
+    current = scene._read_json(state_path)
+    assert current["schema_version"] == 1
+    assert current["evolution_log"][:-1] == old["evolution_log"]
+    assert current["scene"]["props"][:-1] == old["scene"]["props"]
+    export.unlink()
+    scene.generate_scene(config, reading)
+    assert scene._read_json(export) == current["scene"]
+    assert director.chat_json.call_count == 2
+
+
+def test_shelf_requires_a_free_reading_station_and_exclusive_mount(world):
+    assets = scene.DASHBOARD_DIR / "assets"
+    manifest = scene._read_json(assets / "assets_manifest.json")
+    empty = scene._read_json(scene.DASHBOARD_DIR / "fixtures/studio-scene.json")
+    catalog, _ = scene._scene_catalog(empty, manifest, assets)
+    assert catalog["available_props"]["desk"]["assets"] == {"writing_desk": ["write"]}
+    assert catalog["available_props"]["tea"]["assets"] == {"tea_table": ["sip"]}
+    shelf = scene._resolve_addition({"asset_id": "wall-bookshelf"}, catalog)
+    reading = scene._with_added_prop(empty, shelf)
+    with pytest.raises(ValueError, match="已存在"):
+        scene._with_added_prop(reading, shelf)
+    assert "wall-bookshelf" not in scene._scene_catalog(reading, manifest, assets)[0]["candidate_props"]
+    # Older layouts may already have an allocated floor position directly below the mount.
+    occupied = scene._with_added_prop(empty, {
+        "slot_id": "floor-1-3", "asset_id": "guitar-stand",
+        "placement": {
+            "slot": dict(type="surface", x=1, y=3, width=1, height=1, station_id="at-floor-1-3"),
+            "station": [1, 4],
+        },
+    })
+    catalog, _ = scene._scene_catalog(occupied, manifest, assets)
+    assert "wall-bookshelf" not in catalog["candidate_props"]
+    assert "bookshelf" in catalog["candidate_props"]

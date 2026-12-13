@@ -7,10 +7,10 @@ function read(path) {
     return JSON.parse(readFileSync(new URL(path, import.meta.url)));
 }
 
-const scene = read('../../dashboard/fixtures/studio-scene.json');
+const scene = read('../../dashboard/fixtures/studio-furnished-v1.json');
 const manifest = read('../../dashboard/assets/assets_manifest.json');
 
-test('sample walks, interacts, emotes, and returns to its start', () => {
+test('legacy studio walks, interacts, emotes, and returns to its start', () => {
     const plan = compileScene(scene, manifest);
     assert.deepEqual(plan, compileScene(scene, manifest));
     assert.ok(plan.duration < 60);
@@ -69,3 +69,24 @@ for (const fixture of read('./invalid-fixtures.json')) {
         assert.throws(() => compileScene(inputs.scene, inputs.manifest), new RegExp(fixture.error));
     });
 }
+
+test('new studios are empty and the wall shelf has its own reachable reading point', () => {
+    const empty = read('../../dashboard/fixtures/studio-scene.json');
+    const plan = compileScene(empty, manifest);
+    assert.deepEqual(plan.props, []);
+    assert.ok(!plan.steps.some(step => step.animation === 'interact'));
+    const {station, ...slot} = manifest.rooms[empty.room.asset_id].mounts['wall-books'];
+    empty.room.stations[slot.station_id] = station;
+    empty.room.slots['wall-books'] = {x: 0, y: 0, width: 1, height: 1, ...slot};
+    empty.props.push({id: 'prop-wall-books', slot_id: 'wall-books', asset_id: 'wall-bookshelf'});
+    empty.script = [
+        {action: 'walk_to', station_id: slot.station_id},
+        {action: 'interact', prop_id: 'prop-wall-books', interaction: 'read', seconds: 3},
+    ];
+    assert.deepEqual(compileScene(empty, manifest).steps[1].point, [1, 3]);
+    empty.room.stations[slot.station_id] = [2, 3];
+    assert.throws(() => compileScene(empty, manifest), /Invalid mount station/);
+    empty.room.stations[slot.station_id] = station;
+    empty.props[0].asset_id = 'wall-map';
+    assert.throws(() => compileScene(empty, manifest), /Prop does not fit slot/);
+});
