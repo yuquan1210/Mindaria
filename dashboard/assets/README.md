@@ -11,3 +11,6 @@ Option A uses manifest compatibility version 2.0.0 and the v1 JSON schema. Floor
 Additive prop releases can retain the compatibility version. The scene history records newly allocated slots, which lets older scenes acquire new placement types during normal analysis. Changing an existing slot or room layout requires an explicit compatibility plan.
 
 The first prop pilot adds a reading footstool, desk timer, and wall map to the catalog. Their ImageGen source PNGs, prompts, and reproducible 4× export settings use the same CC0 1.0 dedication as the other Option A artwork. [Prop pilot sources and export guide](../../doc/pixel-world/option-a-prop-pilot/README.md)
+
+The music practice batch uses the existing floor slots and `play` interaction.
+[Source art, CC0 license, scale contract and export steps](../../doc/pixel-world/batches/music-practice/README.md)

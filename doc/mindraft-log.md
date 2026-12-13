@@ -1121,3 +1121,8 @@ Phase 4A 先验证引擎固定版本、最小素材与动作适配、默认示�
 - 在真实 vault 隔离副本中以零模型调用回放第 2 个场景修订，再用固定响应新增托盘并验证 `sew`。保留原物件、角色、网格与旧演化记录，挂载后排除同槽候选。相同输入重跑命中缓存。原 vault 的原笔记、生成笔记与状态共 46 个文件的 SHA-256 一致。见[真实存档回放与布置](screenshots/pixel-world-thread-spool-tray/real-vault-tray-desktop.png)。
 - 使用 `seeded-history` 隔离场景的合成桌面缝补习惯调用场景导演。DeepSeek `deepseek-v4-flash` 处理一份样本，共一次请求，零重试，选中托盘并生成有效 `sew` 剧本。相同输入重跑命中缓存。合成场景的桌面截图与真实存档回放截图逐字节一致，两条路径共用上图。
 - `python pixel_world_preflight.py` 验证素材、预览场景和占用。Chrome 在 1200 × 900、390 × 860 和 390 × 860 双倍像素密度下验证托盘渲染、底边承托、遮挡、七格通行路线与单槽排他。离线 Python 116 项、Node 14 项和 800px/1200px 通用浏览器 smoke 通过。见[双倍密度窄屏](screenshots/pixel-world-thread-spool-tray/tray-narrow-2x.png)。
+
+### 2026-12-13 · 乐器练习批次（用户已验收全部三件）
+
+- 新增架子鼓、大提琴架、落地竖琴三个地面候选，沿用 v2 清单、原房间和 play。两件弦乐器按原图缩小后，三件均通过可见尺寸检查与独立复核。见[批次记录与截图](pixel-world/batches/music-practice/README.md)。
+- 离线 Python 116 项、Node 14 项、Chrome smoke、三种视口和真实存档隔离回放通过。DeepSeek 两份合成样本中，首份重试后仍返回空字段，未写入状态。第二份一次选中架子鼓并执行 play，重复输入命中缓存。用户于 2026-12-13 确认全部三件通过，无延期物件。

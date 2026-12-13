@@ -1,0 +1,26 @@
+PASS
+Mindraft visible-sprite preflight v1
+Sprite scale: 4×. Visible alpha threshold: >8/255.
+New objects checked: practice-drums, cello-stand, floor-harp
+
+practice-drums: canvas approved 36×27; staged 36×27 logical px
+  Reference catalog ID keyboard-piano; approved maximum width ratio 0.9; approved maximum height ratio 1
+  PNG 144×108; SHA-256 7c7b4eebf4a83a7f89e97dedd5ef4c1bf93c36f31f57279ee1cc48d305a70cce
+  Visible 36×26.25 logical px; keyboard-piano 41.5×28
+  Visible width ratio 0.867 (max 0.9); height ratio 0.938 (max 1)
+  Maximum visible dimensions 37.35×28 logical px
+  Reference PNG SHA-256 a5b168eb972a48e2a6efbd75937a751614d860c3b9800177fc3f5d698515c292
+cello-stand: canvas approved 16×36; staged 16×36 logical px
+  Reference catalog ID guitar-stand; approved maximum width ratio 1.15; approved maximum height ratio 1
+  PNG 64×144; SHA-256 0632de4a184a0ea5ce9434b8bed134746b57ad1bcb4b923b66fd3eebd7316083
+  Visible 11.75×35 logical px; guitar-stand 15×35.25
+  Visible width ratio 0.783 (max 1.15); height ratio 0.993 (max 1)
+  Maximum visible dimensions 17.25×35.25 logical px
+  Reference PNG SHA-256 cbe7a8a385d764241d266f4b0dbca8e38407c4ec7dc1ebf4f04963fbbc82d555
+floor-harp: canvas approved 22×34; staged 22×34 logical px
+  Reference catalog ID guitar-stand; approved maximum width ratio 1.6; approved maximum height ratio 0.95
+  PNG 88×136; SHA-256 8d66977a62cb35ecec1fabb2a7f294da925dea0ebcf40709624c78e3282ebe74
+  Visible 17×33 logical px; guitar-stand 15×35.25
+  Visible width ratio 1.133 (max 1.6); height ratio 0.936 (max 0.95)
+  Maximum visible dimensions 24×33.4875 logical px
+  Reference PNG SHA-256 cbe7a8a385d764241d266f4b0dbca8e38407c4ec7dc1ebf4f04963fbbc82d555
