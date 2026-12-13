@@ -1,4 +1,4 @@
-"""Run with PYTHONPATH=. from the checkout root. Optional --serve empty or shelf."""
+"""Run with PYTHONPATH=. from the checkout root. Optional --serve empty, shelf or furnished."""
 import json
 import re
 import shutil
@@ -31,6 +31,17 @@ def prepare(root, dashboard, name):
             factory.assert_not_called()
             assert not export.exists() and not path.exists() and not fixture["props"]
             return fixture
+        if name == "furnished":
+            # Compare the shelf with familiar wood finishes at their in-room scale.
+            room = prepare(root, dashboard, "shelf")
+            assets = dashboard / "assets"
+            manifest = json.loads((assets / "assets_manifest.json").read_text())
+            for key in ("writing_desk", "tea_table"):
+                catalog, _ = scene._scene_catalog(room, manifest, assets)
+                room = scene._with_added_prop(room, scene._resolve_addition({"asset_id": key}, catalog))
+            scene._validate_script(room["script"], *scene._scene_catalog(room, manifest, assets))
+            utils.safe_write_json(export, room)
+            return room
         if name == "shelf":
             memory = memory_for("wellbeing", "recovery_activities", ["每晚从墙上小书架取书阅读。"])
             factory.return_value.chat_json.return_value = {
@@ -76,8 +87,11 @@ def capture(browser, url, name, room, label, w, h, dpi=1):
     if name == "empty":
         expect(page.locator("#empty-state")).to_be_visible()
         assert not {"wall-bookshelf.png", "desk.png", "tea.png", "bookshelf.png"}.intersection(images)
-    if name == "shelf":
-        assert "wall-bookshelf.png" in images and not {"desk.png", "tea.png"}.intersection(images)
+    if name in ("shelf", "furnished"):
+        assert "wall-bookshelf.png" in images
+        assert {"desk.png", "tea.png"}.intersection(images) == (
+            {"desk.png", "tea.png"} if name == "furnished" else set()
+        )
         steps = page.evaluate("""async room => {
           const {compileScene}=await import('/world/scene.mjs');
           return compileScene(room, await (await fetch('/assets/assets_manifest.json')).json()).steps;
@@ -86,7 +100,7 @@ def capture(browser, url, name, room, label, w, h, dpi=1):
         assert steps[1]["animation"] == "interact" and steps[-1]["path"][-1] == [7,9]
         print(steps, flush=True)
     before = canvas.screenshot()
-    page.clock.run_for(4600 if name == "shelf" else 1800)
+    page.clock.run_for(4600 if name in ("shelf", "furnished") else 1800)
     if name != "saved":
         assert canvas.screenshot() != before
     page.screenshot(path=out / f"{name}-{label}.png")
@@ -120,10 +134,10 @@ def run(name, port=0, browser=None):
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--serve"]:
-        run(sys.argv[2], {"empty": 8744, "shelf": 8745}[sys.argv[2]])
+        run(sys.argv[2], {"empty": 8744, "shelf": 8745, "furnished": 8746}[sys.argv[2]])
     else:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel="chrome")
-            for name in ("empty", "shelf", "saved"):
+            for name in ("empty", "shelf", "furnished", "saved"):
                 run(name, browser=browser)
             browser.close()

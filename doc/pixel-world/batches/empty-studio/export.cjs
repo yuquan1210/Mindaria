@@ -29,9 +29,9 @@ async function main() {
     }
     await sharp(data,{raw:info}).png().toFile('dashboard/assets/studio.png');
     const sprite = await source('wall-bookshelf').extract({left:252,top:196,width:1032,height:667})
-        .resize(80, 52, {fit:'fill'}).raw().toBuffer();
+        .resize(92, 60, {fit:'fill'}).raw().toBuffer();
     for (let i=3; i<sprite.length; i+=4) sprite[i] = sprite[i] >= 150 ? 255 : 0;
-    await sharp(sprite,{raw:{width:80,height:52,channels:4}})
+    await sharp(sprite,{raw:{width:92,height:60,channels:4}})
         .toFile('dashboard/assets/wall-bookshelf.png');
 }
 main().catch(error => {console.error(error); process.exitCode = 1;});

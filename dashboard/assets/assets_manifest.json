@@ -35,7 +35,7 @@
           ]
         },
         "wall-books": {
-          "max_width": 20,
+          "max_width": 23,
           "type": "wall",
           "station_id": "at_wall_books",
           "anchor": [
@@ -518,8 +518,8 @@
     },
     "wall-bookshelf": {
       "src": "wall-bookshelf.png",
-      "width": 20,
-      "height": 13,
+      "width": 23,
+      "height": 15,
       "slot_type": "wall",
       "interactions": [
         "read"

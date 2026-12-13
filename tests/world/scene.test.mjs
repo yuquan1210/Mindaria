@@ -84,7 +84,7 @@ test('new studios are empty and the wall shelf has its own reachable reading poi
         {action: 'interact', prop_id: 'prop-wall-books', interaction: 'read', seconds: 3},
     ];
     assert.deepEqual(compileScene(empty, manifest).steps[1].point, [1, 3]);
-    assert.equal(max_width, 20);
+    assert.equal(max_width, 23);
     const tooWide = structuredClone(manifest);
     tooWide.props['wall-bookshelf'].width = max_width + 1;
     assert.throws(() => compileScene(empty, tooWide), /Prop does not fit slot/);
