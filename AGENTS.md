@@ -26,7 +26,7 @@ Mindraft 是本地运行的个人笔记分析引擎。用户用 Obsidian 在 `no
 - **像素世界下一步（2026-12-13 用户已确认，待实现）**：继续 `codex/studio-multi-item` 的多件添置与放置校验。先读[开发交接](doc/pixel-world/HANDOFF.md)、[产品方案 §9](doc/Mindraft.md#studio-release)和 [ADR-021](doc/mindraft-log.md#adr-021)。先为一次分析添书桌和茶桌写回归测试。旧版每轮一件的限制属于待替换行为。现有 37 件先复用，随后逐件复核美术。
 
 - **Phase 1–3 已完成**，用户于 2026-09-12 确认 API 配置和人工测试通过。**Phase 4A–4C 已合并**，用户于 2026-12-07 验收像素世界 MVP。
-- **Phase 5A–5D 已合并**（2026-12-12，PR #13–17）。已交付 Dashboard 相关段落、Obsidian 双向块链接、按需网页摘要和全库关系图。真实 vault 工程验证已完成，用户日常使用验收待记录。见 [实现日志](doc/mindraft-log.md) 和 [阶段计划](doc/Mindraft.md#9-开发分阶段计划)。
+- **Phase 5A–5D 已合并并通过用户验收**（2026-12-12，PR #13–17）。已交付 Dashboard 相关段落、Obsidian 双向块链接、按需网页摘要和全库关系图。见 [实现日志](doc/mindraft-log.md) 和 [阶段计划](doc/Mindraft.md#9-开发分阶段计划)。
 - **分类拆分与文件布局**（ADR-017、ADR-020）。一次 LLM 调用把一篇原笔记拆为 1–5 个分类片段，默认写入 `ai_notes/by-source/` 下同名 Markdown 的独立段落。可显式选择 `split`，将片段分别写入 `ai_notes/{domain}/{subcategory}/`；两种布局均可在 Dashboard 浏览。domain 固定五域，subcategory 有 `config.yml → subcategory_vocabulary` 推荐词表（软约束）。`memory_updates` 和 `questions` 仍属整篇原笔记。支持短草稿补写后重试和显式刷新单篇笔记。
 - 短笔记批量合并仍属未来目标，`note_filter.py` 的 `group_notes_for_processing` 按篇分组。
 - 形象规划（ADR-019）。像素世界分为 **4A 离线渲染 → 4B 记忆驱动行为 → 4C 有限增量进化**。MVP 使用 `active_memory`、素材 manifest 和 `scene_state` 驱动单角色与单房间。Work Me / Home Me、多房间和互动属于未来目标。

@@ -9,7 +9,7 @@
 
 **下一步（2026-12-13 已确认，待实现）**：在 `codex/studio-multi-item` 继续[多件添置与放置校验](pixel-world/HANDOFF.md)。先做一次分析添加两件的固定响应测试。按 [ADR-021](#adr-021) 实施，完成后再复核已有美术。
 
-**当前阶段**：Phase 1–3 ✅ 完成，用户于 2026-09-12 确认 API 配置与人工测试通过。Phase 4A.1 独立离线预览（PR #4）、4A.2 Dashboard 集成（PR #5）、4B 记忆驱动行为（PR #7）和 4C 有限增量进化（PR #9）均已合并。用户于 2026-12-07 验收像素世界 MVP（ADR-019）。分类浏览已合并（PR #10），用户于 2026-12-11 确认将单文件布局设为默认（ADR-020）。Phase 5A–5D 于 2026-12-12 全部合并（PR #13–17），真实 vault 工程验证已完成，用户日常使用验收待记录。
+**当前阶段**：Phase 1–3 ✅ 完成，用户于 2026-09-12 确认 API 配置与人工测试通过。Phase 4A.1 独立离线预览（PR #4）、4A.2 Dashboard 集成（PR #5）、4B 记忆驱动行为（PR #7）和 4C 有限增量进化（PR #9）均已合并。用户于 2026-12-07 验收像素世界 MVP（ADR-019）。分类浏览已合并（PR #10），用户于 2026-12-11 确认将单文件布局设为默认（ADR-020）。Phase 5A–5D 于 2026-12-12 全部合并（PR #13–17），用户在实际 vault 中检查关系图和链接后确认 Phase 5 通过验收。
 **实现方式**：Vibe-coding — AI 实现，人工审查 + 指挥
 **最后更新**：2026-12-13
 
@@ -265,7 +265,7 @@
 | Phase 4B：记忆驱动场景行为 | ✅ 已实现并验证 | 2026-12-06 | `scene.py`、导演 role/skill/schema、`scene_state`、缓存、导出与恢复 |
 | Phase 4C：有限增量进化 | ✅ 已合并并通过用户验收 | 2026-12-07 | 稳定物件 id、有限新增、演化日志、真实 vault 端到端检查 |
 | Phase 5 前：笔记分类浏览与产物整理 | 分类浏览与单文件默认布局已合并，日内续写已实现 | — | 分类浏览、单文件布局、稳定片段 ID、草稿重试、单篇刷新 |
-| Phase 5：笔记关联与链接增强 | 5A–5D 均已合并（PR #13–17），真实 vault 工程验证完成，用户日常使用验收待记录 | 2026-12-12 | Dashboard 相关段落、Obsidian 双向块链接、按需网页摘要、全库关系图 |
+| Phase 5：笔记关联与链接增强 | ✅ 5A–5D 均已合并并通过用户验收（PR #13–17） | 2026-12-12 | Dashboard 相关段落、Obsidian 双向块链接、按需网页摘要、全库关系图 |
 | 工作室首发 | 方案已确认，待实现 | — | [多件添置与放置校验](pixel-world/HANDOFF.md)，随后复核现有美术 |
 | Future：多视角形象 | ⬜ 延后 | — | Work Me / Home Me、多房间、多角色、互动等 |
 
@@ -1089,6 +1089,12 @@ mindraft/
 - Chrome 使用真实 vault 的既有产物，逐一核对全部 21 篇原笔记对应一个节点，35 条片段核验理由归并为 30 条边。以跨三个日期的 Mindraft 项目验证 1200px 桌面悬停、390px 触屏轻点、理由、段落定位和分类上下文。零模型调用，原笔记、生成文件和分析状态的 SHA-256 对比一致。见[真实全库桌面图](screenshots/phase-5d-relationship-graph/real-vault-global-desktop.png)和[真实全库移动端图](screenshots/phase-5d-relationship-graph/real-vault-global-mobile.png)，内容逐字脱敏。
 - `.venv/bin/python -m pytest -q tests/ --ignore=tests/test_llm_real.py` 通过 114 项。`node --test tests/world/scene.test.mjs tests/world/note_graph_layout.test.mjs` 通过 12 项，覆盖小型图形和 5,000 节点坐标。`.venv/bin/python -m tests.world.browser_smoke --channel chrome --output /tmp/mindraft-global-graph-browser` 通过，合成工具交接表场景覆盖独立导航、悬停、选边、触屏、缩放、拖拽和空状态。见[合成笔记悬停详情](screenshots/phase-5d-relationship-graph/synthetic-global-hover-desktop.png)、[合成关联理由](screenshots/phase-5d-relationship-graph/synthetic-global-edge-mobile.png)和[空 vault](screenshots/phase-5d-relationship-graph/synthetic-global-empty-mobile.png)。`.venv/bin/python -m tests.fixtures.vaults.scale_check --notes 1000 --single-file` 和 5,000 篇场景通过，两次读取分别包含 1,011 和 5,011 个节点。Chrome 另验证 5,000 个合成节点可绘制、定位及缩放。
 
+### 2026-12-12 Phase 5 用户验收
+
+- 验收复核使用真实 vault 的隔离副本。当时的关系图包含 21 个节点和 17 条边，其中一篇未处理笔记仍可定位。用跨三个日期的同一项目验证 Dashboard 段落双向跳转，核对全部 38 条 Obsidian 块链接，并在阅读视图中抽查一对链接的双向跳转。
+- 网页摘要使用隔离副本中的合成笔记，通过 DeepSeek `deepseek-v4-flash` 摘要公开的 PEP 8。核对 Obsidian 阅读视图中的摘要与来源链接。重跑复用缓存，零抓取、零模型调用且未重写生成笔记。真实 vault 中 45 个原笔记、生成笔记和状态文件的 SHA-256 校验和一致。离线 Python 114 项和 Node 12 项回归通过。
+- 用户在自己的 vault 中复核关系图和链接，于 2026-12-12 确认 Phase 5 通过验收。
+
 ### 2026-12-12 Option A 工作室首个可用版本
 
 - 使用 16×12 格的工作室接入 Option A 背景、四帧角色及 25 件原生尺寸物件。新场景从书桌和茶桌起步，预留六个由记忆驱动的空槽。沿用逐次最多新增一件、槽位和可达性检查、满槽后继续更新行为的规则。
@@ -1138,6 +1144,12 @@ mindraft/
 - 在真实 vault 隔离副本中以零模型调用回放第 2 个场景修订，再用固定响应新增托盘并验证 `sew`。保留原物件、角色、网格与旧演化记录，挂载后排除同槽候选。相同输入重跑命中缓存。原 vault 的原笔记、生成笔记与状态共 46 个文件的 SHA-256 一致。见[真实存档回放与布置](screenshots/pixel-world-thread-spool-tray/real-vault-tray-desktop.png)。
 - 使用 `seeded-history` 隔离场景的合成桌面缝补习惯调用场景导演。DeepSeek `deepseek-v4-flash` 处理一份样本，共一次请求，零重试，选中托盘并生成有效 `sew` 剧本。相同输入重跑命中缓存。合成场景的桌面截图与真实存档回放截图逐字节一致，两条路径共用上图。
 - `python pixel_world_preflight.py` 验证素材、预览场景和占用。Chrome 在 1200 × 900、390 × 860 和 390 × 860 双倍像素密度下验证托盘渲染、底边承托、遮挡、七格通行路线与单槽排他。离线 Python 116 项、Node 14 项和 800px/1200px 通用浏览器 smoke 通过。见[双倍密度窄屏](screenshots/pixel-world-thread-spool-tray/tray-narrow-2x.png)。
+
+### 2026-12-13 像素世界批次制作流程
+
+- 将[批次工作流](pixel-world/WORKFLOW.md)接入项目入口。主 Agent 统筹，独立子 Agent 复核实际导出和房间证据，用户在批次完成验证后统一验收。在批次分支保留比例契约、验证结果、状态与继续步骤。
+- 将已验证的可见轮廓检查移入仓库，由制作和复核共用。画布和可见边界分别检查，沿用暂存 PNG 的哈希关联证据。
+- 将批次验收主图明确为正常 Dashboard 页面的完整浏览器视口截图，保留周围界面与实际显示比例。比例图和局部图用于辅助核验。
 
 ### 2026-12-13 · 乐器练习批次（用户已验收全部三件）
 
