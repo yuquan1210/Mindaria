@@ -23,7 +23,7 @@ Mindraft 是本地运行的个人笔记分析引擎。用户用 Obsidian 在 `no
 
 ## 当前状态
 
-- **像素世界（2026-12-13）**：多件添置与放置校验已验收并合并（PR #25）。复核[开发交接](doc/pixel-world/HANDOFF.md)、[产品方案 §9](doc/Mindraft.md#studio-release)和 [ADR-021](doc/mindraft-log.md#adr-021)。已有 37 件美术分批复核中，[首批七件](doc/pixel-world/batches/studio-art-01/README.md)待视觉验收。
+- **像素世界（2026-12-13）**：多件添置与放置校验已验收并合并（PR #25）。复核[开发交接](doc/pixel-world/HANDOFF.md)、[产品方案 §9](doc/Mindraft.md#studio-release)和 [ADR-021](doc/mindraft-log.md#adr-021)。已有 37 件美术分批复核中，[首批七件](doc/pixel-world/batches/studio-art-01/README.md)已验收，剩余 30 件。
 
 - **Phase 1–3 已完成**，用户于 2026-09-12 确认 API 配置和人工测试通过。**Phase 4A–4C 已合并**，用户于 2026-12-07 验收像素世界 MVP。
 - **Phase 5A–5D 已合并并通过用户验收**（2026-12-12，PR #13–17）。已交付 Dashboard 相关段落、Obsidian 双向块链接、按需网页摘要和全库关系图。见 [实现日志](doc/mindraft-log.md) 和 [阶段计划](doc/Mindraft.md#9-开发分阶段计划)。
@@ -98,6 +98,9 @@ python -m pytest tests/           # 测试（test_llm_real.py 有配置 key 时�
 新增物件或调整已有物件的造型、尺寸、采样或位置时按[像素世界物件批次工作流](doc/pixel-world/WORKFLOW.md)执行。主 Agent 组织批次，使用独立子 Agent 复核成品，完成可见比例、房间和发布验证后统一交给用户验收。持续更新分支上的批次记录，便于新会话从最后一个已验证步骤继续。
 
 ### 美术比例与渲染
+
+- **首版导出就做同屏对照。** 按[首版检查表](doc/pixel-world/WORKFLOW.md#first-export-review)先保存同机位基线。每件指定同类物件作比例参照，用已验收书桌作边线参照。写明预期的可见宽高关系和最重要的辨识细节。第一次导出就在实际 Dashboard 检查桌面和窄屏 DPR 1，再看 DPR 2。对照物本身也要检查。发现共性问题时立即复查整批同类边线，只重导不合格项。
+- **逐件记录比例与清晰度两项结论。** 生产者和独立复核者分别检查。比例上限通过仍需看有无过大、过小。逐项对照书桌的直边、斜线、脚点和明暗分界，关键轮廓断裂、比书桌明显模糊或小件融入承托面时先修正。参考[已验收手冲与手记](doc/screenshots/studio-art-01/after/notebook-desktop.png)和[窄屏计时器与茶桌](doc/screenshots/studio-art-01/after/timer-narrow.png)。
 
 - **以当前像素世界的实际 Dashboard 画面为基准。** 沿用正交俯视视角、中性室内底色和清晰的像素轮廓。当前房间为 16×12 格，每格 16 逻辑像素，居民帧为 16×24 逻辑像素。用[已确认的家具比例图](doc/screenshots/pixel-world-option-a/furniture-scale.png)比对新物件。参考尺寸和当前导出倍率见[素材说明](dashboard/assets/README.md)，实际尺寸以[素材清单](dashboard/assets/assets_manifest.json)为准。
 - **分别核对角色比例、地面占地和放置锚点。** 用相同镜头和地面基准把新物件与角色、相近家具并排查看。检查椅面与桌面的关系、不同茶具的相对大小、物件脚点落在哪里，以及它会占用哪些可走格。新地面位置按物件占地和路径校验，桌面和墙面使用房间锚点。仍需在房间内核对深度、遮挡、承托家具与站点。

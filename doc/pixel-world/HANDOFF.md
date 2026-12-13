@@ -4,11 +4,11 @@
 
 ## 当前停点
 
-主工作区 ~/Developer/mindraft，分支 `codex/studio-art-review-01`。[美术 01](batches/studio-art-01/README.md) 七件完成测量、Chrome 实拍、真实旧存档回放、密集布置回归及两人独立复核，用户复核 2b2910e 后，已按要求将手冲缩至茶桌同宽并补强手冲、脚凳、手记边线。用户认可 6e673ad 的三件，要求继续调整计时器和茶桌。两件已重导、重新截图并独立复核通过，待用户视觉复验。五张显示图调整，书桌、阅读椅保持原样，目录仍为 37 件。脚凳正面交互遮挡见批次记录。旧版 PNG 在 dashboard/assets/placement/ 供选址使用，勿用新图覆盖。
+2026-12-13 用户通过[美术 01](batches/studio-art-01/README.md)全部七件，视觉版本 `1da73b0`，分支 `codex/studio-art-review-01`，主工作区 ~/Developer/mindraft。手冲、手记、脚凳、计时器与茶桌已重导，书桌和阅读椅沿用原图。脚凳正面交互遮挡已记录。目录仍为 37 件，余 30 件待复核。五件旧图保留在 `dashboard/assets/placement/` 供选址使用。
 
-1. 续接时检查 git 状态、[预检哈希](batches/studio-art-01/pixel-world-preflight.txt)和用户验收意见。可按批次命令重开两个本地预览。
-2. 按[工作流](WORKFLOW.md)仅重开有反馈的物件。用户通过后更新验收日期、目录、日志，推送并开草稿 PR，附真实及合成验证和完整截图。
-3. 合并后快进 main。按[目录](CATALOG.md)继续其余 30 件。暂缓新增、搬动旧物、调整站点、专属动画和多房间。
+1. 先检查 PR 状态。合并后按 AGENTS.md 快进 main，下一批从新基线开分支。
+2. 按[目录](CATALOG.md)优先检查洗衣篮、相机、唱机、床头桌和备餐车。先看[首版检查表](WORKFLOW.md#first-export-review)和[上批复盘](batches/studio-art-01/README.md#复盘与后续批次)。确定同类比例目标，书桌同屏对照线条，记录每件在三个视口的结论。
+3. 遇到相同边线问题横查全批。保留已验收文件和选址轮廓，另查显示图遮挡。暂缓新增、搬动旧物、调整站点、专属动画和多房间。
 
 ## 已验收的放置阶段
 
