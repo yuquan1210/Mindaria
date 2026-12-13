@@ -18,13 +18,15 @@
 | 摄影、出行与户外（4） | `photography-kit`、`hiking-kit` | `wall-photo`、`wall-map` | 地图适合行程规划。一次出差不推出徒步爱好。 |
 | 棋类（1） | `chess-table` | — | 仅在棋类有依据时使用。 |
 
+运行时用途维护在 [studio.py](../../scripts/studio.py)。阅读椅、落地书柜和墙架共用阅读用途；盆栽与花架、线轴与缝纫台分别共用养护和缝纫用途。明确指定桌面挂件时保留承托限制。桌面四件共用书桌唯一挂点。其余用途独立，例如弹琴与打鼓即使共用动作也不能互换。新增 ID 同步登记用途和明确反例的主题词，运行目录覆盖测试。
+
 ## 首轮复核顺序
 
 所有物件均已通过本次 4× PNG 尺寸和透明边界读取，均在本次合成 Dashboard 组合中出现。下表区分了已验收参考和待查风险。本次为桌面和窄屏静态抽查，不能替代逐件动态和高密度复核。
 
 | 顺序 | 对照物与观察 | 下一步 |
 | --- | --- | --- |
-| 先校正布置 | [床头桌挡住书桌](../screenshots/studio-planning/desk-overlap.png)，[唱机和椅子贴在一起](../screenshots/studio-planning/items-18-desktop.png) | 同一 PNG 改放到空位比较。记录站点、遮挡与过路情况，先排除位置问题。 |
+| 先校正布置 | [床头桌挡住书桌](../screenshots/studio-planning/desk-overlap.png)，[唱机和椅子贴在一起](../screenshots/studio-planning/items-18-desktop.png) | [新选址回归](../screenshots/studio-multi-item/desk-lamp.png)已将床头桌放到南墙。记录站点、遮挡与过路情况，先排除位置问题。 |
 | 再校正比例 | [手冲组合、洗衣篮与茶桌](../screenshots/studio-planning/desk-overlap.png)、[相机、唱机与居民](../screenshots/studio-planning/scale.png) | 手冲组合可见约 32×27.5，茶桌约 18.75×14，居民帧 16×24。把器具与其承托台分开比，确认是否需要缩小或简化。 |
 | 检查窄屏细节 | [脚凳、棋盘、线轴和画架](../screenshots/studio-planning/detail-mobile.png)、[手记、日历和照片](../screenshots/studio-planning/items-10-mobile.png) | 脚凳 15×11 画布内可见高度约 7.75，手记与书桌自带书本容易混淆。用有无挂件的对照试辨，再决定改轮廓、对比度或承托位置。 |
 | 保留基准 | [桌、椅、茶桌和书柜](../screenshots/pixel-world-option-a/furniture-scale.png)、[墙架](batches/empty-studio/README.md)、[三件乐器](batches/music-practice/README.md) | 沿用已确认比例。墙架在窄屏 DPR 1 有叶片细线合并，保留该限制记录。新问题按受影响 ID 重开。 |
