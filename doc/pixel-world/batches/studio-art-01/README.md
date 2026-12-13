@@ -1,6 +1,14 @@
 # 工作室美术 01 · 2026-12-13
 
-基线 main@5d2a0a1，~/Developer/mindraft，codex/studio-art-review-01。七件复核，茶桌、书桌和阅读椅保持不变。比例上限已固定。手冲台容纳双层滤器和细嘴壶，宽高限茶桌的 1.35、1.55 倍。计时器与手记限于原桌面画布。脚凳保持原宽，低于椅高四成。源图见 source/，成品在 dashboard/assets/，截图在 doc/screenshots/studio-art-01/。独立复核通过，等待用户视觉验收。通过后记录意见并开 PR。
+基线 main@5d2a0a1，~/Developer/mindraft，codex/studio-art-review-01。七件复核，茶桌、书桌和阅读椅保持不变。用户复核 2b2910e 后要求手冲与茶桌接近等大，并按书桌标准加强脚凳、手冲与手记的轮廓。重开三件，手冲宽高上限由 1.35、1.55 收紧为茶桌的 1.03、1.08 倍。计时器与手记限于原桌面画布。脚凳保持原宽，低于椅高四成。源图见 source/，成品在 dashboard/assets/，截图在 doc/screenshots/studio-art-01/。独立复核通过，等待用户视觉验收。通过后记录意见并开 PR。
+
+## 用户反馈后复核 · 2026-12-13
+
+用户指出手冲偏大、三件边线比书桌弱。首版独立复核漏掉这两项，未计为用户验收。上次提交 2b2910e 的 [桌面](../../../screenshots/studio-art-01/review-1/notebook-desktop.png) · [窄屏](../../../screenshots/studio-art-01/review-1/notebook-narrow.png) · [高密度](../../../screenshots/studio-art-01/review-1/notebook-retina.png) 可与下表手记行的「后」同机位对比。表中「前」仍为 main。
+
+- 三件从原高分辨率源图重导，保持 4×、原画布、底边及摆放轮廓。参考书桌常见的两像素边线，预留一圈采样空间，以四邻域在透明边界内外各补一层深棕。手冲从 24×20.5 缩至 18.75×15，保留滤杯的层次。脚凳维持 15×9.75，加强蓝垫与缝线对比。手记从 10×6 调到 10×6.5，补强金色束带。三件 PNG 的 alpha 仅为 0 或 255。
+- 两名复核者分别确认三件的轮廓已接近书桌。窄屏 DPR 1 仍会损失壶嘴、束带、页边细节。交互时手冲下壶局部被挡，脚凳露出两角。用户本轮要求约等大，未强行压平滤杯。后续小件复核沿用桌面和窄屏同机位前后对照，单独检查长直边、斜边和桌脚线条断续。
+- 复跑下方比例、位置、真实回放和浏览器截图命令，464 次候选比对一致，24 组显示交叠通过。另跑 `python -m pytest -q tests/test_scene.py tests/test_world_contract.py` 73 项及 Node 15 项通过。两套本机预览均核对服务返回的三件 PNG 与预检哈希一致。等待用户复验。
 
 ## 同机位实拍
 
@@ -18,13 +26,13 @@ Chrome 正常 Dashboard，全视口，入场 500 ms。每列均含书桌、阅�
 
 | ID 与用途 | 占地或挂点，站点与动作 | 画布 / PNG / 可见前 → 后 | 桌面及高密度、窄屏 DPR 1 与交互结论 |
 | --- | --- | --- | --- |
-| pour-over-coffee 手冲 | 2×1，back_center [7,5] brew | 32×28 / 128×112 / 32×27.5 → 24×20.5 | 通过。台宽为茶桌 1.28 倍，双层滤杯仍高于茶壶，壶体接近茶具尺度。窄屏壶嘴变细。[接近](../../../screenshots/studio-art-01/after/pour-over-coffee-walk.png) · [壶底与桌沿局部被挡](../../../screenshots/studio-art-01/after/pour-over-coffee-use.png) |
+| pour-over-coffee 手冲 | 2×1，back_center [7,5] brew | 32×28 / 128×112 / 32×27.5 → 18.75×15 | 通过。与茶桌同宽，含滤杯高出 1 逻辑像素，双层滤杯仍高于茶壶，壶体接近茶具尺度。窄屏壶嘴变细。[接近](../../../screenshots/studio-art-01/after/pour-over-coffee-walk.png) · [壶底与桌沿局部被挡](../../../screenshots/studio-art-01/after/pour-over-coffee-use.png) |
 | tea_table 喝茶 | 2×1，tea [11,7] sip | 19×14 / 76×56 / 18.75×14 保留 | 通过。壶杯分明，窄屏花纹减弱。[接近](../../../screenshots/studio-art-01/after/tea_table-walk.png) · [杯碟可见](../../../screenshots/studio-art-01/after/tea_table-use.png) |
 | reading-chair 阅读 | 2×2，east_wall [11,5] read | 22×25 / 88×100 / 21.5×25 保留 | 通过。三视口均能区分扶手、靠垫和书。[接近](../../../screenshots/studio-art-01/after/reading-chair-walk.png) · [左下角被挡](../../../screenshots/studio-art-01/after/reading-chair-use.png) |
 | reading-footstool 阅读搁脚 | 2×1，west_corner [3,10] read | 15×11 / 60×44 / 15×7.75 → 15×9.75 | 美术通过。蓝垫呼应椅色，两脚分开，窄屏缝线减弱。[接近](../../../screenshots/studio-art-01/after/reading-footstool-walk.png) · [正面站位几乎挡住整件](../../../screenshots/studio-art-01/after/reading-footstool-use.png)。保持原位和动作，未强制靠椅。 |
 | writing_desk 书写 | 3×2，desk [3,6] write | 34×35 / 136×140 / 34×34.5 保留 | 通过。三视口台灯、摊开的书和椅子可辨。[接近](../../../screenshots/studio-art-01/after/writing_desk-walk.png) · [椅前](../../../screenshots/studio-art-01/after/writing_desk-use.png) |
 | desk-timer 计时专注 | desk-surface [64,74]，共用 [3,6] write | 8×7 / 32×28 / 6.25×7 → 6.75×7 | 通过。红壳白盘与桌沿分开，窄屏保留钟形与顶钮，指针难读。[接近](../../../screenshots/studio-art-01/after/desk-timer-walk.png) · [使用](../../../screenshots/studio-art-01/after/desk-timer-use.png) |
-| desk-notebook 写手记 | 同一挂点与站点 write | 10×7 / 40×28 / 9.75×7 → 10×6 | 二审通过。初版青绿封面融入桌垫，改紫红斜边、加厚浅色书页，窄屏束带细，能和摊开的书区分。[接近](../../../screenshots/studio-art-01/after/desk-notebook-walk.png) · [使用](../../../screenshots/studio-art-01/after/desk-notebook-use.png) |
+| desk-notebook 写手记 | 同一挂点与站点 write | 10×7 / 40×28 / 9.75×7 → 10×6.5 | 二审通过。初版青绿封面融入桌垫，改紫红斜边、加厚浅色书页，窄屏束带细，能和摊开的书区分。[接近](../../../screenshots/studio-art-01/after/desk-notebook-walk.png) · [使用](../../../screenshots/studio-art-01/after/desk-notebook-use.png) |
 
 沿用原用途和反例。喝茶不推断手冲，一般写作不推断计时或记手账，泛读已有阅读处可复用。此次不改变导演输入、证据、动作、清单、站点和槽位。未调用业务 LLM。
 

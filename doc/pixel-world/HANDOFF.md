@@ -4,7 +4,7 @@
 
 ## 当前停点
 
-主工作区 ~/Developer/mindraft，分支 `codex/studio-art-review-01`。[美术 01](batches/studio-art-01/README.md) 七件完成测量、Chrome 实拍、真实旧存档回放、密集布置回归及两人独立复核，待用户视觉验收。四张显示图调整，三个家具基准保留，目录仍为 37 件。脚凳正面交互遮挡见批次记录。旧版 PNG 在 dashboard/assets/placement/ 供选址使用，勿用新图覆盖。
+主工作区 ~/Developer/mindraft，分支 `codex/studio-art-review-01`。[美术 01](batches/studio-art-01/README.md) 七件完成测量、Chrome 实拍、真实旧存档回放、密集布置回归及两人独立复核，用户复核 2b2910e 后，已按要求将手冲缩至茶桌同宽并补强手冲、脚凳、手记边线。三件重新独立复核通过，待用户视觉复验。四张显示图调整，三个家具基准保留，目录仍为 37 件。脚凳正面交互遮挡见批次记录。旧版 PNG 在 dashboard/assets/placement/ 供选址使用，勿用新图覆盖。
 
 1. 续接时检查 git 状态、[预检哈希](batches/studio-art-01/pixel-world-preflight.txt)和用户验收意见。可按批次命令重开两个本地预览。
 2. 按[工作流](WORKFLOW.md)仅重开有反馈的物件。用户通过后更新验收日期、目录、日志，推送并开草稿 PR，附真实及合成验证和完整截图。

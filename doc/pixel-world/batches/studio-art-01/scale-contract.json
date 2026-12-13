@@ -2,7 +2,7 @@
   "tea_table": {"canvas":[19,14],"reference":"tea_table","max_width_ratio":1,"max_height_ratio":1},
   "writing_desk": {"canvas":[34,35],"reference":"writing_desk","max_width_ratio":1,"max_height_ratio":1},
   "reading-chair": {"canvas":[22,25],"reference":"reading-chair","max_width_ratio":1,"max_height_ratio":1},
-  "pour-over-coffee": {"canvas":[32,28],"reference":"tea_table","max_width_ratio":1.35,"max_height_ratio":1.55},
+  "pour-over-coffee": {"canvas":[32,28],"reference":"tea_table","max_width_ratio":1.03,"max_height_ratio":1.08},
   "desk-timer": {"canvas":[8,7],"reference":"desk-notebook","max_width_ratio":0.83,"max_height_ratio":1},
   "desk-notebook": {"canvas":[10,7],"reference":"desk-notebook","max_width_ratio":1.03,"max_height_ratio":1},
   "reading-footstool": {"canvas":[15,11],"reference":"reading-chair","max_width_ratio":0.70,"max_height_ratio":0.40}
