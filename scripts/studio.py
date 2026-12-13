@@ -88,7 +88,11 @@ def sprite(asset, slot, manifest, assets_dir):
     else:
         center = slot["x"] * tile + slot["width"] * tile // 2
         bottom = (slot["y"] + slot["height"]) * tile
-    path = assets_dir / asset["src"]
+    # Revisions can retain the approved silhouette so visual refinements
+    # don't reorder placement candidates in existing or new rooms.
+    path = assets_dir / "placement" / asset["src"]
+    if not path.is_file():
+        path = assets_dir / asset["src"]
     mask, area = _silhouette(path, path.stat().st_mtime_ns)
     return (center - (asset["width"] + 1) // 2) * scale, (bottom - asset["height"]) * scale, mask, area
 

@@ -1,6 +1,6 @@
 # 工作室放置批次 · 2026-12-13
 
-基线 `main@583c57f`（规划 PR #24 已合并），主工作区 `mindraft`，分支 `codex/studio-multi-item-implementation`。工程与独立复核完成，待用户验收。无新美术。下一步按[目录](../../CATALOG.md)复核原有 37 件。
+基线 `main@583c57f`（规划 PR #24 已合并），主工作区 `mindraft`，分支 `codex/studio-multi-item-implementation`。2026-12-13 用户已验收，[PR #25](https://github.com/yuquan1210/mindraft/pull/25) 已合并至 main@5d2a0a1。无新美术。下一步按[目录](../../CATALOG.md)复核原有 37 件。
 
 ## 关键行为
 

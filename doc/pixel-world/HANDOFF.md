@@ -1,16 +1,22 @@
-# 工作室开发交接 · 多件添置与放置校验
+# 工作室开发交接 · 现有 37 件美术复核
 
-**2026-12-13 实现和独立复核完成，待用户验收。** 规划 PR #24 已合并，以 `main@583c57f` 为基线在 `codex/studio-multi-item-implementation` 交付。[批次记录、命令和截图](batches/studio-multi-item/README.md) · [ADR-021](../mindraft-log.md#adr-021)。
+2026-12-13 [PR #25](https://github.com/yuquan1210/mindraft/pull/25) 已验收合并。main 与 origin/main 已同步至 5d2a0a1。[放置阶段证据](batches/studio-multi-item/README.md) · [ADR-021](../mindraft-log.md#adr-021)
 
-[Draft PR #25](https://github.com/yuquan1210/mindraft/pull/25) 面向 main，功能与证据提交 `cf39047`。本次仅更新交接索引。已验证的最终状态及限制见批次记录。合并后按 AGENTS.md 快进本地 main。
+## 当前停点
 
-## 进度
+主工作区 ~/Developer/mindraft，分支 `codex/studio-art-review-01`。[美术 01](batches/studio-art-01/README.md) 七件完成测量、Chrome 实拍、真实旧存档回放、密集布置回归及两人独立复核，待用户视觉验收。四张显示图调整，三个家具基准保留，目录仍为 37 件。脚凳正面交互遮挡见批次记录。旧版 PNG 在 dashboard/assets/placement/ 供选址使用，勿用新图覆盖。
+
+1. 续接时检查 git 状态、[预检哈希](batches/studio-art-01/pixel-world-preflight.txt)和用户验收意见。可按批次命令重开两个本地预览。
+2. 按[工作流](WORKFLOW.md)仅重开有反馈的物件。用户通过后更新验收日期、目录、日志，推送并开草稿 PR，附真实及合成验证和完整截图。
+3. 合并后快进 main。按[目录](CATALOG.md)继续其余 30 件。暂缓新增、搬动旧物、调整站点、专属动画和多房间。
+
+## 已验收的放置阶段
 
 1. [x] 先写空房一轮两件失败测试，覆盖分批、九候选、无新增与单件。
 2. [x] 扩展导演、Skill、schema、条件候选与临时观察编号。
 3. [x] 在临时场景按用途去重，重算位置、站点和遮挡，解析最终动作。
 4. [x] 保留 v1/v2 初始场景和旧单件日志，验证整批提交、缓存、导出失败恢复。
-5. [x] 完成离线、真实副本、年度序列、浏览器及独立复核。用户验收后按[目录](CATALOG.md)逐件复核美术。
+5. [x] 完成离线、真实副本、年度序列、浏览器及独立复核。已验收，按[目录](CATALOG.md)逐件复核美术。
 
 本阶段只调整新物件选址。见[床头灯遮挡书桌](../screenshots/studio-planning/desk-overlap.png)和[可接受的 18 件密度](../screenshots/studio-planning/items-18-desktop.png)。5% 像素交集只用于发现风险。涉及位置变更时按[批次工作流](WORKFLOW.md)复核房间和遮挡，安排独立复核。后续单独复核并修正已有美术。暂缓新素材、自动搬动旧物、收纳轮换、专属动画和多房间。
 
