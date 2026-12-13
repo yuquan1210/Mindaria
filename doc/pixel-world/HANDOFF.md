@@ -2,6 +2,8 @@
 
 **2026-12-13 实现和独立复核完成，待用户验收。** 规划 PR #24 已合并，以 `main@583c57f` 为基线在 `codex/studio-multi-item-implementation` 交付。[批次记录、命令和截图](batches/studio-multi-item/README.md) · [ADR-021](../mindraft-log.md#adr-021)。
 
+[Draft PR #25](https://github.com/yuquan1210/mindraft/pull/25) 面向 main，功能与证据提交 `cf39047`。本次仅更新交接索引。已验证的最终状态及限制见批次记录。合并后按 AGENTS.md 快进本地 main。
+
 ## 进度
 
 1. [x] 先写空房一轮两件失败测试，覆盖分批、九候选、无新增与单件。
