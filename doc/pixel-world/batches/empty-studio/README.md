@@ -13,6 +13,7 @@ Source in source/, exports in dashboard/assets/, evidence in doc/screenshots/emp
 narrow and high-DPI Chrome, real save and offline regressions passed.
 **Accepted 2026-12-13** · The owner approved the empty studio and the 23×15
 wall shelf after two size revisions. No deferrals. Review duration unavailable.
+**Delivery** · [Draft PR #23](https://github.com/yuquan1210/mindraft/pull/23) opened against main. Awaiting merge.
 
 ## Reproduction
 
