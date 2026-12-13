@@ -395,6 +395,15 @@
         "write"
       ]
     },
+    "thread-spool-tray": {
+      "src": "thread-spool-tray.png",
+      "width": 11,
+      "height": 6,
+      "slot_type": "tabletop",
+      "interactions": [
+        "sew"
+      ]
+    },
     "desk-plant": {
       "src": "desk-plant.png",
       "width": 8,
