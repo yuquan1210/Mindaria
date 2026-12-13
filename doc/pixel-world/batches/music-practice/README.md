@@ -19,6 +19,7 @@ floor-harp together. No deferrals or owner-reported defects. Review duration una
 
 **Last verified** · final scale PASS, saved-scene replay, live director, Chrome and
 independent review complete. Staged PNG hashes matched the reviewed report before delivery.
+**Delivery** · pushed 3a677a0 and opened [draft PR #22](https://github.com/yuquan1210/mindraft/pull/22) against main. Awaiting merge.
 On resume compare git index hashes to [report](../../../screenshots/music-practice/pixel-world-preflight.txt)
 and check the baseline. Workflow and checker were uncommitted in main and left there.
 
