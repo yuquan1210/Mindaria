@@ -7,7 +7,7 @@
 
 ## 项目状态
 
-**下一步（2026-12-13 已确认，待实现）**：在 `codex/studio-multi-item` 继续[多件添置与放置校验](pixel-world/HANDOFF.md)。先做一次分析添加两件的固定响应测试。按 [ADR-021](#adr-021) 实施，完成后再复核已有美术。
+**下一步（2026-12-13 已确认，待实现）**：按独立实现分支继续[多件添置与放置校验](pixel-world/HANDOFF.md)。先做一次分析添加两件的固定响应测试。按 [ADR-021](#adr-021) 实施，完成后再复核已有美术。
 
 **当前阶段**：Phase 1–3 ✅ 完成，用户于 2026-09-12 确认 API 配置与人工测试通过。Phase 4A.1 独立离线预览（PR #4）、4A.2 Dashboard 集成（PR #5）、4B 记忆驱动行为（PR #7）和 4C 有限增量进化（PR #9）均已合并。用户于 2026-12-07 验收像素世界 MVP（ADR-019）。分类浏览已合并（PR #10），用户于 2026-12-11 确认将单文件布局设为默认（ADR-020）。Phase 5A–5D 于 2026-12-12 全部合并（PR #13–17），用户在实际 vault 中检查关系图和链接后确认 Phase 5 通过验收。
 **实现方式**：Vibe-coding — AI 实现，人工审查 + 指挥
@@ -1192,5 +1192,5 @@ mindraft/
 
 ### 2026-12-13 · 工作室首发方案确认
 
-- 用户确认修订后的计划。以 [ADR-021](#adr-021) 为准，之前的十件上限提案已取消。下一阶段在 `codex/studio-multi-item` 完成多件演化与放置校验，详见[开发交接](pixel-world/HANDOFF.md)。
+- 用户确认修订后的计划。以 [ADR-021](#adr-021) 为准，之前的十件上限提案已取消。规划文档分支为 `codex/studio-multi-item`。下一阶段另开实现 PR 完成多件演化与放置校验，详见[开发交接](pixel-world/HANDOFF.md)。
 - 仅更新文档与合成场景对照图。当前运行时仍为每轮最多一件。交接前运行 `.venv/bin/python -m pytest -q tests/test_world_contract.py tests/test_scene.py`（50 项通过）和 `node --test tests/world/*.test.mjs`（15 项通过）。这些是旧版基线结果，多件导演和持久化待实现后验证。

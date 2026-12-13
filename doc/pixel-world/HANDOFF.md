@@ -4,7 +4,7 @@
 
 | 当前检查点 | 记录 |
 | --- | --- |
-| 分支 | `codex/studio-multi-item`，基于 `main@397513c`（PR #23）。沿用此分支和对应 PR。先查 `git status -sb`、`git log -3 --oneline` 和 `git worktree list`，保留已有改动。 |
+| 分支 | `codex/studio-multi-item` 是本次规划文档分支。先查 `git status -sb`、`git log -3 --oneline` 和 `git worktree list`，保留已有改动。实现阶段使用 `codex/studio-multi-item-implementation` 和独立 PR。若已有实现分支则继续使用。若规划 PR 已合并，从最新 `main` 创建实现分支，否则按项目规则以规划分支为基线并注明依赖。 |
 | 已完成 | 37 个 ID 的[用途盘点](CATALOG.md)、[容量与冲突实验](CAPACITY.md)、[合成 Dashboard 对照图](../screenshots/studio-planning/)。实验只跑了现有解析器。 |
 | 尚未完成 | 多件响应、逐件试放、批量日志、真实导演与旧存档升级验收。37 件的逐件美术复核也尚未完成。 |
 | 第一个任务 | 在 `tests/test_scene.py` 中用固定响应，把“一次分析有两项明确习惯”写成失败测试。空房一次添书桌和茶桌，一个导演请求、一次修订。重跑零请求，删除隔离导出后重建得到同一房间。 |
