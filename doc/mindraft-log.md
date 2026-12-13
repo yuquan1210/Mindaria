@@ -1113,3 +1113,11 @@ Phase 4A 先验证引擎固定版本、最小素材与动作适配、默认示�
 ### 2026-12-12 Git 交付流程
 
 - 移除 `AGENTS.md` 对 Git 操作的逐次人工审批要求，同步更新人机协作指南。按阶段选择分支，验证后提交、推送并创建 PR。
+
+### 2026-12-13 像素世界线轴托盘
+
+- 将用户验收的 `thread-spool-tray` 加入像素世界素材清单，沿用 `sew` 和书桌表面的 `desk-surface` 挂载点。画布为 11 × 6 逻辑像素，4× RGBA PNG 为 44 × 24。清单兼容版本为 `2.0.0`，场景结构为 v1。见[源图、许可与导出命令](pixel-world/thread-spool-tray/README.md)。
+- 按可见 alpha 边界验证相对桌面手记的宽高比为 1.025641 和 0.857143。ChatDev 复核发现按画布比较低估了宽度比。用同一原图缩窄到 10 × 6 可见像素，保留 11 × 6 画布。复核通过后，用户确认造型与 `sew` 交互。见[比例对照](screenshots/pixel-world-thread-spool-tray/tray-scale.png)。
+- 在真实 vault 隔离副本中以零模型调用回放第 2 个场景修订，再用固定响应新增托盘并验证 `sew`。保留原物件、角色、网格与旧演化记录，挂载后排除同槽候选。相同输入重跑命中缓存。原 vault 的原笔记、生成笔记与状态共 46 个文件的 SHA-256 一致。见[真实存档回放与布置](screenshots/pixel-world-thread-spool-tray/real-vault-tray-desktop.png)。
+- 使用 `seeded-history` 隔离场景的合成桌面缝补习惯调用场景导演。DeepSeek `deepseek-v4-flash` 处理一份样本，共一次请求，零重试，选中托盘并生成有效 `sew` 剧本。相同输入重跑命中缓存。合成场景的桌面截图与真实存档回放截图逐字节一致，两条路径共用上图。
+- `python pixel_world_preflight.py` 验证素材、预览场景和占用。Chrome 在 1200 × 900、390 × 860 和 390 × 860 双倍像素密度下验证托盘渲染、底边承托、遮挡、七格通行路线与单槽排他。离线 Python 116 项、Node 14 项和 800px/1200px 通用浏览器 smoke 通过。见[双倍密度窄屏](screenshots/pixel-world-thread-spool-tray/tray-narrow-2x.png)。
