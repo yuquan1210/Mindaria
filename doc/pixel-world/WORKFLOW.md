@@ -5,11 +5,18 @@ sampling or placement. For a revision, repeat the affected checks and review.
 The coding agent owns the batch from the first draft through release
 verification. The owner sees one finished batch after independent review.
 
+For the approved studio release, start with the [engineering handoff](HANDOFF.md).
+Multi-item furnishing and placement checks come first. Review the existing
+37 items before scheduling additional artwork. The examples below describe
+the art workflow and do not start a new production batch.
+
 ## 1. Plan a small, related batch
 
-Start from a user request, an approved catalog priority, or a clear habit that
-the current room represents poorly. Look at the manifest before proposing
-objects. Prefer items with a distinct use, a compatible placement, and an
+Read the [studio plan](PLAN.md) and [habit catalog](CATALOG.md) first.
+For each proposal record the habit, a counterexample, an existing substitute,
+and the gap that remains. Check the manifest for a compatible placement.
+Route spacing problems to placement review and unclear actions to behavior
+review. Prefer items with a distinct use, a compatible placement, and an
 existing interaction. Start with **five to eight related items** for a familiar
 family. For a new family, produce one representative item first and calibrate
 the other items against it after internal review. Include that example in the
@@ -203,7 +210,7 @@ items accepted or deferred, and any defects the owner still had to catch.
 Turn repeated objective misses into a reusable check. Keep a good approved
 example and a known failure for each new family when either clarifies
 judgment. Increase batch size when review time and missed defects stay low.
-Use the existing larger catalog milestones to group these working batches.
+Update the habit catalog with accepted IDs, deferred work and evidence links.
 
 Tiled separately documents object alignment and collision shapes. Godot
 separates a game's design size from viewport scaling. Those distinctions
