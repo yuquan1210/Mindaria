@@ -11,7 +11,8 @@ Source in source/, exports in dashboard/assets/, evidence in doc/screenshots/emp
 
 **Last verified** · shared scale check, independent review, live director, desktop,
 narrow and high-DPI Chrome, real save and offline regressions passed.
-Next – owner review before publishing the new item. No deferred items.
+**Accepted 2026-12-13** · The owner approved the empty studio and the 23×15
+wall shelf after two size revisions. No deferrals. Review duration unavailable.
 
 ## Reproduction
 
@@ -27,7 +28,7 @@ the candidate. The independent reviewer confirmed zero changed pixels outside
 the repair areas. The plant is more prominent than individual books at 390px.
 
 Run from the branch root with requirements.txt, pytest, Pillow, Playwright and Chrome.
-The shared checker lives in the original workspace. The optional director call
+Use the shared checker in this branch and the approved baseline for references. The optional director call
 uses the configured API with synthetic memory and a temporary vault.
 
 ```sh
@@ -39,7 +40,7 @@ T=$(mktemp -d)
 git show a22f9a6:dashboard/assets/studio.png > "$T/original.png"
 npm install --prefix "$T" sharp@0.35.6
 NODE_PATH="$T/node_modules" node "$D/export.cjs" "$T/original.png"
-(cd "$B" && python -m scripts.check_sprite_scale --baseline "$B" --preview "$W" --contract "$W/$D/scale-contract.json" --output "$W/$E")
+python -m scripts.check_sprite_scale --baseline "$B" --preview "$W" --contract "$W/$D/scale-contract.json" --output "$W/$E"
 python -m pytest tests/ --ignore=tests/test_llm_real.py -q
 node --test tests/world/*.test.mjs
 python pixel_world_preflight.py
@@ -94,4 +95,4 @@ DPR 1. The books and brackets resolve clearly on desktop and DPR 2.
 Added a synthetic comparison with desk and tea using the placement resolver.
 See furnished-{desktop,narrow,retina}.png or run preview.py --serve furnished
 (port 8746). The empty and legacy screenshots and background remain unchanged.
-Latest checks passed. Awaiting owner review.
+The [visual review checklist](../../WORKFLOW.md#in-room-visual-review) uses these captures as the approved example.
