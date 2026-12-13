@@ -40,17 +40,14 @@
     }
   },
   "character": {"id": "resident", "asset_id": "resident", "start": "entrance"},
-  "props": [
-    {"id": "prop-desk", "slot_id": "desk", "asset_id": "writing_desk"},
-    {"id": "prop-tea", "slot_id": "tea", "asset_id": "tea_table"}
-  ],
-  "description": "在窗边写几行笔记，再泡一杯茶。",
-  "bubble": "今天就写到这里。",
+  "props": [],
+  "description": "在工作室里走走，看看窗外。",
+  "bubble": "慢慢来。",
   "script": [
-    {"action": "walk_to", "station_id": "at_desk"},
-    {"action": "interact", "prop_id": "prop-desk", "interaction": "write", "seconds": 2},
-    {"action": "walk_to", "station_id": "at_tea"},
-    {"action": "interact", "prop_id": "prop-tea", "interaction": "sip", "seconds": 2},
+    {"action": "walk_to", "station_id": "at_back_center"},
+    {"action": "wait", "seconds": 3},
+    {"action": "walk_to", "station_id": "at_east_wall"},
+    {"action": "wait", "seconds": 3},
     {"action": "emote"},
     {"action": "wait", "seconds": 1}
   ]

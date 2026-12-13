@@ -1,0 +1,212 @@
+# Pixel world item batches
+
+Use this workflow for new items and for changes to existing art, dimensions,
+sampling or placement. For a revision, repeat the affected checks and review.
+The coding agent owns the batch from the first draft through release
+verification. The owner sees one finished batch after independent review.
+
+## 1. Plan a small, related batch
+
+Start from a user request, an approved catalog priority, or a clear habit that
+the current room represents poorly. Look at the manifest before proposing
+objects. Prefer items with a distinct use, a compatible placement, and an
+existing interaction. Start with **five to eight related items** for a familiar
+family. For a new family, produce one representative item first and calibrate
+the other items against it after internal review. Include that example in the
+same final owner review. Proceed with reversible assumptions inside the
+approved scope and record the decisions for that review.
+
+The coordinator records the batch in
+`doc/pixel-world/batches/<batch-id>/README.md` on the batch branch. Record the
+goal, approved baseline commit, worktree and branch, output locations, latest
+completed step, and next action. List every item with its stable ID, use, slot
+or footprint, interaction, and comparison sprite. Use the current room's
+approved camera, palette, and art proportions. Carry unresolved taste or
+catalog choices into the final owner review as explicit choices.
+
+Save `scale-contract.json` beside the batch record before generating art. Use
+one entry per candidate with `canvas` in logical pixels, `reference` as an
+existing catalog ID or `resident`, and `max_width_ratio` and
+`max_height_ratio` for the visible sprite. Derive the bounds from the nearest
+approved example in the same family. Keep the limits fixed during production
+and document the reason for any requested change in scope.
+
+## 2. Separate production and review
+
+| Role | Responsibility |
+| --- | --- |
+| Coordinator | Own the brief, worktree, contract, verification, and final handoff. Act on review findings and track each candidate's status. |
+| Producer | Generate source art, export the runtime PNG, stage the catalog entry, and build the isolated preview. Use a production subagent where it can access the needed tools. The coordinator can perform this role directly. |
+| Independent reviewer | Run a separate review subagent after staging and verification. Give it the batch brief, scale contract, runtime files, measurements, and in-room evidence. Ask for its own findings before sharing the producer's assessment. The reviewer reports findings and leaves edits to the producer. |
+
+Give one producer ownership of the shared manifest and preview fixture. If
+multiple agents produce art, assign disjoint source and export files and
+integrate their changes in one pass. Record the reviewer's verdict and
+evidence per item. When a separate reviewer is unavailable, record which review
+is pending. A new coding agent can take that review using the saved evidence.
+
+## 3. Produce and measure the final exports
+
+Keep the high-resolution source, generation prompt, recorded crop and export
+settings, provenance and license, and stable runtime asset ID. Derive the
+runtime PNG from the recorded source. Re-export a size correction from the
+same art when the design already works.
+
+After staging the manifest and runtime PNGs, run the same checker for every
+new or revised item. Use an approved baseline checkout for the reference sprites and the
+isolated batch checkout for the candidates. This is an asset-authoring command
+that needs Pillow in the authoring environment.
+
+```sh
+python -m scripts.check_sprite_scale \
+  --baseline /path/to/approved/baseline \
+  --preview /path/to/batch/worktree \
+  --contract "/path/to/batch/worktree/doc/pixel-world/batches/$batch_id/scale-contract.json" \
+  --output /path/to/batch-evidence
+```
+
+Run from the Mindraft checkout containing this workflow and its checker,
+with `batch_id` set and the paths resolved against the isolated batch worktree.
+Require exit 0 and `PASS` before assembling the final visual evidence. Use
+the report and same-scale comparison sheet from this command. The checker tests
+the canvas separately and compares the **visible pixels of both sprites**.
+The tray's initial export measured 1.128 times the visible notebook width
+against an approved maximum of 1.10. The corrected export measured 1.026 on
+the same canvas. Preserve the report's runtime PNG hashes. After an export
+changes, rerun the check and replace the affected screenshots.
+
+## 4. Place, verify, and review
+
+- **Place every item.** Exercise the normal placement resolver with an isolated
+  scene. Check the prop's floor contact or host support, facing, depth,
+  occlusion, resident scale, reachable station, and existing interaction.
+  Capture evidence with the final runtime sprite. Show alternate occupants
+  of a single-occupancy mount in separate same-camera views and test the
+  occupied mount separately.
+- **Check the batch.** Run the relevant scene, manifest, compatibility, and
+  browser checks. Verify the existing saved-scene path using real vault
+  artifacts or an isolated copy as required by [AGENTS.md](../../AGENTS.md).
+  Use a synthetic example with a clear habit for a real director check when
+  the batch changes its candidates. Keep the original vault read-only and
+  publish only redacted evidence. Follow the project's PR verification
+  requirements before presenting the batch to the owner.
+- **Review every new or revised item.** Give the reviewer the common scale sheet and
+  captioned Dashboard evidence for each item, including the contact point or
+  mount. It checks that each item reads as intended and meets the recorded
+  limits. The report gives a pass or a specific defect with the criterion,
+  evidence, and requested correction. Existing reference assets are
+  comparison evidence. The production checks cover the new IDs in the
+  contract.
+- **Fix individual failures.** Keep passing artifacts staged. Make a focused
+  correction, obtain fresh measurements and in-room evidence for the affected
+  items, and have the reviewer recheck them. After a targeted retry still
+  leaves a blocker, defer that item to the next batch unless a concrete
+  local fix is known. Retain the deferred item and its limits in the batch
+  record. Run the final contract over the staged set using the recorded
+  limits. Revalidate the catalog and shared fixtures after removing or changing
+  an item.
+
+### In-room visual review
+
+For each final export, the producer and independent reviewer should first
+look at the actual Dashboard at normal zoom. Use a furnished scene with the
+resident and familiar approved props for scale. A synthetic comparison can
+add furniture through the resolver without changing the starter room.
+
+1. **Size and recognition.** Can you identify the item and its purpose at a
+   glance? Compare it with the resident, its host and its nearest peer. Check
+   for undersizing as well as oversizing. A passing maximum ratio alone
+   cannot tell you whether the object is large enough to read.
+2. **Resolution.** Compare the PNG dimensions with the logical canvas
+   multiplied by the manifest's `sprite_scale`. Record the visible bounds
+   separately. Check desktop and narrow views at device pixel ratio (DPR) 1
+   and a high-density view such as narrow DPR 2. Compare outline weight and
+   sharpness with adjacent art. Look for blur, broken lines, jagged edges,
+   halos and lost details, especially when the resident moves past the item.
+3. **Fit.** Check perspective, palette, contrast and lighting against the
+   room. Inspect contact, spacing, clipping and depth with the resident away,
+   approaching and interacting. Watch for collisions with curtains, trim,
+   adjacent props or the host surface.
+4. **Record the verdict.** For each ID, link the full captures, note viewport
+   and DPR, and describe what was legible, what blended in and any remaining
+   compromises. If the item is hard to recognize or looks out of place,
+   correct it before handoff. Resize from the original high-resolution source,
+   rerun the shared checker, replace affected captures and get a fresh review.
+
+The approved `wall-bookshelf` illustrates why the room matters. The 16×10.25
+and 20×13 versions passed their respective size ceilings but looked too small.
+The owner chose 23×15 logical pixels (92×60 PNG at 4×). Compare the shelf,
+desk and resident on [desktop](../screenshots/empty-studio/furnished-desktop.png),
+[narrow DPR 1](../screenshots/empty-studio/furnished-narrow.png) and
+[narrow DPR 2](../screenshots/empty-studio/furnished-retina.png). Some leaf
+lines merge at DPR 1 while the shelf and books remain identifiable.
+
+### Required review screenshots
+
+Start the batch checkout's regular Mindraft Dashboard and open its normal page
+in a browser. Load the final scene through the app's usual scene path. Capture
+the **entire visible Dashboard viewport** at desktop and narrow widths,
+including a high-density capture. Use the normal app presentation. Keep the surrounding UI, usual
+browser zoom, app theme, layout, and actual sprite sizes. Prefer synthetic
+data served by the same app so the full presentation can be shared safely.
+Follow [AGENTS.md](../../AGENTS.md) for any required redaction and preserve the
+layout and spacing.
+
+Lead both the independent subagent review and the owner review with these
+direct browser captures. Caption each with the item IDs, viewport size, DPR,
+and scene or interaction state. Use scale sheets, room crops, and close-ups as
+supporting evidence. Include the live preview link when available so the owner
+can open the same Dashboard presentation.
+
+## 5. End with one owner decision
+
+Present the ready items with the actual Dashboard screenshots first. Include
+representative desktop and narrow captures and links to each item's full
+browser evidence. A labeled comparison sheet can help the owner scan the
+batch. List deferred items with their reason and any genuine product decisions. Suggest
+a few views to spot-check where differences are easiest to see. Every included
+item has its own verification and independent review.
+
+The owner can approve the ready batch together or request a specific change.
+A change reopens the affected item and concludes with another final review of
+that change. Once the owner approves, carry out the authorized delivery and
+record the acceptance and PR status in the batch record.
+
+## Resume and improve
+
+For a new batch, start a clean chat in the Mindraft project and give the
+coding agent a batch goal:
+
+> Create five related tabletop objects for Mindraft's existing writing desk
+> using the pixel world workflow in `doc/pixel-world/WORKFLOW.md`. Choose
+> distinct objects that fit existing placements and interactions.
+> Run the shared visible-sprite check, verify each object in the real running
+> Dashboard, and use a separate subagent to review the finished evidence.
+> Compare size, sharpness and visual fit with the resident and familiar
+> furniture on desktop, narrow and high-density displays.
+> Resolve routine issues yourself and keep the batch record current.
+> Bring me one final review after verification, led by full browser viewport
+> screenshots of the normal Dashboard on desktop and narrow widths.
+> Keep the surrounding UI, usual browser zoom, and actual in-app sizes.
+> Use comparison sheets or close-ups as supporting evidence. Include the
+> live preview link when available and stop at my batch approval.
+
+To resume, give the new chat the batch ID or branch name. Read this workflow, locate
+the recorded worktree, inspect the actual Git state, and compare the staged
+PNG hashes to the saved evidence before relying on previous review. Continue
+from the last verified step. Keep the source files, contract, evidence paths,
+review findings, verification commands, latest status, and next action in the
+batch record as the work progresses.
+
+After each final review, capture the owner's review time if available, the
+items accepted or deferred, and any defects the owner still had to catch.
+Turn repeated objective misses into a reusable check. Keep a good approved
+example and a known failure for each new family when either clarifies
+judgment. Increase batch size when review time and missed defects stay low.
+Use the existing larger catalog milestones to group these working batches.
+
+Tiled separately documents object alignment and collision shapes. Godot
+separates a game's design size from viewport scaling. Those distinctions
+match Mindraft's separate checks for visual scale, placement, and rendered
+viewport. [Tiled tileset properties](https://docs.mapeditor.org/en/latest/manual/editing-tilesets/) ·
+[Godot multiple resolutions](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html)

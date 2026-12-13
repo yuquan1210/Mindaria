@@ -55,10 +55,14 @@ export function validateManifest(manifest) {
             'Room art must match the grid');
         for (const [mountId, mount] of entries(room.mounts ?? {}, 'room mounts')) {
             check(identifier(mountId) && record(mount) && ['wall', 'tabletop'].includes(mount.type)
+                && (mount.max_width === undefined || integer(mount.max_width, 1, room.width))
                 && identifier(mount.station_id) && Array.isArray(mount.anchor) && mount.anchor.length === 2
                 && integer(mount.anchor[0], 0, room.width - 1) && integer(mount.anchor[1], 0, room.height - 1)
                 && (mount.type === 'tabletop' ? identifier(mount.host) : mount.host === undefined),
             'Invalid room mount');
+            check(mount.station === undefined || (Array.isArray(mount.station) && mount.station.length === 2
+                && integer(mount.station[0], 0, WIDTH - 1) && integer(mount.station[1], 0, HEIGHT - 1)),
+            'Invalid mount station');
         }
     }
 
@@ -81,6 +85,7 @@ export function validateManifest(manifest) {
         check(identifier(id), 'Invalid prop asset id');
         validateSprite(prop);
         check(integer(prop.width, 1, 256) && integer(prop.height, 1, 192)
+            && (prop.slot_id === undefined || identifier(prop.slot_id))
             && identifier(prop.slot_type) && Array.isArray(prop.interactions)
             && prop.interactions.every(identifier), 'Invalid prop asset');
         check(prop.footprint === undefined || (Array.isArray(prop.footprint) && prop.footprint.length === 2
@@ -156,6 +161,8 @@ export function compileScene(scene, manifest) {
         const [stationX, stationY] = lookup(stations, slot.station_id, 'slot station');
         if (slot.type === 'wall' || slot.type === 'tabletop') {
             const mount = lookup(roomAsset.mounts ?? {}, id, 'room mount');
+            check(!mount.station || (stationX === mount.station[0] && stationY === mount.station[1]),
+                'Invalid mount station');
             check(slot.type === mount.type && slot.station_id === mount.station_id && slot.host === mount.host
                 && slot.x === 0 && slot.y === 0 && slot.width === 1 && slot.height === 1
                 && Array.isArray(slot.anchor) && slot.anchor.length === 2
@@ -180,12 +187,17 @@ export function compileScene(scene, manifest) {
     check(Array.isArray(props) && props.length <= slots.length, 'Invalid room props');
     const occupied = new Set();
     const placedProps = new Map();
+    const dedicated = new Map(Object.entries(manifest.props).filter(([, asset]) => asset.slot_id)
+        .map(([id, asset]) => [asset.slot_id, id]));
     for (const prop of props) {
         check(record(prop) && identifier(prop.id) && !placedProps.has(prop.id), 'Invalid or duplicate prop id');
         const slot = lookup(room.slots, prop.slot_id, 'prop slot');
         const asset = lookup(manifest.props, prop.asset_id, 'prop asset');
+        const maxWidth = roomAsset.mounts?.[prop.slot_id]?.max_width ?? slot.width * manifest.tile_size;
         check(!occupied.has(prop.slot_id) && asset.slot_type === slot.type
-            && asset.width <= slot.width * manifest.tile_size, `Prop does not fit slot: ${prop.id}`);
+            && (!asset.slot_id || asset.slot_id === prop.slot_id)
+            && (!dedicated.has(prop.slot_id) || dedicated.get(prop.slot_id) === prop.asset_id)
+            && asset.width <= maxWidth, `Prop does not fit slot: ${prop.id}`);
         occupied.add(prop.slot_id);
         placedProps.set(prop.id, {id: prop.id, asset, slot});
         if (prop.slot_id.startsWith('floor-')) {

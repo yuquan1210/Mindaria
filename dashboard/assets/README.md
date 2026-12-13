@@ -14,3 +14,7 @@ The first prop pilot adds a reading footstool, desk timer, and wall map to the c
 
 The music practice batch uses the existing floor slots and `play` interaction.
 [Source art, CC0 license, scale contract and export steps](../../doc/pixel-world/batches/music-practice/README.md)
+
+The empty studio keeps both outside windows and all four curtains. The small
+`wall-bookshelf` uses the upper-left wall mount. The floor `bookshelf` remains
+a separate asset. See the [art sources, CC0 dedication and export instructions](../../doc/pixel-world/batches/empty-studio/README.md).
