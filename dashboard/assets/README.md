@@ -18,3 +18,11 @@ The music practice batch uses the existing floor slots and `play` interaction.
 The empty studio keeps both outside windows and all four curtains. The small
 `wall-bookshelf` uses the upper-left wall mount. The floor `bookshelf` remains
 a separate asset. See the [art sources, CC0 dedication and export instructions](../../doc/pixel-world/batches/empty-studio/README.md).
+
+[Studio art 01](../../doc/pixel-world/batches/studio-art-01/README.md) supersedes
+the pilot exports for the timer and footstool, plus coffee, notebook and tea table.
+The optional same-name PNGs in `placement/` preserve the pre-revision alpha
+masks for server-side placement only. Keep them at the manifest canvas size.
+The renderer still loads only the display files in this directory. Check actual
+display overlap separately when revising art. Changing a placement mask requires
+a placement review.

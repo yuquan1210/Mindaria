@@ -40,7 +40,8 @@ def furnish(keys):
     return room, round(walks["entrance"]["at_desk"] * scene.WALK_SECONDS_PER_TILE * 1000)
 
 
-def capture(browser, url, output, name, room, width=1200, dpr=1, walk_ms=None, fallback=False):
+def capture(browser, url, output, name, room, width=1200, dpr=1, walk_ms=None, fallback=False,
+            approach_ms=None):
     page = browser.new_page(viewport={"width": width, "height": 900 if width == 1200 else 860},
                             device_scale_factor=dpr)
     errors = []
@@ -58,10 +59,11 @@ def capture(browser, url, output, name, room, width=1200, dpr=1, walk_ms=None, f
     expect(canvas).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
     if walk_ms:
-        page.clock.run_for(walk_ms // 2)
+        elapsed = approach_ms if approach_ms is not None else walk_ms // 2
+        page.clock.run_for(elapsed)
         walking = canvas.screenshot()
         page.screenshot(path=output / f"{name}-walk.png")
-        page.clock.run_for(walk_ms - walk_ms // 2 + 800)
+        page.clock.run_for(walk_ms - elapsed + 800)
         assert canvas.screenshot() != walking
         page.screenshot(path=output / f"{name}-write.png")
         page.clock.run_for(2800)

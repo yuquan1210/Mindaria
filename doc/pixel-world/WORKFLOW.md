@@ -6,8 +6,8 @@ The coding agent owns the batch from the first draft through release
 verification. The owner sees one finished batch after independent review.
 
 For the approved studio release, start with the [engineering handoff](HANDOFF.md).
-Multi-item furnishing and placement checks come first. Review the existing
-37 items before scheduling additional artwork. The examples below describe
+PR #25 completed multi-item furnishing and placement checks. Finish reviewing
+the existing 37 items before scheduling additional artwork. The examples below describe
 the art workflow and do not start a new production batch.
 
 ## 1. Plan a small, related batch
@@ -38,6 +38,38 @@ existing catalog ID or `resident`, and `max_width_ratio` and
 approved example in the same family. Keep the limits fixed during production
 and document the reason for any requested change in scope.
 
+### First export review
+
+Before editing, save a furnished Dashboard baseline with the resident, the
+writing desk and the closest approved peer in view. Use the same room,
+camera, action time and viewport for the first export. Check each candidate
+as soon as it is available, before finishing the rest of the batch.
+
+| Record per ID | What to check |
+| --- | --- |
+| Scale peer and intended size | State the expected visible width and height relative to the peer, including what may legitimately extend above it. Compare the base, support and equipment separately. Tie the contract ceilings to that intent. A self-reference only checks change from the old version. |
+| Recognition at normal zoom | Name one feature needed to recognize the object. Compare the occupied and bare host for mounted items. Check desktop and narrow DPR 1 first, then narrow DPR 2. If only the enlarged sheet or high-density view makes the object recognizable, revise it. |
+| Edge clarity against the writing desk | Compare the desk edge, pen diagonal and leg gaps with the candidate's straight edges, curves, diagonals and feet. Look for intermittent outlines, pale fringes, merged gaps and details lost against the background. Check the reference pieces themselves. |
+| Decision | Producer and reviewer each give separate size and clarity verdicts with screenshot links. Fix a wrong relative size, broken silhouette or missing identity cue before owner review. Record secondary detail loss, such as barely visible decoration on an otherwise clear teapot. |
+
+Use [Studio art 01](batches/studio-art-01/README.md) to calibrate judgment.
+The [first coffee setup](../screenshots/studio-art-01/review-1/notebook-desktop.png)
+measured 24×20.5 against a tea table of 18.75×14. It passed permissive
+ceilings but dominated its peer. The [approved pair](../screenshots/studio-art-01/after/notebook-desktop.png)
+has equal widths and one extra logical pixel for the filter. Its 1.03× width
+and 1.08× height ceilings apply to this pair. Choose limits for other
+families from their own intended proportions.
+
+Compare the [earlier timer and tea set](../screenshots/studio-art-01/review-2/timer-desktop.png)
+with the [approved version](../screenshots/studio-art-01/after/timer-desktop.png)
+and [narrow view](../screenshots/studio-art-01/after/timer-narrow.png).
+The desk often has two export pixels of ink at 4×. A single sampled line
+can vanish at Dashboard size. When that happens, try reserving a pixel for
+the outline during export, strengthening contrast or simplifying secondary
+details. Check that the repair keeps handles open, feet distinct and the
+bottom anchor fixed. Use the [export example](batches/studio-art-01/export.swift)
+selectively. A uniform stroke applied to every shape can fill small gaps.
+
 ## 2. Separate production and review
 
 | Role | Responsibility |
@@ -59,7 +91,7 @@ settings, provenance and license, and stable runtime asset ID. Derive the
 runtime PNG from the recorded source. Re-export a size correction from the
 same art when the design already works.
 
-After staging the manifest and runtime PNGs, run the same checker for every
+Run the checker at first export and again on the final staged set. Use the same checker for every
 new or revised item. Use an approved baseline checkout for the reference sprites and the
 isolated batch checkout for the candidates. This is an asset-authoring command
 that needs Pillow in the authoring environment.
@@ -112,6 +144,15 @@ changes, rerun the check and replace the affected screenshots.
   record. Run the final contract over the staged set using the recorded
   limits. Revalidate the catalog and shared fixtures after removing or changing
   an item.
+
+When preserving placement, compare candidate locations before and after an
+alpha change. The resolver reads the same-name PNG in `dashboard/assets/placement/`
+when present. Preserve existing masks. If a revised sprite needs a new mask
+to keep positions stable, copy the approved baseline silhouette and verify
+its canvas. Check actual displayed overlaps independently, since the placement
+mask can differ from the visible outline. See the [seeded room comparison](batches/studio-art-01/placements.py).
+For a later baseline, compare any previously preserved masks with the
+baseline's placement files and newly preserved masks with baseline display art.
 
 ### In-room visual review
 
@@ -175,8 +216,10 @@ a few views to spot-check where differences are easiest to see. Every included
 item has its own verification and independent review.
 
 The owner can approve the ready batch together or request a specific change.
-A change reopens the affected item and concludes with another final review of
-that change. Once the owner approves, carry out the authorized delivery and
+When feedback reveals a shared issue, inspect the same feature across the
+batch, including unchanged references and previously passing items. Reopen
+only affected items, keep approved artwork intact and repeat independent
+review on the new exports. Record which other items were checked. Once the owner approves, carry out the authorized delivery and
 record the acceptance and PR status in the batch record.
 
 ## Resume and improve

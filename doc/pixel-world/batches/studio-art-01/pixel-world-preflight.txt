@@ -1,0 +1,54 @@
+PASS
+Mindraft visible-sprite preflight v1
+Sprite scale: 4×. Visible alpha threshold: >8/255.
+New objects checked: tea_table, writing_desk, reading-chair, pour-over-coffee, desk-timer, desk-notebook, reading-footstool
+
+tea_table: canvas approved 19×14; staged 19×14 logical px
+  Reference catalog ID tea_table; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 76×56; SHA-256 3970210788f6b3ef532e2ee64b1d5a36fc7a094ff9548a14fe1852aa68710a1e
+  Visible 18.75×14 logical px; tea_table 18.75×14
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 18.75×14 logical px
+  Reference PNG SHA-256 468658d1fb0ba19b09294c85418948104000af7412a7a15475dd7a91dc4128b0
+writing_desk: canvas approved 34×35; staged 34×35 logical px
+  Reference catalog ID writing_desk; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 136×140; SHA-256 b2789367bec02f92ef631604f023a9b7ef59c5e12105d871102000e73c293bf1
+  Visible 34×34.5 logical px; writing_desk 34×34.5
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 34×34.5 logical px
+  Reference PNG SHA-256 b2789367bec02f92ef631604f023a9b7ef59c5e12105d871102000e73c293bf1
+reading-chair: canvas approved 22×25; staged 22×25 logical px
+  Reference catalog ID reading-chair; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 88×100; SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb
+  Visible 21.5×25 logical px; reading-chair 21.5×25
+  Visible width ratio 1.000 (max 1); height ratio 1.000 (max 1)
+  Maximum visible dimensions 21.5×25 logical px
+  Reference PNG SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb
+pour-over-coffee: canvas approved 32×28; staged 32×28 logical px
+  Reference catalog ID tea_table; approved maximum width ratio 1.03; approved maximum height ratio 1.08
+  PNG 128×112; SHA-256 918c71d76ef84a7c1463f6b938790f96681c5dfb682492918e1fadbf3af259f0
+  Visible 18.75×15 logical px; tea_table 18.75×14
+  Visible width ratio 1.000 (max 1.03); height ratio 1.071 (max 1.08)
+  Maximum visible dimensions 19.3125×15.12 logical px
+  Reference PNG SHA-256 468658d1fb0ba19b09294c85418948104000af7412a7a15475dd7a91dc4128b0
+desk-timer: canvas approved 8×7; staged 8×7 logical px
+  Reference catalog ID desk-notebook; approved maximum width ratio 0.83; approved maximum height ratio 1
+  PNG 32×28; SHA-256 1d614e3c8c70236b71a52b31ed1fa893be66098342925bc8aa07df5f13bd5440
+  Visible 7.5×7 logical px; desk-notebook 9.75×7
+  Visible width ratio 0.769 (max 0.83); height ratio 1.000 (max 1)
+  Maximum visible dimensions 8.0925×7 logical px
+  Reference PNG SHA-256 0038f5ae62b1034c4e07f78f48dc3392a1446e119ac81139e63cdda471baf5a6
+desk-notebook: canvas approved 10×7; staged 10×7 logical px
+  Reference catalog ID desk-notebook; approved maximum width ratio 1.03; approved maximum height ratio 1
+  PNG 40×28; SHA-256 ea9dc72674eab2827d063eb1d4550e60b956f1f753b8661228796f9111091903
+  Visible 10×6.5 logical px; desk-notebook 9.75×7
+  Visible width ratio 1.026 (max 1.03); height ratio 0.929 (max 1)
+  Maximum visible dimensions 10.0425×7 logical px
+  Reference PNG SHA-256 0038f5ae62b1034c4e07f78f48dc3392a1446e119ac81139e63cdda471baf5a6
+reading-footstool: canvas approved 15×11; staged 15×11 logical px
+  Reference catalog ID reading-chair; approved maximum width ratio 0.7; approved maximum height ratio 0.4
+  PNG 60×44; SHA-256 bc5c8b36b38a29b7639a1526ef7dd5b4171655a8b621936a22ecbb089efa9fd3
+  Visible 15×9.75 logical px; reading-chair 21.5×25
+  Visible width ratio 0.698 (max 0.7); height ratio 0.390 (max 0.4)
+  Maximum visible dimensions 15.05×10 logical px
+  Reference PNG SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb

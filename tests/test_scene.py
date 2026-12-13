@@ -731,3 +731,15 @@ def test_easel_cannot_hide_resident_at_back_center(world):
         slot = dict(x=x, y=6, width=2, height=1)
         art = sprite(manifest["props"]["sketching-easel"], slot, manifest, assets)
         assert obscures(slot, art, None) is expected
+
+
+def test_coffee_art_revision_preserves_placement_next_to_desk():
+    assets = scene.DASHBOARD_DIR / "assets"
+    manifest = scene._read_json(assets / "assets_manifest.json")
+    room = scene._read_json(scene.DASHBOARD_DIR / "fixtures/studio-scene.json")
+    for key in ("cello-stand", "floor-harp", "bookshelf", "meditation-cushion", "writing_desk"):
+        catalog, _ = scene._scene_catalog(room, manifest, assets)
+        room = scene._with_added_prop(room, scene._resolve_addition({"asset_id": key}, catalog))
+    catalog, _ = scene._scene_catalog(room, manifest, assets)
+    # The smaller display sprite alone would select west_wall.
+    assert catalog["_locations"]["pour-over-coffee"]["slot_id"] == "south_wall"
