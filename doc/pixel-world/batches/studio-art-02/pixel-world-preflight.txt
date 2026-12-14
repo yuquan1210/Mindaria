@@ -1,0 +1,40 @@
+PASS
+Mindraft visible-sprite preflight v1
+Sprite scale: 4×. Visible alpha threshold: >8/255.
+New objects checked: laundry-basket, photography-kit, record-player, bedtime-table, kitchen-prep-cart
+
+laundry-basket: canvas approved 24×27; staged 24×27 logical px
+  Reference catalog ID tea_table; approved maximum width ratio 0.75; approved maximum height ratio 1.08
+  PNG 96×108; SHA-256 b937813b6aac4a36f1042883abc2041c297dfed20da8e07056b4b645d3c1f45c
+  Visible 13×14.5 logical px; tea_table 18.75×14
+  Visible width ratio 0.693 (max 0.75); height ratio 1.036 (max 1.08)
+  Maximum visible dimensions 14.0625×15.12 logical px
+  Reference PNG SHA-256 3970210788f6b3ef532e2ee64b1d5a36fc7a094ff9548a14fe1852aa68710a1e
+photography-kit: canvas approved 30×24; staged 30×24 logical px
+  Reference catalog ID reading-footstool; approved maximum width ratio 0.8; approved maximum height ratio 1.03
+  PNG 120×96; SHA-256 d8e1c8d1ea86c42bc79d697541bec8d70b41700e41387f2bebaeea2f84c69d6d
+  Visible 11.5×10 logical px; reading-footstool 15×9.75
+  Visible width ratio 0.767 (max 0.8); height ratio 1.026 (max 1.03)
+  Maximum visible dimensions 12×10.0425 logical px
+  Reference PNG SHA-256 bc5c8b36b38a29b7639a1526ef7dd5b4171655a8b621936a22ecbb089efa9fd3
+record-player: canvas approved 37×40; staged 37×40 logical px
+  Reference catalog ID reading-chair; approved maximum width ratio 0.76; approved maximum height ratio 0.96
+  PNG 148×160; SHA-256 7b9b092d6f4abeafb1739b78efac0e4f8c225916a7af3549d16c5eb1aa967cec
+  Visible 16×22 logical px; reading-chair 21.5×25
+  Visible width ratio 0.744 (max 0.76); height ratio 0.880 (max 0.96)
+  Maximum visible dimensions 16.34×24 logical px
+  Reference PNG SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb
+bedtime-table: canvas approved 24×40; staged 24×40 logical px
+  Reference catalog ID reading-chair; approved maximum width ratio 0.72; approved maximum height ratio 1.02
+  PNG 96×160; SHA-256 724140dd1be88b1ec6eb861e884bc5627bd8c6e230c80aaa353cb1f44e038567
+  Visible 15×24.75 logical px; reading-chair 21.5×25
+  Visible width ratio 0.698 (max 0.72); height ratio 0.990 (max 1.02)
+  Maximum visible dimensions 15.48×25.5 logical px
+  Reference PNG SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb
+kitchen-prep-cart: canvas approved 35×37; staged 35×37 logical px
+  Reference catalog ID reading-chair; approved maximum width ratio 0.72; approved maximum height ratio 1
+  PNG 140×148; SHA-256 0d8f8389cd4867fbf3dfde8d90adc3cd7277f131e8a4d1c8e2185c0a12c82c56
+  Visible 15×23 logical px; reading-chair 21.5×25
+  Visible width ratio 0.698 (max 0.72); height ratio 0.920 (max 1)
+  Maximum visible dimensions 15.48×25 logical px
+  Reference PNG SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb
