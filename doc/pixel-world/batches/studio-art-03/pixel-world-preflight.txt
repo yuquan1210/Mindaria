@@ -11,12 +11,12 @@ wall-bookshelf: canvas approved 23×15; staged 23×15 logical px
   Maximum visible dimensions 23.4×15.2 logical px
   Reference PNG SHA-256 2f8360d1acf788437ed70cbcb9e40607e68e6577d8194c9cecda60c59a39ec41
 wall-photo: canvas approved 14×11; staged 14×11 logical px
-  Reference catalog ID wall-bookshelf; approved maximum width ratio 0.61; approved maximum height ratio 0.74
-  PNG 56×44; SHA-256 230946ee70783b646e12323d9a873acc510342bd5dc6f37981c8853f249b68b9
-  Visible 14×11 logical px; wall-bookshelf 23×15
-  Visible width ratio 0.609 (max 0.61); height ratio 0.733 (max 0.74)
-  Maximum visible dimensions 14.03×11.1 logical px
-  Reference PNG SHA-256 1f1fa0283788434455be12b5bef0c878ac4acfe574c7f0a3c2fb09351ad107a0
+  Reference catalog ID wall-map; approved maximum width ratio 1; approved maximum height ratio 1.03
+  PNG 56×44; SHA-256 aa0424df6cd3695787a1b86942e52784bcc500ce3294dd2047ab50a8a9902cb5
+  Visible 12×9.5 logical px; wall-map 12×9.25
+  Visible width ratio 1.000 (max 1); height ratio 1.027 (max 1.03)
+  Maximum visible dimensions 12×9.5275 logical px
+  Reference PNG SHA-256 476aed6fdd0508d645d8037f6025e794e3cf8d39ad53defb7500db02ed44a4a9
 wall-calendar: canvas approved 11×13; staged 11×13 logical px
   Reference catalog ID wall-bookshelf; approved maximum width ratio 0.48; approved maximum height ratio 0.87
   PNG 44×52; SHA-256 dfce1d78f87cfe720466be1dd9b67f54a990aa0d2042c13c7fe6b09df66c0bde
@@ -32,11 +32,11 @@ wall-map: canvas approved 12×10; staged 12×10 logical px
   Maximum visible dimensions 12.19×10.05 logical px
   Reference PNG SHA-256 1f1fa0283788434455be12b5bef0c878ac4acfe574c7f0a3c2fb09351ad107a0
 thread-spool-tray: canvas approved 11×6; staged 11×6 logical px
-  Reference catalog ID desk-notebook; approved maximum width ratio 1.05; approved maximum height ratio 0.93
-  PNG 44×24; SHA-256 2c065407489a3035367288e74581d30fc6501da43a13df7b4d7440559f01b00f
-  Visible 10×6 logical px; desk-notebook 10×6.5
-  Visible width ratio 1.000 (max 1.05); height ratio 0.923 (max 0.93)
-  Maximum visible dimensions 10.5×6.045 logical px
+  Reference catalog ID desk-notebook; approved maximum width ratio 0.9; approved maximum height ratio 0.93
+  PNG 44×24; SHA-256 27c40379398565166cb106c1e504659d679da1cb18eb8b8e88100a95c83624ea
+  Visible 9×5.75 logical px; desk-notebook 10×6.5
+  Visible width ratio 0.900 (max 0.9); height ratio 0.885 (max 0.93)
+  Maximum visible dimensions 9×6.045 logical px
   Reference PNG SHA-256 ea9dc72674eab2827d063eb1d4550e60b956f1f753b8661228796f9111091903
 desk-plant: canvas approved 8×11; staged 8×11 logical px
   Reference catalog ID desk-timer; approved maximum width ratio 1.07; approved maximum height ratio 1.58

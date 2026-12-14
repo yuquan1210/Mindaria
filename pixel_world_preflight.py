@@ -29,15 +29,15 @@ OUTPUT = DASHBOARD / "data" / "thread-spool-tray-preflight"
 BASE_SCENE = DASHBOARD / "fixtures" / "studio-furnished-v1.json"
 PREVIEW = DASHBOARD / "fixtures" / "studio-thread-spool-tray.json"
 ASSET_ID = "thread-spool-tray"
-SOURCE = ASSETS / "source" / "thread-spool-tray-src.png"
 RUNTIME = ASSETS / "thread-spool-tray.png"
 MOUNT_ID = "desk-surface"
 REFERENCE = "desk-notebook"
 ALTERNATIVES = (REFERENCE, "desk-timer")
 CANVAS = (11, 6)
-VISIBLE_SIZE = (10, 6)
+VISIBLE_SIZE = (9, 5.75)
 SPRITE_SCALE = 4
 BATCH = ROOT / "doc/pixel-world/batches/studio-art-03"
+SOURCE = BATCH / "source/thread-spool-tray.png"
 SAMPLING = Image.Resampling.NEAREST
 
 
@@ -121,7 +121,7 @@ def verify_scale(manifest):
     # Batch 03 samples the master at 4x. The logical preview loses thread detail.
     logic = runtime.resize(CANVAS, SAMPLING)
     alpha = runtime.getchannel("A")
-    assert alpha.getbbox() == (2, 0, 42, 24)
+    assert alpha.getbbox() == (4, 1, 40, 24)
     for name, image in (("1x", logic), ("4x", runtime)):
         channel = image.getchannel("A")
         w, h = image.size
@@ -182,7 +182,7 @@ def draw_scale_strip(manifest):
         with Image.open(ASSETS / asset["src"]) as sprite:
             strip.alpha_composite(sprite.resize(size, SAMPLING), (328 - size[0] // 2, y + 17 - size[1] // 2))
             strip.alpha_composite(sprite, (471 - sprite.width // 2, y + 17 - sprite.height // 2))
-    draw.text((18, 190), "Tray visible 10x6 · notebook visible 10x6.5 · mount desk-surface",
+    draw.text((18, 190), "Tray visible 9x5.75 · notebook visible 10x6.5 · mount desk-surface",
               font=label, fill=ink)
     path = OUTPUT / "pixel-world-scale.png"
     strip.save(path)

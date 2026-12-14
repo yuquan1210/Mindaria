@@ -1,8 +1,8 @@
 {
   "wall-bookshelf":{"canvas":[23,15],"reference":"bookshelf","max_width_ratio":0.90,"max_height_ratio":0.40},
-  "wall-photo":{"canvas":[14,11],"reference":"wall-bookshelf","max_width_ratio":0.61,"max_height_ratio":0.74},
+  "wall-photo":{"canvas":[14,11],"reference":"wall-map","max_width_ratio":1.00,"max_height_ratio":1.03},
   "wall-calendar":{"canvas":[11,13],"reference":"wall-bookshelf","max_width_ratio":0.48,"max_height_ratio":0.87},
   "wall-map":{"canvas":[12,10],"reference":"wall-bookshelf","max_width_ratio":0.53,"max_height_ratio":0.67},
-  "thread-spool-tray":{"canvas":[11,6],"reference":"desk-notebook","max_width_ratio":1.05,"max_height_ratio":0.93},
+  "thread-spool-tray":{"canvas":[11,6],"reference":"desk-notebook","max_width_ratio":0.90,"max_height_ratio":0.93},
   "desk-plant":{"canvas":[8,11],"reference":"desk-timer","max_width_ratio":1.07,"max_height_ratio":1.58}
 }
