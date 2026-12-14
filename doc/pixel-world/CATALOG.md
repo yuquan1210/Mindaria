@@ -6,7 +6,7 @@
 
 ## 美术复核进度
 
-[美术 01](batches/studio-art-01/README.md) 七件已于 2026-12-13 通过用户验收。手冲台、手记、脚凳、计时器与茶桌已重导。书桌及阅读椅保持原样。其余 30 件待查。后续优先洗衣篮、相机、唱机、床头桌和备餐车，配合本批基准检查大小与密集布置。
+[美术 01](batches/studio-art-01/README.md) 七件已于 2026-12-13 通过用户验收。手冲台、手记、脚凳、计时器与茶桌已重导。书桌及阅读椅保持原样。[美术 02](batches/studio-art-02/README.md) 洗衣篮、相机、唱机、床头桌和备餐车已重导并独立复核，待用户验收。另有 25 件待查。
 
 ## 已有覆盖
 
@@ -35,7 +35,7 @@
 | 检查窄屏细节 | [脚凳、棋盘、线轴和画架](../screenshots/studio-planning/detail-mobile.png)、[手记、日历和照片](../screenshots/studio-planning/items-10-mobile.png) | 脚凳 15×11 画布内可见高度约 7.75，手记与书桌自带书本容易混淆。用有无挂件的对照试辨，再决定改轮廓、对比度或承托位置。 |
 | 保留基准 | [桌、椅、茶桌和书柜](../screenshots/pixel-world-option-a/furniture-scale.png)、[墙架](batches/empty-studio/README.md)、[三件乐器](batches/music-practice/README.md) | 沿用已确认比例。墙架在窄屏 DPR 1 有叶片细线合并，保留该限制记录。新问题按受影响 ID 重开。 |
 
-规划时已找到[首批三件](option-a-prop-pilot/README.md)、[线轴托盘](thread-spool-tray/README.md)、三件乐器和墙架共 8 件的仓库内重导源图。本批另归档手冲、手记与茶桌源图，剩余 26 件仍需归档或核实重导参数。若找不到原图，单列重制成本。禁止把运行时小图放大后当成高分辨率源图。复核不通过的 ID 保留旧存档渲染能力，单独决定是否暂缓在新场景出现。
+规划时已找到[首批三件](option-a-prop-pilot/README.md)、[线轴托盘](thread-spool-tray/README.md)、三件乐器和墙架共 8 件的仓库内重导源图。本批另归档手冲、手记与茶桌源图，[美术 02](batches/studio-art-02/source/) 再找回五件，剩余 21 件仍需归档或核实重导参数。若找不到原图，单列重制成本。禁止把运行时小图放大后当成高分辨率源图。复核不通过的 ID 保留旧存档渲染能力，单独决定是否暂缓在新场景出现。
 
 ## 新物件先立项再画
 
