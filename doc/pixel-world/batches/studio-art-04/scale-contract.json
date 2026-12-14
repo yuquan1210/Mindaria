@@ -1,7 +1,7 @@
 {
-  "guitar-stand": {"canvas":[15,36],"reference":"cello-stand","max_width_ratio":0.9,"max_height_ratio":0.72},
-  "keyboard-piano": {"canvas":[42,28],"reference":"writing_desk","max_width_ratio":1.23,"max_height_ratio":0.82},
-  "practice-drums": {"canvas":[36,27],"reference":"keyboard-piano","max_width_ratio":0.90,"max_height_ratio":1.00},
-  "cello-stand": {"canvas":[16,36],"reference":"floor-harp","max_width_ratio":0.70,"max_height_ratio":1.07},
-  "floor-harp": {"canvas":[22,34],"reference":"cello-stand","max_width_ratio":1.46,"max_height_ratio":0.95}
+  "guitar-stand": {"canvas":[15,36],"reference":"reading-chair","max_width_ratio":0.49,"max_height_ratio":1.00},
+  "keyboard-piano": {"canvas":[42,28],"reference":"writing_desk","max_width_ratio":0.92,"max_height_ratio":0.62},
+  "practice-drums": {"canvas":[36,27],"reference":"writing_desk","max_width_ratio":1.06,"max_height_ratio":0.77},
+  "cello-stand": {"canvas":[16,36],"reference":"guitar-stand","max_width_ratio":1.03,"max_height_ratio":1.14},
+  "floor-harp": {"canvas":[22,34],"reference":"reading-chair","max_width_ratio":0.65,"max_height_ratio":1.06}
 }

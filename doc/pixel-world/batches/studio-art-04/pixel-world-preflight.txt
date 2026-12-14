@@ -4,37 +4,37 @@ Sprite scale: 4×. Visible alpha threshold: >8/255.
 New objects checked: guitar-stand, keyboard-piano, practice-drums, cello-stand, floor-harp
 
 guitar-stand: canvas approved 15×36; staged 15×36 logical px
-  Reference catalog ID cello-stand; approved maximum width ratio 0.9; approved maximum height ratio 0.72
+  Reference catalog ID reading-chair; approved maximum width ratio 0.49; approved maximum height ratio 1
   PNG 60×144; SHA-256 b35b33f03126c549ae770a7cf2526c0e8d7adc35e0c5f2fecc73c84268aa2e63
-  Visible 10.5×24.75 logical px; cello-stand 11.75×35
-  Visible width ratio 0.894 (max 0.9); height ratio 0.707 (max 0.72)
-  Maximum visible dimensions 10.575×25.2 logical px
-  Reference PNG SHA-256 0632de4a184a0ea5ce9434b8bed134746b57ad1bcb4b923b66fd3eebd7316083
+  Visible 10.5×24.75 logical px; reading-chair 21.5×25
+  Visible width ratio 0.488 (max 0.49); height ratio 0.990 (max 1)
+  Maximum visible dimensions 10.535×25 logical px
+  Reference PNG SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb
 keyboard-piano: canvas approved 42×28; staged 42×28 logical px
-  Reference catalog ID writing_desk; approved maximum width ratio 1.23; approved maximum height ratio 0.82
-  PNG 168×112; SHA-256 a5b168eb972a48e2a6efbd75937a751614d860c3b9800177fc3f5d698515c292
-  Visible 41.5×28 logical px; writing_desk 34×34.5
-  Visible width ratio 1.221 (max 1.23); height ratio 0.812 (max 0.82)
-  Maximum visible dimensions 41.82×28.29 logical px
+  Reference catalog ID writing_desk; approved maximum width ratio 0.92; approved maximum height ratio 0.62
+  PNG 168×112; SHA-256 dd5e2225e4f924ef666a7af796a0ae364bfe2bb97a2be5ebe0a89f7beda615e0
+  Visible 31×20.75 logical px; writing_desk 34×34.5
+  Visible width ratio 0.912 (max 0.92); height ratio 0.601 (max 0.62)
+  Maximum visible dimensions 31.28×21.39 logical px
   Reference PNG SHA-256 b2789367bec02f92ef631604f023a9b7ef59c5e12105d871102000e73c293bf1
 practice-drums: canvas approved 36×27; staged 36×27 logical px
-  Reference catalog ID keyboard-piano; approved maximum width ratio 0.9; approved maximum height ratio 1
+  Reference catalog ID writing_desk; approved maximum width ratio 1.06; approved maximum height ratio 0.77
   PNG 144×108; SHA-256 7c7b4eebf4a83a7f89e97dedd5ef4c1bf93c36f31f57279ee1cc48d305a70cce
-  Visible 36×26.25 logical px; keyboard-piano 41.5×28
-  Visible width ratio 0.867 (max 0.9); height ratio 0.938 (max 1)
-  Maximum visible dimensions 37.35×28 logical px
-  Reference PNG SHA-256 a5b168eb972a48e2a6efbd75937a751614d860c3b9800177fc3f5d698515c292
+  Visible 36×26.25 logical px; writing_desk 34×34.5
+  Visible width ratio 1.059 (max 1.06); height ratio 0.761 (max 0.77)
+  Maximum visible dimensions 36.04×26.565 logical px
+  Reference PNG SHA-256 b2789367bec02f92ef631604f023a9b7ef59c5e12105d871102000e73c293bf1
 cello-stand: canvas approved 16×36; staged 16×36 logical px
-  Reference catalog ID floor-harp; approved maximum width ratio 0.7; approved maximum height ratio 1.07
-  PNG 64×144; SHA-256 0632de4a184a0ea5ce9434b8bed134746b57ad1bcb4b923b66fd3eebd7316083
-  Visible 11.75×35 logical px; floor-harp 17×33
-  Visible width ratio 0.691 (max 0.7); height ratio 1.061 (max 1.07)
-  Maximum visible dimensions 11.9×35.31 logical px
-  Reference PNG SHA-256 8d66977a62cb35ecec1fabb2a7f294da925dea0ebcf40709624c78e3282ebe74
+  Reference catalog ID guitar-stand; approved maximum width ratio 1.03; approved maximum height ratio 1.14
+  PNG 64×144; SHA-256 e030787928cc0b7f5c70cc22455347f891d59ba3020ee612dc9aefcc2aae86b5
+  Visible 10.5×27.5 logical px; guitar-stand 10.5×24.75
+  Visible width ratio 1.000 (max 1.03); height ratio 1.111 (max 1.14)
+  Maximum visible dimensions 10.815×28.215 logical px
+  Reference PNG SHA-256 b35b33f03126c549ae770a7cf2526c0e8d7adc35e0c5f2fecc73c84268aa2e63
 floor-harp: canvas approved 22×34; staged 22×34 logical px
-  Reference catalog ID cello-stand; approved maximum width ratio 1.46; approved maximum height ratio 0.95
-  PNG 88×136; SHA-256 8d66977a62cb35ecec1fabb2a7f294da925dea0ebcf40709624c78e3282ebe74
-  Visible 17×33 logical px; cello-stand 11.75×35
-  Visible width ratio 1.447 (max 1.46); height ratio 0.943 (max 0.95)
-  Maximum visible dimensions 17.155×33.25 logical px
-  Reference PNG SHA-256 0632de4a184a0ea5ce9434b8bed134746b57ad1bcb4b923b66fd3eebd7316083
+  Reference catalog ID reading-chair; approved maximum width ratio 0.65; approved maximum height ratio 1.06
+  PNG 88×136; SHA-256 22009a36c394132e56ed4db41e26818d6082ad2c86b7053ed70a709650f74937
+  Visible 13.5×26 logical px; reading-chair 21.5×25
+  Visible width ratio 0.628 (max 0.65); height ratio 1.040 (max 1.06)
+  Maximum visible dimensions 13.975×26.5 logical px
+  Reference PNG SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb

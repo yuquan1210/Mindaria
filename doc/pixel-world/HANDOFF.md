@@ -4,10 +4,10 @@
 
 ## 当前停点
 
-2026-12-14 [美术 03 PR #28](https://github.com/yuquan1210/mindraft/pull/28) 已合并。main@06ffbf3，~/Developer/mindraft，分支 codex/studio-art-review-04。[美术 04](batches/studio-art-04/README.md)五件乐器已验证并独立复核，仅重导吉他。待用户视觉验收。已验收 18/37，本批通过后将余 14 件地面物。
+2026-12-14 [美术 03 PR #28](https://github.com/yuquan1210/mindraft/pull/28) 已合并。main@06ffbf3，~/Developer/mindraft，分支 codex/studio-art-review-04。[美术 04](batches/studio-art-04/README.md)五件乐器已验证并独立复核，重导吉他、键盘、竖琴并重画大提琴。待用户视觉验收。已验收 18/37，本批通过后将余 14 件地面物。
 
 1. 恢复时核对分支、预检 SHA-256 和截图。用户确认后记录验收、推送并开草稿 PR。
-2. 保留 16 张选址轮廓及已验收美术。窄屏竖琴弦较淡，鼓架较密，交互时居民遮住部分琴身与底鼓。暂缓调整站点、自动搬动、专属动画和多房间。
+2. 保留 19 张选址轮廓及已验收美术。窄屏竖琴弦较淡，鼓架较密，交互时居民遮住部分琴身与底鼓。暂缓调整站点、自动搬动、专属动画和多房间。
 
 ## 已验收的放置阶段
 
