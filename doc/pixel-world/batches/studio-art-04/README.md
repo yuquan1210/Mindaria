@@ -1,0 +1,59 @@
+# 工作室美术 04 · 五件乐器
+
+2026-12-14，main@06ffbf3，~/Developer/mindraft，codex/studio-art-review-04。沿用五件地面物、play 和原站点。以书桌直边、笔尖与腿间隙检查边线。基线见 doc/screenshots/studio-art-04/before/，导出至 dashboard/assets/。已通过[比例合同](scale-contract.json)和独立复核，待用户验收。
+
+| ID | 占地 | 习惯与边界 | 可见比例与辨识点 |
+| --- | --- | --- | --- |
+| guitar-stand | 1×1 | 经常弹吉他，听唱片不算 | 比大提琴窄一成、高约七成，约椅高，保留音孔和支架 |
+| keyboard-piano | 3×1 | 练键盘，泛听音乐不算 | 键床比书桌宽两成，低于桌灯，黑白键和脚架分开 |
+| practice-drums | 3×2 | 练鼓，弹键盘不能代替 | 略窄略低于键盘，双镲、底鼓可辨 |
+| cello-stand | 1×1 | 拉大提琴，吉他不能代替 | 约竖琴七成宽，琴头略高，腰线内收 |
+| floor-harp | 2×1 | 练竖琴，其他弦乐不能代替 | 三角琴框比大提琴宽约四成，略矮，弦与立柱分开 |
+
+## 同机位验收
+
+正常 Chrome Dashboard，居民朝书桌走 500 ms。左侧为大提琴，右上竖琴，下方从左至右为鼓、键盘与吉他。仅改吉他。第二组按不同添置顺序让两把琴脚点齐平，第三组为 16 件密集场景。
+
+| 房间 | 1200×900 DPR 1 | 390×860 DPR 1 | 390×860 DPR 2 |
+| --- | --- | --- | --- |
+| 10 件 | [前](../../../screenshots/studio-art-04/before/desktop.png) → [后](../../../screenshots/studio-art-04/after/desktop.png) | [前](../../../screenshots/studio-art-04/before/narrow.png) → [后](../../../screenshots/studio-art-04/after/narrow.png) | [前](../../../screenshots/studio-art-04/before/retina.png) → [后](../../../screenshots/studio-art-04/after/retina.png) |
+| 同地面 | [桌面](../../../screenshots/studio-art-04/after/strings-desktop.png) | [窄屏](../../../screenshots/studio-art-04/after/strings-narrow.png) | [高密度](../../../screenshots/studio-art-04/after/strings-retina.png) |
+| 16 件 | [桌面](../../../screenshots/studio-art-04/after/dense-desktop.png) | [窄屏](../../../screenshots/studio-art-04/after/dense-narrow.png) | [高密度](../../../screenshots/studio-art-04/after/dense-retina.png) |
+
+盲审先看无标注桌面及窄屏。复核者建议脚凳靠近阅读椅，鼓与键盘再错开以减轻下方视觉重量。两点均属陈设偏好，沿用现有选址。独立参照为吉他与大提琴、居民，大提琴与竖琴，键盘与桌面、鼓组。配件均可归属主体。五件通过，无延期。沿用通用正面姿势，未增加演奏动画。
+
+## 逐件结果
+
+逻辑画布 / PNG / 可见逻辑尺寸（4×，alpha > 8）。制作检查三视口，独立复核检查三视口静态、密集窄屏与桌面动作帧。接近为距站点约 0.85 格，使用为到站后 800 ms。
+
+| ID 与站点 | 尺寸 | 制作 | 独立复核 | 桌面 / 窄屏 / 高密度 |
+| --- | --- | --- | --- | --- |
+| guitar-stand [13,10] | 15×36 / 60×144 / 15×35.25 → 10.5×24.75 | 旧图比大提琴还宽。现高约七成，接近居民，音孔清楚，窄屏弦线合并，双脚可分 | 通过。支架清楚，接近留白，使用挡住下部和琴架 | [接近](../../../screenshots/studio-art-04/after/guitar-stand-walk.png) [使用](../../../screenshots/studio-art-04/after/guitar-stand-use.png) / [接近](../../../screenshots/studio-art-04/after/guitar-stand-narrow-walk.png) [使用](../../../screenshots/studio-art-04/after/guitar-stand-narrow-use.png) / [接近](../../../screenshots/studio-art-04/after/guitar-stand-retina-walk.png) [使用](../../../screenshots/studio-art-04/after/guitar-stand-retina-use.png) |
+| keyboard-piano [10,10] | 42×28 / 168×112 / 41.5×28 | 比桌面宽两成，腿隙分明，窄屏控制键弱，深色壳与浅木地板分开 | 通过。接近挡左脚，到站键面完整 | [接近](../../../screenshots/studio-art-04/after/keyboard-piano-walk.png) [使用](../../../screenshots/studio-art-04/after/keyboard-piano-use.png) / [接近](../../../screenshots/studio-art-04/after/keyboard-piano-narrow-walk.png) [使用](../../../screenshots/studio-art-04/after/keyboard-piano-narrow-use.png) / [接近](../../../screenshots/studio-art-04/after/keyboard-piano-retina-walk.png) [使用](../../../screenshots/studio-art-04/after/keyboard-piano-retina-use.png) |
+| practice-drums [6,9] | 36×27 / 144×108 / 36×26.25 | 鼓面与双镲分离，略窄于键盘，鼓框与木地板分明 | 通过。窄屏脚架密，接近遮右脚，使用遮大半底鼓，双镲仍在 | [接近](../../../screenshots/studio-art-04/after/practice-drums-walk.png) [使用](../../../screenshots/studio-art-04/after/practice-drums-use.png) / [接近](../../../screenshots/studio-art-04/after/practice-drums-narrow-walk.png) [使用](../../../screenshots/studio-art-04/after/practice-drums-narrow-use.png) / [接近](../../../screenshots/studio-art-04/after/practice-drums-retina-walk.png) [使用](../../../screenshots/studio-art-04/after/practice-drums-retina-use.png) |
+| cello-stand [1,7] | 16×36 / 64×144 / 11.75×35 | 胴体宽于吉他，腰线连贯，暖色与书桌呼应，窄屏弦钮弱 | 通过。与桌有间距，使用仅挡左下 | [接近](../../../screenshots/studio-art-04/after/cello-stand-walk.png) [使用](../../../screenshots/studio-art-04/after/cello-stand-use.png) / [接近](../../../screenshots/studio-art-04/after/cello-stand-narrow-walk.png) [使用](../../../screenshots/studio-art-04/after/cello-stand-narrow-use.png) / [接近](../../../screenshots/studio-art-04/after/cello-stand-retina-walk.png) [使用](../../../screenshots/studio-art-04/after/cello-stand-retina-use.png) |
+| floor-harp [13,4] | 22×34 / 88×136 / 17×33 | 琴框宽于大提琴，斜边清晰，三角留白完整。窄屏弦细，高密度分开 | 通过。密集场景靠近日历，使用挡左下底座 | [接近](../../../screenshots/studio-art-04/after/floor-harp-walk.png) [使用](../../../screenshots/studio-art-04/after/floor-harp-use.png) / [接近](../../../screenshots/studio-art-04/after/floor-harp-narrow-walk.png) [使用](../../../screenshots/studio-art-04/after/floor-harp-narrow-use.png) / [接近](../../../screenshots/studio-art-04/after/floor-harp-retina-walk.png) [使用](../../../screenshots/studio-art-04/after/floor-harp-retina-use.png) |
+
+## 来源、兼容与复现
+
+[吉他与键盘原图](source/)来自本机 Mindraft OpenAI ImageGen 记录，沿用[项目 CC0 1.0](../../../../dashboard/assets/README.md)，旧提示未找到。用原打包脚本对两张源图按 alpha ≥ 96 取框、等比最近邻缩放、底部居中，复现基线字节。键盘左上裁切 (221,404,813,547)，缩至 166×112，左右各留 1 px。吉他[重导参数](export.swift)为 (425,156,402,945) → 42×99，左右各留 9 px。其余三件见[乐器原批次](../music-practice/README.md)，历史合同使用当时的吉他基线。原吉他逐字节存入 placement/，现有 16 张选址轮廓，清单、存档、站点及导演输入不变，未调用业务 LLM。
+
+[比例与 SHA-256](pixel-world-preflight.txt) PASS · [同尺度图](pixel-world-scale.png)。复用美术 03 的选址脚本，种子 0–23 共 464 次位置表一致，涉及保留轮廓的非承托显示交叠均低于 8%，抽样未穷尽。Python 142、Node 15、Chrome 800/1200 通过。empty 合成库与示例数据检查[空房](../../../screenshots/studio-art-04/after/empty.png)、五件的路径、交互与气泡。[真实库逐字脱敏回放](../../../screenshots/studio-art-04/after/vault.png)只读加载 ~/Developer/notes-vault 的 v1 修订 1，历史与现有导出一致，状态字节未变。该存档仅有书桌和茶桌，乐器由合成房间覆盖。
+
+在仓库根目录运行。before/ 由基线素材运行相同 review.py 加 --still 保存。preview.py 仅提供本机示例，依次走到五件乐器前，Ctrl-C 停止。
+
+```sh
+source .venv/bin/activate
+export PYTHONPATH=.
+b=doc/pixel-world/batches/studio-art-04
+tmp=$(mktemp -d)
+git archive 06ffbf3 dashboard/assets | tar -x -C "$tmp"
+swift "$b/export.swift"
+python -m scripts.check_sprite_scale --baseline "$tmp" --preview . --contract "$b/scale-contract.json" --output "$b"
+python "$b/../studio-art-03/placements.py" "$tmp"
+python "$b/review.py" doc/screenshots/studio-art-04/after
+python -m pytest -q tests/ --ignore=tests/test_llm_real.py
+node --test tests/world/*.test.mjs
+python -m tests.world.browser_smoke --channel chrome --output "$tmp/smoke"
+python "$b/preview.py"
+```

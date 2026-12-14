@@ -4,11 +4,10 @@
 
 ## 当前停点
 
-2026-12-14 用户验收[美术 03](batches/studio-art-03/README.md)，视觉版本 `774b782`。~/Developer/mindraft，分支 codex/studio-art-review-03，基线 main@4e543d6 已合并 PR #27。六个挂件全部通过，脚凳沿用原 ID 缩小，不重复计数。累计 18/37 件，剩余 19 件地面物。
+2026-12-14 [美术 03 PR #28](https://github.com/yuquan1210/mindraft/pull/28) 已合并。main@06ffbf3，~/Developer/mindraft，分支 codex/studio-art-review-04。[美术 04](batches/studio-art-04/README.md)五件乐器已验证并独立复核，仅重导吉他。待用户视觉验收。已验收 18/37，本批通过后将余 14 件地面物。
 
-1. 确认[美术 03 PR #28](https://github.com/yuquan1210/mindraft/pull/28) 合并后按 AGENTS.md 快进 main，从新基线开下一批分支。
-2. 按[目录](CATALOG.md)选择下一组，先读[制作流程](WORKFLOW.md)和[本批反馈](batches/studio-art-03/README.md)。复核最接近的同屏参照，考虑物件和承托面是否协调。脚凳以本批 12×7.75 版本为准。
-3. 保留已验收美术及 15 张选址轮廓。三件右墙挂件共享站点，沿用通用姿势。暂缓新增、搬动旧物、调整站点、专属动画和多房间。
+1. 恢复时核对分支、预检 SHA-256 和截图。用户确认后记录验收、推送并开草稿 PR。
+2. 保留 16 张选址轮廓及已验收美术。窄屏竖琴弦较淡，鼓架较密，交互时居民遮住部分琴身与底鼓。暂缓调整站点、自动搬动、专属动画和多房间。
 
 ## 已验收的放置阶段
 
