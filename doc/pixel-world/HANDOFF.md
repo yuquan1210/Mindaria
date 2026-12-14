@@ -6,7 +6,7 @@
 
 2026-12-14 用户验收[美术 02](batches/studio-art-02/README.md)全部五件，视觉版本 `cd819a3`，主工作区 ~/Developer/mindraft，分支 `codex/studio-art-review-02`。基线 9ae0691 已合并[美术 01](batches/studio-art-01/README.md)（PR #26）。共 12/37 件通过，余 25 件。十件旧图保留在 dashboard/assets/placement/，脚凳、洗衣篮和相机的正面交互遮挡已记录。
 
-1. 确认美术 02 的 PR 合并后按 AGENTS.md 快进 main，从新基线开下一批分支。
+1. 确认[美术 02 PR #27](https://github.com/yuquan1210/mindraft/pull/27) 合并后按 AGENTS.md 快进 main，从新基线开下一批分支。
 2. 下一批按[目录](CATALOG.md)继续。阅读[首版检查表](WORKFLOW.md#first-export-review)和[本批复盘](batches/studio-art-02/README.md#8a8b696-用户反馈)。同屏比较最近的同类家具及主体大小。窄屏单独检查小配件是否难辨，书桌同屏对照线条，记录三个视口的结论。
 3. 遇到相同边线问题横查全批。保留已验收文件和选址轮廓，另查显示图遮挡。暂缓新增、搬动旧物、调整站点、专属动画和多房间。
 

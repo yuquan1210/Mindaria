@@ -1,6 +1,6 @@
 # 工作室美术 02 · 2026-12-14
 
-基线 main@9ae0691（PR #26 已合并），~/Developer/mindraft，codex/studio-art-review-02。复核五件落地物，源图在 source/，成品在 dashboard/assets/，证据在 doc/screenshots/studio-art-02/。已按[固定上限](scale-contract.json)重导，独立复核与回归通过。**2026-12-14 用户验收通过**，视觉版本 `cd819a3`。五件全部通过，无延期，验收用时未记录。五件共用书桌的笔尖、桌沿和腿间空隙作边线参照。
+基线 main@9ae0691（PR #26 已合并），~/Developer/mindraft，codex/studio-art-review-02。复核五件落地物，源图在 source/，成品在 dashboard/assets/，证据在 doc/screenshots/studio-art-02/。已按[固定上限](scale-contract.json)重导，独立复核与回归通过。**2026-12-14 用户验收通过**，视觉版本 `cd819a3`。五件全部通过，无延期，验收用时未记录。[草稿 PR #27](https://github.com/yuquan1210/mindraft/pull/27) 已创建，待合并。五件共用书桌的笔尖、桌沿和腿间空隙作边线参照。
 
 | ID | 占地与交互 | 习惯、反例与替代边界 | 同屏目标与辨识点 |
 | --- | --- | --- | --- |
