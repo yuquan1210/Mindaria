@@ -1,5 +1,7 @@
 # Thread spool tray handoff
 
+[Studio art 03](../batches/studio-art-03/README.md) supersedes the original export below. The current preflight uses Swift on macOS for --export and measures the 4× PNG against the revised notebook.
+
 The selected source is revision 1 of a 1685 × 934 transparent master generated with the built-in OpenAI ImageGen tool for Mindraft. The [source master](../../../dashboard/assets/source/thread-spool-tray-src.png) and [runtime sprite](../../../dashboard/assets/thread-spool-tray.png) use the project’s [CC0 1.0 dedication](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## ImageGen prompt

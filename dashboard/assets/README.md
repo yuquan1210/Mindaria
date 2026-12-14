@@ -26,3 +26,9 @@ masks for server-side placement only. Keep them at the manifest canvas size.
 The renderer still loads only the display files in this directory. Check actual
 display overlap separately when revising art. Changing a placement mask requires
 a placement review.
+
+[Studio art 02](../../doc/pixel-world/batches/studio-art-02/README.md) revises
+five floor props. [Studio art 03](../../doc/pixel-world/batches/studio-art-03/README.md)
+revises the desk plant, spool tray, calendar, map and photo. It also supersedes
+the Batch 01 footstool export at a smaller visible size. Use the batch
+exporters for these sprites. Both batches preserve the original placement masks.

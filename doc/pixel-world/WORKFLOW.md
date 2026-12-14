@@ -49,8 +49,9 @@ as soon as it is available, before finishing the rest of the batch.
 | --- | --- |
 | Scale peer and intended size | State the expected visible width and height relative to the peer, including what may legitimately extend above it. Compare the base, support and equipment separately. Tie the contract ceilings to that intent. A self-reference only checks change from the old version. |
 | Recognition at normal zoom | Name one feature needed to recognize the object. Compare the occupied and bare host for mounted items. Check desktop and narrow DPR 1 first, then narrow DPR 2. If only the enlarged sheet or high-density view makes the object recognizable, revise it. |
-| Edge clarity against the writing desk | Compare the desk edge, pen diagonal and leg gaps with the candidate's straight edges, curves, diagonals and feet. Look for intermittent outlines, pale fringes, merged gaps and details lost against the background. Check the reference pieces themselves. |
-| Decision | Producer and reviewer each give separate size and clarity verdicts with screenshot links. Fix a wrong relative size, broken silhouette or missing identity cue before owner review. Record secondary detail loss, such as barely visible decoration on an otherwise clear teapot. |
+| Edge clarity against the writing desk | Compare the desk edge, pen diagonal and leg gaps with the candidate's straight edges, curves, diagonals and feet. Look for intermittent outlines, pale fringes, merged gaps and details lost against the background. Use approved pieces as fixed visual references. |
+| Fit in the room | Does the item draw undue attention, crowd its host or disappear into nearby colors? Compare the parts that matter for use, such as free writing area or inner seat width. |
+| Decision | Producer and reviewer each record size, clarity and fit with screenshot links. Fix a wrong relative size, broken silhouette or missing identity cue before owner review. Record secondary detail loss, such as barely visible decoration on an otherwise clear teapot. |
 
 Use [Studio art 01](batches/studio-art-01/README.md) to calibrate judgment.
 The [first coffee setup](../screenshots/studio-art-01/review-1/notebook-desktop.png)
@@ -95,13 +96,40 @@ selectively. A uniform stroke applied to every shape can fill small gaps.
    sprite. Recheck the [key detail at the same zoom](../screenshots/studio-art-02/after/narrow.png).
    Fine decoration may fade if the outline and purpose stay clear.
 
+<a id="studio-art-03-checks"></a>
+
+#### Studio art 03 · Check the whole arrangement
+
+Compare the visible outer edges of paired frames at the same anchor height.
+Aim for similar sizes unless a difference serves a clear purpose. Check whether
+a tabletop object fits the desk as a whole, including its color, free surface
+and proximity to the book and pencil. The [single spool](../screenshots/studio-art-03/review-2/tray-desktop.png)
+passed recognition but looked out of place. The [accepted pair](../screenshots/studio-art-03/after/tray-desktop.png)
+uses a shallow base without a trailing thread. If a recognizable item still
+looks out of place after refinement, try a different silhouette, palette or
+arrangement. Compare alternatives on the same host at the same zoom.
+Take the strongest version through final verification and owner review.
+
+Keep previously approved art fixed during routine review. The owner explicitly
+reopened the [footstool](../screenshots/studio-art-03/after/chair-desktop.png).
+In that exceptional case the chair’s inner seat width helped judge the fit.
+
 ## 2. Separate production and review
 
 | Role | Responsibility |
 | --- | --- |
 | Coordinator | Own the brief, worktree, contract, verification, and final handoff. Act on review findings and track each candidate's status. |
 | Producer | Generate source art, export the runtime PNG, stage the catalog entry, and build the isolated preview. Use a production subagent where it can access the needed tools. The coordinator can perform this role directly. |
-| Independent reviewer | Run a separate review subagent after staging and verification. Give it the batch brief, scale contract, runtime files, measurements, and in-room evidence. Ask for its own findings before sharing the producer's assessment. The reviewer reports findings and leaves edits to the producer. |
+| Independent reviewer | Run a separate review subagent after staging and verification. Start with uncaptioned room views. Share the brief, contract, runtime files, measurements and captioned evidence after the first impressions. Withhold the producer’s verdict until the reviewer reports. The producer makes any edits. |
+
+Start the independent review with full desktop and narrow DPR 1 captures at
+normal zoom. Before reading the brief or measurements, answer this question:
+
+> If you could change up to three things about the artwork in this room,
+> what would you change and why?
+
+The reviewer can report no concerns. Record first impressions in the batch
+notes and check them against the candidates during the same review.
 
 Give one producer ownership of the shared manifest and preview fixture. If
 multiple agents produce art, assign disjoint source and export files and
@@ -226,7 +254,8 @@ Follow [AGENTS.md](../../AGENTS.md) for any required redaction and preserve the
 layout and spacing.
 
 Lead both the independent subagent review and the owner review with these
-direct browser captures. Caption each with the item IDs, viewport size, DPR,
+direct browser captures. After the independent first look, provide captions
+with the item IDs, viewport size, DPR,
 and scene or interaction state. Use scale sheets, room crops, and close-ups as
 supporting evidence. Include the live preview link when available so the owner
 can open the same Dashboard presentation.
@@ -242,9 +271,9 @@ item has its own verification and independent review.
 
 The owner can approve the ready batch together or request a specific change.
 When feedback reveals a shared issue, inspect the same feature across the
-batch, including unchanged references and previously passing items. Reopen
-only affected items, keep approved artwork intact and repeat independent
-review on the new exports. Record which other items were checked. Once the owner approves, carry out the authorized delivery and
+current batch, including candidates that already passed internal review.
+Correct only affected candidates and repeat independent review on the new
+exports. Record which other candidates were checked. Once the owner approves, carry out the authorized delivery and
 record the acceptance and PR status in the batch record.
 
 ## Resume and improve
