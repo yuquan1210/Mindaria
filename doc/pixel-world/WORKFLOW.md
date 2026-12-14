@@ -70,6 +70,31 @@ details. Check that the repair keeps handles open, feet distinct and the
 bottom anchor fixed. Use the [export example](batches/studio-art-01/export.swift)
 selectively. A uniform stroke applied to every shape can fill small gaps.
 
+<a id="studio-art-02-checks"></a>
+
+#### Two checks from Studio art 02
+
+1. **Choose a scale peer independently.** Start with the furnished screenshot
+   before reading the producer’s ratios. Pick the closest object by use and
+   physical size, including another item in this batch. Compare the main object
+   and its support separately. Record the peer and the expected relationship.
+   If the contract uses a different reference, explain the fit against both
+   or revise the artwork. Keep the approved baseline for the automated check.
+   In the [first room](../screenshots/studio-art-02/review-1/desktop.png),
+   the cart passed against the desk but was 57% wider than the bedside table.
+   In the [approved room](../screenshots/studio-art-02/after/desktop.png),
+   both are 15 logical pixels wide. The camera and stand are narrower than
+   the footstool. These comparisons apply to these objects only.
+2. **Check prominent accessories without a caption.** On desktop and narrow
+   DPR 1, describe what each conspicuous separate shape appears to be and
+   how it belongs to the main object. Flag anything that looks like a stray
+   object, even when the main silhouette reads clearly. The pink sleeve by
+   the player looked like a loose square. After shrinking the camera,
+   [the strap and prints obscured the lens](../screenshots/studio-art-02/review-1/small-camera-narrow.png).
+   Try simplifying or omitting confusing extras before enlarging the whole
+   sprite. Recheck the [key detail at the same zoom](../screenshots/studio-art-02/after/narrow.png).
+   Fine decoration may fade if the outline and purpose stay clear.
+
 ## 2. Separate production and review
 
 | Role | Responsibility |

@@ -100,6 +100,7 @@ python -m pytest tests/           # 测试（test_llm_real.py 有配置 key 时�
 ### 美术比例与渲染
 
 - **首版导出就做同屏对照。** 按[首版检查表](doc/pixel-world/WORKFLOW.md#first-export-review)先保存同机位基线。每件指定同类物件作比例参照，用已验收书桌作边线参照。写明预期的可见宽高关系和最重要的辨识细节。第一次导出就在实际 Dashboard 检查桌面和窄屏 DPR 1，再看 DPR 2。对照物本身也要检查。发现共性问题时立即复查整批同类边线，只重导不合格项。
+- **复核参照选择和附属物。** 独立复核者先看实际房间，自己选最接近的比例参照，包含同批物件，再对照制作目标。若更近的参照暴露比例问题，先解决差异再放行。桌面和窄屏 DPR 1 下检查显眼的附属物能否看懂、与主体的关系是否清楚。缩小后若配件挤成一团，优先简化配件并保留主体辨识点。见[美术 02 对照](doc/pixel-world/WORKFLOW.md#studio-art-02-checks)。
 - **逐件记录比例与清晰度两项结论。** 生产者和独立复核者分别检查。比例上限通过仍需看有无过大、过小。逐项对照书桌的直边、斜线、脚点和明暗分界，关键轮廓断裂、比书桌明显模糊或小件融入承托面时先修正。参考[已验收手冲与手记](doc/screenshots/studio-art-01/after/notebook-desktop.png)和[窄屏计时器与茶桌](doc/screenshots/studio-art-01/after/timer-narrow.png)。
 
 - **以当前像素世界的实际 Dashboard 画面为基准。** 沿用正交俯视视角、中性室内底色和清晰的像素轮廓。当前房间为 16×12 格，每格 16 逻辑像素，居民帧为 16×24 逻辑像素。用[已确认的家具比例图](doc/screenshots/pixel-world-option-a/furniture-scale.png)比对新物件。参考尺寸和当前导出倍率见[素材说明](dashboard/assets/README.md)，实际尺寸以[素材清单](dashboard/assets/assets_manifest.json)为准。
