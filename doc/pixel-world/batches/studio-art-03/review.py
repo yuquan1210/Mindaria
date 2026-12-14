@@ -19,6 +19,7 @@ rooms = {
     "pair": "wall-bookshelf wall-calendar wall-map desk-timer".split(),
     "book": ["desk-notebook"],
     "bare": [],
+    "chair": ["reading-chair"],
 }
 views = [("desktop", 1200, 1), ("narrow", 390, 1), ("retina", 390, 2)]
 
@@ -59,6 +60,8 @@ def main(output):
         browser = pw.chromium.launch(channel="chrome")
         checked = set()
         for name, items in rooms.items():
+            if "--chair-only" in sys.argv and name != "chair":
+                continue
             room, _ = furnish(floor + items)
             assert [p["asset_id"] for p in room["props"]] == floor + items
             focus(room, "writing_desk")
@@ -68,7 +71,7 @@ def main(output):
                 continue
             offered = scene._scene_catalog(room, manifest, assets)[0]["_locations"]
             assert not set(offered).intersection(set(sum(rooms.values(), [])))
-            for key in items:
+            for key in items + ["reading-footstool"]:
                 if key in checked:
                     continue
                 checked.add(key)
@@ -76,8 +79,8 @@ def main(output):
                 capture(browser, url, output, key, room, walk_ms=ms,
                         approach_ms=ms - round(scene.WALK_SECONDS_PER_TILE * 850))
                 (output / f"{key}-write.png").replace(output / f"{key}-use.png")
-        if "--still" not in sys.argv:
-            assert len(checked) == 6
+        if "--still" not in sys.argv and "--chair-only" not in sys.argv:
+            assert len(checked) == 7
             capture(browser, url, output, "vault", replay())
             capture(browser, url, output, "empty", fixture)
         browser.close()

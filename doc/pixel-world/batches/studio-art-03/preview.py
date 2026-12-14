@@ -14,7 +14,7 @@ from tests.world.browser_smoke import SAMPLE_DATA
 
 def serve():
     with ExitStack() as stack:
-        for name in ("plant", "tray"):
+        for name in ("plant", "tray", "chair"):
             temp = stack.enter_context(TemporaryDirectory())
             root = Path(temp) / "dashboard"
             shutil.copytree(scene.DASHBOARD_DIR, root, ignore=shutil.ignore_patterns("data"))
@@ -22,7 +22,8 @@ def serve():
             targets = rooms[name]
             room, _ = furnish(floor + targets)
             steps = []
-            for target in [targets[-1], targets[0], *targets[1:-1]]:
+            sequence = ["reading-footstool", "reading-chair"] if name == "chair" else [targets[-1], *targets[:-1]]
+            for target in sequence:
                 focus(room, target)
                 steps.extend(room["script"][:2])
             room["script"] = steps

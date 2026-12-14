@@ -1,8 +1,15 @@
 PASS
 Mindraft visible-sprite preflight v1
 Sprite scale: 4×. Visible alpha threshold: >8/255.
-New objects checked: wall-bookshelf, wall-photo, wall-calendar, wall-map, thread-spool-tray, desk-plant
+New objects checked: reading-footstool, wall-bookshelf, wall-photo, wall-calendar, wall-map, thread-spool-tray, desk-plant
 
+reading-footstool: canvas approved 15×11; staged 15×11 logical px
+  Reference catalog ID reading-chair; approved maximum width ratio 0.56; approved maximum height ratio 0.32
+  PNG 60×44; SHA-256 371f4414602480afc87ea1120b15e99e33905cc53cfb4a2bcb3193587604a02c
+  Visible 12×7.75 logical px; reading-chair 21.5×25
+  Visible width ratio 0.558 (max 0.56); height ratio 0.310 (max 0.32)
+  Maximum visible dimensions 12.04×8 logical px
+  Reference PNG SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb
 wall-bookshelf: canvas approved 23×15; staged 23×15 logical px
   Reference catalog ID bookshelf; approved maximum width ratio 0.9; approved maximum height ratio 0.4
   PNG 92×60; SHA-256 1f1fa0283788434455be12b5bef0c878ac4acfe574c7f0a3c2fb09351ad107a0

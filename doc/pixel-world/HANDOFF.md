@@ -4,7 +4,7 @@
 
 ## 当前停点
 
-[美术 02 PR #27](https://github.com/yuquan1210/mindraft/pull/27) 已合并，main 同步至 4e543d6。2026-12-14 从该基线在 ~/Developer/mindraft 的 codex/studio-art-review-03 分支复核全部剩余挂件。[美术 03 证据与复现](batches/studio-art-03/README.md)。六件独立复核与回归通过。已按 fa24a93 反馈重做托盘并将照片缩至地图大小，两件独立复验通过。用户已验收 12/37，本批六件待视觉验收，另 19 件地面物待查。
+[美术 02 PR #27](https://github.com/yuquan1210/mindraft/pull/27) 已合并，main 同步至 4e543d6。2026-12-14 从该基线在 ~/Developer/mindraft 的 codex/studio-art-review-03 分支复核全部剩余挂件。[美术 03 证据与复现](batches/studio-art-03/README.md)。六件独立复核与回归通过。已按 fa24a93 反馈重做托盘并将照片缩至地图大小，两件独立复验通过。用户认可 a814aad 的两件改图，另要求缩小已验收脚凳。已按约八成重导脚凳，独立复核通过，待用户最终确认。用户已验收 12/37，本批六件待视觉验收，另 19 件地面物待查。
 
 1. 停在用户视觉验收。尚未推送或创建 PR。恢复时核对预检哈希，按需重启 preview.py。
 2. 记录用户决定，若有修改复查同类、重导受影响项并独立复验。通过后更新目录和批次记录，再推送及创建 PR。

@@ -1,4 +1,5 @@
 {
+  "reading-footstool":{"canvas":[15,11],"reference":"reading-chair","max_width_ratio":0.56,"max_height_ratio":0.32},
   "wall-bookshelf":{"canvas":[23,15],"reference":"bookshelf","max_width_ratio":0.90,"max_height_ratio":0.40},
   "wall-photo":{"canvas":[14,11],"reference":"wall-map","max_width_ratio":1.00,"max_height_ratio":1.03},
   "wall-calendar":{"canvas":[11,13],"reference":"wall-bookshelf","max_width_ratio":0.48,"max_height_ratio":0.87},

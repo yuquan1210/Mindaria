@@ -5,6 +5,8 @@ import UniformTypeIdentifiers
 
 // Source rectangles use top-left coordinates. Export directly to 4x pixels.
 let sprites = [
+    ("reading-footstool", "doc/pixel-world/batches/studio-art-01/source/reading-footstool.png",
+        CGRect(x:72,y:141,width:1391,height:823), 60,44,46,29),
     ("wall-photo", "doc/pixel-world/batches/studio-art-03/source/wall-photo.png",
         CGRect(x:534,y:330,width:468,height:371), 56,44,46,36),
     ("desk-plant", "doc/pixel-world/batches/studio-art-03/source/desk-plant.png",
@@ -31,8 +33,20 @@ for (id, path, crop, width, height, w, h) in sprites {
     let rgba = canvas.data!.assumingMemoryBound(to: UInt8.self)
     for i in stride(from: 0, to: width*height*4, by: 4) {
         let alpha = Int(rgba[i+3])
+        let rgb = (0..<3).map { min(255, Int(rgba[i+$0])*255/max(1,alpha)) }
+        if id == "reading-footstool" {
+            // Keep Batch 01's muted palette and blue cushion contrast.
+            let gray = rgb.reduce(0,+)/3
+            for c in 0..<3 {
+                let value = (rgb[c]*3+gray)/4
+                let tone = rgb[2] > rgb[0] ? 145 + (value-145)*13/10 : value
+                rgba[i+c] = alpha < 160 ? 0 : UInt8(clamping: tone)
+            }
+            rgba[i+3] = alpha < 160 ? 0 : 255
+            continue
+        }
         for c in 0..<3 {
-            let value = Int(rgba[i+c])*255/max(1,alpha)
+            let value = rgb[c]
             rgba[i+c] = alpha < 160 ? 0 : UInt8(clamping: 140 + (value-140)*11/10)
         }
         rgba[i+3] = alpha < 160 ? 0 : 255
