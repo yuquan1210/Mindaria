@@ -4,10 +4,10 @@
 
 ## 当前停点
 
-2026-12-13 用户通过[美术 01](batches/studio-art-01/README.md)全部七件，视觉版本 `1da73b0`，分支 `codex/studio-art-review-01`，主工作区 ~/Developer/mindraft。手冲、手记、脚凳、计时器与茶桌已重导，书桌和阅读椅沿用原图。脚凳正面交互遮挡已记录。目录仍为 37 件，余 30 件待复核。五件旧图保留在 `dashboard/assets/placement/` 供选址使用。
+2026-12-14 用户验收[美术 02](batches/studio-art-02/README.md)全部五件，视觉版本 `cd819a3`，主工作区 ~/Developer/mindraft，分支 `codex/studio-art-review-02`。基线 9ae0691 已合并[美术 01](batches/studio-art-01/README.md)（PR #26）。共 12/37 件通过，余 25 件。十件旧图保留在 dashboard/assets/placement/，脚凳、洗衣篮和相机的正面交互遮挡已记录。
 
-1. 2026-12-14 已确认 [PR #26](https://github.com/yuquan1210/mindraft/pull/26) 合并，main 与 origin/main 同步至 9ae0691。[美术 02](batches/studio-art-02/README.md) 在主工作区 codex/studio-art-review-02 通过独立复核，待用户验收。恢复时先核对报告哈希，验收后更新目录并提交 PR。
-2. 本批覆盖洗衣篮、相机、唱机、床头桌和备餐车，前两件正面站点遮挡已记录。下一批按[目录](CATALOG.md)继续。先看[首版检查表](WORKFLOW.md#first-export-review)和[上批复盘](batches/studio-art-01/README.md#复盘与后续批次)。确定同类比例目标，书桌同屏对照线条，记录每件在三个视口的结论。
+1. 确认美术 02 的 PR 合并后按 AGENTS.md 快进 main，从新基线开下一批分支。
+2. 下一批按[目录](CATALOG.md)继续。阅读[首版检查表](WORKFLOW.md#first-export-review)和[本批复盘](batches/studio-art-02/README.md#8a8b696-用户反馈)。同屏比较最近的同类家具及主体大小。窄屏单独检查小配件是否难辨，书桌同屏对照线条，记录三个视口的结论。
 3. 遇到相同边线问题横查全批。保留已验收文件和选址轮廓，另查显示图遮挡。暂缓新增、搬动旧物、调整站点、专属动画和多房间。
 
 ## 已验收的放置阶段
