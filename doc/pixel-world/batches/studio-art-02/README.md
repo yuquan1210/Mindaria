@@ -5,10 +5,16 @@
 | ID | 占地与交互 | 习惯、反例与替代边界 | 同屏目标与辨识点 |
 | --- | --- | --- | --- |
 | laundry-basket | 2×1 fold | 经常叠衣，偶尔扫地不算，清洁篮缺衣物 | 篮口不超过茶桌宽 3/4，衣堆约茶桌高，保留垂下的紫衣 |
-| photography-kit | 2×1 review_photos | 经常拍摄选片，一次出游不算，墙照只展示 | 连相片略窄矮于茶桌，矮座上机身窄于居民头，圆镜头突出 |
-| record-player | 3×1 listen | 常听唱片，练琴不算，乐器不能表现聆听 | 含封套约椅宽，木座窄于茶桌，开盖略低于椅背，黑胶和中心标签分开 |
+| photography-kit | 2×1 review_photos | 经常拍摄选片，一次出游不算，墙照只展示 | 连矮座约脚凳宽八成，矮座上机身窄于居民头，圆镜头突出 |
+| record-player | 3×1 listen | 常听唱片，练琴不算，乐器不能表现聆听 | 去封套后约椅宽七成半，木座窄于茶桌，开盖略低于椅背，黑胶和中心标签分开 |
 | bedtime-table | 2×1 wind_down | 固定睡前流程，一次疲惫不算，计时器表达专注 | 柜宽约椅宽七成，柜体近茶桌高，含灯约椅高，闹钟与灯罩分离 |
-| kitchen-prep-cart | 3×2 cook | 常备餐，单次烘焙不算，烘焙台用途不同 | 工作面宽于茶桌，宽高约书桌七成，切板食材与下层碗分开 |
+| kitchen-prep-cart | 3×2 cook | 常备餐，单次烘焙不算，烘焙台用途不同 | 与床头桌同宽、略矮，切板食材与下层碗分开 |
+
+## 8a8b696 用户反馈
+
+[首版桌面](../../../screenshots/studio-art-02/review-1/desktop.png) · [窄屏](../../../screenshots/studio-art-02/review-1/narrow.png) · [高密度](../../../screenshots/studio-art-02/review-1/retina.png)。用户指出备餐车和相机偏大，唱机右侧方块难辨。收紧三项上限。车宽对齐本批床头桌 15，车高约 22–24，保留双层结构。沿用基线阅读椅作两件的共同标尺。相机含照片缩至脚凳宽八成以内，约脚凳高。唱机去掉疑似唱片封套的侧饰，机身大小基本不变。洗衣篮与床头桌逐字节不变。
+
+首版以书桌衡量推车、茶桌衡量相机，错过了同屏床头桌和脚凳这两个更近的参照。后续同时检查相邻同类与主体本身。复查侧饰时发现[缩小后的相机](../../../screenshots/studio-art-02/review-1/small-camera-narrow.png)在窄屏 DPR 1 背带、相片与镜圈混在一起，独立复核要求修正。最终只取机身和木座，强化镜圈。唱机用左侧木架补齐原被封套挡住的右侧。车面与下架分段采样，拉长支柱并排除碗沿。另查篮口垂衣、床头闹钟及车面食材，均与主体相连。
 
 ## 同机位验收
 
@@ -27,10 +33,10 @@
 | ID、站点 | 画布 / PNG / 可见前 → 后 | 制作结论 | 独立复核 | 接近与使用 |
 | --- | --- | --- | --- | --- |
 | laundry-basket [13,10] | 24×27 / 96×108 / 24×26.75 → 13×14.5 | 比例通过，堆衣接近茶桌高。清晰通过，桌面及高密度篮纹清楚，窄屏保留紫衣 | 比例通过，宽约茶桌七成。清晰通过，窄屏编纹弱，篮口明确 | [接近](../../../screenshots/studio-art-02/after/laundry-basket-walk.png) · [遮住大半篮身](../../../screenshots/studio-art-02/after/laundry-basket-use.png) |
-| photography-kit [10,10] | 30×24 / 120×96 / 30×23.5 → 16×12.75 | 比例通过，矮座低于茶桌。清晰通过，桌面及高密度有高光，窄屏仍见圆环 | 比例通过，机身窄于头部。清晰通过，亮圈可辨，窄屏背带与照片细节合并 | [接近](../../../screenshots/studio-art-02/after/photography-kit-walk.png) · [挡住大部分镜头和照片](../../../screenshots/studio-art-02/after/photography-kit-use.png) |
-| record-player [6,9] | 37×40 / 148×160 / 37×40 → 20.75×22.75 | 比例通过，木座窄于茶桌。清晰通过，桌面及高密度双脚分开，窄屏保留开盖与封套 | 比例通过，略低于椅背。清晰通过，窄屏黄心仍在，唱臂变细 | [接近](../../../screenshots/studio-art-02/after/record-player-walk.png) · [遮木座与部分封套](../../../screenshots/studio-art-02/after/record-player-use.png) |
+| photography-kit [10,10] | 30×24 / 120×96 / 30×23.5 → 11.5×10 | 比例通过，连座接近脚凳高。清晰通过，桌面及高密度有高光，窄屏仍见圆环 | 比例通过，宽约脚凳四分之三。清晰度复验通过，窄屏亮环、深色镜头和机身分开，木座双脚清楚 | [接近](../../../screenshots/studio-art-02/after/photography-kit-walk.png) · [几乎完全被挡](../../../screenshots/studio-art-02/after/photography-kit-use.png) |
+| record-player [6,9] | 37×40 / 148×160 / 37×40 → 16×22 | 比例通过，木座窄于茶桌。清晰通过，桌面及高密度双脚分开，窄屏保留开盖与黑胶 | 比例通过，略低于椅背。清晰通过，三视口黄心仍在，右侧无残边 | [接近](../../../screenshots/studio-art-02/after/record-player-walk.png) · [遮木座，唱盘可见](../../../screenshots/studio-art-02/after/record-player-use.png) |
 | bedtime-table [1,4] | 24×40 / 96×160 / 24×40 → 15×24.75 | 比例通过，柜身接近茶桌高。清晰通过，桌面及高密度抽屉分明，窄屏灯罩与闹钟分离 | 比例通过，含灯近椅高。清晰通过，窄屏指针难读 | [接近](../../../screenshots/studio-art-02/after/bedtime-table-walk.png) · [仅遮左下角](../../../screenshots/studio-art-02/after/bedtime-table-use.png) |
-| kitchen-prep-cart [8,8] | 35×37 / 140×148 / 35×36.75 → 23.5×24.5 | 比例通过，台面比茶桌宽。清晰通过，桌面及高密度台沿连贯，窄屏碗与支架分开 | 比例通过，宽高约书桌七成。清晰通过，斜边明确，窄屏食材细节减少 | [接近](../../../screenshots/studio-art-02/after/kitchen-prep-cart-walk.png) · [挡部分碗和下架](../../../screenshots/studio-art-02/after/kitchen-prep-cart-use.png) |
+| kitchen-prep-cart [8,8] | 35×37 / 140×148 / 35×36.75 → 15×23 | 比例通过，与床头桌同宽。清晰通过，桌面及高密度台沿连贯，窄屏碗与支架分开 | 比例通过，比床头桌矮 1.75。清晰通过，双层分明，窄屏食材细节减少 | [接近](../../../screenshots/studio-art-02/after/kitchen-prep-cart-walk.png) · [挡住下层，台面完整](../../../screenshots/studio-art-02/after/kitchen-prep-cart-use.png) |
 
 ## 来源与复现
 
@@ -52,6 +58,6 @@ python -m tests.world.browser_smoke --channel chrome --output "$tmp/smoke"
 python "$b/preview.py"
 ```
 
-[预检 PASS 与哈希](pixel-world-preflight.txt) · [等比例图](pixel-world-scale.png)。种子 0–23 共 464 次候选表一致，另读显示图，涉及保留轮廓物件的非承托交叠均低于 8%。抽样未穷尽全部布局。Python 142、Node 15、Chrome 800/1200 通过。review.py 使用 empty 与示例数据，逐件验证站点、接近、交互和气泡。修改前在基线素材下用同一脚本加 --still 采集。preview.py 在临时目录提供五件连续交互，Ctrl-C 停止。
+[预检 PASS 与哈希](pixel-world-preflight.txt) · [等比例图](pixel-world-scale.png)。种子 0–23 共 464 次候选表一致，另读显示图，涉及保留轮廓物件的非承托交叠均低于 8%。抽样未穷尽全部布局。Python 142、Node 15、Chrome 800/1200 通过。最后一次仅简化相机后复跑场景与契约 73 项、Node 15 项、全部 Dashboard 批次视口与 464 次选址对比。review.py 使用 empty 与示例数据，逐件验证站点、接近、交互和气泡。修改前在基线素材下用同一脚本加 --still 采集。preview.py 在临时目录提供五件连续交互，Ctrl-C 停止。
 
 [空房](../../../screenshots/studio-art-02/after/empty.png) · [真实库逐字脱敏回放](../../../screenshots/studio-art-02/after/vault.png)，均为桌面 DPR 1。只读加载 ~/Developer/notes-vault 的 v1 修订 1，验证历史与 Dashboard 导出一致、文件字节未变。该存档仅含书桌与茶桌，五件改图由合成房间验证。

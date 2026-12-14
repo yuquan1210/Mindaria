@@ -1,7 +1,7 @@
 {
   "laundry-basket": {"canvas":[24,27],"reference":"tea_table","max_width_ratio":0.75,"max_height_ratio":1.08},
-  "photography-kit": {"canvas":[30,24],"reference":"tea_table","max_width_ratio":0.88,"max_height_ratio":0.94},
-  "record-player": {"canvas":[37,40],"reference":"reading-chair","max_width_ratio":1.04,"max_height_ratio":0.96},
+  "photography-kit": {"canvas":[30,24],"reference":"reading-footstool","max_width_ratio":0.80,"max_height_ratio":1.03},
+  "record-player": {"canvas":[37,40],"reference":"reading-chair","max_width_ratio":0.76,"max_height_ratio":0.96},
   "bedtime-table": {"canvas":[24,40],"reference":"reading-chair","max_width_ratio":0.72,"max_height_ratio":1.02},
-  "kitchen-prep-cart": {"canvas":[35,37],"reference":"writing_desk","max_width_ratio":0.74,"max_height_ratio":0.74}
+  "kitchen-prep-cart": {"canvas":[35,37],"reference":"reading-chair","max_width_ratio":0.72,"max_height_ratio":1.00}
 }
