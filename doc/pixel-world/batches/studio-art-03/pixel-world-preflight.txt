@@ -1,0 +1,47 @@
+PASS
+Mindraft visible-sprite preflight v1
+Sprite scale: 4×. Visible alpha threshold: >8/255.
+New objects checked: wall-bookshelf, wall-photo, wall-calendar, wall-map, thread-spool-tray, desk-plant
+
+wall-bookshelf: canvas approved 23×15; staged 23×15 logical px
+  Reference catalog ID bookshelf; approved maximum width ratio 0.9; approved maximum height ratio 0.4
+  PNG 92×60; SHA-256 1f1fa0283788434455be12b5bef0c878ac4acfe574c7f0a3c2fb09351ad107a0
+  Visible 23×15 logical px; bookshelf 26×38
+  Visible width ratio 0.885 (max 0.9); height ratio 0.395 (max 0.4)
+  Maximum visible dimensions 23.4×15.2 logical px
+  Reference PNG SHA-256 2f8360d1acf788437ed70cbcb9e40607e68e6577d8194c9cecda60c59a39ec41
+wall-photo: canvas approved 14×11; staged 14×11 logical px
+  Reference catalog ID wall-bookshelf; approved maximum width ratio 0.61; approved maximum height ratio 0.74
+  PNG 56×44; SHA-256 230946ee70783b646e12323d9a873acc510342bd5dc6f37981c8853f249b68b9
+  Visible 14×11 logical px; wall-bookshelf 23×15
+  Visible width ratio 0.609 (max 0.61); height ratio 0.733 (max 0.74)
+  Maximum visible dimensions 14.03×11.1 logical px
+  Reference PNG SHA-256 1f1fa0283788434455be12b5bef0c878ac4acfe574c7f0a3c2fb09351ad107a0
+wall-calendar: canvas approved 11×13; staged 11×13 logical px
+  Reference catalog ID wall-bookshelf; approved maximum width ratio 0.48; approved maximum height ratio 0.87
+  PNG 44×52; SHA-256 dfce1d78f87cfe720466be1dd9b67f54a990aa0d2042c13c7fe6b09df66c0bde
+  Visible 11×12.25 logical px; wall-bookshelf 23×15
+  Visible width ratio 0.478 (max 0.48); height ratio 0.817 (max 0.87)
+  Maximum visible dimensions 11.04×13.05 logical px
+  Reference PNG SHA-256 1f1fa0283788434455be12b5bef0c878ac4acfe574c7f0a3c2fb09351ad107a0
+wall-map: canvas approved 12×10; staged 12×10 logical px
+  Reference catalog ID wall-bookshelf; approved maximum width ratio 0.53; approved maximum height ratio 0.67
+  PNG 48×40; SHA-256 51b4b1e909a67bef34462332cc3e4f3a71865ac864481e47d2d3276033e15fd5
+  Visible 12×9.5 logical px; wall-bookshelf 23×15
+  Visible width ratio 0.522 (max 0.53); height ratio 0.633 (max 0.67)
+  Maximum visible dimensions 12.19×10.05 logical px
+  Reference PNG SHA-256 1f1fa0283788434455be12b5bef0c878ac4acfe574c7f0a3c2fb09351ad107a0
+thread-spool-tray: canvas approved 11×6; staged 11×6 logical px
+  Reference catalog ID desk-notebook; approved maximum width ratio 1.05; approved maximum height ratio 0.93
+  PNG 44×24; SHA-256 2c065407489a3035367288e74581d30fc6501da43a13df7b4d7440559f01b00f
+  Visible 10×6 logical px; desk-notebook 10×6.5
+  Visible width ratio 1.000 (max 1.05); height ratio 0.923 (max 0.93)
+  Maximum visible dimensions 10.5×6.045 logical px
+  Reference PNG SHA-256 ea9dc72674eab2827d063eb1d4550e60b956f1f753b8661228796f9111091903
+desk-plant: canvas approved 8×11; staged 8×11 logical px
+  Reference catalog ID desk-timer; approved maximum width ratio 1.07; approved maximum height ratio 1.58
+  PNG 32×44; SHA-256 b08ffc9a89c1c2b315f682784057c276a53867b19103d3fd50b84bdbf5fb2865
+  Visible 7.75×11 logical px; desk-timer 7.5×7
+  Visible width ratio 1.033 (max 1.07); height ratio 1.571 (max 1.58)
+  Maximum visible dimensions 8.025×11.06 logical px
+  Reference PNG SHA-256 1d614e3c8c70236b71a52b31ed1fa893be66098342925bc8aa07df5f13bd5440

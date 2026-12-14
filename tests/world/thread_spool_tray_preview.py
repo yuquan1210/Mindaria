@@ -159,7 +159,7 @@ def scale_view(page, manifest, viewport):
         <main><h1>Mindraft tabletop scale</h1>
         <table><thead><tr><th scope="col">Prop</th><th scope="col">1×</th><th scope="col">4×</th>
         </tr></thead><tbody>{''.join(rows)}</tbody></table>
-        <p>thread-spool-tray | 11×6 canvas, 10×6 visible | notebook 9.75×7 visible | desk-surface</p>
+        <p>thread-spool-tray | 11×6 canvas, 10×6 visible | notebook 10×6.5 visible | desk-surface</p>
         </main>""")
     images = page.locator("tbody tr").nth(1).locator("img")
     sizes = images.evaluate_all("(images) => images.map(image => [image.clientWidth, image.clientHeight])")

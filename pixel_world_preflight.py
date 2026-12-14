@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import struct
+import subprocess
 from copy import deepcopy
 from fractions import Fraction
 from pathlib import Path
@@ -36,7 +37,7 @@ ALTERNATIVES = (REFERENCE, "desk-timer")
 CANVAS = (11, 6)
 VISIBLE_SIZE = (10, 6)
 SPRITE_SCALE = 4
-SOURCE_CROP = (248, 162, 1438, 835)
+BATCH = ROOT / "doc/pixel-world/batches/studio-art-03"
 SAMPLING = Image.Resampling.NEAREST
 
 
@@ -50,19 +51,6 @@ def report(event, **values):
 
 def alpha_counts(channel):
     return {value: count for value, count in enumerate(channel.histogram()) if count}
-
-
-def export_images():
-    with Image.open(SOURCE) as master:
-        assert master.mode == "RGBA"
-        sampled = master.crop(SOURCE_CROP).resize(VISIBLE_SIZE, SAMPLING)
-    sampled_alpha = alpha_counts(sampled.getchannel("A"))
-    sampled.putalpha(sampled.getchannel("A").point([0] * 128 + [255] * 128))
-    # Keep the approved canvas and a whole logical pixel of transparent padding.
-    logic = Image.new("RGBA", CANVAS)
-    logic.paste(sampled, (0, 0))
-    runtime = logic.resize(tuple(value * SPRITE_SCALE for value in CANVAS), SAMPLING)
-    return logic, runtime, sampled_alpha
 
 
 def build_previews(base, manifest):
@@ -120,15 +108,20 @@ def build_previews(base, manifest):
     return previews, occupied
 
 
-def verify_scale(manifest, logic, runtime, sampled_alpha):
+def verify_scale(manifest):
     raw = RUNTIME.read_bytes()
     assert raw[:8] == b"\x89PNG\r\n\x1a\n" and raw[12:16] == b"IHDR"
     width, height, bit_depth, color_type = struct.unpack(">IIBB", raw[16:26])
     assert (width, height, bit_depth, color_type) == (44, 24, 8, 6)
+    expected = (BATCH / "pixel-world-preflight.txt").read_text().split(f"{ASSET_ID}: canvas")[1]
+    assert hashlib.sha256(raw).hexdigest() == expected.split("SHA-256 ", 1)[1].splitlines()[0]
     with Image.open(RUNTIME) as saved:
-        assert saved.mode == "RGBA" and saved.tobytes() == runtime.tobytes()
-    alpha = logic.getchannel("A")
-    assert alpha.getbbox() == (0, 0, *VISIBLE_SIZE)
+        assert saved.mode == "RGBA"
+        runtime = saved.copy()
+    # Batch 03 samples the master at 4x. The logical preview loses thread detail.
+    logic = runtime.resize(CANVAS, SAMPLING)
+    alpha = runtime.getchannel("A")
+    assert alpha.getbbox() == (2, 0, 42, 24)
     for name, image in (("1x", logic), ("4x", runtime)):
         channel = image.getchannel("A")
         w, h = image.size
@@ -144,7 +137,6 @@ def verify_scale(manifest, logic, runtime, sampled_alpha):
         assert corners == [0, 0, 0, 0]
         report("alpha", scale=name, size=image.size, mode=image.mode, alpha_counts=counts,
                corners=corners, edges=edges)
-    assert runtime.resize(CANVAS, SAMPLING).tobytes() == logic.tobytes()
     assert manifest["sprite_scale"] == SPRITE_SCALE
     assert [manifest["props"][ASSET_ID][dimension] for dimension in ("width", "height")] == list(CANVAS)
     reference = manifest["props"][REFERENCE]
@@ -153,16 +145,21 @@ def verify_scale(manifest, logic, runtime, sampled_alpha):
         left, top, right, bottom = reference_alpha.getbbox()
     reference_size = (Fraction(right - left, SPRITE_SCALE), Fraction(bottom - top, SPRITE_SCALE))
     left, top, right, bottom = alpha.getbbox()
-    ratios = (right - left) / reference_size[0], (bottom - top) / reference_size[1]
-    assert ratios[0] <= Fraction("1.1") and ratios[1] <= Fraction("0.86")
-    report("scale_contract", canvas=CANVAS, visible_bounds=alpha.getbbox(),
+    visible = (Fraction(right - left, SPRITE_SCALE), Fraction(bottom - top, SPRITE_SCALE))
+    assert visible == VISIBLE_SIZE
+    ratios = visible[0] / reference_size[0], visible[1] / reference_size[1]
+    contract = read_json(BATCH / "scale-contract.json")[ASSET_ID]
+    assert contract["reference"] == REFERENCE
+    assert ratios[0] <= Fraction(str(contract["max_width_ratio"]))
+    assert ratios[1] <= Fraction(str(contract["max_height_ratio"]))
+    report("scale_contract", canvas=CANVAS, visible_bounds_4x=alpha.getbbox(),
            reference_catalog_id=REFERENCE, reference_canvas=[reference["width"], reference["height"]],
            reference_visible_size=[float(value) for value in reference_size],
            width_ratio=float(ratios[0]), height_ratio=float(ratios[1]),
-           max_width_ratio=1.1, max_height_ratio=0.86,
+           max_width_ratio=contract["max_width_ratio"], max_height_ratio=contract["max_height_ratio"],
            resident=[manifest["characters"]["resident"][key] for key in ("frame_width", "frame_height")])
-    report("export", source_crop=SOURCE_CROP, sampled_alpha=sampled_alpha, alpha_cutoff=128,
-           resampling="nearest both passes", profile_conversion=False, bit_depth=bit_depth,
+    report("export", script="studio-art-03/export.swift", alpha_cutoff=160,
+           resampling="nearest at 4x", bit_depth=bit_depth,
            png_color_type=color_type, image_sha256=hashlib.sha256(raw).hexdigest(),
            source_sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest())
 
@@ -185,7 +182,7 @@ def draw_scale_strip(manifest):
         with Image.open(ASSETS / asset["src"]) as sprite:
             strip.alpha_composite(sprite.resize(size, SAMPLING), (328 - size[0] // 2, y + 17 - size[1] // 2))
             strip.alpha_composite(sprite, (471 - sprite.width // 2, y + 17 - sprite.height // 2))
-    draw.text((18, 190), "Tray visible 10x6 · notebook visible 9.75x7 · mount desk-surface",
+    draw.text((18, 190), "Tray visible 10x6 · notebook visible 10x6.5 · mount desk-surface",
               font=label, fill=ink)
     path = OUTPUT / "pixel-world-scale.png"
     strip.save(path)
@@ -216,10 +213,9 @@ def main():
         "x": 0, "y": 0, "width": 1, "height": 1, "type": "tabletop",
         "station_id": "at_desk", "host": "prop-desk", "anchor": [64, 74],
     }
-    logic, runtime, sampled_alpha = export_images()
     if args.export:
-        runtime.save(RUNTIME)
-    verify_scale(manifest, logic, runtime, sampled_alpha)
+        subprocess.run(["swift", BATCH / "export.swift", ASSET_ID], cwd=ROOT, check=True)
+    verify_scale(manifest)
     previews, occupied = build_previews(base, manifest)
     tray = previews[ASSET_ID]
     if args.export:

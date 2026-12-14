@@ -4,11 +4,11 @@
 
 ## 当前停点
 
-2026-12-14 用户验收[美术 02](batches/studio-art-02/README.md)全部五件，视觉版本 `cd819a3`，主工作区 ~/Developer/mindraft，分支 `codex/studio-art-review-02`。基线 9ae0691 已合并[美术 01](batches/studio-art-01/README.md)（PR #26）。共 12/37 件通过，余 25 件。十件旧图保留在 dashboard/assets/placement/，脚凳、洗衣篮和相机的正面交互遮挡已记录。
+[美术 02 PR #27](https://github.com/yuquan1210/mindraft/pull/27) 已合并，main 同步至 4e543d6。2026-12-14 从该基线在 ~/Developer/mindraft 的 codex/studio-art-review-03 分支复核全部剩余挂件。[美术 03 证据与复现](batches/studio-art-03/README.md)。六件独立复核与回归通过。用户已验收 12/37，本批六件待视觉验收，另 19 件地面物待查。
 
-1. 确认[美术 02 PR #27](https://github.com/yuquan1210/mindraft/pull/27) 合并后按 AGENTS.md 快进 main，从新基线开下一批分支。
-2. 下一批按[目录](CATALOG.md)继续。阅读[首版检查表](WORKFLOW.md#first-export-review)和[本批复盘](batches/studio-art-02/README.md#8a8b696-用户反馈)。同屏比较最近的同类家具及主体大小。窄屏单独检查小配件是否难辨，书桌同屏对照线条，记录三个视口的结论。
-3. 遇到相同边线问题横查全批。保留已验收文件和选址轮廓，另查显示图遮挡。暂缓新增、搬动旧物、调整站点、专属动画和多房间。
+1. 停在用户视觉验收。尚未推送或创建 PR。恢复时核对预检哈希，按需重启 preview.py。
+2. 记录用户决定，若有修改复查同类、重导受影响项并独立复验。通过后更新目录和批次记录，再推送及创建 PR。
+3. 保留已验收美术及 15 张选址轮廓。三件右墙挂件共享站点，沿用通用姿势。暂缓新增、搬动旧物、调整站点、专属动画和多房间。
 
 ## 已验收的放置阶段
 
