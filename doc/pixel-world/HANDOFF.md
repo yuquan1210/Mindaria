@@ -6,7 +6,7 @@
 
 2026-12-14 用户验收[美术 03](batches/studio-art-03/README.md)，视觉版本 `774b782`。~/Developer/mindraft，分支 codex/studio-art-review-03，基线 main@4e543d6 已合并 PR #27。六个挂件全部通过，脚凳沿用原 ID 缩小，不重复计数。累计 18/37 件，剩余 19 件地面物。
 
-1. 确认美术 03 PR 合并后按 AGENTS.md 快进 main，从新基线开下一批分支。
+1. 确认[美术 03 PR #28](https://github.com/yuquan1210/mindraft/pull/28) 合并后按 AGENTS.md 快进 main，从新基线开下一批分支。
 2. 按[目录](CATALOG.md)选择下一组，先读[制作流程](WORKFLOW.md)和[本批反馈](batches/studio-art-03/README.md)。复核最接近的同屏参照，考虑物件和承托面是否协调。脚凳以本批 12×7.75 版本为准。
 3. 保留已验收美术及 15 张选址轮廓。三件右墙挂件共享站点，沿用通用姿势。暂缓新增、搬动旧物、调整站点、专属动画和多房间。
 
