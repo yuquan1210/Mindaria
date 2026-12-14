@@ -95,6 +95,16 @@ selectively. A uniform stroke applied to every shape can fill small gaps.
    sprite. Recheck the [key detail at the same zoom](../screenshots/studio-art-02/after/narrow.png).
    Fine decoration may fade if the outline and purpose stay clear.
 
+#### Studio art 03 · Check the whole arrangement
+
+Compare paired frames against each other at the same anchor height. Check whether
+a tabletop object fits the desk as a whole, including its color, free surface
+and proximity to the book and pencil. The [single spool](../screenshots/studio-art-03/review-2/tray-desktop.png)
+passed recognition but looked out of place. The [accepted pair](../screenshots/studio-art-03/after/tray-desktop.png)
+uses a shallow base without a trailing thread. When the owner requests a size
+change to an existing reference, save a [same-floor comparison](../screenshots/studio-art-03/after/chair-desktop.png)
+and recheck the surrounding objects at the new scale.
+
 ## 2. Separate production and review
 
 | Role | Responsibility |
