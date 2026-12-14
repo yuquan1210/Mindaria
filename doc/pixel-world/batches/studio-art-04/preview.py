@@ -17,7 +17,7 @@ def serve():
         (root / "data").mkdir()
         room, _ = furnish(floor)
         steps = []
-        for target in targets:
+        for target in targets + ["record-player"]:
             focus(room, target)
             steps.extend(room["script"][:2])
         room["script"] = steps

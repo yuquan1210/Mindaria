@@ -4,15 +4,17 @@ import ImageIO
 import UniformTypeIdentifiers
 
 // Top-left source crops, 4x canvas and bottom-centered visible rectangle.
+// Batch 04 reuses only the player crop and its existing sleeve removal.
+let playerOnly = CommandLine.arguments.contains("--compact-player")
 let sprites = [
     ("laundry-basket", CGRect(x:299,y:301,width:637,height:708), 96,108, 50,56),
     ("photography-kit", CGRect(x:198,y:335,width:766,height:603), 120,96, 44,38),
-    ("record-player", CGRect(x:288,y:260,width:524,height:730), 148,160, 62,87),
+    ("record-player", CGRect(x:288,y:260,width:524,height:730), 148,160, playerOnly ? 56 : 62, playerOnly ? 79 : 87),
     ("bedtime-table", CGRect(x:360,y:236,width:506,height:845), 96,160, 58,97),
     ("kitchen-prep-cart", CGRect(x:313,y:337,width:628,height:658), 140,148, 58,90)
 ]
 let directory = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-for (id, crop, width, height, w, h) in sprites {
+for (id, crop, width, height, w, h) in sprites where !playerOnly || id == "record-player" {
     let input = directory.appendingPathComponent("source/\(id).png")
     let output = URL(fileURLWithPath: "dashboard/assets/\(id).png")
     let source = CGImageSourceCreateWithURL(input as CFURL, nil)!
@@ -50,7 +52,7 @@ for (id, crop, width, height, w, h) in sprites {
     let rgba = canvas.data!.assumingMemoryBound(to: UInt8.self)
     if id == "record-player" {
         // Sample the unobstructed left side for the stand behind the sleeve.
-        for y in (height-h-1+54)..<height {
+        for y in (height-h-1+54*h/87)..<height {
             for x in (left+w/2)..<(left+w) {
                 let source = (y*width + 2*left+w-1-x)*4
                 for c in 0..<4 { rgba[(y*width+x)*4+c] = rgba[source+c] }

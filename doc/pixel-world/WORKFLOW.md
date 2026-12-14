@@ -50,6 +50,7 @@ as soon as it is available, before finishing the rest of the batch.
 | Scale peer and intended size | State the expected visible width and height relative to the peer, including what may legitimately extend above it. Compare the base, support and equipment separately. Tie the contract ceilings to that intent. A self-reference only checks change from the old version. |
 | Recognition at normal zoom | Name one feature needed to recognize the object. Compare the occupied and bare host for mounted items. Check desktop and narrow DPR 1 first, then narrow DPR 2. If only the enlarged sheet or high-density view makes the object recognizable, revise it. |
 | Edge clarity against the writing desk | Compare the desk edge, pen diagonal and leg gaps with the candidate's straight edges, curves, diagonals and feet. Look for intermittent outlines, pale fringes, merged gaps and details lost against the background. Use approved pieces as fixed visual references. |
+| Detail and internal proportions | Compare fine lines and highlights with the desk at normal zoom. Identify a landmark to preserve before simplifying the art. Check it again after export. See [the cello comparison](#studio-art-04-checks). |
 | Fit in the room | Does the item draw undue attention, crowd its host or disappear into nearby colors? Compare the parts that matter for use, such as free writing area or inner seat width. |
 | Decision | Producer and reviewer each record size, clarity and fit with screenshot links. Fix a wrong relative size, broken silhouette or missing identity cue before owner review. Record secondary detail loss, such as barely visible decoration on an otherwise clear teapot. |
 
@@ -113,6 +114,33 @@ Take the strongest version through final verification and owner review.
 Keep previously approved art fixed during routine review. The owner explicitly
 reopened the [footstool](../screenshots/studio-art-03/after/chair-desktop.png).
 In that exceptional case the chair’s inner seat width helped judge the fit.
+
+<a id="studio-art-04-checks"></a>
+
+#### Studio art 04 · Simplify detail while preserving shape
+
+On desktop and narrow DPR 1, compare textures, highlights and thin lines with
+the desk and a similar object. Look for flecks, glints that dominate a small
+surface, or several lines that read as noise. Compare a simpler version at the
+same displayed height. Try fewer highlights, grouped strings or larger areas
+of flat color. Keep the cue that identifies the item. Review the other items
+for the same problem.
+
+Before redrawing, record where a distinctive part begins relative to the
+whole silhouette. Examples include the shoulder below an instrument neck,
+the lid above a turntable or the shelf below a worktop. Check this landmark
+again on the export. The producer and independent reviewer should assess
+both the level of detail and the proportions.
+
+In the [resized original](../screenshots/studio-art-04/review-2/desktop.png),
+the cello's bright strings and reflections competed with its outline.
+The [simpler redraw](../screenshots/studio-art-04/review-4/desktop.png)
+improved the shading but moved the shoulder from about 34% to 27% down the
+sprite. The [revised cello](../screenshots/studio-art-04/after/desktop.png)
+restores that landmark at 38 of 110 export pixels. Compare the
+[narrow room](../screenshots/studio-art-04/after/narrow.png) and
+[aligned stands](../screenshots/studio-art-04/after/strings-desktop.png).
+The percentage describes this cello only.
 
 ## 2. Separate production and review
 

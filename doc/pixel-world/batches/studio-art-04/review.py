@@ -69,7 +69,7 @@ def main(output):
             assert len(dense["props"]) == 16
             for view, width, dpr in views:
                 capture(browser, url, output, f"dense-{view}", dense, width, dpr)
-            for key in targets:
+            for key in targets + ["record-player"]:
                 ms = focus(room, key)
                 for view, width, dpr in views:
                     name = key if view == "desktop" else f"{key}-{view}"
