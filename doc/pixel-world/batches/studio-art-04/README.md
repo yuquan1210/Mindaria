@@ -2,6 +2,8 @@
 
 2026-12-14，main@06ffbf3，~/Developer/mindraft，codex/studio-art-review-04。沿用五件地面物、play 和原站点。以书桌直边、笔尖与腿间隙检查边线。基线见 doc/screenshots/studio-art-04/before/，导出至 dashboard/assets/。已通过[比例合同](scale-contract.json)和独立复核，待用户验收。
 
+2026-12-15 已确认[草稿 PR #29](https://github.com/yuquan1210/mindraft/pull/29) 开放，视觉版本 7c63c4f。使用下方命令重新验证预检报告与比例图逐字节一致。
+
 | ID | 占地 | 习惯与边界 | 可见比例与辨识点 |
 | --- | --- | --- | --- |
 | guitar-stand | 1×1 | 经常弹吉他，听唱片不算 | 略宽于大提琴、高约九成，约椅高，保留音孔和支架 |
@@ -49,9 +51,12 @@ export PYTHONPATH=.
 b=doc/pixel-world/batches/studio-art-04
 tmp=$(mktemp -d)
 git archive 06ffbf3 dashboard/assets | tar -x -C "$tmp"
+# 大提琴以本批已缩小的吉他为参照。选址仍对照 main。
+mkdir "$tmp/peers"
+git archive e0cd25c dashboard/assets | tar -x -C "$tmp/peers"
 swift "$b/export.swift"
 swift "$b/../studio-art-02/export.swift" --compact-player
-python -m scripts.check_sprite_scale --baseline "$tmp" --preview . --contract "$b/scale-contract.json" --output "$b"
+python -m scripts.check_sprite_scale --baseline "$tmp/peers" --preview . --contract "$b/scale-contract.json" --output "$b"
 python "$b/../studio-art-03/placements.py" "$tmp"
 python "$b/review.py" doc/screenshots/studio-art-04/after
 python -m pytest -q tests/ --ignore=tests/test_llm_real.py
