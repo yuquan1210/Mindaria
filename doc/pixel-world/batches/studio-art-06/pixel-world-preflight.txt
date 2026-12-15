@@ -1,0 +1,54 @@
+PASS
+Mindraft visible-sprite preflight v1
+Sprite scale: 4×. Visible alpha threshold: >8/255.
+New objects checked: bookshelf, plant_stand, seedling-tray, cleaning-caddy, hiking-kit, stretching-mat, meditation-cushion
+
+bookshelf: canvas approved 26×38; staged 26×38 logical px
+  Reference catalog ID writing_desk; approved maximum width ratio 0.77; approved maximum height ratio 1.11
+  PNG 104×152; SHA-256 2f8360d1acf788437ed70cbcb9e40607e68e6577d8194c9cecda60c59a39ec41
+  Visible 26×38 logical px; writing_desk 34×34.5
+  Visible width ratio 0.765 (max 0.77); height ratio 1.101 (max 1.11)
+  Maximum visible dimensions 26.18×38.295 logical px
+  Reference PNG SHA-256 b2789367bec02f92ef631604f023a9b7ef59c5e12105d871102000e73c293bf1
+plant_stand: canvas approved 21×34; staged 21×34 logical px
+  Reference catalog ID writing_desk; approved maximum width ratio 0.63; approved maximum height ratio 1
+  PNG 84×136; SHA-256 5fd6dd297cd84af432e605383e98cab6f0ff1ced407f566c390f9bd3d8eda480
+  Visible 21×33.5 logical px; writing_desk 34×34.5
+  Visible width ratio 0.618 (max 0.63); height ratio 0.971 (max 1)
+  Maximum visible dimensions 21.42×34.5 logical px
+  Reference PNG SHA-256 b2789367bec02f92ef631604f023a9b7ef59c5e12105d871102000e73c293bf1
+seedling-tray: canvas approved 27×23; staged 27×23 logical px
+  Reference catalog ID tea_table; approved maximum width ratio 0.92; approved maximum height ratio 1.04
+  PNG 108×92; SHA-256 139720c98d16ddb4e3366fbd07e80c28e8f445d8eca025adca091ccb3a177123
+  Visible 17×14.5 logical px; tea_table 18.75×14
+  Visible width ratio 0.907 (max 0.92); height ratio 1.036 (max 1.04)
+  Maximum visible dimensions 17.25×14.56 logical px
+  Reference PNG SHA-256 3970210788f6b3ef532e2ee64b1d5a36fc7a094ff9548a14fe1852aa68710a1e
+cleaning-caddy: canvas approved 20×21; staged 20×21 logical px
+  Reference catalog ID laundry-basket; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 80×84; SHA-256 66d621858f943f709e969a623128186833c2f50a4d2fb1ec163ed8a6a544a630
+  Visible 13×14 logical px; laundry-basket 13×14.5
+  Visible width ratio 1.000 (max 1); height ratio 0.966 (max 1)
+  Maximum visible dimensions 13×14.5 logical px
+  Reference PNG SHA-256 b937813b6aac4a36f1042883abc2041c297dfed20da8e07056b4b645d3c1f45c
+hiking-kit: canvas approved 32×29; staged 32×29 logical px
+  Reference catalog ID tea_table; approved maximum width ratio 0.94; approved maximum height ratio 1.16
+  PNG 128×116; SHA-256 e07715709622c4fc4b18e63e0f35b310a34cd10f1cd7c49f12fc802dab530f17
+  Visible 17.5×16 logical px; tea_table 18.75×14
+  Visible width ratio 0.933 (max 0.94); height ratio 1.143 (max 1.16)
+  Maximum visible dimensions 17.625×16.24 logical px
+  Reference PNG SHA-256 3970210788f6b3ef532e2ee64b1d5a36fc7a094ff9548a14fe1852aa68710a1e
+stretching-mat: canvas approved 42×24; staged 42×24 logical px
+  Reference catalog ID writing_desk; approved maximum width ratio 1; approved maximum height ratio 0.58
+  PNG 168×96; SHA-256 2c732b360750b0aca1c5f1ff4e43dddf0d03943ea70c884b039698678c99b44a
+  Visible 32×18.5 logical px; writing_desk 34×34.5
+  Visible width ratio 0.941 (max 1); height ratio 0.536 (max 0.58)
+  Maximum visible dimensions 34×20.01 logical px
+  Reference PNG SHA-256 b2789367bec02f92ef631604f023a9b7ef59c5e12105d871102000e73c293bf1
+meditation-cushion: canvas approved 31×19; staged 31×19 logical px
+  Reference catalog ID tea_table; approved maximum width ratio 1.1; approved maximum height ratio 0.92
+  PNG 124×76; SHA-256 b67d14b1be7f717e8ebe24963e3450532bc3de4a3d259b09ad47fdc6a121a9d4
+  Visible 19×11.5 logical px; tea_table 18.75×14
+  Visible width ratio 1.013 (max 1.1); height ratio 0.821 (max 0.92)
+  Maximum visible dimensions 20.625×12.88 logical px
+  Reference PNG SHA-256 3970210788f6b3ef532e2ee64b1d5a36fc7a094ff9548a14fe1852aa68710a1e

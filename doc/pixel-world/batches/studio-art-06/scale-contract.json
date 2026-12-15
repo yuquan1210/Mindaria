@@ -1,0 +1,65 @@
+{
+  "bookshelf": {
+    "canvas": [
+      26,
+      38
+    ],
+    "reference": "writing_desk",
+    "max_width_ratio": 0.77,
+    "max_height_ratio": 1.11
+  },
+  "plant_stand": {
+    "canvas": [
+      21,
+      34
+    ],
+    "reference": "writing_desk",
+    "max_width_ratio": 0.63,
+    "max_height_ratio": 1
+  },
+  "seedling-tray": {
+    "canvas": [
+      27,
+      23
+    ],
+    "reference": "tea_table",
+    "max_width_ratio": 0.92,
+    "max_height_ratio": 1.04
+  },
+  "cleaning-caddy": {
+    "canvas": [
+      20,
+      21
+    ],
+    "reference": "laundry-basket",
+    "max_width_ratio": 1,
+    "max_height_ratio": 1
+  },
+  "hiking-kit": {
+    "canvas": [
+      32,
+      29
+    ],
+    "reference": "tea_table",
+    "max_width_ratio": 0.94,
+    "max_height_ratio": 1.16
+  },
+  "stretching-mat": {
+    "canvas": [
+      42,
+      24
+    ],
+    "reference": "writing_desk",
+    "max_width_ratio": 1,
+    "max_height_ratio": 0.58
+  },
+  "meditation-cushion": {
+    "canvas": [
+      31,
+      19
+    ],
+    "reference": "tea_table",
+    "max_width_ratio": 1.1,
+    "max_height_ratio": 0.92
+  }
+}
