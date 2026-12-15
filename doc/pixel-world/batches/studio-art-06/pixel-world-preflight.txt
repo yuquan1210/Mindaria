@@ -5,16 +5,16 @@ New objects checked: bookshelf, plant_stand, seedling-tray, cleaning-caddy, hiki
 
 bookshelf: canvas approved 26×38; staged 26×38 logical px
   Reference catalog ID writing_desk; approved maximum width ratio 0.77; approved maximum height ratio 1.11
-  PNG 104×152; SHA-256 2f8360d1acf788437ed70cbcb9e40607e68e6577d8194c9cecda60c59a39ec41
-  Visible 26×38 logical px; writing_desk 34×34.5
-  Visible width ratio 0.765 (max 0.77); height ratio 1.101 (max 1.11)
+  PNG 104×152; SHA-256 8688299731d84809a8062c62babbcca96111395776cf468963c8e349f8eadbc4
+  Visible 23.5×34.25 logical px; writing_desk 34×34.5
+  Visible width ratio 0.691 (max 0.77); height ratio 0.993 (max 1.11)
   Maximum visible dimensions 26.18×38.295 logical px
   Reference PNG SHA-256 b2789367bec02f92ef631604f023a9b7ef59c5e12105d871102000e73c293bf1
 plant_stand: canvas approved 21×34; staged 21×34 logical px
   Reference catalog ID writing_desk; approved maximum width ratio 0.63; approved maximum height ratio 1
-  PNG 84×136; SHA-256 5fd6dd297cd84af432e605383e98cab6f0ff1ced407f566c390f9bd3d8eda480
-  Visible 21×33.5 logical px; writing_desk 34×34.5
-  Visible width ratio 0.618 (max 0.63); height ratio 0.971 (max 1)
+  PNG 84×136; SHA-256 75842e5fbae390eea8bdd02f800dfb6317ccb563818819c6eb84d79bff29821f
+  Visible 19×30.5 logical px; writing_desk 34×34.5
+  Visible width ratio 0.559 (max 0.63); height ratio 0.884 (max 1)
   Maximum visible dimensions 21.42×34.5 logical px
   Reference PNG SHA-256 b2789367bec02f92ef631604f023a9b7ef59c5e12105d871102000e73c293bf1
 seedling-tray: canvas approved 27×23; staged 27×23 logical px
@@ -40,9 +40,9 @@ hiking-kit: canvas approved 32×29; staged 32×29 logical px
   Reference PNG SHA-256 3970210788f6b3ef532e2ee64b1d5a36fc7a094ff9548a14fe1852aa68710a1e
 stretching-mat: canvas approved 42×24; staged 42×24 logical px
   Reference catalog ID writing_desk; approved maximum width ratio 1; approved maximum height ratio 0.58
-  PNG 168×96; SHA-256 2c732b360750b0aca1c5f1ff4e43dddf0d03943ea70c884b039698678c99b44a
-  Visible 32×18.5 logical px; writing_desk 34×34.5
-  Visible width ratio 0.941 (max 1); height ratio 0.536 (max 0.58)
+  PNG 168×96; SHA-256 80082ef39dd2b128060448aabac9390d627df4c9adc81c1651ef9d567922f4a2
+  Visible 34×13 logical px; writing_desk 34×34.5
+  Visible width ratio 1.000 (max 1); height ratio 0.377 (max 0.58)
   Maximum visible dimensions 34×20.01 logical px
   Reference PNG SHA-256 b2789367bec02f92ef631604f023a9b7ef59c5e12105d871102000e73c293bf1
 meditation-cushion: canvas approved 31×19; staged 31×19 logical px

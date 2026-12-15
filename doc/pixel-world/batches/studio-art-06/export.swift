@@ -16,21 +16,46 @@ let sprites = [
     ("desk", CGRect(x:235, y:124, width:885, height:897), 136,140),
     ("reading-chair", CGRect(x:289, y:238, width:674, height:782), 88,100),
 ]
-let sizes = ["seedling-tray":(68,58), "cleaning-caddy":(52,56), "hiking-kit":(70,64),
-             "stretching-mat":(128,74), "meditation-cushion":(76,46)]
+let sizes = ["bookshelf":(94,137), "plant-stand":(76,122),
+             "seedling-tray":(68,58), "cleaning-caddy":(52,56), "hiking-kit":(70,64),
+             "stretching-mat":(136,52), "meditation-cushion":(76,46)]
 let original = CommandLine.arguments.contains("--original")
 for (id, crop, width, height) in sprites {
     guard original || sizes[id] != nil else { continue }
     let scale = min(CGFloat(width)/crop.width, CGFloat(height)/crop.height)
     let (w,h) = original ? (Int((crop.width*scale).rounded()), Int((crop.height*scale).rounded())) : sizes[id]!
-    let input = directory.appendingPathComponent("source/" + id + ".png")
+    let mat = !original && id == "stretching-mat"
+    let input = directory.appendingPathComponent("source/" + (mat ? "stretching-mat-v2" : id) + ".png")
     let source = CGImageSourceCreateWithURL(input as CFURL, nil)!
-    let image = CGImageSourceCreateImageAtIndex(source, 0, nil)!.cropping(to: crop)!
+    let image = CGImageSourceCreateImageAtIndex(source, 0, nil)!.cropping(to: mat ? CGRect(x:101, y:137, width:1767, height:517) : crop)!
     let canvas = CGContext(data:nil, width:width, height:height, bitsPerComponent:8,
         bytesPerRow:width*4, space:CGColorSpace(name:CGColorSpace.sRGB)!,
         bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)!
-    canvas.interpolationQuality = original || id == "stretching-mat" ? .none : .high
-    canvas.draw(image, in:CGRect(x:(width-w)/2, y:0, width:w, height:h))
+    canvas.interpolationQuality = original ? .none : .high
+    if mat {
+        // Widen the curl so the spiral survives narrow DPR 1.
+        canvas.draw(image.cropping(to: CGRect(x:0, y:0, width:240, height:517))!,
+                    in:CGRect(x:16, y:0, width:25, height:h))
+        canvas.draw(image.cropping(to: CGRect(x:240, y:0, width:1527, height:517))!,
+                    in:CGRect(x:41, y:0, width:111, height:h))
+    } else {
+        canvas.draw(image, in:CGRect(x:(width-w)/2, y:0, width:w, height:h))
+    }
+    if mat {
+        // Keep the center opaque and level the two translucent patches in the foam.
+        let pixels = canvas.data!.assumingMemoryBound(to: UInt8.self)
+        for y in (height-h+8)..<(height-5) {
+            for x in 42..<138 {
+                let i = 4*(width*y+x)
+                if x < 78 || x > 101 || pixels[i+3] < 245 {
+                    pixels[i] = 82
+                    pixels[i+1] = 147
+                    pixels[i+2] = 138
+                    pixels[i+3] = 255
+                }
+            }
+        }
+    }
     // Group small highlights in the final 4× raster, retaining the source silhouette.
     if !original && (id == "hiking-kit" || id == "cleaning-caddy") {
         let pixels = canvas.data!.assumingMemoryBound(to: UInt8.self)

@@ -7,7 +7,7 @@
 
 ## 项目状态
 
-**工作室美术 06 待验收（2026-12-15）**　[最后七件](pixel-world/batches/studio-art-06/README.md)完成独立复核。书柜和花架保留，五件重导，保留旧选址轮廓。九张源图可复现原版。用户验收仍为 30/37。
+**工作室美术 06 待验收（2026-12-15）**　[最后七件](pixel-world/batches/studio-art-06/README.md)完成独立复核。用户复验调整书柜与花架约一成，改为短边卷起的青色拉伸垫。七件均保留旧选址轮廓。九张源图可复现原版。用户验收仍为 30/37。
 
 **工作室美术 05 验收（2026-12-15）**　用户确认[视觉版本 feaf450](pixel-world/batches/studio-art-05/README.md)并授权合并 [PR #30](https://github.com/yuquan1210/mindraft/pull/30)。七件全部通过，累计 30/37，余 7 件地面物。
 
