@@ -7,6 +7,8 @@
 
 ## 项目状态
 
+**工作室美术 06 验收（2026-12-15）**　用户确认视觉版本 c959a15，授权合并 [PR #31](https://github.com/yuquan1210/mindraft/pull/31)。　[最后七件](pixel-world/batches/studio-art-06/README.md)完成独立复核。书柜缩小约一成，花架两度缩小至 17×27.25。新青色拉伸垫维持 34×13，清除叶纹矩形底色并增加像素检查。七件均保留旧选址轮廓。九张源图可复现原版。累计验收 37/37。
+
 **工作室美术 05 验收（2026-12-15）**　用户确认[视觉版本 feaf450](pixel-world/batches/studio-art-05/README.md)并授权合并 [PR #30](https://github.com/yuquan1210/mindraft/pull/30)。七件全部通过，累计 30/37，余 7 件地面物。
 
 **工作室美术 05 比例复验（2026-12-15）**　按用户反馈从源图缩小[缝纫台、画架和毛线篮](pixel-world/batches/studio-art-05/README.md)，分别约 20%、10%、8%。其余四件未改。三视口独立复核、464 次选址、真实库只读回放、142 项 Python、15 项 Node 与 Chrome 通过。两个本机预览均已校验素材和动画。草稿 PR #30 待用户复验。
