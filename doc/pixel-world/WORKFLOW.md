@@ -305,8 +305,21 @@ Lead both the independent subagent review and the owner review with these
 direct browser captures. After the independent first look, provide captions
 with the item IDs, viewport size, DPR,
 and scene or interaction state. Use scale sheets, room crops, and close-ups as
-supporting evidence. Include the live preview link when available so the owner
-can open the same Dashboard presentation.
+supporting evidence.
+
+### Live preview for every owner review
+
+Before every handoff and re-review, serve the current batch on loopback using
+the normal Dashboard and isolated sample data. Open each preview in a browser.
+Verify the staged sprites, resident movement and interactions. Keep the
+preview running during review. If one script cannot cover the whole batch,
+provide separate previews and label the items in each.
+
+Send clickable preview links **only in the owner chat**. Keep local preview
+URLs out of PR descriptions, comments and tracked files. Record the launch
+commands in the batch notes and keep full screenshots in the PR. When
+resuming a review, verify the running previews still serve the current
+exports. Restart stale or unavailable previews and send working links in chat.
 
 ## 5. End with one owner decision
 
@@ -340,8 +353,9 @@ coding agent a batch goal:
 > Bring me one final review after verification, led by full browser viewport
 > screenshots of the normal Dashboard on desktop and narrow widths.
 > Keep the surrounding UI, usual browser zoom, and actual in-app sizes.
-> Use comparison sheets or close-ups as supporting evidence. Include the
-> live preview link when available and stop at my batch approval.
+> Use comparison sheets or close-ups as supporting evidence. Start and
+> verify a live Dashboard preview. Share its links only in chat, keep it
+> running for review and stop at my batch approval.
 
 To resume, give the new chat the batch ID or branch name. Read this workflow, locate
 the recorded worktree, inspect the actual Git state, and compare the staged

@@ -23,7 +23,7 @@ Mindraft 是本地运行的个人笔记分析引擎。用户用 Obsidian 在 `no
 
 ## 当前状态
 
-- **像素世界（2026-12-15）**：多件添置与放置校验已验收并合并（PR #25）。复核[开发交接](doc/pixel-world/HANDOFF.md)、[产品方案 §9](doc/Mindraft.md#studio-release)和 [ADR-021](doc/mindraft-log.md#adr-021)。已有 37 件美术分批复核中，[首批七件](doc/pixel-world/batches/studio-art-01/README.md)、[第二批五件](doc/pixel-world/batches/studio-art-02/README.md)、[第三批六件](doc/pixel-world/batches/studio-art-03/README.md)和[第四批五件](doc/pixel-world/batches/studio-art-04/README.md)已验收，累计 23 件，剩余 14 件地面物。脚凳以第三批、唱机以第四批重导版为准。
+- **像素世界（2026-12-15）**：多件添置与放置校验已验收并合并（PR #25）。复核[开发交接](doc/pixel-world/HANDOFF.md)、[产品方案 §9](doc/Mindraft.md#studio-release)和 [ADR-021](doc/mindraft-log.md#adr-021)。已有 37 件美术分批复核中，[首批七件](doc/pixel-world/batches/studio-art-01/README.md)、[第二批五件](doc/pixel-world/batches/studio-art-02/README.md)、[第三批六件](doc/pixel-world/batches/studio-art-03/README.md)、[第四批五件](doc/pixel-world/batches/studio-art-04/README.md)和[第五批七件](doc/pixel-world/batches/studio-art-05/README.md)已验收，累计 30 件，剩余 7 件地面物。脚凳以第三批、唱机以第四批重导版为准。
 
 - **Phase 1–3 已完成**，用户于 2026-09-12 确认 API 配置和人工测试通过。**Phase 4A–4C 已合并**，用户于 2026-12-07 验收像素世界 MVP。
 - **Phase 5A–5D 已合并并通过用户验收**（2026-12-12，PR #13–17）。已交付 Dashboard 相关段落、Obsidian 双向块链接、按需网页摘要和全库关系图。见 [实现日志](doc/mindraft-log.md) 和 [阶段计划](doc/Mindraft.md#9-开发分阶段计划)。
@@ -115,6 +115,7 @@ python -m pytest tests/           # 测试（test_llm_real.py 有配置 key 时�
 - **按习惯覆盖规划独立物件。** 见[工作室首发计划](doc/pixel-world/PLAN.md)和[物件目录](doc/pixel-world/CATALOG.md)。优先复核现有 37 件的比例、清晰度和摆放。新增前记录习惯依据、现有替代方案、位置和交互，按覆盖缺口排批次。入库时记录稳定 ID、适用槽位、交互、可用于重导出的源图及设置、来源和许可。概念预览经用户确认后，仍需完成运行时导出、清单登记及房间验证，才计入已交付目录。
 - **房间由笔记与记忆驱动。** 首发按独立、持续、尚未表达的习惯选择物件。一次导演调用可提议多件，逐件试放并重算位置，整批验证后一次保存。无统一件数上限，18 件仅为密度参考。缺位置时跳过该件并继续检查其他有依据的候选，全部落空仍可更新行为。目录扩大时检查候选输入规模，按习惯证据、占地、锚点和可达性筛选，并按需加载场景使用的图像。
 - **优先做兼容的素材更新。** 追加素材时沿用兼容的清单版本，保留已发布 ID 与已有交互。改变房间、槽位、碰撞占地或已保存物件的引用时，先用旧存档验证升级方案并保留场景演化记录。迁移失败时保留原状态并报告原因。若用户明确选择重新开始房间，使用仅重置场景的 `--reset-world`。笔记、分析产物和记忆继续供新场景使用。
+- **每批验收都提供实时预览。** 提交用户复核或复验前，用本批最新素材启动本机 Dashboard 示例房间，在浏览器确认画面、行走与交互正常，验收期间保持服务运行。只在聊天里发送可点击的预览链接，分组时标明各链接覆盖的物件。不要把预览地址写入 PR 正文、评论或仓库文件。跨会话先检查服务与素材版本，必要时重启并在聊天里更新链接。
 - **在实际 Dashboard 验收。** 物件批次验收截图须在浏览器打开正常的 Dashboard 页面后截取完整可见视口，保留周围界面和实际显示比例。比例图和局部图用于辅助检查。素材和渲染变更检查 PNG 尺寸、透明边缘、角色比例、走动与遮挡，并打开受影响的现有场景。布局或导演变更补查站点可达、证据匹配、满槽及降级行为。按下方 PR 规则运行相关自动化测试并提供脱敏截图。仅调整展示时可复用真实 vault 的已有场景。
 
 外部参考见 [Unity 像素对齐](https://docs.unity.com/en-us/engine/6000.7/manual/unity2d/2d-urp/2d-pixelperfect/prep-sprites)、[Godot 分辨率与整数缩放](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html)、[Tiled 锚点与碰撞](https://docs.mapeditor.org/en/latest/manual/editing-tilesets/)、[LimeZu 室内素材分批](https://limezu.itch.io/moderninteriors)、[Unity 稳定素材引用](https://docs.unity.com/en-us/engine/6000.0/manual/assets-and-media/import-assets/asset-metadata)和 [Factorio 存档迁移](https://lua-api.factorio.com/latest/auxiliary/migrations.html)。
