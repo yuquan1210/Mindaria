@@ -1,0 +1,54 @@
+PASS
+Mindraft visible-sprite preflight v1
+Sprite scale: 4×. Visible alpha threshold: >8/255.
+New objects checked: sketching-easel, watercolor-set, sewing-station, knitting-basket, chess-table, laptop-dock, baking-station
+
+sketching-easel: canvas approved 28×38; staged 28×38 logical px
+  Reference catalog ID reading-chair; approved maximum width ratio 1; approved maximum height ratio 1.18
+  PNG 112×152; SHA-256 99c3f2b8dafbc2c5e0bf27ecf05a457d610e3f8dceeb35c8eb65dc661f096781
+  Visible 21×29 logical px; reading-chair 21.5×25
+  Visible width ratio 0.977 (max 1); height ratio 1.160 (max 1.18)
+  Maximum visible dimensions 21.5×29.5 logical px
+  Reference PNG SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb
+watercolor-set: canvas approved 32×32; staged 32×32 logical px
+  Reference catalog ID tea_table; approved maximum width ratio 1.08; approved maximum height ratio 1.44
+  PNG 128×128; SHA-256 5a8d8b5708ca75f06ac711e385254762f65e5f620bc2121a9174a429345a264a
+  Visible 20×20 logical px; tea_table 18.75×14
+  Visible width ratio 1.067 (max 1.08); height ratio 1.429 (max 1.44)
+  Maximum visible dimensions 20.25×20.16 logical px
+  Reference PNG SHA-256 3970210788f6b3ef532e2ee64b1d5a36fc7a094ff9548a14fe1852aa68710a1e
+sewing-station: canvas approved 29×40; staged 29×40 logical px
+  Reference catalog ID kitchen-prep-cart; approved maximum width ratio 1.35; approved maximum height ratio 1.2
+  PNG 116×160; SHA-256 765a39168de23068ce2e2c33b638f77456288c0b46d866a29f988a1d472fada1
+  Visible 20×27.25 logical px; kitchen-prep-cart 15×23
+  Visible width ratio 1.333 (max 1.35); height ratio 1.185 (max 1.2)
+  Maximum visible dimensions 20.25×27.6 logical px
+  Reference PNG SHA-256 0d8f8389cd4867fbf3dfde8d90adc3cd7277f131e8a4d1c8e2185c0a12c82c56
+knitting-basket: canvas approved 25×24; staged 25×24 logical px
+  Reference catalog ID laundry-basket; approved maximum width ratio 1; approved maximum height ratio 1
+  PNG 100×96; SHA-256 0ac33ddcccc46c341ee9ab3477a34e97415299bc023cdcdf07739b6c7eec48ae
+  Visible 13×14.25 logical px; laundry-basket 13×14.5
+  Visible width ratio 1.000 (max 1); height ratio 0.983 (max 1)
+  Maximum visible dimensions 13×14.5 logical px
+  Reference PNG SHA-256 b937813b6aac4a36f1042883abc2041c297dfed20da8e07056b4b645d3c1f45c
+chess-table: canvas approved 31×34; staged 31×34 logical px
+  Reference catalog ID reading-chair; approved maximum width ratio 1; approved maximum height ratio 0.96
+  PNG 124×136; SHA-256 cd672eb945a6fa25a66c9e1ef8d51eae3493f83fc794d1a6da97b23468648011
+  Visible 21×23.25 logical px; reading-chair 21.5×25
+  Visible width ratio 0.977 (max 1); height ratio 0.930 (max 0.96)
+  Maximum visible dimensions 21.5×24 logical px
+  Reference PNG SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb
+laptop-dock: canvas approved 30×25; staged 30×25 logical px
+  Reference catalog ID tea_table; approved maximum width ratio 1.12; approved maximum height ratio 1.27
+  PNG 120×100; SHA-256 3c39770178e36fecf56aa7bd264c1ca18d9d8a11cea253277a2a1092d531ae25
+  Visible 20.5×17.25 logical px; tea_table 18.75×14
+  Visible width ratio 1.093 (max 1.12); height ratio 1.232 (max 1.27)
+  Maximum visible dimensions 21×17.78 logical px
+  Reference PNG SHA-256 3970210788f6b3ef532e2ee64b1d5a36fc7a094ff9548a14fe1852aa68710a1e
+baking-station: canvas approved 38×28; staged 38×28 logical px
+  Reference catalog ID tea_table; approved maximum width ratio 1.23; approved maximum height ratio 1.23
+  PNG 152×112; SHA-256 3309d1222c1ae62bfba64ab6da4b3557ad686d5867e5ae3d9f5d61b49b37730e
+  Visible 23×17 logical px; tea_table 18.75×14
+  Visible width ratio 1.227 (max 1.23); height ratio 1.214 (max 1.23)
+  Maximum visible dimensions 23.0625×17.22 logical px
+  Reference PNG SHA-256 3970210788f6b3ef532e2ee64b1d5a36fc7a094ff9548a14fe1852aa68710a1e

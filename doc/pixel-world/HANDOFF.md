@@ -4,6 +4,10 @@
 
 ## 当前停点
 
+2026-12-15 已确认 PR #29 合并，main@9ca73c8。[美术 05](batches/studio-art-05/README.md)在 codex/studio-art-review-05 完成七件复核，待用户验收后发布。保留 26 张选址轮廓。若全部通过则累计 30/37，剩书柜、花架、育苗盘、清洁篮、徒步套装、拉伸垫和冥想垫。
+
+## 美术 04 交接记录
+
 2026-12-15 用户验收[美术 04](batches/studio-art-04/README.md)，[PR #29](https://github.com/yuquan1210/mindraft/pull/29)，视觉版本 7c63c4f。五件乐器通过，唱机复验通过且不重复计数。累计 23/37，剩余 14 件地面物。
 
 1. 确认 PR #29 合并并同步 main 后按[目录](CATALOG.md)选下一批。先读[美术 04 复盘](WORKFLOW.md#studio-art-04-checks)。用固定家具和居民校准整组，简化细节时保留内部比例。

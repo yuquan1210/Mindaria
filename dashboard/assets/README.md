@@ -32,3 +32,9 @@ five floor props. [Studio art 03](../../doc/pixel-world/batches/studio-art-03/RE
 revises the desk plant, spool tray, calendar, map and photo. It also supersedes
 the Batch 01 footstool export at a smaller visible size. Use the batch
 exporters for these sprites. Both batches preserve the original placement masks.
+
+[Studio art 04](../../doc/pixel-world/batches/studio-art-04/README.md) includes
+the revised instruments and supersedes the Batch 02 record player.
+[Studio art 05](../../doc/pixel-world/batches/studio-art-05/README.md) covers
+the easel, watercolor set, sewing station, knitting basket, chess table,
+laptop dock and baking station. Both batches retain the original placement masks.
