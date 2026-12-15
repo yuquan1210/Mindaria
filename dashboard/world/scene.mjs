@@ -74,10 +74,17 @@ export function validateManifest(manifest) {
         check(integer(character.frame_width, 1, 64) && integer(character.frame_height, 1, 64)
             && integer(character.frames, 1, 32), 'Invalid character frame dimensions');
         check(record(character.animations), 'Invalid character animations');
+        const offsets = character.facing_offsets;
+        if (offsets !== undefined) {
+            check(record(offsets) && Object.keys(offsets).length === 4
+                && ['down', 'right', 'up', 'left'].every(key => integer(offsets[key], 0, character.frames - 1)),
+            'Invalid facing offsets');
+        }
+        const lastOffset = offsets ? Math.max(...Object.values(offsets)) : 0;
         for (const name of ['idle', 'walk', 'interact', 'emote']) {
             const frames = character.animations[name];
             check(Array.isArray(frames) && frames.length > 0
-                && frames.every(frame => integer(frame, 0, character.frames - 1)), `Invalid ${name} animation`);
+                && frames.every(frame => integer(frame, 0, character.frames - 1 - lastOffset)), `Invalid ${name} animation`);
         }
     }
 
@@ -96,6 +103,19 @@ export function validateManifest(manifest) {
 
 function tileIndex(x, y) {
     return y * WIDTH + x;
+}
+
+function direction([x, y], [targetX, targetY]) {
+    const dx = targetX - x;
+    const dy = targetY - y;
+    if (Math.abs(dx) > Math.abs(dy)) return dx > 0 ? 'right' : 'left';
+    return dy > 0 ? 'down' : 'up';
+}
+
+function interactionFacing(slot, station, tileSize) {
+    // Floor stations are directly below the footprint. Tabletop items share that approach.
+    if (!slot.anchor || slot.host) return 'up';
+    return direction(station.map(value => (value + 0.5) * tileSize), slot.anchor);
 }
 
 function walkPath(from, to, blocked) {
@@ -247,18 +267,30 @@ export function compileScene(scene, manifest) {
         check(['wait', 'emote', 'interact'].includes(step.action), 'Unknown action');
         const seconds = step.action === 'emote' ? EMOTE_SECONDS : step.seconds;
         check(Number.isFinite(seconds) && seconds >= 0.5 && seconds <= 10, 'Invalid action duration');
+        let facing;
         if (step.action === 'interact') {
             const prop = placedProps.get(step.prop_id);
             check(prop?.slot.station_id === stationId && prop.asset.interactions.includes(step.interaction),
                 'Interaction must be supported and performed at the prop station');
+            facing = interactionFacing(prop.slot, stations[stationId], manifest.tile_size);
         }
         steps.push({
             animation: step.action === 'wait' ? 'idle' : step.action,
             point: stations[stationId],
+            facing,
             seconds,
         });
     }
     walkTo(character.start);
+    // Carry the previous pose through pauses, including a wait at the loop boundary.
+    for (const step of steps) {
+        if (step.path) step.facing = direction(step.path.at(-2), step.path.at(-1));
+    }
+    let lastFacing = steps.findLast(step => step.facing)?.facing ?? 'down';
+    for (const step of steps) {
+        step.facing ??= lastFacing;
+        lastFacing = step.facing;
+    }
     const duration = steps.reduce((total, step) => total + step.seconds, 0);
     check(duration > 0 && duration <= MAX_LOOP_SECONDS, 'Invalid loop duration');
     return {roomAsset, characterAsset, start, props: [...placedProps.values()], steps, duration};
@@ -272,14 +304,17 @@ export function poseAt(plan, seconds) {
         return false;
     }) ?? plan.steps[0];
 
-    let point = step.point;
+    let {point, facing} = step;
     if (step.path) {
         const progress = remaining / WALK_SECONDS_PER_TILE;
         const cell = Math.min(Math.floor(progress), step.path.length - 2);
         const from = step.path[cell];
         const to = step.path[cell + 1];
+        facing = direction(from, to);
         point = from.map((coordinate, axis) => coordinate + (to[axis] - coordinate) * (progress - cell));
     }
     const frames = plan.characterAsset.animations[step.animation];
-    return {point, frame: frames[Math.floor(remaining * 8) % frames.length], emote: step.animation === 'emote'};
+    const offset = plan.characterAsset.facing_offsets?.[facing] ?? 0;
+    const frame = offset + frames[Math.floor(remaining * 8) % frames.length];
+    return {point, facing, frame, emote: step.animation === 'emote'};
 }

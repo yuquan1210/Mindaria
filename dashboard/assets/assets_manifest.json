@@ -55,20 +55,23 @@
       "src": "resident.png",
       "frame_width": 16,
       "frame_height": 24,
-      "frames": 4,
+      "frames": 16,
+      "facing_offsets": {"down": 0, "right": 4, "up": 8, "left": 12},
       "animations": {
         "idle": [
           0
         ],
         "walk": [
           1,
-          2
+          0,
+          2,
+          0
         ],
         "interact": [
           3
         ],
         "emote": [
-          3
+          0
         ]
       }
     }

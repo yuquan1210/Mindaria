@@ -163,7 +163,8 @@ def _scene_catalog(scene, manifest, assets_dir, *, offer=True):
     character = scene["character"]
     character_asset = manifest["characters"][character["asset_id"]]
     for asset in manifest["characters"].values():
-        if any(frame >= asset["frames"] for frames in asset["animations"].values() for frame in frames):
+        last_offset = max(asset["facing_offsets"].values()) if "facing_offsets" in asset else 0
+        if any(frame + last_offset >= asset["frames"] for frames in asset["animations"].values() for frame in frames):
             raise ValueError("素材清单中的角色动画引用了无效帧")
 
     floor = {(x, y) for y, row in enumerate(room["grid"]) for x, tile in enumerate(row) if tile == "."}

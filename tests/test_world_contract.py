@@ -63,3 +63,14 @@ def test_bundled_images_match_the_manifest():
         data = (DASHBOARD / "assets" / sprite["src"]).read_bytes()
         assert data[:16] == b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR"
         assert struct.unpack(">II", data[16:24]) == (sprite["width"] * scale, sprite["height"] * scale)
+
+
+def test_resident_foot_baseline_and_original_front_frames():
+    from PIL import Image
+
+    with Image.open(DASHBOARD / "assets/resident.png") as sheet:
+        with Image.open(ROOT / "doc/pixel-world/resident/front.png") as front:
+            assert sheet.crop((0, 0, 256, 96)).convert("RGBA").tobytes() == front.convert("RGBA").tobytes()
+        alpha = sheet.getchannel("A").point(lambda value: 255 if value >= 128 else 0)
+        for x in range(0, sheet.width, 64):
+            assert alpha.crop((x, 0, x + 64, 96)).getbbox()[3] == 96
