@@ -743,3 +743,16 @@ def test_coffee_art_revision_preserves_placement_next_to_desk():
     catalog, _ = scene._scene_catalog(room, manifest, assets)
     # The smaller display sprite alone would select west_wall.
     assert catalog["_locations"]["pour-over-coffee"]["slot_id"] == "south_wall"
+
+
+def test_directional_frames_stay_inside_the_sheet():
+    assets = scene.DASHBOARD_DIR / "assets"
+    room = scene._read_json(scene.DASHBOARD_DIR / "fixtures/studio-scene.json")
+    manifest = scene._read_json(assets / "assets_manifest.json")
+    actor = manifest["characters"]["resident"]
+    actor["frames"] -= 1
+    with pytest.raises(ValueError, match="无效帧"):
+        scene._scene_catalog(room, manifest, assets)
+    del actor["facing_offsets"]
+    actor["frames"] = 4
+    scene._scene_catalog(room, manifest, assets, offer=False)
