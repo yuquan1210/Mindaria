@@ -5,7 +5,7 @@
 | ID、占地和动作 | 持续习惯、反例与替代边界 | 预期可见比例与辨识点 |
 |---|---|---|
 | bookshelf 2×1 read | 阅读，排除购书愿望，与墙架和阅读椅同用途 | 复验宽约书桌 69%，与桌近等高，两排书脊下为双抽屉 |
-| plant_stand 2×1 tend | 养护，排除赏花，桌面盆栽需空桌位 | 宽约桌 56%，高约桌 88%，叶冠占上六成，保留盆底脚隙 |
+| plant_stand 2×1 tend | 养护，排除赏花，桌面盆栽需空桌位 | 宽约桌一半，高约桌 79%，叶冠占上六成，保留盆底脚隙 |
 | seedling-tray 2×1 tend | 育苗，排除买成株，花架缺分格 | 比茶桌略窄，含牌近桌高，保留两排三列芽苗 |
 | cleaning-caddy 2×1 clean | 定期打扫，排除洗衣，洗衣篮无喷瓶 | 比洗衣篮略小，提把高于瓶，布跨篮沿 |
 | hiking-kit 2×1 pack | 徒步，排除通勤，地图只表规划 | 整套略窄于茶桌，包约居民六成高，靴顶低于包中线 |
@@ -21,7 +21,7 @@
 | ID 与站点 | 逻辑画布 / PNG / 可见尺寸 | 制作检查 | 独立复核 | 完整视口 |
 |---|---|---|---|---|
 | bookshelf [13,10] | 26×38 / 104×152 / 23.5×34.25 | 与桌近等高，直边与书脊清楚，双脚分明 | 通过。经过遮左脚，使用遮抽屉，书排清楚 | [接近](../../../screenshots/studio-art-06/after/bookshelf-walk.png) [交互](../../../screenshots/studio-art-06/after/bookshelf-use.png) [接近](../../../screenshots/studio-art-06/after/bookshelf-narrow-walk.png) [交互](../../../screenshots/studio-art-06/after/bookshelf-narrow-use.png) [接近](../../../screenshots/studio-art-06/after/bookshelf-retina-walk.png) [交互](../../../screenshots/studio-art-06/after/bookshelf-retina-use.png) |
-| plant_stand [10,10] | 21×34 / 84×136 / 19×30.5 | 叶冠近六成，叶脉比桌面纹理柔，盆脚清楚 | 通过。比书柜矮，使用挡盆架，叶冠完整 | [接近](../../../screenshots/studio-art-06/after/plant_stand-walk.png) [交互](../../../screenshots/studio-art-06/after/plant_stand-use.png) [接近](../../../screenshots/studio-art-06/after/plant_stand-narrow-walk.png) [交互](../../../screenshots/studio-art-06/after/plant_stand-narrow-use.png) [接近](../../../screenshots/studio-art-06/after/plant_stand-retina-walk.png) [交互](../../../screenshots/studio-art-06/after/plant_stand-retina-use.png) |
+| plant_stand [10,10] | 21×34 / 84×136 / 17×27.25 | 叶冠近六成，叶脉比桌面纹理柔，盆脚清楚 | 通过。比书柜矮，使用挡盆架，叶冠完整 | [接近](../../../screenshots/studio-art-06/after/plant_stand-walk.png) [交互](../../../screenshots/studio-art-06/after/plant_stand-use.png) [接近](../../../screenshots/studio-art-06/after/plant_stand-narrow-walk.png) [交互](../../../screenshots/studio-art-06/after/plant_stand-narrow-use.png) [接近](../../../screenshots/studio-art-06/after/plant_stand-retina-walk.png) [交互](../../../screenshots/studio-art-06/after/plant_stand-retina-use.png) |
 | seedling-tray [1,7] | 27×23 / 108×92 / 17×14.5 | 略窄于茶桌，六格与牌分开，窄屏芽叶细 | 通过。窄屏芽成绿点，使用保留右两列 | [接近](../../../screenshots/studio-art-06/after/seedling-tray-walk.png) [交互](../../../screenshots/studio-art-06/after/seedling-tray-use.png) [接近](../../../screenshots/studio-art-06/after/seedling-tray-narrow-walk.png) [交互](../../../screenshots/studio-art-06/after/seedling-tray-narrow-use.png) [接近](../../../screenshots/studio-art-06/after/seedling-tray-retina-walk.png) [交互](../../../screenshots/studio-art-06/after/seedling-tray-retina-use.png) |
 | cleaning-caddy [13,4] | 20×21 / 80×84 / 13×14 | 与洗衣篮等宽略矮，提把连贯，黄布跨沿 | 复验通过。遮左下，窄屏喷嘴小，主要靠提手和挂布 | [接近](../../../screenshots/studio-art-06/after/cleaning-caddy-walk.png) [交互](../../../screenshots/studio-art-06/after/cleaning-caddy-use.png) [接近](../../../screenshots/studio-art-06/after/cleaning-caddy-narrow-walk.png) [交互](../../../screenshots/studio-art-06/after/cleaning-caddy-narrow-use.png) [接近](../../../screenshots/studio-art-06/after/cleaning-caddy-retina-walk.png) [交互](../../../screenshots/studio-art-06/after/cleaning-caddy-retina-use.png) |
 | hiking-kit [13,7] | 32×29 / 128×116 / 17.5×16 | 包约居民六成高，双靴分开，提耳略高于包中线 | 复验通过。靴口近中线，鞋头清楚，使用挡左包，前景书柜遮脚 | [接近](../../../screenshots/studio-art-06/after/hiking-kit-walk.png) [交互](../../../screenshots/studio-art-06/after/hiking-kit-use.png) [接近](../../../screenshots/studio-art-06/after/hiking-kit-narrow-walk.png) [交互](../../../screenshots/studio-art-06/after/hiking-kit-narrow-use.png) [接近](../../../screenshots/studio-art-06/after/hiking-kit-retina-walk.png) [交互](../../../screenshots/studio-art-06/after/hiking-kit-retina-use.png) |
@@ -48,6 +48,7 @@ mkdir "$tmp/original"
 swift "$b/export.swift" --original "$tmp/original"
 for f in "$tmp/original/"*.png; do cmp "$f" "$tmp/dashboard/assets/$(basename "$f")"; done
 swift "$b/export.swift"
+python "$b/check_mat.py"
 python -m scripts.check_sprite_scale --baseline "$tmp" --preview . --contract "$b/scale-contract.json" --output "$b"
 python "$b/../studio-art-03/placements.py" "$tmp"
 python "$b/review.py" "$s/after"
@@ -67,3 +68,11 @@ python "$b/preview.py" --activity
 用内置 OpenAI ImageGen 生成[新源图](source/stretching-mat-v2.png)，沿用 CC0 1.0，[完整提示](source/prompt.txt)。首张中央透明，弃用。第二张导出时补实垫面两处半透明区域。[34×11 窄屏](../../../screenshots/studio-art-06/review-4/narrow.png)卷边太细，最终分段采样至 34×13，卷端占宽约 18%，保持底边和占地。对照[原窄屏](../../../screenshots/studio-art-06/review-3/narrow.png)与[新版](../../../screenshots/studio-art-06/after/narrow.png)。复跑上述检查和两组预览，旧版双家具选址轮廓新增归档，拉伸垫沿用原轮廓。
 
 独立复验先盲看整房，认为桌柜平衡，青色垫面略平，窄屏两只参照篮内容物偏密。对照三版、三视口与交互后三件通过。书柜与含灯书桌近等高，窄屏书脊标签成亮点，层架边线完整。花架比柜窄，盆纹简化，使用遮脚留叶冠。拉伸垫扣除卷端后仍长于居民身高，窄屏卷边可与门垫区分，交互遮中间叶纹。仍为垫前通用手势。
+
+### 第二次复验 · d657390 后
+
+[桌面基线](../../../screenshots/studio-art-06/review-5/desktop.png) · [窄屏基线](../../../screenshots/studio-art-06/review-5/narrow.png)。花架再缩约一成，保持盆脚落点。瑜伽垫维持 34×13，检查叶纹附近的矩形底色残留，其他五件不变。
+
+花架从 19×30.5 调至 17×27.25，高度约为书柜的八成，保留叶片分层和架脚间隙。上一版保留了叶纹所在 24×39 导出像素矩形的源图底色和半透明像素，周围却使用统一底色。改为提取深色叶片并左右对称采样。垫面内部只有 118 个深色叶纹像素及统一的不透明青色底。运行 [check_mat.py](check_mat.py) 对照[旧 PNG](../../../screenshots/studio-art-06/review-5/stretching-mat.png)，确认该矩形外逐像素不变，包含卷边、右端双线及外轮廓。横查本批其他物件，手工简化过的喷瓶和靴子均无保留矩形底色的处理。
+
+独立盲看先指出房间右侧密度和两只篮子在窄屏的细节，属固定参照与布局观察。三视口及走近、交互复验两件通过。花架与育苗盘同宽，叶片、盆口和脚点清楚，窄屏盆纹合并，照料时挡住部分盆身。垫面各视口均无方框，窄屏叶纹缩为深色小标记，使用时被挡，卷边仍可读。重新验证两组预览及上述自动化、真实存档和选址检查通过。下一步等待用户确认。

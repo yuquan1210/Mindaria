@@ -12,9 +12,9 @@ bookshelf: canvas approved 26×38; staged 26×38 logical px
   Reference PNG SHA-256 b2789367bec02f92ef631604f023a9b7ef59c5e12105d871102000e73c293bf1
 plant_stand: canvas approved 21×34; staged 21×34 logical px
   Reference catalog ID writing_desk; approved maximum width ratio 0.63; approved maximum height ratio 1
-  PNG 84×136; SHA-256 75842e5fbae390eea8bdd02f800dfb6317ccb563818819c6eb84d79bff29821f
-  Visible 19×30.5 logical px; writing_desk 34×34.5
-  Visible width ratio 0.559 (max 0.63); height ratio 0.884 (max 1)
+  PNG 84×136; SHA-256 251448446e18d24c6e8f9805024bddd6aa52759b4756b91edf66fd8557881669
+  Visible 17×27.25 logical px; writing_desk 34×34.5
+  Visible width ratio 0.500 (max 0.63); height ratio 0.790 (max 1)
   Maximum visible dimensions 21.42×34.5 logical px
   Reference PNG SHA-256 b2789367bec02f92ef631604f023a9b7ef59c5e12105d871102000e73c293bf1
 seedling-tray: canvas approved 27×23; staged 27×23 logical px
@@ -40,7 +40,7 @@ hiking-kit: canvas approved 32×29; staged 32×29 logical px
   Reference PNG SHA-256 3970210788f6b3ef532e2ee64b1d5a36fc7a094ff9548a14fe1852aa68710a1e
 stretching-mat: canvas approved 42×24; staged 42×24 logical px
   Reference catalog ID writing_desk; approved maximum width ratio 1; approved maximum height ratio 0.58
-  PNG 168×96; SHA-256 80082ef39dd2b128060448aabac9390d627df4c9adc81c1651ef9d567922f4a2
+  PNG 168×96; SHA-256 1a0db1ace80085dc02378a5c5f9e08c2cbddb770996853d5c6754afabf6f4e54
   Visible 34×13 logical px; writing_desk 34×34.5
   Visible width ratio 1.000 (max 1); height ratio 0.377 (max 0.58)
   Maximum visible dimensions 34×20.01 logical px

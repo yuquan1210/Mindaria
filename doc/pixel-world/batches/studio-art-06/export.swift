@@ -16,7 +16,7 @@ let sprites = [
     ("desk", CGRect(x:235, y:124, width:885, height:897), 136,140),
     ("reading-chair", CGRect(x:289, y:238, width:674, height:782), 88,100),
 ]
-let sizes = ["bookshelf":(94,137), "plant-stand":(76,122),
+let sizes = ["bookshelf":(94,137), "plant-stand":(68,109),
              "seedling-tray":(68,58), "cleaning-caddy":(52,56), "hiking-kit":(70,64),
              "stretching-mat":(136,52), "meditation-cushion":(76,46)]
 let original = CommandLine.arguments.contains("--original")
@@ -42,17 +42,20 @@ for (id, crop, width, height) in sprites {
         canvas.draw(image, in:CGRect(x:(width-w)/2, y:0, width:w, height:h))
     }
     if mat {
-        // Keep the center opaque and level the two translucent patches in the foam.
+        // Extract only the leaf ink. Keeping the source background around it leaves a visible box.
         let pixels = canvas.data!.assumingMemoryBound(to: UInt8.self)
         for y in (height-h+8)..<(height-5) {
-            for x in 42..<138 {
+            // Mirror the left half to eliminate single-pixel sampling spikes.
+            for x in 42..<90 {
                 let i = 4*(width*y+x)
-                if x < 78 || x > 101 || pixels[i+3] < 245 {
-                    pixels[i] = 82
-                    pixels[i+1] = 147
-                    pixels[i+2] = 138
-                    pixels[i+3] = 255
-                }
+                let leaf = x >= 78 && (63...78).contains(y)
+                    && pixels[i+3] >= 245 && pixels[i+1] < 111
+                pixels[i] = leaf ? 32 : 82
+                pixels[i+1] = leaf ? 90 : 147
+                pixels[i+2] = leaf ? 83 : 138
+                pixels[i+3] = 255
+                let opposite = 4*(width*y + 179-x)
+                for c in 0..<4 { pixels[opposite+c] = pixels[i+c] }
             }
         }
     }
