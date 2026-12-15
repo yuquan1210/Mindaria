@@ -1,0 +1,47 @@
+PASS
+Mindraft visible-sprite preflight v1
+Sprite scale: 4×. Visible alpha threshold: >8/255.
+New objects checked: guitar-stand, keyboard-piano, practice-drums, cello-stand, floor-harp, record-player
+
+guitar-stand: canvas approved 15×36; staged 15×36 logical px
+  Reference catalog ID reading-chair; approved maximum width ratio 0.49; approved maximum height ratio 1
+  PNG 60×144; SHA-256 b35b33f03126c549ae770a7cf2526c0e8d7adc35e0c5f2fecc73c84268aa2e63
+  Visible 10.5×24.75 logical px; reading-chair 21.5×25
+  Visible width ratio 0.488 (max 0.49); height ratio 0.990 (max 1)
+  Maximum visible dimensions 10.535×25 logical px
+  Reference PNG SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb
+keyboard-piano: canvas approved 42×28; staged 42×28 logical px
+  Reference catalog ID writing_desk; approved maximum width ratio 0.92; approved maximum height ratio 0.62
+  PNG 168×112; SHA-256 dd5e2225e4f924ef666a7af796a0ae364bfe2bb97a2be5ebe0a89f7beda615e0
+  Visible 31×20.75 logical px; writing_desk 34×34.5
+  Visible width ratio 0.912 (max 0.92); height ratio 0.601 (max 0.62)
+  Maximum visible dimensions 31.28×21.39 logical px
+  Reference PNG SHA-256 b2789367bec02f92ef631604f023a9b7ef59c5e12105d871102000e73c293bf1
+practice-drums: canvas approved 36×27; staged 36×27 logical px
+  Reference catalog ID writing_desk; approved maximum width ratio 1.06; approved maximum height ratio 0.77
+  PNG 144×108; SHA-256 7c7b4eebf4a83a7f89e97dedd5ef4c1bf93c36f31f57279ee1cc48d305a70cce
+  Visible 36×26.25 logical px; writing_desk 34×34.5
+  Visible width ratio 1.059 (max 1.06); height ratio 0.761 (max 0.77)
+  Maximum visible dimensions 36.04×26.565 logical px
+  Reference PNG SHA-256 b2789367bec02f92ef631604f023a9b7ef59c5e12105d871102000e73c293bf1
+cello-stand: canvas approved 16×36; staged 16×36 logical px
+  Reference catalog ID guitar-stand; approved maximum width ratio 1.03; approved maximum height ratio 1.14
+  PNG 64×144; SHA-256 4d4c437d838509bfbf6d920b660969dc5408577f69db413a8dad481c2d95e63b
+  Visible 9.5×27.5 logical px; guitar-stand 10.5×24.75
+  Visible width ratio 0.905 (max 1.03); height ratio 1.111 (max 1.14)
+  Maximum visible dimensions 10.815×28.215 logical px
+  Reference PNG SHA-256 b35b33f03126c549ae770a7cf2526c0e8d7adc35e0c5f2fecc73c84268aa2e63
+floor-harp: canvas approved 22×34; staged 22×34 logical px
+  Reference catalog ID reading-chair; approved maximum width ratio 0.71; approved maximum height ratio 1.18
+  PNG 88×136; SHA-256 67da39230c61a389edf14db4fe29bd41aa2ed15e46889a7be65d69d5ce056704
+  Visible 15×29 logical px; reading-chair 21.5×25
+  Visible width ratio 0.698 (max 0.71); height ratio 1.160 (max 1.18)
+  Maximum visible dimensions 15.265×29.5 logical px
+  Reference PNG SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb
+record-player: canvas approved 37×40; staged 37×40 logical px
+  Reference catalog ID reading-chair; approved maximum width ratio 0.69; approved maximum height ratio 0.82
+  PNG 148×160; SHA-256 40b9b0b10afef62690eea6d1e4f38dee75c1b20b50175b55512aec4a3afc3c43
+  Visible 14.5×20 logical px; reading-chair 21.5×25
+  Visible width ratio 0.674 (max 0.69); height ratio 0.800 (max 0.82)
+  Maximum visible dimensions 14.835×20.5 logical px
+  Reference PNG SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb

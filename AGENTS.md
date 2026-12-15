@@ -23,7 +23,7 @@ Mindraft 是本地运行的个人笔记分析引擎。用户用 Obsidian 在 `no
 
 ## 当前状态
 
-- **像素世界（2026-12-14）**：多件添置与放置校验已验收并合并（PR #25）。复核[开发交接](doc/pixel-world/HANDOFF.md)、[产品方案 §9](doc/Mindraft.md#studio-release)和 [ADR-021](doc/mindraft-log.md#adr-021)。已有 37 件美术分批复核中，[首批七件](doc/pixel-world/batches/studio-art-01/README.md)、[第二批五件](doc/pixel-world/batches/studio-art-02/README.md)和[第三批六件](doc/pixel-world/batches/studio-art-03/README.md)已验收，累计 18 件，剩余 19 件地面物。脚凳以第三批重导版为准。
+- **像素世界（2026-12-15）**：多件添置与放置校验已验收并合并（PR #25）。复核[开发交接](doc/pixel-world/HANDOFF.md)、[产品方案 §9](doc/Mindraft.md#studio-release)和 [ADR-021](doc/mindraft-log.md#adr-021)。已有 37 件美术分批复核中，[首批七件](doc/pixel-world/batches/studio-art-01/README.md)、[第二批五件](doc/pixel-world/batches/studio-art-02/README.md)、[第三批六件](doc/pixel-world/batches/studio-art-03/README.md)和[第四批五件](doc/pixel-world/batches/studio-art-04/README.md)已验收，累计 23 件，剩余 14 件地面物。脚凳以第三批、唱机以第四批重导版为准。
 
 - **Phase 1–3 已完成**，用户于 2026-09-12 确认 API 配置和人工测试通过。**Phase 4A–4C 已合并**，用户于 2026-12-07 验收像素世界 MVP。
 - **Phase 5A–5D 已合并并通过用户验收**（2026-12-12，PR #13–17）。已交付 Dashboard 相关段落、Obsidian 双向块链接、按需网页摘要和全库关系图。见 [实现日志](doc/mindraft-log.md) 和 [阶段计划](doc/Mindraft.md#9-开发分阶段计划)。
@@ -101,6 +101,7 @@ python -m pytest tests/           # 测试（test_llm_real.py 有配置 key 时�
 
 - **首版导出就做同屏对照。** 按[首版检查表](doc/pixel-world/WORKFLOW.md#first-export-review)先保存同机位基线。每件指定同类物件作比例参照，用已验收书桌作边线参照。写明预期的可见宽高关系和最重要的辨识细节。第一次导出就在实际 Dashboard 检查桌面和窄屏 DPR 1，再看 DPR 2。已验收物件作为固定参照，通常不重开。发现共性问题时横查本批同类物件，只重导受影响项。
 - **先看整间房，再看单件。** 独立复核者先看无标注的完整 Dashboard，读制作目标和尺寸前回答「如果能调整这间房的画面，你最想改哪几处，为什么？」最多三处，没有明显问题可直接说明。检查配色、留白和视觉重心。若物件能认出却仍显突兀，尝试不同造型或配色，在同机位比较后选定。见[美术 03 对照](doc/pixel-world/WORKFLOW.md#studio-art-03-checks)。
+- **分开检查细节密度和内部比例。** 在桌面与窄屏 DPR 1 下，把纹理、高光和细线与书桌及同类物件对照。若细节缩成杂点、显得过亮或比周围物件精细太多，先合并次要线条和明暗色块。重画前记录关键部位的相对长度，重画后同尺寸复核，避免简化时改变原有比例。见[美术 04 大提琴](doc/pixel-world/WORKFLOW.md#studio-art-04-checks)。
 - **复核参照选择和附属物。** 独立复核者自己选最接近的比例参照，包含同批物件，再对照制作目标。按用途比较实际相关的部位，例如桌面可用空间、座面内宽或并排画框的外沿。若更近的参照暴露比例问题，先解决差异再放行。桌面和窄屏 DPR 1 下检查显眼的附属物能否看懂、与主体的关系是否清楚。缩小后若配件挤成一团，优先简化配件并保留主体辨识点。见[美术 02 对照](doc/pixel-world/WORKFLOW.md#studio-art-02-checks)。
 - **逐件记录比例、清晰度和整体协调性。** 生产者和独立复核者分别检查。比例上限通过仍需看有无过大、过小。逐项对照书桌的直边、斜线、脚点和明暗分界，关键轮廓断裂、比书桌明显模糊或小件融入承托面时先修正。参考[已验收手冲与手记](doc/screenshots/studio-art-01/after/notebook-desktop.png)和[窄屏计时器与茶桌](doc/screenshots/studio-art-01/after/timer-narrow.png)。
 
