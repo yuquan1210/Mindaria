@@ -23,7 +23,7 @@ Mindraft 是本地运行的个人笔记分析引擎。用户用 Obsidian 在 `no
 
 ## 当前状态
 
-- **像素世界（2026-12-15）**：多件添置与放置校验已验收并合并（PR #25）。复核[开发交接](doc/pixel-world/HANDOFF.md)、[产品方案 §9](doc/Mindraft.md#studio-release)和 [ADR-021](doc/mindraft-log.md#adr-021)。已有 37 件美术分批复核中，[首批七件](doc/pixel-world/batches/studio-art-01/README.md)、[第二批五件](doc/pixel-world/batches/studio-art-02/README.md)、[第三批六件](doc/pixel-world/batches/studio-art-03/README.md)和[第四批五件](doc/pixel-world/batches/studio-art-04/README.md)已验收，累计 23 件，剩余 14 件地面物。脚凳以第三批、唱机以第四批重导版为准。
+- **像素世界（2026-12-15）**：多件添置与放置校验已验收并合并（PR #25）。复核[开发交接](doc/pixel-world/HANDOFF.md)、[产品方案 §9](doc/Mindraft.md#studio-release)和 [ADR-021](doc/mindraft-log.md#adr-021)。已有 37 件美术分批复核中，[首批七件](doc/pixel-world/batches/studio-art-01/README.md)、[第二批五件](doc/pixel-world/batches/studio-art-02/README.md)、[第三批六件](doc/pixel-world/batches/studio-art-03/README.md)、[第四批五件](doc/pixel-world/batches/studio-art-04/README.md)和[第五批七件](doc/pixel-world/batches/studio-art-05/README.md)已验收，累计 30 件，剩余 7 件地面物。脚凳以第三批、唱机以第四批重导版为准。
 
 - **Phase 1–3 已完成**，用户于 2026-09-12 确认 API 配置和人工测试通过。**Phase 4A–4C 已合并**，用户于 2026-12-07 验收像素世界 MVP。
 - **Phase 5A–5D 已合并并通过用户验收**（2026-12-12，PR #13–17）。已交付 Dashboard 相关段落、Obsidian 双向块链接、按需网页摘要和全库关系图。见 [实现日志](doc/mindraft-log.md) 和 [阶段计划](doc/Mindraft.md#9-开发分阶段计划)。

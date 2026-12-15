@@ -4,7 +4,7 @@
 
 ## 当前停点
 
-2026-12-15 已确认 PR #29 合并，main@9ca73c8。[美术 05](batches/studio-art-05/README.md)在 codex/studio-art-review-05 完成七件复核，待用户验收后发布。保留 26 张选址轮廓。若全部通过则累计 30/37，剩书柜、花架、育苗盘、清洁篮、徒步套装、拉伸垫和冥想垫。
+2026-12-15 用户验收[美术 05](batches/studio-art-05/README.md)七件，[PR #30](https://github.com/yuquan1210/mindraft/pull/30)，视觉版本 feaf450。保留 26 张选址轮廓。累计 30/37，剩书柜、花架、育苗盘、清洁篮、徒步套装、拉伸垫和冥想垫。
 
 ## 美术 04 交接记录
 
