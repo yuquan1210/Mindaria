@@ -38,3 +38,9 @@ the revised instruments and supersedes the Batch 02 record player.
 [Studio art 05](../../doc/pixel-world/batches/studio-art-05/README.md) covers
 the easel, watercolor set, sewing station, knitting basket, chess table,
 laptop dock and baking station. Both batches retain the original placement masks.
+
+[Studio art 06](../../doc/pixel-world/batches/studio-art-06/README.md) covers
+the bookcase, plant stand, seedling tray, cleaning caddy, hiking kit, stretching
+mat and meditation cushion. The exporter retains the original placement masks
+and uses the new mat source for display. The batch includes a pixel check for
+the leaf motif and surrounding foam.

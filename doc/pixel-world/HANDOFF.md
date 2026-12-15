@@ -4,6 +4,10 @@
 
 ## 当前停点
 
+2026-12-15 用户验收[美术 06](batches/studio-art-06/README.md)七件，[PR #31](https://github.com/yuquan1210/mindraft/pull/31)，视觉版本 c959a15。六批 37/37 全部完成，保留 33 张选址轮廓。新增物件按习惯缺口另行立项。
+
+## 美术 05 交接记录
+
 2026-12-15 用户验收[美术 05](batches/studio-art-05/README.md)七件，[PR #30](https://github.com/yuquan1210/mindraft/pull/30)，视觉版本 feaf450。保留 26 张选址轮廓。累计 30/37，剩书柜、花架、育苗盘、清洁篮、徒步套装、拉伸垫和冥想垫。
 
 ## 美术 04 交接记录

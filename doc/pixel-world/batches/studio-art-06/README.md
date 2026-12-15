@@ -1,6 +1,6 @@
 # 工作室美术 06 · 最后七件地面物
 
-2026-12-15。基线 main 5b812a3，codex/studio-art-review-06，~/.codex/worktrees/studio-art-06/mindraft。已保存[桌面](../../../screenshots/studio-art-06/before/desktop.png)、[窄屏](../../../screenshots/studio-art-06/before/narrow.png)和[高密度](../../../screenshots/studio-art-06/before/retina.png)基线。已按[固定上限](scale-contract.json)完成重导、独立复验和实时预览，等待用户整批验收。保持底边中心与原占地。对照书桌边缘、笔尖与椅脚空隙。
+2026-12-15。基线 main 5b812a3，codex/studio-art-review-06，~/.codex/worktrees/studio-art-06/mindraft。已保存[桌面](../../../screenshots/studio-art-06/before/desktop.png)、[窄屏](../../../screenshots/studio-art-06/before/narrow.png)和[高密度](../../../screenshots/studio-art-06/before/retina.png)基线。已按[固定上限](scale-contract.json)完成重导、独立复验和实时预览，用户已确认 c959a15 并授权合并 [PR #31](https://github.com/yuquan1210/mindraft/pull/31)。保持底边中心与原占地。对照书桌边缘、笔尖与椅脚空隙。
 
 | ID、占地和动作 | 持续习惯、反例与替代边界 | 预期可见比例与辨识点 |
 |---|---|---|
@@ -75,4 +75,4 @@ python "$b/preview.py" --activity
 
 花架从 19×30.5 调至 17×27.25，高度约为书柜的八成，保留叶片分层和架脚间隙。上一版保留了叶纹所在 24×39 导出像素矩形的源图底色和半透明像素，周围却使用统一底色。改为提取深色叶片并左右对称采样。垫面内部只有 118 个深色叶纹像素及统一的不透明青色底。运行 [check_mat.py](check_mat.py) 对照[旧 PNG](../../../screenshots/studio-art-06/review-5/stretching-mat.png)，确认该矩形外逐像素不变，包含卷边、右端双线及外轮廓。横查本批其他物件，手工简化过的喷瓶和靴子均无保留矩形底色的处理。
 
-独立盲看先指出房间右侧密度和两只篮子在窄屏的细节，属固定参照与布局观察。三视口及走近、交互复验两件通过。花架与育苗盘同宽，叶片、盆口和脚点清楚，窄屏盆纹合并，照料时挡住部分盆身。垫面各视口均无方框，窄屏叶纹缩为深色小标记，使用时被挡，卷边仍可读。重新验证两组预览及上述自动化、真实存档和选址检查通过。下一步等待用户确认。
+独立盲看先指出房间右侧密度和两只篮子在窄屏的细节，属固定参照与布局观察。三视口及走近、交互复验两件通过。花架与育苗盘同宽，叶片、盆口和脚点清楚，窄屏盆纹合并，照料时挡住部分盆身。垫面各视口均无方框，窄屏叶纹缩为深色小标记，使用时被挡，卷边仍可读。重新验证两组预览及上述自动化、真实存档和选址检查通过。2026-12-15 用户验收七件，全目录 37/37 完成，无延期。
