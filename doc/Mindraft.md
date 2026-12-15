@@ -1041,7 +1041,7 @@ run.py 执行
 3. 采用[18 件房间](screenshots/studio-planning/items-18-desktop.png)作为可接受的密度样例。逐件检查占地、通路、承托和遮挡，不设统一件数上限。放不下某件时继续检查其他有依据的候选。旧物保留原位。详见[首发计划](pixel-world/PLAN.md)与[容量实测](pixel-world/CAPACITY.md)。
 4. 用合批与分批、记忆压缩、同义物件和满房后的长期回放验收。首发后再评估整屋整理、可逆收纳、锁定与轮换。
 5. 首发前先让居民沿行走方向转身、交互时面向目标，建议采用四向表现。
-6. 首发前扩充多个薄弱类别的物件。按[习惯覆盖表](pixel-world/CATALOG.md#首发覆盖验收)逐类验收必备习惯，37 件仅为已验收基线。
+6. 首发前扩充多个薄弱类别的物件。先按[覆盖盘点方案](pixel-world/COVERAGE.md)确定清单，再[逐类验收必备习惯](pixel-world/CATALOG.md#首发覆盖验收)，37 件仅为已验收基线。
 7. 随后复核整个 Dashboard 的 UI 设计，复核期间保持像素世界和后端逻辑不变。见[交付次序与验收](pixel-world/PLAN.md#交付次序与验收)。
 
 <a id="pre-phase-5-note-processing"></a>
