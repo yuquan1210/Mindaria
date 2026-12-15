@@ -142,6 +142,26 @@ restores that landmark at 38 of 110 export pixels. Compare the
 [aligned stands](../screenshots/studio-art-04/after/strings-desktop.png).
 The percentage describes this cello only.
 
+#### Check the whole group against a fixed reference
+
+A group can look consistent while every piece is oversized. When several
+peers are under review, compare them with the resident and one unchanged
+piece of furniture. Compare the parts the resident uses. For example, check
+the keyboard against the desk surface and the resident's reach. In the
+[first room](../screenshots/studio-art-04/review-1/desktop.png), the keyboard
+was 41.5 pixels wide beside a 34-pixel desk. In the
+[accepted room](../screenshots/studio-art-04/after/desktop.png), it is 31.
+Record the reference revision if a peer changed during the batch. Keep the
+original placement baseline for the separate location comparison.
+
+If a size correction makes an item look too small, try an intermediate
+export with the same camera and floor contact. Compare the silhouette,
+surrounding space and key details at narrow DPR 1. The harp went from
+[33 pixels tall](../screenshots/studio-art-04/review-1/narrow.png) to
+[26](../screenshots/studio-art-04/review-4/narrow.png). The owner chose
+[29](../screenshots/studio-art-04/after/narrow.png). Its tip meets the trim
+in this placement. Treat that contact as a separate placement observation.
+
 ## 2. Separate production and review
 
 | Role | Responsibility |

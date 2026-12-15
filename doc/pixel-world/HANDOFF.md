@@ -4,9 +4,9 @@
 
 ## 当前停点
 
-2026-12-14 [美术 03 PR #28](https://github.com/yuquan1210/mindraft/pull/28) 已合并。main@06ffbf3，~/Developer/mindraft，分支 codex/studio-art-review-04。[美术 04](batches/studio-art-04/README.md)五件乐器已验证并独立复核，重导吉他、键盘、竖琴、唱机并重画大提琴，恢复原琴颈比例。待用户视觉验收。已验收 18/37，本批通过后将余 14 件地面物。
+2026-12-15 用户验收[美术 04](batches/studio-art-04/README.md)，[PR #29](https://github.com/yuquan1210/mindraft/pull/29)，视觉版本 7c63c4f。五件乐器通过，唱机复验通过且不重复计数。累计 23/37，剩余 14 件地面物。
 
-1. 恢复时核对分支、预检 SHA-256 和截图。[草稿 PR #29](https://github.com/yuquan1210/mindraft/pull/29) 已创建，视觉确认后记录验收。
+1. 确认 PR #29 合并并同步 main 后按[目录](CATALOG.md)选下一批。先读[美术 04 复盘](WORKFLOW.md#studio-art-04-checks)。用固定家具和居民校准整组，简化细节时保留内部比例。
 2. 保留 19 张选址轮廓及已验收美术。竖琴顶贴墙线，窄屏竖琴弦较淡，鼓架较密，交互时居民遮住部分琴身与底鼓。暂缓调整站点、自动搬动、专属动画和多房间。
 
 ## 已验收的放置阶段

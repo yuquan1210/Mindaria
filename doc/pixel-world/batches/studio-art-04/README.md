@@ -1,8 +1,12 @@
 # 工作室美术 04 · 五件乐器及唱机复验
 
-2026-12-14，main@06ffbf3，~/Developer/mindraft，codex/studio-art-review-04。沿用五件地面物、play 和原站点。以书桌直边、笔尖与腿间隙检查边线。基线见 doc/screenshots/studio-art-04/before/，导出至 dashboard/assets/。已通过[比例合同](scale-contract.json)和独立复核，待用户验收。
+2026-12-14，main@06ffbf3，~/Developer/mindraft，codex/studio-art-review-04。沿用五件地面物、play 和原站点。以书桌直边、笔尖与腿间隙检查边线。基线见 doc/screenshots/studio-art-04/before/，导出至 dashboard/assets/。已通过[比例合同](scale-contract.json)和独立复核。
 
-2026-12-15 已确认[草稿 PR #29](https://github.com/yuquan1210/mindraft/pull/29) 开放，视觉版本 7c63c4f。使用下方命令重新验证预检报告与比例图逐字节一致。
+**2026-12-15 用户验收通过**，[PR #29](https://github.com/yuquan1210/mindraft/pull/29)，视觉版本 7c63c4f。五件乐器和唱机复验均通过，无延期。唱机不重复计数，累计 23/37。验收用时未记录。
+
+首轮组内互比没发现三件整体偏大。缩小后竖琴又偏小，简化大提琴时还改变了原琴颈比例。用户两轮反馈促成修正。后续用固定家具与居民校准整组，分别核对细节密度和内部比例，尺寸调过头时在相同机位比较中间版。见[工作流](../../WORKFLOW.md#studio-art-04-checks)。
+
+使用下方命令重新验证预检报告与比例图逐字节一致。
 
 | ID | 占地 | 习惯与边界 | 可见比例与辨识点 |
 | --- | --- | --- | --- |

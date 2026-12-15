@@ -7,6 +7,8 @@
 
 ## 项目状态
 
+**工作室美术 04 验收（2026-12-15）**　用户确认[视觉版本 7c63c4f](pixel-world/batches/studio-art-04/README.md)，五件乐器及唱机复验通过。累计 23/37，余 14 件。补充[整组比例与中间尺寸对照](pixel-world/WORKFLOW.md#studio-art-04-checks)，分别记录比例参照和选址基线。本轮仅改文档。
+
 **工作室美术 04 交付（2026-12-15）**　[草稿 PR #29](https://github.com/yuquan1210/mindraft/pull/29) 已创建，待视觉验收。复现比例检查使用 e0cd25c 的吉他，选址仍对照 main@06ffbf3。预检报告和比例图逐字节一致。
 
 **工作室美术 04 第二轮复验（2026-12-14）**　按用户对 3b5f215 的反馈，[大提琴](pixel-world/batches/studio-art-04/README.md)保留简化画法，恢复卷头至琴肩约占全高 34% 的原比例。竖琴增至 15×29，唱机缩至 14.5×20。AGENTS.md 和工作流新增细节密度与内部比例对照。六件独立复核、真实只读回放、三视口、464 次选址、142 项 Python、15 项 Node 及 Chrome 通过。用户要求开 PR，视觉验收待确认。
