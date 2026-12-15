@@ -7,6 +7,8 @@
 
 ## 项目状态
 
+**工作室美术验收预览（2026-12-15）**　[草稿 PR #30](https://github.com/yuquan1210/mindraft/pull/30) 待用户验收。按用户要求更新 AGENTS.md 与[物件工作流](pixel-world/WORKFLOW.md#live-preview-for-every-owner-review)，每批验收和复验须提供实时预览，链接只发聊天。Chrome 验证美术 05 两组房间均有动画，七张素材与当前导出逐字节一致。
+
 **工作室美术 05 待验收（2026-12-15）**　[七件地面物](pixel-world/batches/studio-art-05/README.md)从原图重导，保留旧选址轮廓。毛线篮加深并简化织纹后独立复验通过。三视口、真实库只读回放、464 次选址、142 项 Python、15 项 Node 与 Chrome 通过。
 
 **工作室美术 04 验收（2026-12-15）**　用户确认[视觉版本 7c63c4f](pixel-world/batches/studio-art-04/README.md)，五件乐器及唱机复验通过。累计 23/37，余 14 件。补充[整组比例与中间尺寸对照](pixel-world/WORKFLOW.md#studio-art-04-checks)，分别记录比例参照和选址基线。本轮仅改文档。
