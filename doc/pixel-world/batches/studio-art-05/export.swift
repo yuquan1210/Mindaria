@@ -6,10 +6,10 @@ import UniformTypeIdentifiers
 // Source crop measured from top left. Keep original canvases and floor contact.
 let directory = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
 let sprites = [
-    ("sketching-easel", CGRect(x:377, y:300, width:501, height:690), 112,152,84,116),
+    ("sketching-easel", CGRect(x:377, y:300, width:501, height:690), 112,152,76,105),
     ("watercolor-set", CGRect(x:242, y:283, width:737, height:733), 128,128,80,80),
-    ("sewing-station", CGRect(x:329, y:235, width:575, height:783), 116,160,80,109),
-    ("knitting-basket", CGRect(x:228, y:284, width:751, height:714), 100,96,52,57),
+    ("sewing-station", CGRect(x:329, y:235, width:575, height:783), 116,160,64,87),
+    ("knitting-basket", CGRect(x:228, y:284, width:751, height:714), 100,96,48,53),
     ("chess-table", CGRect(x:318, y:309, width:618, height:681), 124,136,84,93),
     ("laptop-dock", CGRect(x:282, y:386, width:675, height:566), 120,100,82,69),
     ("baking-station", CGRect(x:209, y:317, width:810, height:597), 152,112,92,68),
@@ -26,8 +26,10 @@ for (id, crop, width, height, w, h) in sprites {
         // Keep the needles and yarn at their original aspect, deepen the basket.
         let top = image.cropping(to:CGRect(x:0, y:0, width:751, height:395))!
         let base = image.cropping(to:CGRect(x:0, y:395, width:751, height:319))!
-        canvas.draw(top, in:CGRect(x:24, y:30, width:52, height:27))
-        canvas.draw(base, in:CGRect(x:24, y:0, width:52, height:30))
+        let left = (width-w)/2
+        let topHeight = Int((Double(w)*395/751).rounded())
+        canvas.draw(top, in:CGRect(x:left, y:h-topHeight, width:w, height:topHeight))
+        canvas.draw(base, in:CGRect(x:left, y:0, width:w, height:h-topHeight))
         // Preserve an ink rim around the yarn without filling needle gaps.
         let pixels = canvas.data!.assumingMemoryBound(to: UInt8.self)
         for y in (height-h)..<height {
@@ -36,10 +38,10 @@ for (id, crop, width, height, w, h) in sprites {
             // Group the tiny stitches in the hanging swatch and brighten the rim.
             for x in left...right {
                 let i = 4*(y*width+x)
-                if (73...89).contains(y) && (40...54).contains(x) {
-                    let teal = (y-73)%8 < 5 ? [109,151,150] : [80,116,120]
+                if (75...89).contains(y) && (41...53).contains(x) {
+                    let teal = (y-75)%8 < 5 ? [109,151,150] : [80,116,120]
                     for c in 0..<3 { pixels[i+c] = UInt8(teal[c]) }
-                } else if (67...71).contains(y) && pixels[i] > 140 && pixels[i+1] > 90 {
+                } else if (69...73).contains(y) && pixels[i] > 140 && pixels[i+1] > 90 {
                     pixels[i] = 250
                     pixels[i+1] = 193
                     pixels[i+2] = 123

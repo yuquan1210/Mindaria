@@ -4,13 +4,19 @@
 
 | ID | 用途及区分 | 占地与动作 | 目标与辨识点 |
 |---|---|---|---|
-| sketching-easel | 素描，区别于调色 | 2×1 sketch | 比阅读椅窄，高约 1.15 倍，叶片和三脚，托板约在底部两成 |
+| sketching-easel | 素描，区别于调色 | 2×1 sketch | 比阅读椅窄，高约 1.05 倍，叶片和三脚，托板约在底部两成 |
 | watercolor-set | 水彩，区别于素描 | 2×1 paint | 接近茶桌宽，开盖略高，左半盘右半画纸 |
-| sewing-station | 机缝，区别于手织 | 2×2 sew | 比推车宽约三成，高约两成，机臂负空间，台沿在半高附近 |
-| knitting-basket | 编织，区别于收衣 | 2×1 knit | 不超过洗衣篮，双针露出约三成 |
+| sewing-station | 机缝，区别于手织 | 2×2 sew | 略宽于推车，比推车稍低，机臂负空间，台沿在半高附近 |
+| knitting-basket | 编织，区别于收衣 | 2×1 knit | 宽高约洗衣篮九成，双针露出约三成 |
 | chess-table | 下棋，泛娱乐不触发 | 2×2 play | 接近椅宽，略低，黑白棋子，桌脚约底部一成半 |
 | laptop-dock | 电脑工作，泛专注用书桌 | 2×1 work | 略宽于茶桌，屏幕约半高，右侧鼠标 |
 | baking-station | 烘焙，区别于日常备餐 | 3×1 bake | 比茶桌宽约两成，搅拌碗和右半烤盘 |
+
+## 5d59916 用户复验
+
+用户指出缝纫台偏大，画架与毛线篮也需略缩。保留[原验收画面](../../../screenshots/studio-art-05/review-2/desktop.png)。从原图分别缩小约 20%、10%、8%，收紧三项上限。机臂开口与红布仍分明，托板仍接近画架底部两成，篮子上段占比从 27/57 变为 25/53。横查水彩台、棋桌、电脑和烘焙台，台面均需容纳左右并列的器具或棋盘，保留原尺寸，四张 PNG 与 5d59916 逐字节一致。
+
+独立复验三件通过。盲看认为缝纫机台面偏紧、棋格和洗衣篮在窄屏细节密。复测机身含手轮横截面由台宽的 68/80 变为 54/64，手轮仍在桌内，右侧最窄留 1 个导出像素。棋桌与已验收洗衣篮未改。下表记录新版限制。
 
 ## 验收画面
 
@@ -20,7 +26,8 @@
 |---|---|---|---|
 | 原图 | [desktop](../../../screenshots/studio-art-05/before/desktop.png) | [narrow](../../../screenshots/studio-art-05/before/narrow.png) | [retina](../../../screenshots/studio-art-05/before/retina.png) |
 | 浅篮 | [desktop](../../../screenshots/studio-art-05/review-1/desktop.png) | [narrow](../../../screenshots/studio-art-05/review-1/narrow.png) | [retina](../../../screenshots/studio-art-05/review-1/retina.png) |
-| 定稿 | [desktop](../../../screenshots/studio-art-05/after/desktop.png) | [narrow](../../../screenshots/studio-art-05/after/narrow.png) | [retina](../../../screenshots/studio-art-05/after/retina.png) |
+| 用户反馈版 | [desktop](../../../screenshots/studio-art-05/review-2/desktop.png) | [narrow](../../../screenshots/studio-art-05/review-2/narrow.png) | [retina](../../../screenshots/studio-art-05/review-2/retina.png) |
+| 复验版 | [desktop](../../../screenshots/studio-art-05/after/desktop.png) | [narrow](../../../screenshots/studio-art-05/after/narrow.png) | [retina](../../../screenshots/studio-art-05/after/retina.png) |
 | 18 件 | [desktop](../../../screenshots/studio-art-05/after/dense-desktop.png) | [narrow](../../../screenshots/studio-art-05/after/dense-narrow.png) | [retina](../../../screenshots/studio-art-05/after/dense-retina.png) |
 
 独立盲看先指出右侧和下排排列规整、左中空，毛线篮扁且有散色。房间按测试顺序自动放置，暂不调整布局。首版居民挡住烘焙碗，改在走近书桌时重拍基线和定稿。复核者以两篮、棋桌与水彩桌、电脑与茶桌、画架与画纸、缝纫台与书桌和推车互比。六件直接通过。毛线篮从 13×12.25 改成 13×14.25，保留上方双针和线团比例，篮身加深，提亮篮沿并将针脚合成色带。横查棋格、颜料格和打蛋器，主体可辨。复验通过。
@@ -31,10 +38,10 @@
 
 | ID 与站点 | 尺寸 | 制作观察 | 独立复核 | 接近和使用 |
 |---|---|---|---|---|
-| sketching-easel [13,10] | 28×38 / 112×152 / 27.5×38 → 21×29 | 略窄于椅，叶片、斜腿和托板清楚，木色与书桌相近 | 通过。纸面大于水彩纸，使用挡托板下方，叶片完整 | [接近](../../../screenshots/studio-art-05/after/sketching-easel-walk.png) [使用](../../../screenshots/studio-art-05/after/sketching-easel-use.png) / [接近](../../../screenshots/studio-art-05/after/sketching-easel-narrow-walk.png) [使用](../../../screenshots/studio-art-05/after/sketching-easel-narrow-use.png) / [接近](../../../screenshots/studio-art-05/after/sketching-easel-retina-walk.png) [使用](../../../screenshots/studio-art-05/after/sketching-easel-retina-use.png) |
+| sketching-easel [13,10] | 28×38 / 112×152 / 27.5×38 → 19×26.25 | 比椅窄约一成，叶片、斜腿和托板清楚，木色与书桌相近 | 复验通过。窄屏叶脉淡，使用挡托板和腿，叶形完整 | [接近](../../../screenshots/studio-art-05/after/sketching-easel-walk.png) [使用](../../../screenshots/studio-art-05/after/sketching-easel-use.png) / [接近](../../../screenshots/studio-art-05/after/sketching-easel-narrow-walk.png) [使用](../../../screenshots/studio-art-05/after/sketching-easel-narrow-use.png) / [接近](../../../screenshots/studio-art-05/after/sketching-easel-retina-walk.png) [使用](../../../screenshots/studio-art-05/after/sketching-easel-retina-use.png) |
 | watercolor-set [10,10] | 32×32 / 128×128 / 32×31.75 → 20×20 | 略宽于茶桌，开盖与画纸分明，彩格聚在左侧 | 通过。窄屏笔和花瓣小，使用挡前沿 | [接近](../../../screenshots/studio-art-05/after/watercolor-set-walk.png) [使用](../../../screenshots/studio-art-05/after/watercolor-set-use.png) / [接近](../../../screenshots/studio-art-05/after/watercolor-set-narrow-walk.png) [使用](../../../screenshots/studio-art-05/after/watercolor-set-narrow-use.png) / [接近](../../../screenshots/studio-art-05/after/watercolor-set-retina-walk.png) [使用](../../../screenshots/studio-art-05/after/watercolor-set-retina-use.png) |
-| sewing-station [13,5] | 29×40 / 116×160 / 29×39.5 → 20×27.25 | 宽约书桌六成，机臂留空，红布和脚架分开 | 通过。比推车宽，使用遮左脚及台沿 | [接近](../../../screenshots/studio-art-05/after/sewing-station-walk.png) [使用](../../../screenshots/studio-art-05/after/sewing-station-use.png) / [接近](../../../screenshots/studio-art-05/after/sewing-station-narrow-walk.png) [使用](../../../screenshots/studio-art-05/after/sewing-station-narrow-use.png) / [接近](../../../screenshots/studio-art-05/after/sewing-station-retina-walk.png) [使用](../../../screenshots/studio-art-05/after/sewing-station-retina-use.png) |
-| knitting-basket [1,4] | 25×24 / 100×96 / 25×23.75 → 13×14.25 | 同洗衣篮宽，红蓝分开，篮沿连贯，双针露出约三成 | 复验通过。接近无遮挡，窄屏针细，使用挡左下角 | [接近](../../../screenshots/studio-art-05/after/knitting-basket-walk.png) [使用](../../../screenshots/studio-art-05/after/knitting-basket-use.png) / [接近](../../../screenshots/studio-art-05/after/knitting-basket-narrow-walk.png) [使用](../../../screenshots/studio-art-05/after/knitting-basket-narrow-use.png) / [接近](../../../screenshots/studio-art-05/after/knitting-basket-retina-walk.png) [使用](../../../screenshots/studio-art-05/after/knitting-basket-retina-use.png) |
+| sewing-station [13,5] | 29×40 / 116×160 / 29×39.5 → 16×21.75 | 宽约书桌一半，机臂留空，红布和脚架分开 | 复验通过。略宽于推车，窄屏线轴小，使用遮左下 | [接近](../../../screenshots/studio-art-05/after/sewing-station-walk.png) [使用](../../../screenshots/studio-art-05/after/sewing-station-use.png) / [接近](../../../screenshots/studio-art-05/after/sewing-station-narrow-walk.png) [使用](../../../screenshots/studio-art-05/after/sewing-station-narrow-use.png) / [接近](../../../screenshots/studio-art-05/after/sewing-station-retina-walk.png) [使用](../../../screenshots/studio-art-05/after/sewing-station-retina-use.png) |
+| knitting-basket [1,4] | 25×24 / 100×96 / 25×23.75 → 12×13.25 | 宽约洗衣篮九成，红蓝分开，篮沿连贯，双针露出约三成 | 复验通过。接近无遮挡，窄屏双针接近合并，使用挡左下角 | [接近](../../../screenshots/studio-art-05/after/knitting-basket-walk.png) [使用](../../../screenshots/studio-art-05/after/knitting-basket-use.png) / [接近](../../../screenshots/studio-art-05/after/knitting-basket-narrow-walk.png) [使用](../../../screenshots/studio-art-05/after/knitting-basket-narrow-use.png) / [接近](../../../screenshots/studio-art-05/after/knitting-basket-retina-walk.png) [使用](../../../screenshots/studio-art-05/after/knitting-basket-retina-use.png) |
 | chess-table [5,10] | 31×34 / 124×136 / 30.75×34 → 21×23.25 | 略窄于椅，桌脚分明，棋格比书桌纹理密 | 通过。近水彩桌宽，窄屏难分棋种，走近和使用挡下角 | [接近](../../../screenshots/studio-art-05/after/chess-table-walk.png) [使用](../../../screenshots/studio-art-05/after/chess-table-use.png) / [接近](../../../screenshots/studio-art-05/after/chess-table-narrow-walk.png) [使用](../../../screenshots/studio-art-05/after/chess-table-narrow-use.png) / [接近](../../../screenshots/studio-art-05/after/chess-table-retina-walk.png) [使用](../../../screenshots/studio-art-05/after/chess-table-retina-use.png) |
 | laptop-dock [13,7] | 30×25 / 120×100 / 29.75×25 → 20.5×17.25 | 屏幕近半高，鼠标独立，蓝灰与茶桌暖色分开 | 通过。窄屏键盘成色带，使用保留屏幕 | [接近](../../../screenshots/studio-art-05/after/laptop-dock-walk.png) [使用](../../../screenshots/studio-art-05/after/laptop-dock-use.png) / [接近](../../../screenshots/studio-art-05/after/laptop-dock-narrow-walk.png) [使用](../../../screenshots/studio-art-05/after/laptop-dock-narrow-use.png) / [接近](../../../screenshots/studio-art-05/after/laptop-dock-retina-walk.png) [使用](../../../screenshots/studio-art-05/after/laptop-dock-retina-use.png) |
 | baking-station [8,8] | 38×28 / 152×112 / 38×28 → 23×17 | 略宽于电脑桌，左右碗盘平衡，脚隙清楚 | 通过。窄屏打蛋器细线合并，使用遮烤盘左下，碗和右侧面团可见 | [接近](../../../screenshots/studio-art-05/after/baking-station-walk.png) [使用](../../../screenshots/studio-art-05/after/baking-station-use.png) / [接近](../../../screenshots/studio-art-05/after/baking-station-narrow-walk.png) [使用](../../../screenshots/studio-art-05/after/baking-station-narrow-use.png) / [接近](../../../screenshots/studio-art-05/after/baking-station-retina-walk.png) [使用](../../../screenshots/studio-art-05/after/baking-station-retina-use.png) |
