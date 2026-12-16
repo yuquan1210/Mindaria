@@ -582,7 +582,7 @@ def test_no_host_and_blocked_drums_fall_back_without_retry(world):
     assert scene._read_json(state_path)["revision"] == director.chat_json.call_count == 2
 
 
-def test_nineteen_then_full_twenty_updates(world):
+def test_nineteen_then_sports_then_full_twenty_updates(world):
     config, state_path, export, director, _ = world
     keys = ("hiking-kit chess-table kitchen-prep-cart cello-stand reading-chair watercolor-set "
             "reading-footstool seedling-tray wall-map pour-over-coffee knitting-basket floor-harp "
@@ -591,11 +591,18 @@ def test_nineteen_then_full_twenty_updates(world):
     scene.generate_scene(config, memory_for())
     full = scene._read_json(export)
     assert [p["asset_id"] for p in full["props"]] == keys
+    # The old full room still has space for small sports gear. Recompute after each addition.
+    director.chat_json.return_value = batch(["running-shoes", "basketball-stand"])
+    scene.generate_scene(config, memory_for(value="每周跑步和打篮球"))
+    offered = json.loads(director.chat_json.call_args.kwargs["user"])["catalog"]["candidate_props"]
+    assert set(offered) == {"running-shoes", "basketball-stand"}
+    full = scene._read_json(export)
+    assert [p["asset_id"] for p in full["props"]] == keys + ["running-shoes"]
     for i in range(20):
         director.chat_json.return_value = behavior(description=f"思考第{i}天。")
         scene.generate_scene(config, memory_for(value=str(i)))
         assert not json.loads(director.chat_json.call_args.kwargs["user"])["catalog"]["candidate_props"]
-    assert scene._read_json(state_path)["revision"] == director.chat_json.call_count == 21
+    assert scene._read_json(state_path)["revision"] == director.chat_json.call_count == 22
     assert scene._read_json(export)["props"] == full["props"]
 
 
@@ -756,3 +763,44 @@ def test_directional_frames_stay_inside_the_sheet():
     del actor["facing_offsets"]
     actor["frames"] = 4
     scene._scene_catalog(room, manifest, assets, offer=False)
+
+
+SPORTS = {
+    "dumbbell-rack": "力量训练",
+    "running-shoes": "跑步",
+    "bicycle": "骑行",
+    "basketball-stand": "打篮球",
+    "badminton-kit": "打羽毛球",
+}
+
+
+@pytest.mark.parametrize("target", SPORTS)
+def test_sports_independent_habits_pack_and_replay(world, target):
+    config, state_path, export, director, _ = world
+    signal = "每周坚持" + "、".join(SPORTS.values())
+    director.chat_json.return_value = batch(SPORTS, target, "pack")
+    scene.generate_scene(config, memory_for(value=signal))
+    room = scene._read_json(export)
+    assert [p["asset_id"] for p in room["props"]] == list(SPORTS)
+    prop = next(p for p in room["props"] if p["asset_id"] == target)
+    assert room["script"][0]["station_id"] == room["room"]["slots"][prop["slot_id"]]["station_id"]
+    assert room["script"][1] == dict(action="interact", prop_id=prop["id"], interaction="pack", seconds=2)
+    director.chat_json.return_value = behavior()
+    scene.generate_scene(config, memory_for(value=signal + "，又过了一周"))
+    offered = json.loads(director.chat_json.call_args.kwargs["user"])["catalog"]["candidate_props"]
+    assert SPORTS.keys().isdisjoint(offered)
+    assert scene._read_json(state_path)["scene"]["props"] == room["props"]
+
+
+@pytest.mark.parametrize("pattern", [
+    "我想尝试{}", "我只试过一次{}", "朋友每周{}", "从不{}", "已经停止{}",
+    "每周健身，想买跑鞋，只看自行车比赛，只看篮球比赛，每周参加球类活动",
+])
+def test_sports_counterexamples_veto_bad_proposals(world, pattern):
+    config, _, export, director, _ = world
+    director.chat_json.return_value = batch(SPORTS, "bicycle", "pack")
+    scene.generate_scene(config, memory_for(value="。".join(pattern.format(x) for x in SPORTS.values())))
+    room = scene._read_json(export)
+    assert room["props"] == []
+    assert room["script"] == [{"action": "wait", "seconds": 3}]
+    director.chat_json.assert_called_once()

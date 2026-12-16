@@ -528,6 +528,71 @@
         "read"
       ],
       "slot_id": "wall-books"
+    },
+    "dumbbell-rack": {
+      "src": "dumbbell-rack.png",
+      "width": 30,
+      "height": 20,
+      "slot_type": "surface",
+      "interactions": [
+        "pack"
+      ],
+      "footprint": [
+        2,
+        1
+      ]
+    },
+    "running-shoes": {
+      "src": "running-shoes.png",
+      "width": 13,
+      "height": 10,
+      "slot_type": "surface",
+      "interactions": [
+        "pack"
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    "bicycle": {
+      "src": "bicycle.png",
+      "width": 42,
+      "height": 26,
+      "slot_type": "surface",
+      "interactions": [
+        "pack"
+      ],
+      "footprint": [
+        3,
+        1
+      ]
+    },
+    "basketball-stand": {
+      "src": "basketball-stand.png",
+      "width": 14,
+      "height": 18,
+      "slot_type": "surface",
+      "interactions": [
+        "pack"
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    "badminton-kit": {
+      "src": "badminton-kit.png",
+      "width": 16,
+      "height": 24,
+      "slot_type": "surface",
+      "interactions": [
+        "pack"
+      ],
+      "footprint": [
+        1,
+        1
+      ]
     }
   }
 }

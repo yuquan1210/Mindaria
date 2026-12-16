@@ -40,6 +40,11 @@ USES = {
     "drums": ("practice-drums",),
     "cello": ("cello-stand",),
     "harp": ("floor-harp",),
+    "strength-training": ("dumbbell-rack",),
+    "running": ("running-shoes",),
+    "cycling": ("bicycle",),
+    "basketball": ("basketball-stand",),
+    "badminton": ("badminton-kit",),
 }
 PURPOSE = {asset: use for use, assets in USES.items() for asset in assets}
 
@@ -58,6 +63,9 @@ _SUBJECTS = {
     "handwritten-notes": "手写|手记", "photo-display": "照片", "scheduling": "日历|日程",
     "foot-rest": "脚凳", "timed-focus": "计时|番茄钟", "trip-planning": "旅行|行程",
     "drums": "打鼓|练鼓|架子鼓", "cello": "大提琴", "harp": "竖琴",
+    "strength-training": "力量训练|负重|举铁|哑铃|杠铃|抗阻|卧推|硬拉",
+    "running": "跑步|晨跑|夜跑|长跑|慢跑|马拉松|跑鞋|跑了|跑完|跑团|停跑", "cycling": "骑行|骑车|单车|自行车",
+    "basketball": "篮球|投篮", "badminton": "羽毛球|羽球",
 }
 _EXCLUDED = re.compile(
     r"想学|想要学|想尝试|希望学|有意学|计划学|打算|愿望|意愿|尚未开始|还没开始|"
@@ -66,9 +74,20 @@ _EXCLUDED = re.compile(
 )
 
 
+_SPORTS = {"strength-training", "running", "cycling", "basketball", "badminton"}
+_SPECTATOR_OR_PLAN = re.compile(r"观赛|看.{0,8}(?:比赛|直播)|只看|想买|计划购买|准备买|已停跑")
+
+
 def counterexample(purpose, texts):
     clauses = [part.strip() for text in texts for part in re.split(r"[。；！？，,;\n]", text) if part.strip()]
     relevant = [part for part in clauses if re.search(_SUBJECTS[purpose], part)]
+    if purpose in _SPORTS:
+        # Reject explicit spectator and shopping evidence even alongside other habits.
+        # Leave wording outside this vocabulary to the director.
+        if not relevant and any(re.search(r"健身|球类|散步|运动", part) for part in clauses):
+            return True
+        return all(_EXCLUDED.search(part) or _SPECTATOR_OR_PLAN.search(part)
+                   for part in (relevant or clauses))
     return all(_EXCLUDED.search(part) for part in (relevant or clauses))
 
 
