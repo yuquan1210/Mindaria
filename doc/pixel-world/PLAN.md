@@ -4,14 +4,14 @@
 
 ## 工作室七阶段路线图
 
-**2026-12-16 · 首发尚未完成。第 4 阶段[轻量盘点](COVERAGE.md)完成，已批准新增 17 件，下一步为 4B 运动批。** 本表维护工作室阶段顺序和发布范围。[开发交接](HANDOFF.md)记录当前任务和交付物，架构决策见 [ADR-021](../mindraft-log.md#adr-021)。这里的编号独立于项目 Phase 4A–4C 和 5A–5D。
+**2026-12-16 · 首发尚未完成。第 4 阶段[轻量盘点](COVERAGE.md)完成，已批准新增 17 件，[4B 运动批](batches/studio-sports/README.md)分支待验收。** 本表维护工作室阶段顺序和发布范围。[开发交接](HANDOFF.md)记录当前任务和交付物，架构决策见 [ADR-021](../mindraft-log.md#adr-021)。这里的编号独立于项目 Phase 4A–4C 和 5A–5D。
 
 | 阶段 | 交付范围 | 状态 |
 | --- | --- | --- |
 | 1 | 多件添置与放置校验 | 已完成 · [PR #25](batches/studio-multi-item/README.md) |
 | 2 | 原有 37 件美术复核与修正 | 已完成 · [六批 37/37](CATALOG.md#美术复核进度) |
 | 3 | 居民四向行走与面向目标交互 | 已完成 · [PR #32](resident/README.md) |
-| 4 | 盘点习惯覆盖，跨类别扩充物件并逐类验收 | **清单已批准，待制作 · 首发必需** |
+| 4 | 盘点习惯覆盖，跨类别扩充物件并逐类验收 | **A 批待验收，其余 12 件未开工 · 首发必需** |
 | 5 | Dashboard 全站 UI 复核，实施并复验确认的改进 | 首发必需 |
 | 首发 | 前五阶段验收完成后做发布检查 | 尚未发布 |
 | 6 | 房间整理与布局优化 | 首发后 |
@@ -60,7 +60,7 @@
 
 **可重复性。** 同一输入重跑零调用、零新增。目录增加兼容素材时不立即改房。旧存档升级时保留家具，首次评估新证据时再补未表达的习惯。固定同一批证据和候选顺序时，合批与分批应能表达相同用途。真实历史先后次序、已占位置和习惯消失可能使最终布置不同，不承诺回溯重建每个月的房间。
 
-**研究取舍。** [Generative Agents](https://dlab.epfl.ch/teaching/spring2024/cs727/papers/park2023generative.pdf)按相关性、重要性和时近性取用记忆。这里使用有明确依据的当前性，不给缺日期的记录估算时间。[MMR](https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf)在相关结果中减少重复。当前 37 件可以先按用途和替代关系去重，无需向量库。
+**研究取舍。** [Generative Agents](https://dlab.epfl.ch/teaching/spring2024/cs727/papers/park2023generative.pdf)按相关性、重要性和时近性取用记忆。这里使用有明确依据的当前性，不给缺日期的记录估算时间。[MMR](https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf)在相关结果中减少重复。原有 37 件可以先按用途和替代关系去重，无需向量库。
 
 ## 房间现在怎样选位置
 

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" stroke="#302128" stroke-width="3" stroke-linejoin="round">
+ <defs>
+  <g id="plate">
+   <path fill="#413945" d="M0 5L5 0H12L16 5V17L12 21H4L0 17Z"/>
+   <path fill="#727687" d="M1 5L5 1H10L12 5V15L9 18H4L1 15Z" stroke-width="2"/>
+   <path d="M3 6L6 3H10" stroke="#bbc0b9" fill="none"/>
+   <path d="M3 13H11" stroke="#545365"/>
+  </g>
+  <g id="pair">
+   <rect x="11" y="7" width="23" height="8" fill="#b4a493"/>
+   <path d="M17 9H28" stroke="#fff2cd" stroke-width="2"/>
+   <use href="#plate"/><use href="#plate" x="29"/>
+  </g>
+  <g id="row">
+   <rect width="106" height="9" y="18" rx="2" fill="#945b40"/>
+   <path stroke="#ebb67b" d="M3 21H103"/>
+   <use href="#pair" x="5"/><use href="#pair" x="56"/>
+  </g>
+ </defs>
+ <path fill="#4b5557" d="M17 13H26L18 72H6ZM94 13H103L114 72H102Z"/>
+ <path fill="#754739" d="M4 71H22V77H4ZM98 71H116V77H98Z"/>
+ <use href="#row" x="7" y="5"/><use href="#row" x="7" y="38"/>
+</svg>

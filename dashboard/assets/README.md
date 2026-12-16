@@ -1,6 +1,6 @@
 # Mindraft Option A room art
 
-The Option A studio, resident, furniture, and habit sprites were generated for Mindraft using OpenAI ImageGen and sized to Mindraft's tile grid. The artwork is published under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+The original Option A studio, resident, furniture, and habit sprites were generated for Mindraft using OpenAI ImageGen and sized to Mindraft's tile grid. The artwork is published under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 The room is 256 × 192 logical pixels. The character sheet has sixteen 16 × 24 logical frames laid out horizontally in four groups (down, right, up, left). The optional `facing_offsets` in the manifest select the group, with all animations relative to its first frame. Sheets without offsets keep their original frame indices. [Resident sources and export](../../doc/pixel-world/resident/README.md). The manifest's `sprite_scale` is 4, so the room PNG is 1024 × 768 and each character frame is 64 × 96. Prop PNGs also use four times their listed dimensions. The renderer uses the logical dimensions for placement and the PNG dimensions for drawing.
 
@@ -44,3 +44,5 @@ the bookcase, plant stand, seedling tray, cleaning caddy, hiking kit, stretching
 mat and meditation cushion. The exporter retains the original placement masks
 and uses the new mat source for display. The batch includes a pixel check for
 the leaf motif and surrounding foam.
+
+[Sports batch](../../doc/pixel-world/batches/studio-sports/README.md) adds five original CC0 sprites from hand-authored SVG masters, using floor placement and the existing pack interaction.

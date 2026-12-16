@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="40" stroke="#35222a" stroke-width="2.5" stroke-linejoin="round">
+ <defs>
+  <g id="shoe">
+   <path fill="#fff4da" d="M0 9L4 1L18 6L25 15Q26 24 17 24H5Q-1 23 0 19Z"/>
+   <path fill="#cf5641" d="M0 8L3 2Q9 -1 15 3L18 9L25 16Q24 21 15 20H4L0 17Z"/>
+   <path fill="#513239" d="M4 5Q10 1 14 5L11 9H6Z"/>
+   <path d="M3 12L7 15L12 13M12 10L17 8M15 14L20 12" fill="none" stroke="#ffdfad" stroke-width="2.5"/>
+  </g>
+ </defs>
+ <use href="#shoe" transform="translate(15 3) scale(1.28 .88)"/>
+ <use href="#shoe" transform="translate(3 17) scale(1.28 .88)"/>
+</svg>

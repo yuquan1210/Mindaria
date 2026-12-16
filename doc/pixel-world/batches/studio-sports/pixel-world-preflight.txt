@@ -1,0 +1,40 @@
+PASS
+Mindraft visible-sprite preflight v1
+Sprite scale: 4×. Visible alpha threshold: >8/255.
+New objects checked: dumbbell-rack, running-shoes, bicycle, basketball-stand, badminton-kit
+
+dumbbell-rack: canvas approved 30×20; staged 30×20 logical px
+  Reference catalog ID keyboard-piano; approved maximum width ratio 0.95; approved maximum height ratio 0.92
+  PNG 120×80; SHA-256 35f18b0094194fdbf6a0afe63d4c91927c10a63aca173eaae5dd70d6aac5a7e1
+  Visible 28.75×19 logical px; keyboard-piano 31×20.75
+  Visible width ratio 0.927 (max 0.95); height ratio 0.916 (max 0.92)
+  Maximum visible dimensions 29.45×19.09 logical px
+  Reference PNG SHA-256 dd5e2225e4f924ef666a7af796a0ae364bfe2bb97a2be5ebe0a89f7beda615e0
+running-shoes: canvas approved 13×10; staged 13×10 logical px
+  Reference catalog ID hiking-kit; approved maximum width ratio 0.7; approved maximum height ratio 0.6
+  PNG 52×40; SHA-256 97dcd935a299d8031689d27bea42fd000f8eda219d2077580320b1143ee6affe
+  Visible 12×9 logical px; hiking-kit 17.5×16
+  Visible width ratio 0.686 (max 0.7); height ratio 0.562 (max 0.6)
+  Maximum visible dimensions 12.25×9.6 logical px
+  Reference PNG SHA-256 e07715709622c4fc4b18e63e0f35b310a34cd10f1cd7c49f12fc802dab530f17
+bicycle: canvas approved 42×26; staged 42×26 logical px
+  Reference catalog ID practice-drums; approved maximum width ratio 1.15; approved maximum height ratio 0.98
+  PNG 168×104; SHA-256 f33aa12e5a6204217bed803b9b2977c6428c9f31f9b924ef7717654e93e358c3
+  Visible 34×20.75 logical px; practice-drums 36×26.25
+  Visible width ratio 0.944 (max 1.15); height ratio 0.790 (max 0.98)
+  Maximum visible dimensions 41.4×25.725 logical px
+  Reference PNG SHA-256 7c7b4eebf4a83a7f89e97dedd5ef4c1bf93c36f31f57279ee1cc48d305a70cce
+basketball-stand: canvas approved 14×18; staged 14×18 logical px
+  Reference catalog ID tea_table; approved maximum width ratio 0.7; approved maximum height ratio 1.23
+  PNG 56×72; SHA-256 93ba99a4306e1ed27fa8bd79a4ce61a7e1a2454c8b5173f70920da35b33a1d05
+  Visible 10.5×13.75 logical px; tea_table 18.75×14
+  Visible width ratio 0.560 (max 0.7); height ratio 0.982 (max 1.23)
+  Maximum visible dimensions 13.125×17.22 logical px
+  Reference PNG SHA-256 3970210788f6b3ef532e2ee64b1d5a36fc7a094ff9548a14fe1852aa68710a1e
+badminton-kit: canvas approved 16×24; staged 16×24 logical px
+  Reference catalog ID hiking-kit; approved maximum width ratio 0.92; approved maximum height ratio 1.48
+  PNG 64×96; SHA-256 6f2f5b48da28150e3eb000e0f924d8f2cd998687b91c0237169014421516a992
+  Visible 14.5×23 logical px; hiking-kit 17.5×16
+  Visible width ratio 0.829 (max 0.92); height ratio 1.438 (max 1.48)
+  Maximum visible dimensions 16.1×23.68 logical px
+  Reference PNG SHA-256 e07715709622c4fc4b18e63e0f35b310a34cd10f1cd7c49f12fc802dab530f17

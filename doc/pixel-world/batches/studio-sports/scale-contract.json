@@ -1,0 +1,7 @@
+{
+  "dumbbell-rack": {"canvas":[30,20],"reference":"keyboard-piano","max_width_ratio":0.95,"max_height_ratio":0.92},
+  "running-shoes": {"canvas":[13,10],"reference":"hiking-kit","max_width_ratio":0.70,"max_height_ratio":0.60},
+  "bicycle": {"canvas":[42,26],"reference":"practice-drums","max_width_ratio":1.15,"max_height_ratio":0.98},
+  "basketball-stand": {"canvas":[14,18],"reference":"tea_table","max_width_ratio":0.70,"max_height_ratio":1.23},
+  "badminton-kit": {"canvas":[16,24],"reference":"hiking-kit","max_width_ratio":0.92,"max_height_ratio":1.48}
+}

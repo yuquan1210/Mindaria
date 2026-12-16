@@ -30,7 +30,7 @@ def check_year(config, llm):
         scene.generate_scene(config, memory)
         props = scene._read_json(utils.get_scene_state_path(config))["scene"]["props"]
         print("director calls", calls.call_count, "assets", [p["asset_id"] for p in props])
-        assert [p["asset_id"] for p in props] == ["cello-stand"]
+        assert sorted(p["asset_id"] for p in props) == ["cello-stand", "running-shoes"]
 
 
 def main(root, year):
