@@ -15,6 +15,7 @@ fixture = scene._read_json(scene.DASHBOARD_DIR / "fixtures/studio-scene.json")
 targets = "dumbbell-rack running-shoes bicycle basketball-stand badminton-kit".split()
 peers = "writing_desk hiking-kit tea_table kitchen-prep-cart keyboard-piano stretching-mat practice-drums".split()
 floor = peers + [key for key in targets if key in manifest["props"]]
+sports_room = "writing_desk basketball-stand running-shoes badminton-kit bicycle dumbbell-rack".split()
 views = [("desktop", 1200, 1), ("narrow", 390, 1), ("retina", 390, 2)]
 
 
@@ -48,6 +49,16 @@ def replay():
     return room
 
 
+def capture_sports(browser, url, output):
+    room, _ = furnish(sports_room)
+    assert [p["asset_id"] for p in room["props"]] == sports_room
+    ms = focus(room, "basketball-stand")
+    for view, width, dpr in views:
+        name = f"sports-{view}"
+        capture(browser, url, output, name, room, width, dpr, walk_ms=ms)
+        (output / f"{name}-write.png").replace(output / f"{name}-use.png")
+
+
 def main(output):
     output.mkdir(parents=True, exist_ok=True)
     with sample_server(Path("tests/fixtures/vaults/empty").resolve()) as url, sync_playwright() as pw:
@@ -73,6 +84,7 @@ def main(output):
                     capture(browser, url, output, name, room, width, dpr, walk_ms=ms,
                             approach_ms=ms - round(scene.WALK_SECONDS_PER_TILE * 850))
                     (output / f"{name}-write.png").replace(output / f"{name}-use.png")
+            capture_sports(browser, url, output)
             capture(browser, url, output, "vault", replay())
             capture(browser, url, output, "empty", fixture)
         browser.close()

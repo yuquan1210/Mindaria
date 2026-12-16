@@ -1,23 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" stroke="#302128" stroke-width="3" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" stroke="#261918" stroke-width="2" stroke-linejoin="round">
  <defs>
-  <g id="plate">
-   <path fill="#413945" d="M0 5L5 0H12L16 5V17L12 21H4L0 17Z"/>
-   <path fill="#727687" d="M1 5L5 1H10L12 5V15L9 18H4L1 15Z" stroke-width="2"/>
-   <path d="M3 6L6 3H10" stroke="#bbc0b9" fill="none"/>
-   <path d="M3 13H11" stroke="#545365"/>
+  <g id="end">
+   <path fill="#423c42" d="M0 5L4 0H11L15 4V16L11 21H4L0 17Z"/>
+   <path fill="#888386" d="M0 5L4 0H9L12 4V16L9 20H4L0 16Z"/>
+   <path fill="#5b5860" stroke="none" d="M1 11L5 14H9L11 10V16L8 19H4L1 16Z"/>
+   <path fill="none" stroke="#d6cbb3" d="M2 8V5L5 2H9"/>
+   <path stroke="#40363b" stroke-width="3" d="M6 8V13"/>
   </g>
-  <g id="pair">
-   <rect x="11" y="7" width="23" height="8" fill="#b4a493"/>
-   <path d="M17 9H28" stroke="#fff2cd" stroke-width="2"/>
-   <use href="#plate"/><use href="#plate" x="29"/>
+  <g id="weight">
+   <rect x="11" y="7" width="23" height="7" fill="#887466"/>
+   <path stroke="#f3dfbd" d="M15 9H31"/>
+   <path stroke="#b7a693" d="M16 11H29"/>
+   <use href="#end"/><use href="#end" transform="translate(45 0) scale(-1 1)"/>
   </g>
-  <g id="row">
-   <rect width="106" height="9" y="18" rx="2" fill="#945b40"/>
-   <path stroke="#ebb67b" d="M3 21H103"/>
-   <use href="#pair" x="5"/><use href="#pair" x="56"/>
+  <g id="shelf">
+   <path fill="#91614b" d="M4 10H102L107 20V26H-1V20Z"/>
+   <path fill="#593a31" d="M2 15H104L106 20H0Z"/>
+   <path stroke="#dfac7d" d="M1 21H105"/>
+   <path stroke="#674435" d="M6 24H35M58 24H99"/>
+   <path stroke="#352624" d="M2 23H5M101 23H104"/>
+  </g>
+  <g id="leg">
+   <path fill="#5c4035" d="M17 12H28L19 74H6Z"/>
+   <path fill="#966a52" d="M17 12H24L14 74H6Z"/>
+   <path stroke="#d09b72" d="M15 35L10 65"/>
+   <path fill="#554344" d="M4 71H20V78H4Z"/>
+   <path stroke="#a08c76" d="M6 73H17"/>
   </g>
  </defs>
- <path fill="#4b5557" d="M17 13H26L18 72H6ZM94 13H103L114 72H102Z"/>
- <path fill="#754739" d="M4 71H22V77H4ZM98 71H116V77H98Z"/>
- <use href="#row" x="7" y="5"/><use href="#row" x="7" y="38"/>
+ <use href="#leg"/><use href="#leg" transform="translate(120 0) scale(-1 1)"/>
+ <use href="#shelf" transform="translate(11 6) scale(.92 1)"/>
+ <use href="#weight" transform="translate(16 5) scale(.84 .91)"/>
+ <use href="#weight" transform="translate(66 5) scale(.84 .91)"/>
+ <use href="#shelf" x="7" y="40"/>
+ <use href="#weight" x="11" y="38"/><use href="#weight" x="64" y="38"/>
 </svg>

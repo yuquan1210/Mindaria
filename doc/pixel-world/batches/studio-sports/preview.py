@@ -1,12 +1,13 @@
 """Serve the synthetic sports room on loopback until Ctrl-C."""
 import json
 import shutil
+import sys
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from scripts.serve import make_handler
-from review import floor, focus, furnish, scene, targets, schema, manifest, assets
+from review import sports_room, floor, focus, furnish, scene, targets, schema, manifest, assets
 from tests.world.browser_smoke import SAMPLE_DATA
 
 
@@ -15,7 +16,7 @@ def serve():
         root = Path(temp) / "dashboard"
         shutil.copytree(scene.DASHBOARD_DIR, root, ignore=shutil.ignore_patterns("data"))
         (root / "data").mkdir()
-        room, _ = furnish(floor)
+        room, _ = furnish(sports_room if "--sports" in sys.argv else floor)
         steps = []
         for target in targets:
             focus(room, target)

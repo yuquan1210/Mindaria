@@ -1,12 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="52" height="40" stroke="#35222a" stroke-width="2.5" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="40" stroke="#291916" stroke-width="2" stroke-linejoin="round">
  <defs>
   <g id="shoe">
-   <path fill="#fff4da" d="M0 9L4 1L18 6L25 15Q26 24 17 24H5Q-1 23 0 19Z"/>
-   <path fill="#cf5641" d="M0 8L3 2Q9 -1 15 3L18 9L25 16Q24 21 15 20H4L0 17Z"/>
-   <path fill="#513239" d="M4 5Q10 1 14 5L11 9H6Z"/>
-   <path d="M3 12L7 15L12 13M12 10L17 8M15 14L20 12" fill="none" stroke="#ffdfad" stroke-width="2.5"/>
+   <path fill="#a47558" d="M1 5L5 2H12L23 9L28 11V15L24 18H3L0 16Z"/>
+   <path fill="#f5dcb8" d="M1 10L26 10L28 13L24 16H3L0 15Z"/>
+   <path fill="#903c39" d="M1 4L4 1H10L14 0L22 7L27 9L28 11L24 13H11L7 12H0Z"/>
+   <path fill="#d36a4f" stroke="none" d="M3 6H10L15 2L22 8L26 9L23 11H12Z"/>
+   <path fill="#4e302b" stroke="#f2bb88" d="M3 4L5 2H10L8 5H4Z"/>
+   <path stroke="#ffe6c4" fill="none" d="M3 8L8 10L12 7M12 5L16 3M16 8L20 6"/>
+   <path stroke="#fff1d6" d="M2 14H9M17 15H23"/>
   </g>
  </defs>
- <use href="#shoe" transform="translate(15 3) scale(1.28 .88)"/>
- <use href="#shoe" transform="translate(3 17) scale(1.28 .88)"/>
+ <use href="#shoe" x="17" y="8"/>
+ <use href="#shoe" x="6" y="20"/>
 </svg>

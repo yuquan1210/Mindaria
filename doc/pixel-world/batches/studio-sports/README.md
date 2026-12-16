@@ -10,17 +10,19 @@
 | basketball-stand | 1×1 | 窄于茶桌，直径约半人高，橙球有深弧线，矮托架。没有球类替代 |
 | badminton-kit | 1×1 | 比徒步包窄，拍头伸出包口，略低于居民，保留羽球。泛球类不足 |
 
+最新结果见[第二次送审](#revision2)。下方首件记录保留制作时的判断，after 和预检链接随最新导出更新。
+
 ## 首件
 
 [基线](../../../screenshots/studio-sports/before/desktop.png) → [书桌前](../../../screenshots/studio-sports/rack/desktop.png) · [窄屏](../../../screenshots/studio-sports/rack/narrow.png) · [高密度](../../../screenshots/studio-sports/rack/retina.png)。架宽 28.75、高 19，键盘 31×20.75。两层间隙和木托清楚，窄屏握把高光减弱，左右脚与书桌脚一样分离。暖木和冷灰配重贴合室内。沿用 3 导出像素主边与 2 像素次线。
 
-## 分支交付 · 待用户验收
+## 初次送审 · e2e8e76，已由文末第二版替代
 
 [桌面](../../../screenshots/studio-sports/after/desktop.png) · [390 DPR 1](../../../screenshots/studio-sports/after/narrow.png) · [390 DPR 2](../../../screenshots/studio-sports/after/retina.png) · [16 件](../../../screenshots/studio-sports/after/dense-desktop.png) · [对照回放](replay.md) · [比例图](pixel-world-scale.png) · [测量与哈希](pixel-world-preflight.txt)
 
 原始 [SVG](source) 由本批按上表手工编写，无外来素材或图片生成提示。与现有素材采用相同 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 授权。全画布导出，4×，无裁切。坐标、变换、描边和色板保留在矢量源，resvg crispEdges，透明度仅 0/255。发布路径 dashboard/assets，底部居中。保留 2.0.0，原有物件和选址图不变。导演规则纳入输入哈希，下次正常分析会重新评估。
 
-独立首件盲审认出四只哑铃，注意到深紫描边偏重、既有背包和鞋较近。全批盲审另建议试小球并分开白色羽球。对照[首版桌面](../../../screenshots/studio-sports/first-desktop.png)与[窄屏](../../../screenshots/studio-sports/first-narrow.png)，确认只调整这两件。以下为最终导出，三视口分别检查经过、交互和静止画面。脚点采用实际解析的槽位底边，括号为交互站点格坐标。
+独立首件盲审认出四只哑铃，注意到深紫描边偏重、既有背包和鞋较近。全批盲审另建议试小球并分开白色羽球。对照[首版桌面](../../../screenshots/studio-sports/first-desktop.png)与[窄屏](../../../screenshots/studio-sports/first-narrow.png)，确认只调整这两件。以下为初次送审导出，三视口分别检查经过、交互和静止画面。脚点采用实际解析的槽位底边，括号为交互站点格坐标。
 
 | 物件 · 画布 / 可见 / PNG | 制作复核 | 独立复核 |
 |---|---|---|
@@ -63,3 +65,31 @@ PYTHONPATH=. .venv/bin/python doc/pixel-world/batches/studio-sports/check_live.p
 ```
 
 预检通过，空房、16 件、真实存档和全部 5 组行走、朝向及交互已检查。Chrome 在同一预览中验证五段行走和停留帧变化，并逐件比对服务返回的 PNG。自动化测试见实现日志，离线 155 项和 Node 19 项通过。年度合成用 tests.world.studio_live --year，DeepSeek deepseek-v4-flash 压缩 1 次，导演 1 次加 1 次重试，保留归档、琴与跑鞋。真实存档和 12 组样本见回放。下一步为用户验收 A 批。
+
+<a id="revision2"></a>
+
+## 第二次送审 · PR #35
+
+按用户反馈以书桌为线条、质感和明暗参照重绘五件。固定 e2e8e76 的桌面和两种窄屏基线。跑鞋和篮球架预期缩小约二成，保留鞋底错位和球体与托架比例。哑铃保留双层和握杆空隙，车保留轮距和座高，拍包保留拍头与短柄的长度关系。保持全部画布、占地及原比例上限。
+
+[上版桌面](../../../screenshots/studio-sports/previous-desktop.png) · [新版桌面](../../../screenshots/studio-sports/after/desktop.png) · [上版窄屏](../../../screenshots/studio-sports/previous-narrow.png) · [新版窄屏](../../../screenshots/studio-sports/after/narrow.png) · [新版 DPR 2](../../../screenshots/studio-sports/after/retina.png)
+
+主边从多处 3 个导出像素收至 2 个，改用书桌的深棕色轮廓、暖色受光面与分层投影。全部从 SVG 源重导。逐件链接见上表，4× PNG 尺寸、站点与原表一致。所有透明边缘均留白，预检通过。独立盲看先指出右侧较密、鞋靠错位轮廓和羽球偏亮，随后对比三视口与旧稿，五件均通过。
+
+| 物件 | 可见尺寸变化 | 制作判断 | 独立复核 |
+|---|---|---|---|
+| 哑铃架 | 28.75×19 → 28.5×18.75 | 分开重、轻哑铃，木托有厚度，握把改用上下两档金属反光 | 层板、端片和脚更接近桌边，居民遮下层中段 |
+| 跑鞋 | 12×9 → 10.25×8 | 重排鞋口、系带和奶油色鞋底。缩小后靠错开的红白轮廓区分两只 | 与靴子协调，窄屏交互仍见后鞋 |
+| 自行车 | 34×20.75 → 33.75×20.75 | 增加挡泥板、链条和车灯，保留车轮内空与青色车架 | 与鼓组宽度接近，双轮完整，窄屏辐条偏淡 |
+| 篮球架 | 10.5×13.75 → 8.5×11.25 | 保留四条弧线，沿球面分三档明暗，支架改木色 | 球小于头宽，窄屏可认，正前方整理时挡住支架和约半球 |
+| 羽毛球 | 14.5×23 → 14.25×22.75 | 拍框有受光面，包身加口袋、包边和铜扣，羽球分瓣 | 拍面与包带协调，羽球偏大但清楚，下部交互时被遮 |
+
+保留正常选址生成的完整房作为同机位对照。额外提供只含书桌和五件运动物的[简厅](../../../screenshots/studio-sports/after/sports-desktop-use.png)，篮球用现有 east_wall 站点，居民偏左，球体可见。[窄屏](../../../screenshots/studio-sports/after/sports-narrow-use.png)。运行 preview.py 时加 --sports。两个示例均已在 Chrome 核对五段动作和服务端 PNG，无需修改实际房间站点。
+
+仅保留影响选址的哑铃架和自行车旧轮廓，原 33 张未动。以 e2e8e76 为基线，24 个种子房共 480 次选址目录完全相同，用实际显示图重新测量五件与邻物交集，均低于 8%。离线 155、Node 19 和浏览器 smoke 通过。复用上一版真实存档与隔离回放的脱敏场景，重新截图，未改变导演输入。
+
+```sh
+prior=$(mktemp -d)
+git archive e2e8e76 dashboard/assets | tar -xf - -C "$prior"
+PYTHONPATH=. .venv/bin/python doc/pixel-world/batches/studio-sports/placements.py "$prior"
+```
