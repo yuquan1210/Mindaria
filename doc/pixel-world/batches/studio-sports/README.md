@@ -1,5 +1,7 @@
 # 4B A · 运动
 
+2026-12-16 用户验收全部五件，视觉版 68f03c9，[PR #35](https://github.com/yuquan1210/mindraft/pull/35)。
+
 基线 PR #34 / 25000de，mindraft 主工作区 codex/studio-sports。保留原有 37 件及 33 张选址图。需求和反例见 [A 批](../../COVERAGE.md#已批准清单)。全部地面 pack，整理或出发准备。通用姿势不表演运动。原始比例上限见 [contract](scale-contract.json)，共用书桌边线、居民和固定家具。先存同机位基线，再校准哑铃架。
 
 | ID | 格 | 预期与辨识点 |
