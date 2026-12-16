@@ -51,6 +51,7 @@ test('mounted props share existing stations and floor props use a two-dimensiona
     ];
     const plan = compileScene(layered, manifest);
     assert.equal(plan.props.length, 5);
+    assert.deepEqual(plan.steps.filter(step => step.animation === 'interact').map(step => step.facing), ['up', 'up']);
     assert.deepEqual(plan.steps.filter(step => step.animation === 'interact').map(step => step.point),
         [scene.room.stations.at_desk, [13, 4]]);
 
@@ -93,4 +94,58 @@ test('new studios are empty and the wall shelf has its own reachable reading poi
     empty.room.stations[slot.station_id] = station;
     empty.props[0].asset_id = 'wall-map';
     assert.throws(() => compileScene(empty, manifest), /Prop does not fit slot/);
+});
+
+test('turn on the first segment after each corner and face the desk only on arrival', () => {
+    const plan = compileScene(scene, manifest);
+    for (const [time, facing, offset] of [
+        [0, 'up', 8], [0.809, 'up', 8], [0.81, 'left', 12], [1.889, 'left', 12],
+        [1.891, 'up', 8], [4, 'right', 4], [11.2, 'down', 0],
+    ]) {
+        const pose = poseAt(plan, time);
+        assert.equal(pose.facing, facing);
+        assert.equal(pose.frame - pose.frame % 4, offset);
+    }
+    assert.deepEqual(poseAt(plan, 0.81).point, [7, 6]);
+    assert.equal(poseAt(plan, 2).frame, 11);
+});
+
+test('idle and emote retain facing across redundant walks and the loop seam', () => {
+    const wait = {action: 'wait', seconds: 1};
+    const walk = {action: 'walk_to', station_id: 'at_desk'};
+    const plan = compileScene({...scene, script: [wait, walk, walk, wait, {action: 'emote'}]}, manifest);
+    for (const t of [2.9, 3.95, 5.6]) assert.equal(poseAt(plan, t).facing, 'left');
+    assert.equal(poseAt(plan, 0).facing, 'down');
+    assert.equal(poseAt(plan, plan.duration - 0.01).facing, poseAt(plan, 0).facing);
+    assert.equal(poseAt(compileScene({...scene, script: [wait]}, manifest), 0).facing, 'down');
+});
+
+test('stationary interactions turn toward each wall anchor at a shared station', () => {
+    const room = structuredClone(scene);
+    const assets = structuredClone(manifest);
+    room.character.start = 'at_east_wall';
+    room.script = [];
+    for (const [slot, x] of [['wall-left', 60], ['wall-right', 240]]) {
+        const mount = assets.rooms[room.room.asset_id].mounts[slot];
+        mount.anchor = [x, 36];
+        room.room.slots[slot] = {x: 0, y: 0, width: 1, height: 1, ...mount};
+        room.props.push({id: slot, slot_id: slot, asset_id: 'wall-photo'});
+        room.script.push({action: 'interact', prop_id: slot,
+            interaction: assets.props['wall-photo'].interactions[0], seconds: 1});
+    }
+    const plan = compileScene(room, assets);
+    assert.equal(poseAt(plan, 0).frame, 15);
+    assert.equal(poseAt(plan, 1).frame, 7);
+});
+
+test('legacy single-view sheets still play and malformed directional sheets fail validation', () => {
+    const assets = structuredClone(manifest);
+    const actor = assets.characters.resident;
+    delete actor.facing_offsets.up;
+    assert.throws(() => compileScene(scene, assets), /Invalid facing offsets/);
+    delete actor.facing_offsets;
+    actor.frames = 4;
+    const plan = compileScene(scene, assets);
+    assert.equal(poseAt(plan, 0).frame, 1);
+    assert.equal(poseAt(plan, 2).frame, 3);
 });
