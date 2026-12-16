@@ -10,7 +10,7 @@
 | basketball-stand | 1×1 | 窄于茶桌，直径约半人高，橙球有深弧线，矮托架。没有球类替代 |
 | badminton-kit | 1×1 | 比徒步包窄，拍头伸出包口，略低于居民，保留羽球。泛球类不足 |
 
-最新结果见[第二次送审](#revision2)。下方首件记录保留制作时的判断，after 和预检链接随最新导出更新。
+最新结果见[第三次送审](#revision3)。下方首件记录保留制作时的判断，after 和预检链接随最新导出更新。
 
 ## 首件
 
@@ -93,3 +93,14 @@ prior=$(mktemp -d)
 git archive e2e8e76 dashboard/assets | tar -xf - -C "$prior"
 PYTHONPATH=. .venv/bin/python doc/pixel-world/batches/studio-sports/placements.py "$prior"
 ```
+
+<a id="revision3"></a>
+## 第三次送审 · 羽球
+
+以 6b24940 为同机位基线，按用户反馈仅缩小白色羽球。参照拍头宽度，目标从约四分之三收至一半。羽球底端仍落地，球拍、包、其他四件及原比例上限保持不变。
+
+[原桌面](../../../screenshots/studio-sports/before-shuttle-desktop.png) · [新桌面](../../../screenshots/studio-sports/after/desktop.png) · [原窄屏](../../../screenshots/studio-sports/before-shuttle-narrow.png) · [新窄屏](../../../screenshots/studio-sports/after/narrow.png) · [新 DPR 2](../../../screenshots/studio-sports/after/retina.png)
+
+仅羽球组按 64% 重绘，保持描边接近 2 导出像素。独立栅格测量从 26×39 缩至 17×26，底行均为 y=92。整件 64×96 PNG，可见 14.25×22.75 逻辑像素。制作复核确认白色羽裙不再抢过拍包，独立复核通过。桌面与高密度屏可分辨羽裙与球头，窄屏 DPR 1 下分线较淡，需结合球拍识别。居民经过有间距，整理时挡住球和包底，拍面可见。
+
+以 6b24940 代替上方选址命令中的基线。24 房 480 次结果相同。两个预览的素材和五段交互、三视口、真实存档与脱敏回放、155 项 Python 和 19 项 Node 测试通过。

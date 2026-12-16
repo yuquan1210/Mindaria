@@ -33,7 +33,7 @@ basketball-stand: canvas approved 14×18; staged 14×18 logical px
   Reference PNG SHA-256 3970210788f6b3ef532e2ee64b1d5a36fc7a094ff9548a14fe1852aa68710a1e
 badminton-kit: canvas approved 16×24; staged 16×24 logical px
   Reference catalog ID hiking-kit; approved maximum width ratio 0.92; approved maximum height ratio 1.48
-  PNG 64×96; SHA-256 7059fd8cef190e483a43a90e0f66d9c48ff56d917242559a195b15eed91466bf
+  PNG 64×96; SHA-256 2d7b4cc3c49ace48d6bf78ef349686ebea805625db33cdac818d677931b14b7f
   Visible 14.25×22.75 logical px; hiking-kit 17.5×16
   Visible width ratio 0.814 (max 0.92); height ratio 1.422 (max 1.48)
   Maximum visible dimensions 16.1×23.68 logical px

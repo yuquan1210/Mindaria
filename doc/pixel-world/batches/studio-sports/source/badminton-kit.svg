@@ -20,7 +20,7 @@
  <rect x="26" y="66" width="4" height="6" fill="#cb8051"/>
  <path d="M9 84L16 87H38V91L17 93L9 91Z" fill="#884f3b"/>
  <path d="M18 89H34" stroke="#cc9060"/>
- <g transform="rotate(-10 49 80)">
+ <g transform="translate(50 92) scale(.64) translate(-49 -92) rotate(-10 49 80)" stroke-width="3">
   <rect x="43" y="78" width="13" height="14" rx="6" fill="#bb8962"/>
   <path d="M44 83H54Q53 92 45 88Z" fill="#fff2cf" stroke="none"/>
   <path fill="#dbc8aa" d="M43 81L36 60L40 57L43 60L47 56L51 59L56 56L60 60L56 81Z"/>
