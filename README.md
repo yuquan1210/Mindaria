@@ -6,6 +6,8 @@ Mindraft 是本地运行的个人笔记分析引擎。你在 Obsidian 或其他�
 raw_notes/*.md → 分类重写的 ai_notes/ → 增量记忆与历史归档 → 本地 Dashboard
 ```
 
+工作室首发进度见[七阶段路线图](doc/pixel-world/PLAN.md#roadmap)和[开发交接](doc/pixel-world/HANDOFF.md#当前停点)。
+
 当前已完成 Phase 1–3：笔记处理、Dashboard、两区记忆压缩和跨周快照。
 
 **Phase 4 像素世界 MVP** 已接入离线单房间渲染（4A）、记忆驱动行为（4B）和有限增量进化（4C），于 2026-12-07 通过用户验收。具体边界和验收见 [像素世界实现计划](doc/Mindraft.md#pixel-world-mvp)。Work Me / Home Me、多房间与互动作为未来目标，短笔记批处理继续延后。
