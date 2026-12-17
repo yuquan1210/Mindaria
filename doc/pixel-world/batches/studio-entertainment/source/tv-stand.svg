@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="108" stroke="#291b1a" stroke-width="2" stroke-linejoin="round">
+ <defs>
+  <g id="door">
+   <rect width="31" height="15" rx="2" fill="#895940"/>
+   <path d="M2 13V2H29" fill="none" stroke="#c7956a"/>
+   <path d="M3 12H28V3" fill="none" stroke="#6e4437"/>
+   <path d="M5 6H15M10 9H18" stroke="#a47356"/>
+   <rect x="22" y="5" width="5" height="5" rx="1" fill="#ebbc76"/>
+  </g>
+  <g id="foot">
+   <path fill="#624338" d="M0 0H9L7 9H0Z"/>
+   <path d="M2 3V7" stroke="#ba885f"/>
+  </g>
+ </defs>
+ <use href="#foot" x="11" y="96"/><use href="#foot" transform="translate(117 96) scale(-1 1)"/>
+ <rect x="5" y="72" width="118" height="26" rx="2" fill="#603e33"/>
+ <use href="#door" x="8" y="79"/><use href="#door" transform="translate(120 79) scale(-1 1)"/>
+ <rect x="42" y="79" width="44" height="15" fill="#3e2a27"/>
+ <path d="M44 91H84" stroke="#946049"/>
+ <rect x="47" y="83" width="34" height="7" rx="1" fill="#51434a"/>
+ <path stroke="#918281" d="M49 85H79"/>
+ <path stroke="#edb26e" d="M75 88H78"/>
+ <path fill="#a97352" d="M8 59H120L125 71V76H3V71Z"/>
+ <path d="M4 71H124V75H4Z" fill="#774938"/>
+ <path stroke="#e5b280" d="M6 69H122"/>
+ <path stroke="#82523b" d="M32 66H54M65 64H87"/>
+ <path fill="#493637" d="M20 55H27L23 67H15ZM101 55H108L113 67H105Z"/>
+ <path stroke="#ac8b70" d="M19 64L23 59M104 59L108 64"/>
+ <rect x="11" y="5" width="106" height="56" rx="4" fill="#392f32"/>
+ <path d="M13 54V9L16 7H113" fill="none" stroke="#796664"/>
+ <rect x="16" y="10" width="96" height="45" rx="1" fill="#193133"/>
+ <g stroke="none">
+  <path fill="#789990" d="M18 12H110V53H18Z"/>
+  <path fill="#c3baa0" d="M18 23H110V40H18Z"/>
+  <path fill="#e5af7d" d="M18 30H110V43H18Z"/>
+  <circle cx="81" cy="27" r="8" fill="#ffe0a1"/>
+  <path fill="#d8cdac" d="M25 18H32V16H42V18H51V20H25ZM91 16H104V18H91Z"/>
+  <path fill="#5c7773" d="M18 37L39 22L60 37L68 32L80 39L101 25L110 31V46H18Z"/>
+  <path fill="#385654" d="M18 31L27 34L40 28L60 41H71L91 35L110 30V48H18Z"/>
+  <path fill="#6c948a" d="M18 41H110V53H18Z"/>
+  <path fill="#ecbd80" d="M74 42H86V44H74ZM69 46H83V48H69ZM76 50H88V52H76Z"/>
+  <path fill="#273e40" d="M18 36L51 48H57V53H18ZM110 39L92 48H87V53H110Z"/>
+ </g>
+ <path d="M59 58H68" stroke="#99867b"/>
+ <path d="M108 58H111" stroke="#e18a52"/>
+</svg>

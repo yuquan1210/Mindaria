@@ -7,7 +7,7 @@ from playwright.sync_api import expect, sync_playwright
 from review import assets, manifest, scene, targets
 
 
-def check(url):
+def check(url, expected=targets):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
         page = browser.new_page(viewport={"width": 1200, "height": 900})
@@ -34,8 +34,9 @@ def check(url):
                 page.clock.run_for(travel - travel // 2)
                 station = dest
             else:
-                assert step["interaction"] == "pack"
                 key = catalog["props"][step["prop_id"]]["asset_id"]
+                assert key == expected[len(frames)]
+                assert step["interaction"] == manifest["props"][key]["interactions"][0]
                 response = page.request.get(url + "/assets/" + key + ".png")
                 assert response.body() == (assets / (key + ".png")).read_bytes()
                 page.clock.run_for(800)
@@ -44,7 +45,7 @@ def check(url):
                 frames.add(frame)
                 print(key, station)
                 page.clock.run_for(step["seconds"] * 1000 - 800)
-        assert len(frames) == len(targets) and not errors, errors
+        assert len(frames) == len(expected) and not errors, errors
         browser.close()
 
 

@@ -1,0 +1,4 @@
+{
+  "tv-stand": {"canvas":[32,27],"reference":"keyboard-piano","max_width_ratio":1.02,"max_height_ratio":1.26},
+  "console-station": {"canvas":[24,19],"reference":"laptop-dock","max_width_ratio":1.10,"max_height_ratio":1.04}
+}

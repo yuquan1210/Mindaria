@@ -4,6 +4,10 @@
 
 2026-12-13 基线，37 个独立 ID，22 种交互名称。此表按生活习惯规划，规格和支持的动作以清单为准。每个 ID 只计一次。同一件书桌可以服务工作、学习、日记等多种观察。五域用于查漏，不给每个域硬分配相同数量的家具。
 
+## 4B B 批 · 已验收（PR #36）
+
+[娱乐批](batches/studio-entertainment/README.md)追加两个独立地面用途，累计 44 件、40 种用途，沿用 22 种交互。在家看电影和追剧共用 tv-stand（wind_down），持续玩主机游戏用 console-station（play）。不能从一项推断另一项，短视频、游戏开发和泛游戏均不足。见[回放](batches/studio-entertainment/replay.md)。
+
 ## 4B A 批 · 2026-12-16 已验收（PR #35）
 
 [运动批](batches/studio-sports/README.md)追加 5 件地面物件，累计 42 件、38 种用途。均用 pack 整理装备，保留 22 种交互。持续负重训练对应 dumbbell-rack，跑步对应 running-shoes，骑行对应 bicycle，打篮球对应 basketball-stand，打羽毛球对应 badminton-kit。泛运动、观赛和购物意向不能代替本人实践。见[实测](batches/studio-sports/replay.md)。

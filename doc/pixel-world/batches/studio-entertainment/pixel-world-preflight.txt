@@ -1,0 +1,19 @@
+PASS
+Mindraft visible-sprite preflight v1
+Sprite scale: 4×. Visible alpha threshold: >8/255.
+New objects checked: tv-stand, console-station
+
+tv-stand: canvas approved 32×27; staged 32×27 logical px
+  Reference catalog ID keyboard-piano; approved maximum width ratio 1.02; approved maximum height ratio 1.26
+  PNG 128×108; SHA-256 b6b972bfe792a50b25b001a6e7b60879c40081295e1c6aebe6ae83becd99f8d5
+  Visible 31×25.5 logical px; keyboard-piano 31×20.75
+  Visible width ratio 1.000 (max 1.02); height ratio 1.229 (max 1.26)
+  Maximum visible dimensions 31.62×26.145 logical px
+  Reference PNG SHA-256 dd5e2225e4f924ef666a7af796a0ae364bfe2bb97a2be5ebe0a89f7beda615e0
+console-station: canvas approved 24×19; staged 24×19 logical px
+  Reference catalog ID laptop-dock; approved maximum width ratio 1.1; approved maximum height ratio 1.04
+  PNG 96×76; SHA-256 dca1074f1bac8991a0edf36fcda9b1b048d1426b6ec58081b22cacbe70f0f6a4
+  Visible 20×13.75 logical px; laptop-dock 20.5×17.25
+  Visible width ratio 0.976 (max 1.1); height ratio 0.797 (max 1.04)
+  Maximum visible dimensions 22.55×17.94 logical px
+  Reference PNG SHA-256 3c39770178e36fecf56aa7bd264c1ca18d9d8a11cea253277a2a1092d531ae25

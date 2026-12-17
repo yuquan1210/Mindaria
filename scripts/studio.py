@@ -45,6 +45,8 @@ USES = {
     "cycling": ("bicycle",),
     "basketball": ("basketball-stand",),
     "badminton": ("badminton-kit",),
+    "home-viewing": ("tv-stand",),
+    "console-gaming": ("console-station",),
 }
 PURPOSE = {asset: use for use, assets in USES.items() for asset in assets}
 
@@ -66,6 +68,11 @@ _SUBJECTS = {
     "strength-training": "力量训练|负重|举铁|哑铃|杠铃|抗阻|卧推|硬拉",
     "running": "跑步|晨跑|夜跑|长跑|慢跑|马拉松|跑鞋|跑了|跑完|跑团|停跑", "cycling": "骑行|骑车|单车|自行车",
     "basketball": "篮球|投篮", "badminton": "羽毛球|羽球",
+    "home-viewing": (
+        r"追剧|看剧|电视剧|刷剧|追番|追.{1,5}剧|(?:在家|居家|家庭|家里|客厅|家中|宅家).{0,16}(?:电影|观影|看大片|看片)"
+        r"|movie night|movies? at home|watch.*(?:series|TV shows?)"
+    ),
+    "console-gaming": r"主机|掌机|游戏机|任天堂|Switch|PlayStation|Xbox|PS[345]|Steam Deck|console",
 }
 _EXCLUDED = re.compile(
     r"想学|想要学|想尝试|希望学|有意学|计划学|打算|愿望|意愿|尚未开始|还没开始|"
@@ -74,13 +81,27 @@ _EXCLUDED = re.compile(
 )
 
 
+# A home screen and a console represent different activities. Check only the
+# clauses about the proposed use, so a separate hobby cannot cancel a veto.
+_ENTERTAINMENT_EXCLUSIONS = {
+    "home-viewing": re.compile(r"短视频|影评|电影院|(?<!家庭)影院|电影解说|预告片|想买|想看|不看|不追剧|计划看"),
+    "console-gaming": re.compile(r"开发|制作游戏|游戏设计|直播|实况|手游|手机游戏|电脑游戏|想买|想玩|不玩|计划玩|购买|装机|电脑主机"),
+}
 _SPORTS = {"strength-training", "running", "cycling", "basketball", "badminton"}
 _SPECTATOR_OR_PLAN = re.compile(r"观赛|看.{0,8}(?:比赛|直播)|只看|想买|计划购买|准备买|已停跑")
 
 
 def counterexample(purpose, texts):
     clauses = [part.strip() for text in texts for part in re.split(r"[。；！？，,;\n]", text) if part.strip()]
-    relevant = [part for part in clauses if re.search(_SUBJECTS[purpose], part)]
+    relevant = [part for part in clauses if re.search(_SUBJECTS[purpose], part, re.IGNORECASE)]
+    if purpose in _ENTERTAINMENT_EXCLUSIONS:
+        veto = _ENTERTAINMENT_EXCLUSIONS[purpose]
+        # A generic game or an unrelated observation cannot establish a platform.
+        return not relevant or all(_EXCLUDED.search(part) or veto.search(part) for part in relevant)
+    if purpose == "chess" and not relevant and any("桌游" in part for part in clauses):
+        return True
+    if purpose == "listening" and not relevant and any("播客" in part for part in clauses):
+        return True
     if purpose in _SPORTS:
         # Reject explicit spectator and shopping evidence even alongside other habits.
         # Leave wording outside this vocabulary to the director.
