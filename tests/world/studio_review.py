@@ -16,13 +16,13 @@ LAMP = ("writing_desk tea_table desk-plant wall-photo wall-calendar bookshelf po
         "laptop-dock meditation-cushion bedtime-table laundry-basket").split()
 
 
-def furnish(keys):
+def furnish(keys, *, observation=None):
     assets = scene.DASHBOARD_DIR / "assets"
     manifest = scene._read_json(assets / "assets_manifest.json")
     room = scene._read_json(scene.DASHBOARD_DIR / "fixtures/studio-scene.json")
     schema = scene._read_json(scene.DASHBOARD_DIR / "world/schema/scene-v1.json")
     catalog, walks = scene._scene_catalog(room, manifest, assets)
-    active = {"work": {"current_focus": "日常习惯：" + "、".join(keys)}}
+    active = {"work": {"current_focus": observation or "日常习惯：" + "、".join(keys)}}
     context = scene._director_context(active, None, catalog, manifest, assets)
     result = {
         "activity": "writing", "description": "走到书桌前，写几行笔记。",

@@ -1,13 +1,13 @@
 # 工作室开发交接 · 第 4 阶段
 
-**2026-12-16 · 首发尚未完成。** [七阶段路线图](PLAN.md#roadmap)第 1–3 阶段已完成。多件放置见 [PR #25](batches/studio-multi-item/README.md)，原有 37 件见[六批验收](CATALOG.md#美术复核进度)，四向行走和交互朝向见 [PR #32](resident/README.md)（合并提交 5320b37）。
+**2026-12-17 · 首发尚未完成。** [七阶段路线图](PLAN.md#roadmap)第 1–3 阶段已完成。多件放置见 [PR #25](batches/studio-multi-item/README.md)，原有 37 件见[六批验收](CATALOG.md#美术复核进度)，四向行走和交互朝向见 [PR #32](resident/README.md)（合并提交 5320b37）。
 
 ## 当前停点
 
 4A [轻量盘点](COVERAGE.md)已完成。用户已确认简化方法，已批准[新增 17 件](COVERAGE.md#已批准清单)。PR #34 已合并（25000de）。[运动批五件](batches/studio-sports/README.md)通过用户验收（PR #35，视觉版 68f03c9），累计 42 件。原有 33 张选址轮廓及新增两张均保留。
 
-1. 合并后同步 main，启动 B 批娱乐。先做电视矮柜，再做主机游戏柜，复用现有交互。按书桌细边和材质校准，注意附属物大小。
-2. 复用[十二组观察](batches/studio-sports/replay.md)，补测 S2 的追剧、电影与追剧并存、短视频变体。注意 S2、S9、S12 误选。
+1. PR #35 已合并（88fe88b）。codex/studio-entertainment 新增[电视矮柜和主机游戏柜](batches/studio-entertainment/README.md)，分支 44 件，已验收基线 42 件。先核对预览服务与素材版本，按批次记录启动两间示例房，等待用户验收。未启动 C 批。
+2. [十二组实测](batches/studio-entertainment/replay.md)已补测 S2 的追剧、电影与追剧并存、短视频变体。后续批次继续复用同一组观察，注意 S9、S12 误选。验收合并后同步 main。
 3. 全部 17 件及对应习惯通过验收后，进入第 5 阶段全站 UI 复核。保持像素世界和后端逻辑不变。发布检查后首发，第 6–7 阶段后置。
 
 ## 历史记录

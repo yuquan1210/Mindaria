@@ -1270,3 +1270,13 @@ mindraft/
 按用户反馈，仅将羽球从 26×39 缩到 17×26 导出像素。球拍、包和脚点不变。[第三次送审](pixel-world/batches/studio-sports/README.md#revision3)三视口、独立复核、两套实机预览和自动化测试通过，待用户验收。
 
 2026-12-16 用户验收 A 批五件（PR #35，68f03c9）。累计 42 件，下一步为 B 批娱乐。
+
+### 2026-12-16 · 4B B 娱乐批（分支）
+
+PR #35 已合并（88fe88b），main 同步后建立 codex/studio-entertainment。按[批次记录](pixel-world/batches/studio-entertainment/README.md)固定 42 件基线，校准电视矮柜和主机游戏柜。
+
+### 2026-12-17 · 4B B 娱乐批复验（分支待验收）
+
+- tv-stand 与 console-station 分别使用 wind_down、play，保留 2.0.0、42 件既有素材、35 张选址图和旧存档。导演 Skill 变化后首次常规分析会重新评估一次。
+- 手柄首版偏大，等比缩到 62.5% 后通过独立复核。三视口、16 件、并排与分开放置、真实存档和两间实时示例均已复验。
+- [导演对照](pixel-world/batches/studio-entertainment/replay.md)发现泛游戏误添主机，增加平台证据要求，拦截播客代唱机、泛桌游代棋桌。最终 24 组娱乐预期通过，S9、S12 旧用途误选仍在。离线 pytest 168、Node 19、Chrome smoke 通过。

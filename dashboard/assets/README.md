@@ -46,3 +46,5 @@ and uses the new mat source for display. The batch includes a pixel check for
 the leaf motif and surrounding foam.
 
 [Sports batch](../../doc/pixel-world/batches/studio-sports/README.md) adds five original CC0 sprites from hand-authored SVG masters, using floor placement and the existing pack interaction.
+
+[Entertainment batch](../../doc/pixel-world/batches/studio-entertainment/README.md) adds two original CC0 floor sprites with hand-authored SVG masters. The television and console use independent 2×1 placements.

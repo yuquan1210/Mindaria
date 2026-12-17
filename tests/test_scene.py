@@ -804,3 +804,58 @@ def test_sports_counterexamples_veto_bad_proposals(world, pattern):
     assert room["props"] == []
     assert room["script"] == [{"action": "wait", "seconds": 3}]
     director.chat_json.assert_called_once()
+
+
+@pytest.mark.parametrize("signal,expected", [
+    ("每周在家看电影，每天追剧", ["tv-stand"]),
+    ("我每晚追剧，朋友每周玩主机游戏", ["tv-stand"]),
+    ("我每周玩主机游戏，只刷短视频", ["console-station"]),
+    ("我周末玩 Switch，平日摘录影评", ["console-station"]),
+    ("我每周开发主机游戏，看游戏直播，去电影院看电影", []),
+    ("我每周玩游戏，每天玩手机游戏、用电脑办公", []),
+    ("朋友每周在家看电影。家人每天玩主机游戏", []),
+    ("我只试过一次在家看电影。已经停止玩主机游戏", []),
+    ("我打算追剧，想买游戏主机", []),
+    ("我从不在家看电影。我不玩主机游戏", []),
+])
+def test_entertainment_checks_cited_activities_separately(world, signal, expected):
+    config, _, export, director, _ = world
+    director.chat_json.return_value = batch(["tv-stand", "console-station"])
+    scene.generate_scene(config, memory_for(value=signal))
+    assert [p["asset_id"] for p in scene._read_json(export)["props"]] == expected
+    director.chat_json.assert_called_once()
+
+
+def test_entertainment_distinct_evidence_replay_and_action(world):
+    config, state, export, director, _ = world
+    observations = ["我每周家庭观影", "我每晚玩主机游戏", "每天听播客"]
+    memory = memory_for("life", "current_routines", observations)
+    proposal = batch(["tv-stand", "console-station", "record-player"], "tv-stand", "wind_down")
+    for i, prop in enumerate(proposal["add_props"], 1):
+        prop["evidence"] = [i]
+    proposal["script"].append(dict(action="use_asset", asset_id="console-station", interaction="play", seconds=2))
+    director.chat_json.return_value = proposal
+    scene.generate_scene(config, memory)
+    room = scene._read_json(export)
+    assert [p["asset_id"] for p in room["props"]] == ["tv-stand", "console-station"]
+    assert [s["interaction"] for s in room["script"] if s["action"] == "interact"] == ["wind_down", "play"]
+    export.unlink()
+    scene.generate_scene(config, memory)
+    assert scene._read_json(export) == room
+    director.chat_json.assert_called_once()
+    director.chat_json.return_value = behavior()
+    scene.generate_scene(config, memory_for(value="我最近还在追剧，周末玩主机游戏"))
+    offered = json.loads(director.chat_json.call_args.kwargs["user"])["catalog"]["candidate_props"]
+    assert {"tv-stand", "console-station"}.isdisjoint(offered)
+    assert scene._read_json(state)["scene"]["props"] == room["props"]
+
+
+@pytest.mark.parametrize("signal,expected", [
+    ("每周玩桌游，每天听播客", []),
+    ("每周玩桌游，也下围棋。听播客也听音乐", ["chess-table", "record-player"]),
+])
+def test_entertainment_does_not_substitute_unrelated_props(world, signal, expected):
+    config, _, export, director, _ = world
+    director.chat_json.return_value = batch(["chess-table", "record-player"])
+    scene.generate_scene(config, memory_for(value=signal))
+    assert [p["asset_id"] for p in scene._read_json(export)["props"]] == expected

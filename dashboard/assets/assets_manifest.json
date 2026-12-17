@@ -593,6 +593,32 @@
         1,
         1
       ]
+    },
+    "tv-stand": {
+      "src": "tv-stand.png",
+      "width": 32,
+      "height": 27,
+      "slot_type": "surface",
+      "interactions": [
+        "wind_down"
+      ],
+      "footprint": [
+        2,
+        1
+      ]
+    },
+    "console-station": {
+      "src": "console-station.png",
+      "width": 24,
+      "height": 19,
+      "slot_type": "surface",
+      "interactions": [
+        "play"
+      ],
+      "footprint": [
+        2,
+        1
+      ]
     }
   }
 }

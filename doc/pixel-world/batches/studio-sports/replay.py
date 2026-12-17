@@ -37,7 +37,7 @@ NEGATIVE = [
 ]
 
 
-def run(name):
+def run(name, signals=None, verify_assets=("running-shoes", "dumbbell-rack", "badminton-kit"), *, sample=None):
     config = load_config()
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -59,6 +59,9 @@ def run(name):
             if name == "vault3":
                 observations = ["我连续三个月每周三次做哑铃力量训练。", "我连续三个月每周两次跑步。",
                                 "我连续三个月每周末都打羽毛球。"]
+        elif signals is not None or sample is not None:
+            memory = create_initial_memory()
+            observations = []
         elif name.startswith("N"):
             memory = create_initial_memory()
             if name == "N6":
@@ -72,8 +75,16 @@ def run(name):
             observations = [f"我最近连续三周每周都在做的事是{habit}。" for habit in habits.split("、")]
             if noise:
                 observations.append(noise)
+        if signals is not None:
+            observations = signals
         memory["active_memory"]["life"]["current_routines"].extend(observations)
         model = scene.get_llm(config)
+        if sample is not None:
+            from scripts import process_notes
+            with patch.object(model, "chat_json", wraps=model.chat_json) as note_calls:
+                result = process_notes._call_with_retry(sample, memory, model, config)
+                process_notes.apply_memory_updates(memory["active_memory"], result["memory_updates"])
+                print(name, "note calls", note_calls.call_count, result["notes"], result["memory_updates"])
         with patch.object(scene, "DASHBOARD_DIR", dashboard), patch.object(scene, "get_llm", return_value=model), \
                 patch.object(model, "chat_json", wraps=model.chat_json) as calls, \
                 patch.object(scene, "_stage", wraps=scene._stage) as stage:
@@ -101,7 +112,7 @@ def run(name):
                 filename = "vault.json" if name == "vault3" else "vault-combined.json"
                 (output / filename).write_text(json.dumps(room, ensure_ascii=False))
                 for proposal in proposals:
-                    if proposal["asset_id"] in ("running-shoes", "dumbbell-rack", "badminton-kit"):
+                    if proposal["asset_id"] in verify_assets:
                         print(proposal["asset_id"], "uses synthetic signal",
                               any(context["observations"][ref - 1]["text"] in observations
                                   for ref in proposal["evidence"]))

@@ -11,14 +11,14 @@ from review import sports_room, floor, focus, furnish, scene, targets, schema, m
 from tests.world.browser_smoke import SAMPLE_DATA
 
 
-def serve():
+def serve(keys, interactions, *, observation=None):
     with TemporaryDirectory() as temp:
         root = Path(temp) / "dashboard"
         shutil.copytree(scene.DASHBOARD_DIR, root, ignore=shutil.ignore_patterns("data"))
         (root / "data").mkdir()
-        room, _ = furnish(sports_room if "--sports" in sys.argv else floor)
+        room, _ = furnish(keys, observation=observation)
         steps = []
-        for target in targets:
+        for target in interactions:
             focus(room, target)
             steps.extend(room["script"][:2])
         room["script"] = steps
@@ -33,4 +33,4 @@ def serve():
 
 
 if __name__ == "__main__":
-    serve()
+    serve(sports_room if "--sports" in sys.argv else floor, targets)
