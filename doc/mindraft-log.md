@@ -1280,3 +1280,5 @@ PR #35 已合并（88fe88b），main 同步后建立 codex/studio-entertainment�
 - tv-stand 与 console-station 分别使用 wind_down、play，保留 2.0.0、42 件既有素材、35 张选址图和旧存档。导演 Skill 变化后首次常规分析会重新评估一次。
 - 手柄首版偏大，等比缩到 62.5% 后通过独立复核。三视口、16 件、并排与分开放置、真实存档和两间实时示例均已复验。
 - [导演对照](pixel-world/batches/studio-entertainment/replay.md)发现泛游戏误添主机，增加平台证据要求，拦截播客代唱机、泛桌游代棋桌。最终 24 组娱乐预期通过，S9、S12 旧用途误选仍在。离线 pytest 168、Node 19、Chrome smoke 通过。
+
+2026-12-17 · PR #36 第二次送审。按反馈将主机游戏柜连同手柄等比缩至 91%，保留脚点与 2×1 占地。可见 20×13.75，电视不变。重新验证三视口、两套实机、真实场景和原回放，Python 168 项、Node 19 项通过。待用户复验。

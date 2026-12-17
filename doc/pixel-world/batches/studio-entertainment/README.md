@@ -20,14 +20,14 @@
 | 物件 | 逻辑画布 | 可见宽高 | PNG（4×） | 常规槽位 | 并排槽位 |
 |---|---|---|---|---|---|
 | tv-stand | 32×27 | 31×25.5 | 128×108 | south_wall (10,10) | east_corner (13,10) |
-| console-station | 24×19 | 22×15 | 96×76 | west_wall (1,7) | south_wall (10,10) |
+| console-station | 24×19 | 20×13.75 | 96×76 | west_wall (1,7) | south_wall (10,10) |
 
 ### 制作与独立复核
 
 [同机位基线](../../../screenshots/studio-entertainment/before/desktop.png) → [首件](../../../screenshots/studio-entertainment/tv/desktop.png) → [初版双件](../../../screenshots/studio-entertainment/first-narrow.png) → [桌面](../../../screenshots/studio-entertainment/after/desktop.png) / [窄屏](../../../screenshots/studio-entertainment/after/narrow.png) / [DPR 2](../../../screenshots/studio-entertainment/after/retina.png)。桌面和窄屏先查 DPR 1，再查 DPR 2。
 
 - 电视比居民略高。与书桌对照，柜脚、屏框、斜山线与明暗边界清楚，窄屏小灯较淡。独立复核先看整屋，认出风景电视，再选键盘琴、书桌与电脑屏比较。横屏和柜脚能与墙画区分，[密集房间](../../../screenshots/studio-entertainment/after/dense-narrow.png)仍清楚。[交互](../../../screenshots/studio-entertainment/after/tv-stand-desktop-use.png)仅遮部分柜面。
-- 主机首版可见高 18，超过 17.94。保留柜体、握把与按键相对比例，仅将手柄等比缩至 62.5%。对照电脑底座 20.5×17.25，柜体略宽更低。桌面和高密度屏下木面边线、握把斜线和暗层清晰，窄屏按键呈点状，浅色双握把仍能读出。[经过](../../../screenshots/studio-entertainment/after/console-station-narrow-walk.png)与[使用](../../../screenshots/studio-entertainment/after/console-station-narrow-use.png)时手柄可见，居民遮下层。
+- 主机首版可见高 18，超过 17.94。保留柜体、握把与按键相对比例，仅将手柄等比缩至 62.5%。对照电脑底座 20.5×17.25，初次送审时柜体略宽更低。桌面和高密度屏下木面边线、握把斜线和暗层清晰，窄屏按键呈点状，浅色双握把仍能读出。[经过](../../../screenshots/studio-entertainment/after/console-station-narrow-walk.png)与[使用](../../../screenshots/studio-entertainment/after/console-station-narrow-use.png)时手柄可见，居民遮下层。
 - 首位独立复核者认出浅色手柄，以电脑底座、茶桌、唱机与居民臂展比较，认为桌脚附近间隔足够，建议靠近电视。补做[并排布局](../../../screenshots/studio-entertainment/after/paired-desktop-use.png)。第二位独立复核者盲看整屋与回放，确认两柜落地、间隔和朝向自然，窄屏层板偏淡，屏幕无遮挡。两套实机均通过行走和交互检查。沿用通用动作，无专属持手柄动画。两件待用户验收。
 
 ## 复现
@@ -56,3 +56,11 @@ python -m tests.world.browser_smoke --channel chrome --output "$(mktemp -d)"
 ```
 
 两终端分别运行 `python "$B/room.py" serve` 和 `python "$B/room.py" serve --paired`，逐个以 `python "$B/room.py" check "$preview_url"` 验证。离线 Python 168 项、Node 19 项、Chrome 800 与 1200 宽通过。
+
+## 第二次送审 · 2026-12-17
+
+按用户反馈将主机、手柄和柜体以底部中心 (48,75) 为基点统一缩至 91%，外层线宽设为 2.2，导出后约 2 像素。手柄相对柜宽不变。[上版](../../../screenshots/studio-entertainment/revision1/desktop.png)可见 22×15，新版 20×13.75，与电脑底座近等宽，明显低于电视。PNG 可见区域由 (4,15)–(92,75) 变为 (8,20)–(88,75)，右下界不含，脚点不变。画布、寻路、交互和电视均未改。
+
+桌面两侧握把、柜脚和层板仍分明，窄屏按键小，使用时居民遮柜面但手柄仍可见。重新导出比例报告、三视口与两种布局，复用原导演输出重拍 S2 与真实库隔离副本。实机两套、Python 168 项和 Node 19 项通过。
+
+独立复核先看全房，建议优先展示并排版。复核者自选茶桌、电脑桌与电视柜作参照，认为主机柜宽约为电视柜六成，脚点和书桌边线协调，DPR 2 握把清楚，窄屏按键呈点状。通过。
