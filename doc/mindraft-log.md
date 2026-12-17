@@ -1286,3 +1286,5 @@ PR #35 已合并（88fe88b），main 同步后建立 codex/studio-entertainment�
 2026-12-17 · 用户验收 B 批电视矮柜和主机游戏柜（PR #36，视觉版 5ebbb85）。累计 44 件，下一步为 C 批宠物。
 
 2026-12-17 · [4B C 宠物批](pixel-world/batches/studio-pets/README.md)分支待验收。追加猫爬架和带牵引绳的狗窝，按分句分别校验养猫、遛狗证据，复用 clean、pack。两轮独立复核后加深平台暗面，放大绳圈。比例检查、179 项离线 Python、19 项 Node、Chrome、双预览、真实库隔离副本及[导演对照](pixel-world/batches/studio-pets/replay.md)完成。已验收 44 件，分支 46 件。D 批未启动。
+
+2026-12-17 · PR #37 第二次送审。按用户反馈将猫爬架和带绳狗窝分别缩至 68% 和 64%，保留脚点和逻辑占地。示例调整试放顺序以保持同机位。独立复核、比例、两套实时交互、旧档与回放截图、179 项 Python 和 19 项 Node 通过。待复验。

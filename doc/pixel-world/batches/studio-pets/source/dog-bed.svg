@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="112" height="68" stroke="#291e20" stroke-width="2" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="68" stroke="#291e20" stroke-width="2.6" stroke-linejoin="round">
+ <g transform="translate(56 66) scale(0.64) translate(-56 -66)">
  <rect x="4" y="12" width="89" height="51" rx="19" fill="#3e5858"/>
  <rect x="4" y="9" width="89" height="48" rx="18" fill="#699289"/>
  <path d="M7 34V25Q9 12 24 12H70" stroke="#b3c4a1" fill="none" stroke-width="3"/>
@@ -15,4 +16,5 @@
   <use href="#lead" stroke="#ac5642" stroke-width="5"/>
  </g>
  <path fill="#e9cf94" d="M96 53L103 56L100 63L92 65L89 61Z"/>
+ </g>
 </svg>

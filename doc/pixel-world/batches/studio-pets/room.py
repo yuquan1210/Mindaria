@@ -13,7 +13,8 @@ HABITS = "每周跑步，每天喂猫，每晚遛狗。"
 PEERS = "writing_desk plant_stand meditation-cushion tea_table".split()
 TARGETS = ["cat-tree", "dog-bed"]
 EXTRAS = "keyboard-piano dumbbell-rack reading-chair".split()
-ROOM = PEERS + EXTRAS + TARGETS
+# Place the shorter bed first to keep the original comparison slots.
+ROOM = PEERS + EXTRAS + TARGETS[::-1]
 PAIRED = PEERS + ["keyboard-piano", "cat-tree", "running-shoes", "dog-bed"]
 
 
@@ -31,7 +32,7 @@ def screenshots(output, count):
     output.mkdir(parents=True, exist_ok=True)
     with sample_server(Path("tests/fixtures/vaults/empty").resolve()) as url, sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
-        keys = PEERS + EXTRAS + TARGETS[:count]
+        keys = ROOM if count == 2 else PEERS + EXTRAS + TARGETS[:count]
         room, _ = furnish(keys, observation=HABITS)
         assert [p["asset_id"] for p in room["props"]] == keys
         for key in ["writing_desk", *TARGETS[:count]]:
