@@ -47,6 +47,8 @@ USES = {
     "badminton": ("badminton-kit",),
     "home-viewing": ("tv-stand",),
     "console-gaming": ("console-station",),
+    "cat-care": ("cat-tree",),
+    "dog-walking": ("dog-bed",),
 }
 PURPOSE = {asset: use for use, assets in USES.items() for asset in assets}
 
@@ -73,6 +75,14 @@ _SUBJECTS = {
         r"|movie night|movies? at home|watch.*(?:series|TV shows?)"
     ),
     "console-gaming": r"主机|掌机|游戏机|任天堂|Switch|PlayStation|Xbox|PS[345]|Steam Deck|console",
+    "cat-care": (
+        r"(?:养|喂|照顾|照料|护理|逗).{0,4}猫|(?:清理|换|铲|清扫).{0,3}猫砂"
+        r"|猫.{0,5}(?:喂食|梳毛|铲屎|添粮|喂粮|换水|玩耍)|cat care|feed(?:ing)? (?:my |the )?cat"
+    ),
+    "dog-walking": (
+        r"遛.{0,4}[狗犬]|[带牵].{0,5}[狗犬].{0,6}(?:散步|出门|出去|走路)"
+        r"|[狗犬].{0,3}散步|walk(?:ing)? (?:my |the )?dog"
+    ),
 }
 _EXCLUDED = re.compile(
     r"想学|想要学|想尝试|希望学|有意学|计划学|打算|愿望|意愿|尚未开始|还没开始|"
@@ -81,11 +91,16 @@ _EXCLUDED = re.compile(
 )
 
 
-# A home screen and a console represent different activities. Check only the
-# clauses about the proposed use, so a separate hobby cannot cancel a veto.
-_ENTERTAINMENT_EXCLUSIONS = {
+# Check only clauses about the proposed use, so unrelated hobbies cannot cancel a veto.
+_PET_EXCLUSIONS = re.compile(
+    r"视频|直播|云养|偶遇|遇到|路过|看到|停止|别人|朋友|同事|邻居|只.{0,8}一次|计划|准备|希望"
+    r"|(?:想|不|没|没有)(?:再|去)?(?:养|喂|遛|带|牵|照顾|照料|清理|铲)"
+)
+_USE_EXCLUSIONS = {
     "home-viewing": re.compile(r"短视频|影评|电影院|(?<!家庭)影院|电影解说|预告片|想买|想看|不看|不追剧|计划看"),
     "console-gaming": re.compile(r"开发|制作游戏|游戏设计|直播|实况|手游|手机游戏|电脑游戏|想买|想玩|不玩|计划玩|购买|装机|电脑主机"),
+    "cat-care": _PET_EXCLUSIONS,
+    "dog-walking": _PET_EXCLUSIONS,
 }
 _SPORTS = {"strength-training", "running", "cycling", "basketball", "badminton"}
 _SPECTATOR_OR_PLAN = re.compile(r"观赛|看.{0,8}(?:比赛|直播)|只看|想买|计划购买|准备买|已停跑")
@@ -94,9 +109,8 @@ _SPECTATOR_OR_PLAN = re.compile(r"观赛|看.{0,8}(?:比赛|直播)|只看|想�
 def counterexample(purpose, texts):
     clauses = [part.strip() for text in texts for part in re.split(r"[。；！？，,;\n]", text) if part.strip()]
     relevant = [part for part in clauses if re.search(_SUBJECTS[purpose], part, re.IGNORECASE)]
-    if purpose in _ENTERTAINMENT_EXCLUSIONS:
-        veto = _ENTERTAINMENT_EXCLUSIONS[purpose]
-        # A generic game or an unrelated observation cannot establish a platform.
+    if purpose in _USE_EXCLUSIONS:
+        veto = _USE_EXCLUSIONS[purpose]
         return not relevant or all(_EXCLUDED.search(part) or veto.search(part) for part in relevant)
     if purpose == "chess" and not relevant and any("桌游" in part for part in clauses):
         return True

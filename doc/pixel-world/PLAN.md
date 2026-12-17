@@ -4,7 +4,7 @@
 
 ## 工作室七阶段路线图
 
-**2026-12-17 · 首发尚未完成。第 4 阶段[轻量盘点](COVERAGE.md)完成，已批准新增 17 件，[4B 运动批](batches/studio-sports/README.md)已验收，[B 批娱乐](batches/studio-entertainment/README.md)已验收，下一步为 C 批宠物。** 本表维护工作室阶段顺序和发布范围。[开发交接](HANDOFF.md)记录当前任务和交付物，架构决策见 [ADR-021](../mindraft-log.md#adr-021)。这里的编号独立于项目 Phase 4A–4C 和 5A–5D。
+**2026-12-17 · 首发尚未完成。第 4 阶段[轻量盘点](COVERAGE.md)完成，已批准新增 17 件，[4B 运动批](batches/studio-sports/README.md)已验收，[B 批娱乐](batches/studio-entertainment/README.md)已验收，[C 批宠物](batches/studio-pets/README.md)已在分支送审，待用户验收。** 本表维护工作室阶段顺序和发布范围。[开发交接](HANDOFF.md)记录当前任务和交付物，架构决策见 [ADR-021](../mindraft-log.md#adr-021)。这里的编号独立于项目 Phase 4A–4C 和 5A–5D。
 
 | 阶段 | 交付范围 | 状态 |
 | --- | --- | --- |

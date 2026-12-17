@@ -859,3 +859,46 @@ def test_entertainment_does_not_substitute_unrelated_props(world, signal, expect
     director.chat_json.return_value = batch(["chess-table", "record-player"])
     scene.generate_scene(config, memory_for(value=signal))
     assert [p["asset_id"] for p in scene._read_json(export)["props"]] == expected
+
+
+@pytest.mark.parametrize("signal,expected", [
+    ("每天喂猫，打算养狗", ["cat-tree"]),
+    ("我从不养猫，每晚牵狗出门散步", ["dog-bed"]),
+    ("我每天清理猫砂，每晚遛狗", ["cat-tree", "dog-bed"]),
+    ("我每天看猫视频，散步常偶遇犬只", []),
+    ("我想养猫，计划带狗出门", []),
+    ("我只喂过一次猫，只遛过一次狗", []),
+    ("朋友每周喂猫，邻居每天遛狗", []),
+    ("我不养猫，从不遛狗", []),
+    ("我已经停止养猫，不再遛狗", []),
+    ("我买了猫砂，周末看别人遛狗", []),
+])
+def test_pet_evidence(world, signal, expected):
+    config, _, export, director, _ = world
+    director.chat_json.return_value = batch(["cat-tree", "dog-bed"])
+    scene.generate_scene(config, memory_for(value=signal))
+    assert [p["asset_id"] for p in scene._read_json(export)["props"]] == expected
+    director.chat_json.assert_called_once()
+
+
+def test_pet_stations_and_replay(world):
+    config, _, export, director, _ = world
+    memory = memory_for("life", "current_routines", ["每天喂猫", "每晚遛狗"])
+    pets = ["cat-tree", "dog-bed"]
+    proposal = batch(pets, "cat-tree", "clean")
+    proposal["add_props"][1]["evidence"] = [2]
+    proposal["script"].append(dict(action="use_asset", asset_id="dog-bed", interaction="pack", seconds=2))
+    director.chat_json.return_value = proposal
+    scene.generate_scene(config, memory)
+    room = scene._read_json(export)
+    assert [p["asset_id"] for p in room["props"]] == pets
+    assert [s["interaction"] for s in room["script"] if s["action"] == "interact"] == ["clean", "pack"]
+    export.unlink()
+    scene.generate_scene(config, memory)
+    assert scene._read_json(export) == room
+    director.chat_json.assert_called_once()
+    director.chat_json.return_value = behavior()
+    scene.generate_scene(config, memory_for(value="我每天都遛狗和喂猫"))
+    offered = json.loads(director.chat_json.call_args.kwargs["user"])["catalog"]["candidate_props"]
+    assert set(pets).isdisjoint(offered)
+    assert scene._read_json(export)["props"] == room["props"]
