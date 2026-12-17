@@ -4,9 +4,9 @@
 
 2026-12-13 基线，37 个独立 ID，22 种交互名称。此表按生活习惯规划，规格和支持的动作以清单为准。每个 ID 只计一次。同一件书桌可以服务工作、学习、日记等多种观察。五域用于查漏，不给每个域硬分配相同数量的家具。
 
-## 4B C 批 · 分支待验收
+## 4B C 批 · 已验收（PR #37）
 
-[宠物批](batches/studio-pets/README.md)新增 cat-tree（养猫，clean）和 dog-bed（遛狗，pack）。两件各占地面 2×1。看猫视频、偶遇犬只不触发。分支 46 件、42 种用途，沿用 22 种交互，已验收仍为 44 件。见[回放](batches/studio-pets/replay.md)。
+[宠物批](batches/studio-pets/README.md)新增 cat-tree（养猫，clean）和 dog-bed（遛狗，pack）。两件各占地面 2×1。看猫视频、偶遇犬只不触发。累计 46 件、42 种用途，沿用 22 种交互。见[回放](batches/studio-pets/replay.md)。
 
 ## 4B B 批 · 已验收（PR #36）
 

@@ -23,7 +23,7 @@ Mindraft 是本地运行的个人笔记分析引擎。用户用 Obsidian 在 `no
 
 ## 当前状态
 
-- **工作室首发尚未完成（2026-12-17）。第 4 阶段[轻量盘点](doc/pixel-world/COVERAGE.md)已完成，已批准新增 17 件，[4B 运动批](doc/pixel-world/batches/studio-sports/README.md)五件已通过用户验收（PR #35）。[B 批娱乐两件](doc/pixel-world/batches/studio-entertainment/README.md)已通过用户验收（PR #36），累计 44 件。[C 批宠物](doc/pixel-world/batches/studio-pets/README.md)已在分支送审，待用户验收。** 新会话先读[七阶段路线图](doc/pixel-world/PLAN.md#roadmap)和[当前停点](doc/pixel-world/HANDOFF.md#当前停点)。工作室阶段编号独立于下方项目 Phase。
+- **工作室首发尚未完成（2026-12-17）。第 4 阶段[轻量盘点](doc/pixel-world/COVERAGE.md)已完成，已批准新增 17 件，[4B 运动批](doc/pixel-world/batches/studio-sports/README.md)五件已通过用户验收（PR #35）。[B 批娱乐两件](doc/pixel-world/batches/studio-entertainment/README.md)已通过用户验收（PR #36），累计 44 件。[C 批宠物](doc/pixel-world/batches/studio-pets/README.md)已验收（PR #37），累计 46 件。** 新会话先读[七阶段路线图](doc/pixel-world/PLAN.md#roadmap)和[当前停点](doc/pixel-world/HANDOFF.md#当前停点)。工作室阶段编号独立于下方项目 Phase。
 - 第 1–3 阶段已完成多件放置（PR #25）、[原有 37 件复核](doc/pixel-world/CATALOG.md#美术复核进度)（PR #26–31）及[居民四向动作](doc/pixel-world/resident/README.md)（PR #32）。脚凳以第三批、唱机以第四批重导版为准。
 - 第 4 阶段按个人辨识度和房间差异验收，按已批准清单分批制作并逐类验收。第 5 阶段复核整个 Dashboard 并完成确认的 UI 改进，保持像素世界和后端逻辑不变。两阶段均为首发必需。第 6 阶段房间整理、第 7 阶段收纳、轮换和专属动画留到首发后。
 - **交接维护。** 阶段变更时在同一 PR 同步本节、路线图、交接、[产品方案 §9](doc/Mindraft.md#studio-release)和[实现日志](doc/mindraft-log.md)。如记录冲突，先核对当前分支、对应 PR 和最新 `origin/main` 的路线图与交接，保留进行中的分支工作。区分分支提案和已合并进度，合并后从更新的 main 核验下一步。
