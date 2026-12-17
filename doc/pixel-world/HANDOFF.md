@@ -6,8 +6,8 @@
 
 4A [轻量盘点](COVERAGE.md)已完成。用户已确认简化方法，已批准[新增 17 件](COVERAGE.md#已批准清单)。PR #34 已合并（25000de）。[运动批五件](batches/studio-sports/README.md)通过用户验收（PR #35，视觉版 68f03c9），累计 42 件。原有 33 张选址轮廓及新增两张均保留。
 
-1. PR #35 已合并（88fe88b）。codex/studio-entertainment 新增[电视矮柜和主机游戏柜](batches/studio-entertainment/README.md)，分支 44 件，已验收基线 42 件。先核对预览服务与素材版本，按批次记录启动两间示例房，等待用户验收。未启动 C 批。
-2. [十二组实测](batches/studio-entertainment/replay.md)已补测 S2 的追剧、电影与追剧并存、短视频变体。后续批次继续复用同一组观察，注意 S9、S12 误选。验收合并后同步 main。
+1. PR #35 已合并（88fe88b）。PR #36（视觉版 5ebbb85）新增[电视矮柜和主机游戏柜](batches/studio-entertainment/README.md)，两件已通过用户验收，累计 44 件。下一步为 C 批宠物，按批准清单制作猫爬架 cat-tree 和犬绳与狗窝 dog-bed。
+2. [十二组实测](batches/studio-entertainment/replay.md)已补测 S2 的追剧、电影与追剧并存、短视频变体。后续批次继续复用同一组观察，注意 S9、S12 误选。从合并 PR #36 后的最新 main 建立独立分支。
 3. 全部 17 件及对应习惯通过验收后，进入第 5 阶段全站 UI 复核。保持像素世界和后端逻辑不变。发布检查后首发，第 6–7 阶段后置。
 
 ## 历史记录

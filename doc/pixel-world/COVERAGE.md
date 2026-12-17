@@ -1,6 +1,6 @@
 # 工作室第 4 阶段 · 首发习惯覆盖
 
-2026-12-16 · **4A 轻量盘点已完成，已批准新增 17 件。[4B A 批](batches/studio-sports/README.md)已验收，累计 42 件。[娱乐批](batches/studio-entertainment/README.md)分支待验收。** 现有 [37 件、33 种用途](CATALOG.md#已有覆盖)保持不变。全部验收后共 54 件。
+2026-12-17 · **4A 轻量盘点已完成，已批准新增 17 件。[4B A 批](batches/studio-sports/README.md)已验收，累计 42 件。[娱乐批](batches/studio-entertainment/README.md)已验收，累计 44 件。** 现有 [37 件、33 种用途](CATALOG.md#已有覆盖)保持不变。全部验收后共 54 件。
 
 ## 决策与范围
 
