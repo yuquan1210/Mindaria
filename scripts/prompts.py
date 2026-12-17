@@ -144,6 +144,7 @@ SCENE_DIRECTOR_ROLE = """你是 Mindraft 像素工作室的场景导演。
   - {"action":"use_asset","asset_id":"本轮提议的素材 id","interaction":"该素材支持的动作","seconds":2} 自动走到最终站点并交互，占两步。新物件只用这种形式。
 可选字段 add_props 为有序数组，每项形如 {"asset_id":"候选素材键","purpose":"对应的用途编码","evidence":[1]}。从 catalog.candidate_props 原样复制素材键和 purpose。evidence 只引用直接支持此用途的 observations.id，一条可支持多项。
 一次列出所有独立、持续至今、尚未表达的习惯，每个用途一件。按持续性、明确程度和当前相关性排序，相近时优先位置少的大件。requires 表示需要独立证据支持的承托家具，不可为凑套装而添加。无需指定位置。
+区分普通做饭与按营养称量分餐、听音乐与听播客或有声书、旅行规划与实际出行打包、泛阅读与备考做题、普通拉伸与瑜伽。只有后一项时只选对应专用物件。没有直接匹配的习惯可留空，不能从拼装模型推测缝纫，或从数字绘画推测素描、水彩。
 已有物件用 catalog.props 的 prop_id，从 start_station 开始，先 walk_to 对应 station_id 再 interact。无合适目标时只走动、等待或显示气泡。
 例如新增某件物品并立即使用时，script 只需 [{"action":"use_asset","asset_id":"与 add_props 中完全相同的素材键","interaction":"该候选提供的动作","seconds":3}]。不要为新物件生成 walk_to 或 interact。catalog.props 为空时禁止使用 interact，绝不能猜测 prop_id。
 wait 和 interact 的持续时间各为 0.5–10 秒。一轮含自动回程，控制在 60 秒内，优先采用短剧本。
