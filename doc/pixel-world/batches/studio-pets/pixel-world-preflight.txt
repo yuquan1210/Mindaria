@@ -1,0 +1,19 @@
+PASS
+Mindraft visible-sprite preflight v1
+Sprite scale: 4×. Visible alpha threshold: >8/255.
+New objects checked: cat-tree, dog-bed
+
+cat-tree: canvas approved 24×35; staged 24×35 logical px
+  Reference catalog ID plant_stand; approved maximum width ratio 1.35; approved maximum height ratio 1.27
+  PNG 96×140; SHA-256 b48ec6ed5c229dc3db370cf267ee7f9d5bdfe33adb30397905f06ede534f30d0
+  Visible 15.5×22.75 logical px; plant_stand 17×27.25
+  Visible width ratio 0.912 (max 1.35); height ratio 0.835 (max 1.27)
+  Maximum visible dimensions 22.95×34.6075 logical px
+  Reference PNG SHA-256 251448446e18d24c6e8f9805024bddd6aa52759b4756b91edf66fd8557881669
+dog-bed: canvas approved 28×17; staged 28×17 logical px
+  Reference catalog ID meditation-cushion; approved maximum width ratio 1.45; approved maximum height ratio 1.4
+  PNG 112×68; SHA-256 96dd9b1006cbdd7db9787748b0169ce801095af88a9b37995e538aa5d09b13ea
+  Visible 17×10.25 logical px; meditation-cushion 19×11.5
+  Visible width ratio 0.895 (max 1.45); height ratio 0.891 (max 1.4)
+  Maximum visible dimensions 27.55×16.1 logical px
+  Reference PNG SHA-256 b67d14b1be7f717e8ebe24963e3450532bc3de4a3d259b09ad47fdc6a121a9d4

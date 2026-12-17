@@ -619,6 +619,32 @@
         2,
         1
       ]
+    },
+    "cat-tree": {
+      "src": "cat-tree.png",
+      "width": 24,
+      "height": 35,
+      "slot_type": "surface",
+      "interactions": [
+        "clean"
+      ],
+      "footprint": [
+        2,
+        1
+      ]
+    },
+    "dog-bed": {
+      "src": "dog-bed.png",
+      "width": 28,
+      "height": 17,
+      "slot_type": "surface",
+      "interactions": [
+        "pack"
+      ],
+      "footprint": [
+        2,
+        1
+      ]
     }
   }
 }
