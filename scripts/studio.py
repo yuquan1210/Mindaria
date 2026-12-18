@@ -51,10 +51,8 @@ USES = {
     "dog-walking": ("dog-bed",),
     "portion-meals": ("healthy-meal-station",),
     "singing": ("vocal-mic",),
-    "exam-study": ("study-station",),
     "podcasts-audiobooks": ("headphone-stand",),
     "travel-packing": ("suitcase",),
-    "yoga-pilates": ("yoga-kit",),
     "skincare-makeup": ("vanity-table",),
     "sofa-rest": ("sofa",),
 }
@@ -70,21 +68,20 @@ _SPECIALIZED = {
         r"|portion(?:ing)? (?:my )?meals"
     ),
     "singing": r"练唱|练歌|练声|练习唱歌|唱歌|唱K|K歌|录(?:制)?人声|声乐|singing|karaoke|record(?:ing)? vocals",
-    "exam-study": r"备考|刷题|做题|习题|考研|上课|复习功课|exam prep|study(?:ing)? for|practice questions",
     "podcasts-audiobooks": r"听.{0,8}(?:播客|有声书)|听书|(?:播客|有声书)收听|listen(?:ing)? to .*(?:podcast|audiobook)",
     "travel-packing": (
         r"(?:出行|出差|旅行|旅游).{0,8}(?:打包|收拾|整理)|(?:打包|收拾|整理).{0,5}(?:行李|行囊|旅行箱)"
         r"|pack(?:ing)? .*(?:suitcase|luggage|trips?)"
     ),
-    "yoga-pilates": r"瑜伽|普拉提|yoga|pilates",
     "skincare-makeup": r"护肤|化妆|上妆|敷面膜|skincare|makeup",
     "sofa-rest": r"沙发.{0,8}(?:休息|放松|小憩|躺|歇)|(?:窝|躺|瘫).{0,4}沙发|(?:rest|relax).*?(?:sofa|couch)",
 }
 _SUBJECTS = {
     **_SPECIALIZED,
-    "writing": "写作|书写|写日记", "tea": "喝茶|茶馆|品茶|泡茶", "reading": "读书|阅读|看书",
+    "writing": r"写作|书写|写日记|备考|刷题|做题|习题|考研|上课|复习功课|exam prep|study(?:ing)? for|practice questions",
+    "tea": "喝茶|茶馆|品茶|泡茶", "reading": "读书|阅读|看书",
     "plant-care": "盆栽|养花|植物", "sewing": "缝", "listening": "听歌|听音乐",
-    "stretching": "拉伸", "cooking": "做饭|烹饪|备餐", "coffee": "手冲|咖啡",
+    "stretching": "拉伸|瑜伽|普拉提|yoga|pilates", "cooking": "做饭|烹饪|备餐", "coffee": "手冲|咖啡",
     "laundry": "洗衣", "cleaning": "清洁|打扫", "sketching": "素描|速写",
     "guitar": "吉他", "photography": "摄影|拍照", "bedtime": "睡前|就寝",
     "baking": "烘焙|烤面包|烤蛋糕", "hiking": "徒步|登山", "watercolor": "水彩",
@@ -137,8 +134,8 @@ _USE_EXCLUSIONS = {
 }
 _INSUFFICIENT = {
     "chess": "桌游", "sketching": "数字绘画", "watercolor": "数字绘画", "sewing": "拼装模型",
-    "stretching": "瑜伽|普拉提", "listening": "播客|有声书", "hiking": "出行打包|打包行李",
-    "writing": "备考|刷题", "trip-planning": _SPECIALIZED["travel-packing"],
+    "listening": "播客|有声书", "hiking": "出行打包|打包行李",
+    "trip-planning": _SPECIALIZED["travel-packing"],
     "cooking": _SPECIALIZED["portion-meals"],
 }
 _SPORTS = {"strength-training", "running", "cycling", "basketball", "badminton"}
@@ -151,6 +148,8 @@ def counterexample(purpose, texts):
     if purpose in _USE_EXCLUSIONS:
         veto = _USE_EXCLUSIONS[purpose]
         return not relevant or all(_EXCLUDED.search(part) or veto.search(part) for part in relevant)
+    if purpose in {"writing", "stretching"} and relevant:
+        return all(_EXCLUDED.search(part) or _SPECIALIZED_EXCLUSIONS.search(part) for part in relevant)
     # A specialized habit alone does not justify a second, generic prop.
     insufficient = _INSUFFICIENT.get(purpose)
     if insufficient and any(re.search(insufficient, part, re.IGNORECASE) for part in clauses):

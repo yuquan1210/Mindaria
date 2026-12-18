@@ -10,11 +10,11 @@ from review import capture, focus, furnish, replay, sample_server, views
 
 ROOMS = {
     "practice": ("baking-station kitchen-prep-cart guitar-stand record-player",
-                 "healthy-meal-station vocal-mic headphone-stand"),
+                 "headphone-stand vocal-mic healthy-meal-station"),
     "study": ("hiking-kit keyboard-piano bedtime-table cat-tree",
-              "study-station suitcase vanity-table"),
+              "suitcase vanity-table"),
     "rest": ("reading-chair stretching-mat meditation-cushion dog-bed",
-             "sofa yoga-kit"),
+             "sofa"),
 }
 HABITS = ("每周做饭，每周称量食材分装备餐，每晚练唱，每天备考，每天听播客，每周出行打包，"
           "每天练瑜伽，每天护肤，每天在沙发放松，每周拉伸，每周听音乐，每周徒步，每天写作，每天喂猫，每天遛狗。")
@@ -45,7 +45,7 @@ if __name__ == "__main__":
     mode, name = sys.argv[1:3]
     if name == "dense":
         keys = ["writing_desk", *(key for _, group in ROOMS.values() for key in group.split())]
-        keys.extend("reading-chair wall-calendar desk-timer wall-photo guitar-stand kitchen-prep-cart cat-tree".split())
+        keys.extend("stretching-mat reading-chair wall-calendar desk-timer wall-photo guitar-stand cat-tree".split())
         screenshots(Path(mode) / name, keys, [], False)
         sys.exit()
     peers, additions = ROOMS[name]

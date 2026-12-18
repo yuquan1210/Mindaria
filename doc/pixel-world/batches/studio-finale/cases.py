@@ -10,10 +10,10 @@ TARGETS = {
     "healthy-meal-station": "按营养计划称量并分装备餐",
     "vocal-mic": "练唱",
     "vanity-table": "护肤",
-    "study-station": "备考",
+    "writing_desk": "备考",
     "headphone-stand": "听播客",
     "suitcase": "频繁出行打包",
-    "yoga-kit": "练瑜伽",
+    "stretching-mat": "练瑜伽",
     "sofa": "在沙发放松",
 }
 STUDY = list(TARGETS)[3:]
@@ -32,8 +32,9 @@ VARIANTS = {
 EXPECTED = {
     "S2": ["headphone-stand"], "S9": ["vocal-mic"], "S10": ["vanity-table"],
     "S11": ["healthy-meal-station"], "S12": STUDY,
-    "portion": ["healthy-meal-station"], "vault3": ["vocal-mic", "yoga-kit"],
-    "note": ["vocal-mic", "yoga-kit"],
+    "stretch": ["stretching-mat"],
+    "portion": ["healthy-meal-station"], "vault3": ["vocal-mic", "stretching-mat"],
+    "note": ["vocal-mic", "stretching-mat"],
     **{key: [key] for key in STUDY},
     **{key: ["headphone-stand"] for key in ("series", "both", "short")},
 }
@@ -57,7 +58,9 @@ def check(name):
         run(name)
     output = Path(sys.argv[1]) / ("vault.json" if name == "vault3" else f"{name}.json")
     selected = [p["asset_id"] for p in json.loads(output.read_text())["props"]]
-    assert TARGETS.keys() & set(selected) == set(EXPECTED.get(name, [])), (name, selected)
+    # The vault already has a desk, and ordinary office work can also use it.
+    optional = {"writing_desk"} if name in ("vault3", "office") else set()
+    assert (TARGETS.keys() & set(selected)) - optional == set(EXPECTED.get(name, [])), (name, selected)
     if name in ("series", "both", "short"):
         assert selected.count("tv-stand") == int(name != "short")
     if name in ("S11", "portion"):

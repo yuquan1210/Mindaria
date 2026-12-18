@@ -1034,10 +1034,10 @@ run.py 执行
 
 #### 工作室首发 · 七阶段路线图
 
-**2026-12-17 · 首发尚未完成。** 以[七阶段路线图](pixel-world/PLAN.md#roadmap)为准，执行进度见[当前停点](pixel-world/HANDOFF.md#当前停点)。阶段编号独立于项目 Phase。
+**2026-12-18 · 首发尚未完成。** 以[七阶段路线图](pixel-world/PLAN.md#roadmap)为准，执行进度见[当前停点](pixel-world/HANDOFF.md#当前停点)。阶段编号独立于项目 Phase。
 
 - **第 1–3 阶段已完成。** 多件添置和放置校验（PR #25）、原有 37 件复核（PR #26–31）、[居民四向行走与面向物件交互](pixel-world/resident/README.md)（PR #32）。
-- **第 4 阶段进行中。** [轻量盘点](pixel-world/COVERAGE.md)已完成，已批准新增 17 件，全部验收后共 54 件。以个人辨识和不同生活方式的房间差异为目标，[运动批五件](pixel-world/batches/studio-sports/README.md)已验收，[娱乐批两件](pixel-world/batches/studio-entertainment/README.md)已验收，[C 批宠物](pixel-world/batches/studio-pets/README.md)已验收（PR #37），累计 46 件。[D–F 八件合批](pixel-world/batches/studio-finale/README.md)分支待验收，分支共 54 件。
+- **第 4 阶段进行中。** [轻量盘点](pixel-world/COVERAGE.md)已完成，已批准新增 15 件，全部验收后共 52 件。以个人辨识和不同生活方式的房间差异为目标，[运动批五件](pixel-world/batches/studio-sports/README.md)已验收，[娱乐批两件](pixel-world/batches/studio-entertainment/README.md)已验收，[C 批宠物](pixel-world/batches/studio-pets/README.md)已验收（PR #37），累计 46 件。[D–F 六件合批](pixel-world/batches/studio-finale/README.md)分支待验收，分支共 52 件。
 - **第 5 阶段完成后首发。** 复核 Dashboard 全站 UI，实施并复验确认的改进，保持像素世界和后端逻辑不变。
 - **首发后**安排第 6 阶段房间整理与布局优化、第 7 阶段收纳、轮换与专属动画。
 
