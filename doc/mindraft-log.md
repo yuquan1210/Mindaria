@@ -1298,3 +1298,5 @@ PR #35 已合并（88fe88b），main 同步后建立 codex/studio-entertainment�
 2026-12-18 · PR #38 [第三轮复验](pixel-world/batches/studio-finale/README.md)。沙拉碗和阴影缩至第二版的 73%，不动桌面与叉子。立麦可见高度从 20 降至 18.75，梳妆台由 17×21 调至 19×24。其余三件未改。三视口、实机交互、独立复核、真实库原场景及 36 组回放位置校验通过。等待用户复验。
 
 2026-12-18 · PR #38 [第四轮复验](pixel-world/batches/studio-finale/README.md)。去掉难辨的叉子，居中沙拉碗与阴影，简化蔬菜和番茄高光，保留第三轮尺寸。复核三视口、实机行走与交互、旧档、36 组回放。离线 Python 194、Node 19 通过。其余物件不变，待用户复验。
+
+2026-12-18 · 用户验收 [4B D–F 六件](pixel-world/batches/studio-finale/README.md)（PR #38，视觉版 f3fb8d4）。沙拉碗居中，不带叉子。第 4 阶段新增 15 件全部通过，累计 52 件。第 5 阶段尚未启动。

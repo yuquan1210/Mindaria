@@ -13,7 +13,7 @@
 
 ## 送审记录
 
-六件均通过制作检查与独立复核，下一步等待用户验收。已验收 46 件，分支共 52 件。沿用清单 2.0.0、原 35 张选址图和通用站姿。脚点按原逻辑在占地底部居中，旧物件与既存位置未改。[旧档](../../../screenshots/studio-finale/after/rest/vault.png)只读核对修订 1，书桌和茶桌与 Dashboard 导出一致。[导演、负例、满房和真实库隔离验证](replay.md)。
+2026-12-18，用户通过六件复验（PR #38，视觉版 f3fb8d4），采用第四轮居中沙拉碗。第 4 阶段完成，累计验收 52 件。沿用清单 2.0.0、原 35 张选址图和通用站姿。脚点按原逻辑在占地底部居中，旧物件与既存位置未改。[旧档](../../../screenshots/studio-finale/after/rest/vault.png)只读核对修订 1，书桌和茶桌与 Dashboard 导出一致。[导演、负例、满房和真实库隔离验证](replay.md)。
 
 原创 [SVG](source/) 按 CC0 1.0 提供，无外部素材或生成提示词。完整画布无裁切，Resvg shapeRendering 1、sprite_scale 4，透明度只有 0 和 255。[比例图](pixel-world-scale.png) · [校验和及比例](pixel-world-preflight.txt)。可见框为 PNG 像素，右下不含。
 
