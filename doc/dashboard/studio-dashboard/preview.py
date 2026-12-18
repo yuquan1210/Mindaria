@@ -8,9 +8,17 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 screens = root.parents[1] / "screenshots" / root.name
 with tempfile.TemporaryDirectory() as folder:
-    for name in ("index.html", "design.css", "room.png"):
+    for name in ("index.html", "design.css", "room.png", "second.css", "second.mjs"):
         shutil.copy(root / name, folder)
-    for key in "abc":
+    dashboard = root.parents[2] / "dashboard"
+    for asset in ("assets/assets_manifest.json", "assets/studio.png", "assets/desk.png",
+                  "assets/tea.png", "assets/resident.png", "fixtures/studio-furnished-v1.json",
+                  "world/stage.css", "world/scene.mjs", "world/sample.mjs",
+                  "renderers/pixel_world_renderer.mjs", "vendor/kaplay-3001.0.19/kaplay.mjs"):
+        target = Path(folder) / asset
+        target.parent.mkdir(exist_ok=True, parents=True)
+        shutil.copy(dashboard / asset, target)
+    for key in "abcdef":
         if (screens / f"{key}.png").exists():
             shutil.copy(screens / f"{key}.png", folder)
     ThreadingHTTPServer(("127.0.0.1", 8745), functools.partial(
