@@ -1,4 +1,4 @@
-# 工作室开发交接 · 第 4 阶段
+# 工作室开发交接 · 第 5 阶段
 
 **2026-12-18 · 首发尚未完成。** [七阶段路线图](PLAN.md#roadmap)第 1–3 阶段已完成。多件放置见 [PR #25](batches/studio-multi-item/README.md)，原有 37 件见[六批验收](CATALOG.md#美术复核进度)，四向行走和交互朝向见 [PR #32](resident/README.md)（合并提交 5320b37）。
 
@@ -8,7 +8,7 @@
 
 1. PR #35 已合并（88fe88b）。PR #36（视觉版 5ebbb85）新增[电视矮柜和主机游戏柜](batches/studio-entertainment/README.md)，两件已通过用户验收，累计 44 件。[C 批宠物](batches/studio-pets/README.md)已验收（PR #37），累计 46 件。以缩小版 5051119 为准。PR #37 已合并（3c63e89）。[D–F 剩余六件](batches/studio-finale/README.md)在 codex/studio-finale（PR #38）统一复验。用户已确认取消学习台和瑜伽套装，分别复用书桌和拉伸垫。用户已验收视觉版 f3fb8d4，采用去掉叉子的居中沙拉碗。第 4 阶段完成，累计 52 件。
 2. [十二组实测](batches/studio-entertainment/replay.md)已补测 S2 的追剧、电影与追剧并存、短视频变体。[D–F 回放](batches/studio-finale/replay.md)已复测 S9、S12，第二轮 S9 自动重试成功。见 [C 批回放](batches/studio-pets/replay.md)。
-3. 下一步为第 5 阶段[Dashboard 全站重新设计](../dashboard/WORKFLOW.md)，尚未启动。PR #39 只整理工作流。等待用户启动后从产品探索开始，尚未选定设计方向。保持像素世界和后端逻辑不变。发布检查后首发，第 6–7 阶段后置。
+3. 第 5 阶段[Dashboard 全站重新设计](../dashboard/WORKFLOW.md)已从 PR #39 合并版启动。见 codex/studio-dashboard 分支[设计简报和概念对比](../dashboard/studio-dashboard/README.md)。待用户选向，再深化交互和确认原型与范围。保持像素世界和后端逻辑不变。发布检查后首发，第 6–7 阶段后置。
 
 ## 历史记录
 

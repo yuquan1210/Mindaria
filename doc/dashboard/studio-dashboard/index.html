@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mindraft · 三个方向</title>
+<link rel="stylesheet" href="design.css">
+<body>
+<script type="module">
+const params = new URLSearchParams(location.hash.slice(1))
+const page = [0,1,2][Number(params.get('page'))] ?? 0
+const key = location.search.slice(1)
+window.addEventListener('hashchange',()=>location.reload())
+const names = {a:'个人周刊', b:'窗边来信', c:'线索地图'}
+const notes = [
+ ['12.18','生活','绕远路回家','从河边走回去多花了二十分钟。过第二座桥的时候，忽然想清楚了，明天的评审只需要先讲一个人是怎么用它的。','到家后把开场的七页删到了两页。茶泡好了，也没有再打开电脑。'],
+ ['12.11','工作','评审前的十分钟','下午一直在改第一页，怎么写都像是在解释自己有多忙。下楼买了杯茶，回来时终于知道应该先放哪张图。','同事说这次开场很容易懂。我想记住的其实是下楼那十分钟。'],
+ ['12.04','身心','不戴耳机的散步','走到河边才发现耳机没电了。听了一路自行车铃，昨天没写完的那段话，慢慢有了下文。','回家写了几行。也许下次可以把耳机留在玄关。']
+]
+const insight='你最近几次理清思路，都发生在离开书桌之后。'
+const room='<img src="room.png" alt="窗边工作室，居民正在书桌前写字">'
+const brand='<a href="./" aria-label="返回方案对比"><strong>Mindraft<span>✳</span></strong></a>'
+const meta='2026 . 12 . 18'
+const link=i=>'?'+key[0]+i
+const home='<a class="back" href="?'+key[0]+(page?"#page="+page:"")+'">←　返回'+names[key[0]]+'</a>'
+const i=Number(key[1]), note=notes[i]
+const next=i===0?1:0
+const article=note?`<article>${home}<small>2026 . ${note[0]}　 /　 ${note[1]}　 ·　笔记摘录</small><h2>${note[2]}</h2><p>${note[3]}</p><p>${note[4]}</p><hr><small>相关段落</small><a class="related" href="${link(next)}">${notes[next][2]}　↗</a><p>${notes[next][3]}</p>${i===0?`<a class="related" href="${link(2)}">${notes[2][2]}　↗</a><p>${notes[2][3]}</p>`:''}</article>`:''
+const rows=notes.map(([date,domain,title],j)=>`<a class="row" href="${link(j)}"><time>${date}</time><b>${title}</b><em>${domain}</em>↗</a>`).join('')
+const summary=`<small>✳　AI 观察</small><h1>${insight}</h1>`
+const nav='<nav>笔记　　记忆档案　　关系图</nav>'
+function journal(){
+ return `<header>${brand}${nav}<time>${meta}</time></header>
+ <main><section>${article||`<div class="lead">${summary}</div><div class="rule">最近写下的 <time>NOTES　/　03</time></div>${rows}`}</section>
+ <aside>${room}<small>窗边工作室　 /　 12 月 18 日</small><hr><small>记忆档案　 /　 上周快照</small><h3>给思考留一点空白</h3><p>这一周，你开始在工作间隙出门走走。以前离开屏幕时，你常带着播客，现在偶尔也听听街上的声音。</p></aside></main>`
+}
+function windowView(){
+ return `<header>${brand}${nav}</header><main><section><small>●　窗边工作室　　　 ${meta}</small>${room}<div class="caption">在窗边写几行笔记，再泡一杯茶。</div></section>
+ <aside>${article||`<div class="paper"><small>最近的笔记　 0${page+1} / 03　 <a href="?b#page=${(page+1)%3}">换一篇 ↻</a></small><h2>${notes[page][2]}</h2><p>${notes[page][3]}</p><a class="button" href="?b${page}${page?"#page="+page:""}">展开这篇　→</a></div><div class="foot">${summary}</div>`}</aside></main>`
+}
+function map(){
+ return `<header>${brand}${nav}</header><main><section><small>关系图　 /　 生活 · 工作 · 身心</small>
+ <div class="network"><svg viewBox="0 0 600 400" preserveAspectRatio="none"><path d="M132 72 Q126 210 306 200 Q310 305 462 328" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+ ${[2,0,1].map((j,k)=>`<a class="node n${k} ${(note?i:0)===j?'on':''}" href="${link(j)}"><time>${notes[j][0]} · ${notes[j][1]}</time>${notes[j][2]}</a>`).join('')}</div>
+ <footer>${room}<div>窗边工作室<p>在窗边写几行笔记，再泡一杯茶。</p></div></footer></section>
+ <aside>${article||`<small>当前笔记　 /　 12.18</small><h2>${notes[0][2]}</h2><p>${notes[0][3]}</p><a class="button" href="?c0">阅读段落　↗</a><hr>${summary}`}</aside></main>`
+}
+if(/^[abc][012]?$/.test(key)){
+ document.body.className=key[0]+(note?' reading':'')
+ document.body.innerHTML=({a:journal,b:windowView,c:map})[key[0]]()
+}else{
+ document.body.className='gallery'
+ document.body.innerHTML=`<header>${brand} 工作室 · 05</header><h2>写完之后，如何再遇见自己？</h2><p>选向稿 · 合成内容。点击画面进入，试读「绕远路回家」和相关段落。导航文字与房间为静态示意，点击 Mindraft 回到这里。</p><main>${Object.entries(names).map(([k,name],j)=>`<a href="?${k}"><img src="${k}.png"><h3>${k.toUpperCase()}　${name}　↗</h3>${['先读观察，再从最近的笔记里找例子。','先看看房间，再展开手边的一页。','沿着连线，在不同日子的笔记间跳转。'][j]}</a>`).join('')}</main>`
+}
+</script>
+</body></html>
