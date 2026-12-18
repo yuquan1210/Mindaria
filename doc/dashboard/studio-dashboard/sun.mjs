@@ -1,3 +1,4 @@
+import {bots,mountBot} from './spirits/bots.mjs'
 import {cast,mountSpirit} from './spirits/art.mjs'
 import {paint} from './meadow.mjs'
 import {readJson,mountScene} from './world/sample.mjs'
@@ -59,59 +60,100 @@ let night=sessionStorage.getItem('mindoria-theme')===null ? matchMedia('(prefers
 let paused=matchMedia('(prefers-reduced-motion:reduce)').matches
 let renderer
 const query=new URLSearchParams(location.search)
-const spirit=Object.hasOwn(cast,query.get('spirit'))?query.get('spirit'):'dew'
+const choice=query.get('spirit')
+const spirit=Object.hasOwn(cast,choice)||Object.hasOwn(bots,choice)?choice:'pip'
+const robot=Object.hasOwn(bots,spirit)
 const opening=document.body.classList.contains('opening')
 const button=$(opening?'.arrival .spirit':'.speech .spirit')
-const draw=mountSpirit(button.querySelector('canvas'),spirit)
-button.title=cast[spirit][0]+' · 查看异常'
+const draw=(robot?mountBot:mountSpirit)(button.querySelector('canvas'),spirit)
+button.title=(robot?bots:cast)[spirit][0]+' · 点一下'
 button.setAttribute('aria-label',button.title)
 if(!variant){
+ const gallery=robot?'spirits/garden.html':'spirits/'
  $('.arrival a').href='sun.html?spirit='+spirit
  $('.brand a').href='?welcome&spirit='+spirit
- const link='<a id="compare" href="spirits/">← 精灵对比</a>'
- if(opening)$('header').insertAdjacentHTML('afterbegin',link)
- else $('footer').insertAdjacentHTML('afterbegin','<a href="spirits/">精灵对比</a>　·　')
+ if(opening)$('header').insertAdjacentHTML('afterbegin',`<a id="compare" href="${gallery}">← 精灵对比</a>`)
+ else $('footer').insertAdjacentHTML('afterbegin',`<a href="${gallery}">精灵对比</a>　·　`)
 }
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
-let fault=false,drift=false,timers=[]
+const effects=['tree','fence','title','button','cloud']
+const terrain=['tree','fence','cloud']
+let index=robot?effects.indexOf(bots[spirit][3]):4
+let fault=false,activeEffect='',timers=[]
 function resetSpirit(){
  for(const timer of timers)clearTimeout(timer)
  timers=[]
- if(drift)paint($('#meadow'),night)
- drift=false
+ if(terrain.includes(activeEffect))paint($('#meadow'),night)
+ document.body.removeAttribute('data-echo')
+ activeEffect=''
  fault=false
  draw(0)
 }
-function signal(echo=false){
- const wasBroken=fault
+function reveal(effect,phase){
+ if(!effect)return
+ activeEffect=effect
+ document.body.dataset.echo=effect
+ if(terrain.includes(effect))paint($('#meadow'),night,effect,phase)
+}
+function signal(effect='',demo=false){
+ const wasActive=fault
  resetSpirit()
  if(reduced.matches||paused){
-   fault=!wasBroken
+   fault=!wasActive
    draw(fault?2:0)
+   if(fault)reveal(effect,1)
    return
  }
  fault=true
+ const duration=demo?3600:robot?1550:360
  draw(2)
  timers.push(setTimeout(()=>{
    draw(3)
-   if(echo){drift=true;paint($('#meadow'),night,true)}
- },180),setTimeout(resetSpirit,360))
+   reveal(effect,0)
+ },robot?230:180),setTimeout(resetSpirit,duration))
+ if(robot){
+   for(const phase of [1,2])timers.push(setTimeout(()=>reveal(effect,phase),230+phase*280))
+   timers.push(setTimeout(()=>draw(0),1100))
+ }
 }
-button.onclick=()=>signal(true)
+function nextEffect(){
+ if(!robot)return 'cloud'
+ // In the narrow room view the dialogue covers the fence, and trees are offscreen.
+ if(!opening&&innerWidth<790)return ['button','title'][index++%2]
+ return effects[index++%effects.length]
+}
+button.onclick=()=>signal(nextEffect())
 reduced.addEventListener('change',resetSpirit)
+document.addEventListener('visibilitychange',resetSpirit)
+function free(){
+ return !document.hidden&&!paused&&!reduced.matches&&!fault&&!$('dialog').open
+}
 function quietMoment(){
- if(!document.hidden&&!paused&&!reduced.matches&&!fault&&!$('dialog').open){
+ if(free()){
    draw(1)
-   timers.push(setTimeout(resetSpirit,360))
+   timers.push(setTimeout(resetSpirit,robot?180:360))
  }
  setTimeout(quietMoment,3400+Math.random()*2900)
 }
 function anomaly(){
- if(!document.hidden&&!paused&&!reduced.matches&&!fault&&!$('dialog').open)signal(Math.random()<.35)
- setTimeout(anomaly,26000+Math.random()*29000)
+ if(free()){
+   if(robot){
+     // A quiet response is more common than a visible break in the scenery.
+     const roll=Math.random()
+     if(roll<.25)signal(nextEffect())
+     else if(roll<.6)signal()
+     else{
+       fault=true
+       document.body.dataset.echo='float'
+       timers.push(setTimeout(resetSpirit,1300))
+     }
+   }else signal(Math.random()<.35?'cloud':'')
+ }
+ setTimeout(anomaly,18000+Math.random()*20000)
 }
 setTimeout(quietMoment,2400)
-setTimeout(anomaly,10500+Math.random()*5000)
+setTimeout(anomaly,10000+Math.random()*8000)
+if(robot&&effects.includes(query.get('demo')))signal(query.get('demo'),true)
 function control(id,label,name){
  const button=$(id)
  button.title=label
@@ -122,9 +164,10 @@ function light(){
  if((variant==="b"||variant==="c") && $("#titlemark img"))$("#titlemark img").src="logos/"+variant+(night?"-night":"")+".svg"
  document.documentElement.classList.toggle('night',night)
  control('#theme',night?'切到白天':'切到夜晚',night?'sun':'moon')
- paint($('#meadow'),night)
+ paint($('#meadow'),night,activeEffect,1)
 }
 function playback(){
+ document.body.toggleAttribute('data-still',paused)
  control('#play',paused?'播放房间':'暂停房间',paused?'play':'pause')
  if(paused)renderer?.pause()
  else renderer?.resume()
@@ -218,6 +261,7 @@ document.addEventListener('click',e=>{
  if(!button)return
  const s=stack.at(-1)
  if(button.dataset.open){
+   if(!s)resetSpirit()
    if(s)Object.assign(s,{scroll:content.scrollTop,focus:`#content [data-open="${button.dataset.open}"]`,source:$('#source')?.open,url:$('#url')?.open})
    stack.push({id:button.dataset.open,pick:0})
    render()

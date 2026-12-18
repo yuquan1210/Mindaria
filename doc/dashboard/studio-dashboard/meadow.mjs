@@ -1,5 +1,5 @@
 // Draw the landscape outside the existing 4:3 room on a low-resolution grid.
-export function paint(canvas,night,drift=false){
+export function paint(canvas,night,effect="",phase=0){
   const unit=innerWidth<650?3:4
   const w=canvas.width=Math.ceil(innerWidth/unit)
   const h=canvas.height=Math.ceil(innerHeight/unit)
@@ -45,7 +45,7 @@ export function paint(canvas,night,drift=false){
   }
   cloud(w*.09,h*.26,1.15);cloud(w*.87,h*.19,1.5)
   cloud(w*.22,h*.105,.55);cloud(w*.98,h*.37,.7)
-  if(drift){
+  if(effect==='cloud'){
     const x=Math.round(w*.87),y=Math.round(h*.19)-3
     c.drawImage(canvas,x-33,y,52,3,x-29,y,52,3)
     rect('#76eff1',x-24,y,6,1)
@@ -87,6 +87,34 @@ export function paint(canvas,night,drift=false){
     rect(x,y-3,4,13,color('#845738','#403851'));rect(x+1,y-3,2,11,color('#e5ac72','#997773'))
     rect(x,y-3,4,1,color('#ffe0a7','#d19c82'))
   }
+  const trace=(col,x,y,a=1,b=1)=>rect(x,y,a,b,col)
+  // The wood opens up for a moment. The contacts still follow the fence posts.
+  if(effect==='fence'){
+    const x=w>195?Math.floor(w*.12/12)*12:Math.floor((w-10)/12)*12,y=ground+3
+    const width=w>195?36:12
+    if(w<=195){
+      // Keep the circuit visible above the narrow welcome card.
+      trace('#183e43',x-22,y-10,25,3)
+      trace('#183e43',x,y-9,3,11)
+      trace('#80fce0',x+1,y-9,1,9)
+      trace('#eec66f',x-22,y-9,22)
+      for(let n=0;n<3;n++){
+        trace('#163940',x-24+n*8,y-11,5,5)
+        trace(n===phase?'#fef2a3':'#6adfc7',x-23+n*8,y-10,3,3)
+      }
+    }
+    trace('#253e43',x,y,width+4,7)
+    for(let j=0;j<width;j+=12){
+      trace('#b59951',x+j,y+1,12,1)
+      trace('#62dacf',x+j,y+5,12,1)
+      trace('#173134',x+j,y-2,4,13)
+      trace('#77fae1',x+j+1,y-1,2,2)
+      trace('#dfae55',x+j+1,y+2,1,7)
+      trace('#fff1a6',x+j+4+phase*2,y+1,3,1)
+    }
+    trace('#073c41',x+width,y-2,4,12)
+    trace('#ffde74',x+width+1,y+5,2,2)
+  }
   function tree(x,y,k){
     const leaves=night?['#162e4a','#20475e','#346068','#527772']:['#357560','#509454','#80b94c','#b5d65b']
     oval(x,y+1,k+3,3,color('#80b05e','#284859'))
@@ -101,6 +129,28 @@ export function paint(canvas,night,drift=false){
     }
   }
   if(w>195){tree(w*.04,ground+24,Math.min(22,Math.floor(w*.065)));tree(w*.968,ground+18,Math.min(26,Math.floor(w*.073)))}
+  else if(document.body.classList.contains('opening'))tree(3,ground+8,12)
+  if(effect==='tree'){
+    const x=w>195?Math.round(w*.04):6
+    const y=ground+(w>195?9:-3)
+    // A vertical seam in the bark reveals a chip with branching copper traces.
+    const board='#19433d', copper='#edc878',light='#88ffe0'
+    trace(board,x-3,y-9,7,20)
+    trace(board,x-5,y-4,11,9)
+    for(const dir of [-1,1]){
+      for(let j=0;j<3;j++){
+        const dy=y-3+3*j
+        trace(copper,x+(dir<0?-6:3),dy,4,1)
+        trace(board,x+dir*6-1,dy-1,3,3)
+        trace(j===phase?light:copper,x+dir*6,dy)
+      }
+      trace(copper,x+dir*2,y-8,1,17)
+    }
+    trace('#0f222d',x-3,y-3,7,7)
+    trace('#4d9385',x-2,y-2,5,5)
+    trace('#1e3942',x-1,y-1,3,3)
+    trace(light,x,y);trace(light,x,y+5+phase*2,1,2)
+  }
   for(let i=0;i<w*h/165;i++){
     const x=rand()*w,y=ground+13+rand()*(h-ground-12)
     rect(x,y,3,1,color('#78ad59','#335461'));rect(x+1,y-1,1,1,color('#85b957','#385b63'))

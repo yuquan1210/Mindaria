@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindoria · 草地上的小机器</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;color:#253e38;max-width:1520px;padding:22px 4vw 48px;background:#faf6e9;font:16px/1.6 "PingFang SC",sans-serif}
+header,footer,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font:700 32px Georgia;margin:0}
+a{color:inherit;text-underline-offset:4px}
+h2{font-size:clamp(24px,3vw,36px);margin:24px 0 6px}
+h3{font-size:21px;margin:0}
+p{margin:6px 0 16px}
+main{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0 24px}
+article{display:flex;flex-direction:column;background:#fffcf4;border-radius:18px;overflow:hidden;border:2px solid #d7cfb7;box-shadow:0 4px #e4dcc6}
+.sky{position:relative;isolation:isolate;height:200px;width:100%;background:#bfe6f6;border:0;cursor:pointer;display:grid;place-items:center;overflow:hidden}
+.sky:before{content:'';position:absolute;inset:auto 0 0;height:47%;background:#90c7ad;clip-path:polygon(0 21%,10% 21%,10% 10%,30% 10%,30% 21%,40% 21%,40% 40%,64% 40%,64% 30%,74% 30%,74% 11%,90% 11%,90% 2%,100% 2%,100% 100%,0 100%);z-index:-1}
+.sky:after{content:'';position:absolute;inset:68% 0 0;z-index:-1;background:linear-gradient(#87bc65 0 8%,#b7db88 8%)}
+.sky span{position:absolute;width:88px;height:12px;border-radius:50%;background:#60915275;bottom:22px}
+.sky i{background:#fff9df;width:8px;height:8px;position:absolute;bottom:16px;left:14%;box-shadow:8px -8px #ffda75,12px 4px #80bc64,178px -16px #fffccd,184px -24px #f9c46c,32px -141px #fffbe29e,36px -141px #fffbe29e}
+canvas{width:120px;height:120px;image-rendering:pixelated;position:relative;top:-8px}
+.line{margin:18px 16px 0}
+article p,article nav,article small{margin-inline:16px}
+article nav{margin-top:auto;padding:18px 0;font-size:14px}
+small{color:#486356;font-size:14px}
+.line small{margin:0}
+nav a:last-child{border-radius:26px;background:#285544;color:#fff;padding:8px 14px;text-decoration:none}
+footer{border-top:1px solid #c8c5b0;padding:16px 0;flex-wrap:wrap;justify-content:start}
+footer a{border:1px solid #bbc2b2;border-radius:10px;padding:7px 12px;background:#fffefa;text-decoration:none}
+a:hover{text-decoration:underline}
+@media(max-width:1100px){main{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){main{gap:9px}.sky{height:134px}.sky span{bottom:12px;width:54px;height:8px}canvas{width:80px;height:80px}h1{font-size:24px}article nav{flex-direction:column-reverse;gap:6px}.line small{display:none}h3{font-size:17px}article p,article small,article nav,.line{margin-inline:9px}body{font-size:14px}article small{font-size:13px}header a{font-size:12px}nav a:last-child{padding:7px 10px}}
+</style>
+<header><h1>Mindoria</h1><a href="./">上一轮精灵 ↗</a></header>
+<h2>草地上的小机器</h2>
+<p>点一下小家伙，看看它怎么回应。进入启动页，再点它，看看周围有什么变化。</p>
+<main></main>
+<footer><b>直接试播</b></footer>
+<script type="module">
+import {bots,mountBot} from './bots.mjs'
+Object.entries(bots).forEach(([key,[name,lore,hint]],index)=>{
+ const el=document.createElement('article')
+ el.innerHTML=`<button class="sky" aria-label="唤醒${name}"><span></span><i></i><canvas></canvas></button>
+ <div class="line"><h3>${'ABCD'[index]}　${name}</h3><small>20 × 20</small></div><p>${lore}</p><small>${hint}</small>
+ <nav><a href="../sun.html?spirit=${key}">对话框 ↗</a><a href="../sun.html?welcome&spirit=${key}">进入草地 ▸</a></nav>`
+ document.querySelector('main').append(el)
+ const draw=mountBot(el.querySelector('canvas'),key)
+ let timers=[],active=false
+ el.querySelector('button').onclick=()=>{
+   timers.forEach(clearTimeout)
+   if(matchMedia('(prefers-reduced-motion:reduce)').matches){active=!active;draw(active?3:0);return}
+   draw(1)
+   timers=[setTimeout(()=>draw(2),150),setTimeout(()=>draw(3),460),setTimeout(()=>draw(0),1300)]
+ }
+})
+for(const [id,title] of Object.entries({tree:'树干里的芯片',fence:'栅栏通电',title:'标题源码',button:'按钮接点',cloud:'云层错位'})){
+ const item=document.createElement('a')
+ item.href='../sun.html?welcome&spirit='+({tree:'pip',fence:'pot',title:'iris',button:'cap',cloud:'pip'}[id])+'&demo='+id
+ item.textContent=title
+ document.querySelector('footer').append(item)
+}
+</script>
+</html>
