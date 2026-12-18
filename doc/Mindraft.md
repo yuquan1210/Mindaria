@@ -1,7 +1,14 @@
-# Mindraft (涌现)
+# Mindoria
+
+*A little world made of you.*
+
+一个由你构成的小世界。
+
+2026-12-18 确认产品品牌。启动欢迎语为「Welcome back to Mindoria.」。下文保留历史名称和原技术标识。
+
 ## 产品方案文档 v2.1
 
-> 最后更新：2026-12-13
+> 最后更新：2026-12-18
 > 相关文档：[实现日志](mindraft-log.md) · Agent 入口：[../AGENTS.md](../AGENTS.md)
 
 ---
@@ -1037,7 +1044,7 @@ run.py 执行
 **2026-12-18 · 首发尚未完成。** 以[七阶段路线图](pixel-world/PLAN.md#roadmap)为准，执行进度见[当前停点](pixel-world/HANDOFF.md#当前停点)。阶段编号独立于项目 Phase。
 
 - **第 1–3 阶段已完成。** 多件添置和放置校验（PR #25）、原有 37 件复核（PR #26–31）、[居民四向行走与面向物件交互](pixel-world/resident/README.md)（PR #32）。
-- **第 4 阶段已完成。** [轻量盘点](pixel-world/COVERAGE.md)已完成，新增 15 件均已验收。以个人辨识和不同生活方式的房间差异为目标，[运动批五件](pixel-world/batches/studio-sports/README.md)已验收，[娱乐批两件](pixel-world/batches/studio-entertainment/README.md)已验收，[C 批宠物](pixel-world/batches/studio-pets/README.md)已验收（PR #37），累计 46 件。[D–F 六件合批](pixel-world/batches/studio-finale/README.md)已验收（PR #38），累计 52 件。第 4 阶段完成，第 5 阶段已启动，[晴间交互原型](dashboard/studio-dashboard/SUN.md)待用户确认体验与范围。
+- **第 4 阶段已完成。** [轻量盘点](pixel-world/COVERAGE.md)已完成，新增 15 件均已验收。以个人辨识和不同生活方式的房间差异为目标，[运动批五件](pixel-world/batches/studio-sports/README.md)已验收，[娱乐批两件](pixel-world/batches/studio-entertainment/README.md)已验收，[C 批宠物](pixel-world/batches/studio-pets/README.md)已验收（PR #37），累计 46 件。[D–F 六件合批](pixel-world/batches/studio-finale/README.md)已验收（PR #38），累计 52 件。第 4 阶段完成，第 5 阶段已启动，[Mindoria 交互原型](dashboard/studio-dashboard/SUN.md)待用户确认体验与范围。
 - **第 5 阶段完成后首发。** 围绕个人反思、记忆积累和发现笔记间的联系，[从零设计 Dashboard](dashboard/WORKFLOW.md)，让用户愿意主动探索并再次打开。用户选定方向、确认交互原型与范围后实施并复验。保留像素世界画面、行为和后端逻辑。
 - **首发后**安排第 6 阶段房间整理与布局优化、第 7 阶段收纳、轮换与专属动画。
 

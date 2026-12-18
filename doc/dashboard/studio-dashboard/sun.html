@@ -2,13 +2,24 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>晴间 · 我的小世界</title>
+<title>Mindoria · 一个由你构成的小世界。</title>
 <link rel="stylesheet" href="world/stage.css">
 <link rel="stylesheet" href="sun.css">
 <body>
+<script>if(location.search==='?welcome')document.body.classList.add('opening')</script>
+<section class="welcome" aria-label="欢迎回到 Mindoria">
+ <h1 id="titlemark" lang="en">Mindoria</h1>
+ <p lang="en">A little world made of you.</p>
+ <p>一个由你构成的小世界。</p>
+ <div class="arrival">
+  <span data-icon="bud"></span>
+  <p lang="en">Welcome back to Mindoria.</p>
+  <a class="gold" href="sun.html">进入小屋　▸</a>
+ </div>
+</section>
 <canvas id="meadow" aria-hidden="true"></canvas>
 <header>
- <div class="brand"><span data-icon="sun"></span><h1>晴间</h1><time>12 月 18 日　周五</time></div>
+ <div class="brand"><span data-icon="sun"></span><h1><a href="?welcome" aria-label="Mindoria 启动画面">Mindoria</a></h1><time>12 月 18 日　周五</time></div>
  <div class="controls">
   <button id="play" aria-label="暂停房间" title="暂停房间" disabled></button>
   <button id="theme" aria-label="切到夜晚" title="切到夜晚"></button>

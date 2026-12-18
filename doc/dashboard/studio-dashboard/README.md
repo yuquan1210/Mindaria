@@ -1,6 +1,6 @@
 # 写完之后，为什么再打开 Mindraft？
 
-2026-12-18 · 第 5 阶段选向稿。基线 main 5a1b543（PR #39），分支 codex/studio-dashboard。用户已启动探索，已选 D，见[晴间精炼版和复现说明](SUN.md)。原型与范围待用户确认。
+2026-12-18 · 第 5 阶段选向稿。基线 main 5a1b543（PR #39），分支 codex/studio-dashboard。用户已启动探索，已选 D，见[Mindoria 精炼版和复现说明](SUN.md)。原型与范围待用户确认。
 
 ## 一页设计简报
 

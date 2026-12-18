@@ -1,6 +1,16 @@
-# 晴间 · 我的小世界
+# Mindoria
 
-2026-12-18 · D 精炼版 v1，基于 db47bbd。用户选定 D 的生活游戏方向，希望这里像属于自己的虚拟精神世界。晴间暂作体验名称，产品改名、交互原型与实施范围待确认。
+*A little world made of you.*
+
+一个由你构成的小世界。
+
+2026-12-18 · D 品牌版，基于 1e13d20。用户选定 D 的生活游戏方向，希望这里像属于自己的虚拟精神世界。用户确认品牌名 Mindoria 和双语标语，取代暂名「晴间」。原型与实施范围待确认。
+
+## 启动画面
+
+小芽在草地上说「Welcome back to Mindoria.」。点「进入小屋」继续，点左上角品牌可回看。昼夜选择在当前标签页内保留。仍可直接打开小屋，启动画面是否每次显示留待试用。
+
+[白天](../../screenshots/studio-dashboard/sun-welcome-1440.png) · [夜晚](../../screenshots/studio-dashboard/sun-welcome-night-1440.png) · [手机白天](../../screenshots/studio-dashboard/sun-welcome-390.png) · [手机夜晚](../../screenshots/studio-dashboard/sun-welcome-night-390.png)
 
 ## 一次回家
 
@@ -38,4 +48,4 @@
 
 ## 复现和检查
 
-从仓库根目录运行 `python doc/dashboard/studio-dashboard/preview.py`，另一个终端运行 `python doc/dashboard/studio-dashboard/sun_check.py`。预览只复制白名单内的设计稿、原渲染器、素材和 studio-furnished-v1，未读写真实笔记。Chrome 159.0.8154.108，DPR 1，默认缩放，1440×900 和 390×844，从顶部进入，截图按脚本操作。日夜与播放、观察翻页、三类记忆、按领域选笔记、原文展开、模拟失败与重试、关联跳转和返回、图节点选择与恢复均通过。另测 320–1920 的 12 组宽高、减少动态效果初始暂停、键盘进入和 Esc 焦点恢复。修复 1101 和 1251 宽标题区与房间相交后复测通过。未测试真实数据与生产页面。
+从仓库根目录运行 `python doc/dashboard/studio-dashboard/preview.py`，另一个终端运行 `python doc/dashboard/studio-dashboard/sun_check.py`。预览只复制白名单内的设计稿、原渲染器、素材和 studio-furnished-v1，未读写真实笔记。Chrome 159.0.8154.108，DPR 1，默认缩放，1440×900 和 390×844，从顶部进入，截图按脚本操作。日夜与播放、观察翻页、三类记忆、按领域选笔记、原文展开、模拟失败与重试、关联跳转和返回、图节点选择与恢复均通过。另测 320–1920 的 14 组宽高、减少动态效果初始暂停、键盘进入和 Esc 焦点恢复。修复 1101 和 1251 宽标题区与房间相交后复测通过。未测试真实数据与生产页面。

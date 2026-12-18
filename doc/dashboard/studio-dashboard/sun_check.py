@@ -11,13 +11,21 @@ with sync_playwright() as p:
         errors = []
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.set_default_timeout(4000)
-        page.goto('http://127.0.0.1:8745/sun.html')
-        page.wait_for_selector('.world-stage canvas')
+        page.goto('http://127.0.0.1:8745/sun.html?welcome')
         click=page.click
         def shot(name):
             page.wait_for_timeout(240)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.screenshot(path=out/f'sun-{name}-{w}.png')
+        expect(page.locator('#titlemark svg')).to_have_attribute('aria-label','Mindoria')
+        shot('welcome')
+        click('#theme')
+        shot('welcome-night')
+        click('.arrival a')
+        page.wait_for_selector('.world-stage canvas')
+        expect(page.locator('.brand h1')).to_have_text('Mindoria')
+        expect(page.locator('html')).to_have_class('night')
+        click('#theme')
         page.wait_for_timeout(2200)
         shot('day')
         click('#play')
@@ -60,7 +68,7 @@ with sync_playwright() as p:
     page.wait_for_selector('.world-stage canvas')
     expect(page.locator('#play')).to_have_attribute('title','播放房间')
     for w,h in [(320,568),(375,667),(650,880),(651,900),(800,950),(1101,880),
-                (1180,780),(1250,880),(1251,880),(1280,800),(1366,768),(1920,1080)]:
+                (1180,780),(1250,880),(1251,880),(1340,880),(1341,880),(1280,800),(1366,768),(1920,1080)]:
         page.set_viewport_size(dict(width=w,height=h))
         assert page.evaluate("""()=>{
           const box=x=>document.querySelector(x).getBoundingClientRect()

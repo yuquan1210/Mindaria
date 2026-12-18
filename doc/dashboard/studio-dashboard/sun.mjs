@@ -18,7 +18,33 @@ function icon(name){
  return `<svg aria-hidden="true" viewBox="0 0 ${Math.max(...rows.map(row=>row.length))} ${rows.length}" shape-rendering="crispEdges">${rows.map((row,y)=>[...row].map((v,x)=>colors[v]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${colors[v]}"/>`:'').join('')).join('')}</svg>`
 }
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
-let night=matchMedia('(prefers-color-scheme:dark)').matches
+// The title uses a dedicated pixel alphabet. Keep the full name accessible.
+function wordmark(){
+ const glyphs={
+   M:['xx.....xx','xxx...xxx','xxxx.xxxx','xx.xxx.xx','xx..x..xx','xx.....xx','xx.....xx','xx.....xx','xx.....xx'],
+   i:['xx','xx','..','xx','xx','xx','xx','xx','xx'],
+   n:['......','......','......','xxxxx.','xx..xx','xx..xx','xx..xx','xx..xx','xx..xx'],
+   d:['....xx','....xx','....xx','.xxxxx','xx..xx','xx..xx','xx..xx','xx..xx','.xxxxx'],
+   o:['......','......','......','.xxxx.','xx..xx','xx..xx','xx..xx','xx..xx','.xxxx.'],
+   r:['.....','.....','.....','xx.xx','xxx..','xx...','xx...','xx...','xx...'],
+   a:['......','......','......','.xxxx.','....xx','.xxxxx','xx..xx','xx..xx','.xxxxx']
+ }
+ let start=1,path=''
+ for(const letter of 'Mindoria'){
+   const glyph=glyphs[letter]
+   glyph.forEach((row,y)=>[...row].forEach((cell,x)=>{
+     if(cell==='x')path+=`M${start+x} ${y+1}h1v1h-1Z`
+   }))
+   start+=glyph[0].length+1
+ }
+ return `<svg viewBox="0 0 ${start} 12" role="img" aria-label="Mindoria" shape-rendering="crispEdges">
+ <defs><path id="letters" d="${path}"/><linearGradient id="honey" x2="0" y2="1"><stop stop-color="#fffddd"/><stop offset="0.62" stop-color="#ffed98"/><stop offset="0.63" stop-color="#ffd164"/><stop offset="1" stop-color="#ffb854"/></linearGradient></defs>
+ <use href="#letters" stroke="#56372a" stroke-width=".85" transform="translate(0 .65)"/>
+ <use href="#letters" stroke="#56372a" stroke-width=".85" fill="#56372a"/>
+ <use href="#letters" fill="url(#honey)"/></svg>`
+}
+if(document.body.classList.contains('opening'))$('#titlemark').innerHTML=wordmark()
+let night=sessionStorage.getItem('mindoria-theme')===null ? matchMedia('(prefers-color-scheme:dark)').matches : sessionStorage.getItem('mindoria-theme')==='night'
 let paused=matchMedia('(prefers-reduced-motion:reduce)').matches
 let renderer
 function control(id,label,name){
@@ -37,7 +63,7 @@ function playback(){
  if(paused)renderer?.pause()
  else renderer?.resume()
 }
-$('#theme').onclick=()=>{night=!night;light()}
+$('#theme').onclick=()=>{night=!night;sessionStorage.setItem('mindoria-theme',night?'night':'day');light()}
 $('#play').onclick=()=>{paused=!paused;playback()}
 window.addEventListener('resize',light)
 light()
@@ -99,7 +125,7 @@ function detail(s){
  ${j===0?`<details id="url" ${s.url?'open':''}><summary>网页摘要 · 模拟</summary><p>收藏的文章《怎样讲好开场》</p><div id="summary" role="status"><button class="soft" id="fetch">生成摘要</button></div></details>`:''}
  <h3>相关段落</h3>${(j?[0]:[1,2]).map(i=>row(i)+`<p>${notes[i][4]}</p>`).join('')}`
 }
-const views={list:['笔记本',list],memory:['记忆匣',memory],map:['关系图',graph],about:['关于晴间',()=>'<p>这是交互原型。笔记、原文、记忆和日期都是虚构示例。房间播放离线剧本，暂不支持点击家具。</p><p>翻页可以看到观察、快照和旧笔记。近期笔记供你自行对照，不代表 AI 观察的逐句来源。</p><p>网页摘要演示首次失败和重试成功，不访问网络。关系图只演示三个节点。</p>']}
+const views={list:['笔记本',list],memory:['记忆匣',memory],map:['关系图',graph],about:['关于 Mindoria',()=>'<p><i lang="en">A little world made of you.</i><br>一个由你构成的小世界。</p><p>这是交互原型。笔记、原文、记忆和日期都是虚构示例。房间播放离线剧本，暂不支持点击家具。</p><p>翻页可以看到观察、快照和旧笔记。近期笔记供你自行对照，不代表 AI 观察的逐句来源。</p><p>网页摘要演示首次失败和重试成功，不访问网络。关系图只演示三个节点。</p>']}
 function render(focus){
  const s=stack.at(-1)
  const [title,template]=views[s.id]||['笔记段落',detail]
@@ -155,7 +181,7 @@ content.onchange=e=>{
  s.scroll=0
  render('#'+e.target.id)
 }
-try{
+if(!document.body.classList.contains('opening'))try{
  const [scene,manifest]=await Promise.all([readJson('fixtures/studio-furnished-v1.json'),readJson('assets/assets_manifest.json')])
  ;({renderer}=await mountScene($('.world-stage'),scene,manifest))
  $('#play').disabled=false
