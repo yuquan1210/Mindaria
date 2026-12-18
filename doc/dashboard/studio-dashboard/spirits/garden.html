@@ -34,16 +34,16 @@ a:hover{text-decoration:underline}
 </style>
 <header><h1>Mindoria</h1><a href="./">上一轮精灵 ↗</a></header>
 <h2>草地上的小机器</h2>
-<p>点一下小家伙，看看它怎么回应。进入启动页，再点它，看看周围有什么变化。</p>
+<p>选向存档 · 已选 A 芽点。点击只演示自身动作。进入新版草地后，环境会独立出现随机异常。</p>
 <main></main>
-<footer><b>直接试播</b></footer>
+<footer><b>独立试播</b></footer>
 <script type="module">
 import {bots,mountBot} from './bots.mjs'
 Object.entries(bots).forEach(([key,[name,lore,hint]],index)=>{
  const el=document.createElement('article')
  el.innerHTML=`<button class="sky" aria-label="唤醒${name}"><span></span><i></i><canvas></canvas></button>
  <div class="line"><h3>${'ABCD'[index]}　${name}</h3><small>20 × 20</small></div><p>${lore}</p><small>${hint}</small>
- <nav><a href="../sun.html?spirit=${key}">对话框 ↗</a><a href="../sun.html?welcome&spirit=${key}">进入草地 ▸</a></nav>`
+ <nav><a href="../sun.html">芽点对话框 ↗</a><a href="../sun.html?welcome">进入草地 ▸</a></nav>`
  document.querySelector('main').append(el)
  const draw=mountBot(el.querySelector('canvas'),key)
  let timers=[],active=false
@@ -56,7 +56,7 @@ Object.entries(bots).forEach(([key,[name,lore,hint]],index)=>{
 })
 for(const [id,title] of Object.entries({tree:'树干里的芯片',fence:'栅栏通电',title:'标题源码',button:'按钮接点',cloud:'云层错位'})){
  const item=document.createElement('a')
- item.href='../sun.html?welcome&spirit='+({tree:'pip',fence:'pot',title:'iris',button:'cap',cloud:'pip'}[id])+'&demo='+id
+ item.href="echoes.html#"+id
  item.textContent=title
  document.querySelector('footer').append(item)
 }

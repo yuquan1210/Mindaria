@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindoria · 异常试播</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#213f39;background:#fcf7e7;display:flex;flex-direction:column;height:100dvh;font:15px/1.5 "PingFang SC",sans-serif}
+header,footer,nav{display:flex;align-items:center;gap:14px}
+header,footer{padding:12px 3vw;justify-content:space-between}
+a{color:inherit;text-underline-offset:4px}
+b{font:700 24px Georgia}
+section{flex:1;position:relative;min-height:0;overflow:hidden;background:#d6e7d3}
+iframe{position:absolute;inset:0;transform-origin:top left;border:0;width:100%;height:100%;background:#9dcef4}
+button,select{background:#fffdf6;color:inherit;border:1px solid #8e9b85;border-radius:9px;cursor:pointer;font:inherit;padding:8px 13px}
+select{background:#205446;color:white;font-weight:bold}
+#caption{margin:0}
+@media(max-width:360px){header span{display:none}}
+@media(max-width:760px){header,footer,nav{gap:7px}b{font-size:18px}body{font-size:13px}header{padding:9px 3vw}footer{flex-direction:column-reverse;padding:9px 2vw}nav{justify-content:center}button,select{padding:8px}#caption{text-align:center}}
+</style>
+<header><b>Mindoria</b><span>异常试播 · 延长展示</span><a href="../sun.html?welcome">回到自然模式 ↗</a></header>
+<section><iframe title="场景预览"></iframe></section>
+<footer><p id="caption"></p><nav><button id="prev" aria-label="上一个">←</button><select aria-label="选择试播效果"></select><button id="next" aria-label="下一个">→</button><button id="replay">重播</button></nav></footer>
+<script type="module">
+import {exhibits} from './echo.mjs'
+const keys=Object.keys(exhibits)
+const menu=document.querySelector('select')
+keys.forEach((key,i)=>menu.add(new Option(String(i+1).padStart(2,'0')+'　'+exhibits[key][0],key)))
+// Fit the whole scene above the controls even on a short phone.
+const stage=document.querySelector('section')
+const screen=document.querySelector('iframe')
+function fit(){
+ const ratio=Math.min(1,stage.clientHeight/755,stage.clientWidth/380)
+ screen.style.width=stage.clientWidth/ratio+'px'
+ screen.style.height=stage.clientHeight/ratio+'px'
+ screen.style.transform='scale('+ratio+')'
+}
+new ResizeObserver(fit).observe(stage)
+fit()
+function show(){
+ const key=keys.includes(location.hash.slice(1))?location.hash.slice(1):keys[0]
+ menu.value=key
+ document.querySelector('#caption').textContent=exhibits[key][1]
+ screen.src='../sun.html?'+(exhibits[key][2]?'':'welcome&')+'demo='+key
+}
+menu.onchange=()=>location.hash=menu.value
+document.querySelector('#prev').onclick=()=>location.hash=keys[(menu.selectedIndex+keys.length-1)%keys.length]
+document.querySelector('#next').onclick=()=>location.hash=keys[(menu.selectedIndex+1)%keys.length]
+document.querySelector('#replay').onclick=show
+window.onhashchange=show
+show()
+</script>
+</html>

@@ -3,7 +3,9 @@ export function paint(canvas,night,effect="",phase=0){
   const unit=innerWidth<650?3:4
   const w=canvas.width=Math.ceil(innerWidth/unit)
   const h=canvas.height=Math.ceil(innerHeight/unit)
-  const c=canvas.getContext('2d')
+  let c=canvas.getContext('2d')
+  const anchors={star:[],flower:[],bird:[],peak:[]}
+  const pin=(name,x,y)=>anchors[name].push({x:(x+.5)*innerWidth/w,y:(y+.5)*innerHeight/h})
   let seed=47
   const rand=()=>((seed=seed*16807%2147483647)/2147483647)
   const rect=(x,y,a,b,col)=>{
@@ -18,6 +20,7 @@ export function paint(canvas,night,effect="",phase=0){
   rect(0,0,w,h,sky)
   if(night)for(let j=0;j<w*.62;j++){
     const x=rand()*w,y=rand()*h*.5
+    pin('star',Math.round(x),Math.round(y))
     rect(x,y,1,1,'#fff1b6')
     if(j%9===0){rect(x-1,y,3,1,'#ffedb477');rect(x,y-1,1,3,'#ffedb477')}
   }
@@ -27,32 +30,48 @@ export function paint(canvas,night,effect="",phase=0){
       rect(x-a,y+j,2*a+1,1,col)
     }
   }
-  function cloud(x,y,k){
-    const shade=color('#d8edf5','#565281'),lit=color('#fffdf1','#706496')
-    for(const [dx,r] of [[-11,4],[-6,7],[1,10],[9,6],[15,3]]){
-      oval(x+dx*k,y,Math.round(r*k),Math.round(r*k),shade)
-    }
-    rect(x-16*k,y,35*k,5*k,shade)
-    for(const [dx,r] of [[-11,4],[-6,7],[1,10],[9,6],[15,3]]){
-      const radius=Math.round(r*k)
-      for(let j=-radius;j<=0;j++){
-        const a=Math.floor(Math.sqrt(radius**2-j**2))
-        rect(x+dx*k-a,y+j-1,2*a+1,1,lit)
-      }
-    }
-    rect(x-18*k,y,39*k,2*k,lit)
-    rect(x+15*k,y+4*k,10*k,1,lit)
+  // Three different profiles: cumulus, wind-swept bank, and two small drifting wisps.
+  const opening=document.body.classList.contains('opening')
+  const compact=w<210
+  const narrow=innerWidth<900
+  const lit=color('#fffdf1','#796c9d'),shade=color('#d8edf5','#504d7c')
+  function bank(x,y,lobes,plinth,streaks){
+    c.save()
+    c.translate(Math.round(x),Math.round(y))
+    for(const [dx,dy,rx,ry] of lobes)oval(dx,dy,rx,ry,shade)
+    rect(plinth[0],0,plinth[1],3,shade)
+    for(const [dx,dy,rx,ry] of lobes)oval(dx,dy-2,rx,ry-1,lit)
+    rect(plinth[0]-1,0,plinth[1]+2,1,lit)
+    for(const [dx,dy,width] of streaks)rect(dx,dy,width,1,dy>1?shade:lit)
+    c.restore()
   }
-  cloud(w*.09,h*.26,1.15);cloud(w*.87,h*.19,1.5)
-  cloud(w*.22,h*.105,.55);cloud(w*.98,h*.37,.7)
+  bank(w*(narrow ? .085:.094),h*(narrow ? .157:.265),
+    [[-11,-2,6,5],[-5,-5,8,8],[0,-10,7,7],[5,-5,6,6],[10,-2,7,5],[16,0,5,3]],
+    [-17,38],[[-20,1,7],[15,4,5],[-4,5,9]])
+  bank(w*(narrow ? (opening ? .49 : .56):.235),h*(narrow ? (opening ? .072:.09):.105),[[-4,0,4,3],[1,-2,5,4],[6,0,4,3]],[ -8,18],[[10,0,6],[14,3,7]])
+  const cx=Math.round(w*(narrow ? .83:.855)),cy=Math.round(h*(narrow ? .157:.213))
+  bank(cx,cy,[[-21,0,6,2],[-13,-1,8,4],[-6,-4,7,6],[2,-3,8,5],[12,-1,9,4],[21,0,5,2]],
+    [-26,52],[[-34,0,13],[-27,-4,14],[8,-5,6],[18,-4,11],[25,0,11],[-16,4,29],[4,6,14]])
   if(effect==='cloud'){
-    const x=Math.round(w*.87),y=Math.round(h*.19)-3
-    c.drawImage(canvas,x-33,y,52,3,x-29,y,52,3)
-    rect('#76eff1',x-24,y,6,1)
-    rect('#fa95a5',x-20,y+5,3,1)
-    rect(color('#fffdf1','#706496'),x-31,y-2,2,2)
+    // Independent slices of the original cloud, with chromatic edges at each tear.
+    const shift=[-3,3,0,2][phase%4]
+    for(const [dy,width,offset,depth] of [[-9,29,7,2],[-6,53,-11+shift,3],[-2,60,10,3],[2,54,-7-shift,2]]){
+      const left=cx-Math.ceil(width/2)
+      const strip=c.getImageData(left,cy+dy,width,depth)
+      rect(left,cy+dy,width,depth,sky)
+      c.putImageData(strip,left+offset,cy+dy)
+    }
+    rect(cx-32+shift,cy-6,17,1,'#69ffed')
+    rect(cx+15,cy-3,13,1,'#ff7396')
+    rect(cx-22,cy+2,22,1,'#fa769d')
+    rect(cx+6,cy+1,24,1,'#75fff6')
+    rect(cx-40,cy-7,3,2,lit)
+    rect(cx-34,cy+4,5,1,'#6bfff9')
+    rect(cx+30,cy-4,2,2,lit)
   }
-  if(!night)for(const [x,y] of [[.16,.34],[.19,.31],[.82,.28]]){
+  const birds=narrow?[[.33,.137],[.38,.16],[.435,.125]]:[[.08,.34],[.12,.317],[.88,.29]]
+  if(!night)for(const [x,y] of birds){
+    pin('bird',x*w+2,y*h)
     rect(x*w,y*h,2,1,'#568396');rect(x*w+2,y*h+1,1,1,'#568396');rect(x*w+3,y*h,2,1,'#568396')
   }
   const ground=Math.floor(h*.6)
@@ -60,6 +79,7 @@ export function paint(canvas,night,effect="",phase=0){
   layers.forEach((col,i)=>{
     for(let x=0;x<w;x++){
       const y=h*(.44+i*.055)+Math.sin(x/17+i*3)*5+Math.sin(x/8+i)*2
+      if(i===0&&x%5===0)pin('peak',x,y)
       rect(x,y,1,h,col)
     }
   })
@@ -115,9 +135,16 @@ export function paint(canvas,night,effect="",phase=0){
     trace('#073c41',x+width,y-2,4,12)
     trace('#ffde74',x+width+1,y+5,2,2)
   }
-  function tree(x,y,k){
-    const leaves=night?['#162e4a','#20475e','#346068','#527772']:['#357560','#509454','#80b94c','#b5d65b']
+  function tree(x,y,k,opened=false){
     oval(x,y+1,k+3,3,color('#80b05e','#284859'))
+    const base=c
+    if(opened){
+      const layer=document.createElement('canvas')
+      layer.width=w
+      layer.height=h
+      c=layer.getContext('2d')
+    }
+    const leaves=night?['#162e4a','#20475e','#346068','#527772']:['#357560','#509454','#80b94c','#b5d65b']
     rect(x-4,y-29,9,30,color('#6c473a','#342b40'))
     rect(x-2,y-25,4,25,color('#aa6845','#614353'))
     rect(x-6,y-1,13,2,color('#704636','#30263c'))
@@ -127,37 +154,82 @@ export function paint(canvas,night,effect="",phase=0){
       oval(a-2,b-n*.32,n-3,Math.floor(n*.58),leaves[2])
       for(let j=0;j<15;j++)rect(a+(rand()-.5)*n*1.3,b-rand()*n*.65,3,2,leaves[j%2+2])
     }
-  }
-  if(w>195){tree(w*.04,ground+24,Math.min(22,Math.floor(w*.065)));tree(w*.968,ground+18,Math.min(26,Math.floor(w*.073)))}
-  else if(document.body.classList.contains('opening'))tree(3,ground+8,12)
-  if(effect==='tree'){
-    const x=w>195?Math.round(w*.04):6
-    const y=ground+(w>195?9:-3)
-    // A vertical seam in the bark reveals a chip with branching copper traces.
-    const board='#19433d', copper='#edc878',light='#88ffe0'
-    trace(board,x-3,y-9,7,20)
-    trace(board,x-5,y-4,11,9)
-    for(const dir of [-1,1]){
-      for(let j=0;j<3;j++){
-        const dy=y-3+3*j
-        trace(copper,x+(dir<0?-6:3),dy,4,1)
-        trace(board,x+dir*6-1,dy-1,3,3)
-        trace(j===phase?light:copper,x+dir*6,dy)
+    if(opened){
+      c.globalCompositeOperation='source-atop'
+      c.beginPath()
+      for(let j=0;j<=12+3*k;j+=5){
+        const dx=[0,-2,1,-1,0,2][(j/5)%6]
+        c.rect(x+dx,y-j-4,k*2,5)
       }
-      trace(copper,x+dir*2,y-8,1,17)
+      c.clip()
+      rect(x-4,y-12-3*k,k*2,14+3*k,'#174944')
+      circuits(x,y,k)
+      base.drawImage(c.canvas,0,0)
+      c=base
     }
-    trace('#0f222d',x-3,y-3,7,7)
-    trace('#4d9385',x-2,y-2,5,5)
-    trace('#1e3942',x-1,y-1,3,3)
-    trace(light,x,y);trace(light,x,y+5+phase*2,1,2)
+  }
+  // Retain the silhouette of the actual tree, including the small mobile version.
+  // Only the inward-facing half changes, cut along a stepped seam.
+  const radius=compact?13:Math.min(22,Math.floor(w*.065))
+  const tx=compact?4:Math.round(w*.04),ty=ground+(compact?8:24)
+  if(!compact||document.body.classList.contains('opening')){
+    tree(tx,ty,radius,effect==='tree')
+    if(!compact)tree(w*.968,ground+18,Math.min(26,Math.floor(w*.073)))
+  }
+  function circuits(x,y,k){
+    const r=Math.floor(k*.54)
+    const hub=Math.round(y-12-k)
+    const teal='#59d3c0',amber='#f4bc65',pulse='#ffffbe'
+    // A central bus climbs through the trunk. Branches fan out into the canopy.
+    for(let n=0;n<4;n++){
+      const u=x+1+n*3
+      const top=hub-Math.round(k*1.4)+n*3
+      rect(u,top,1,hub-top-3,n%2?amber:teal)
+      rect(u-1,top,3,3,'#183443')
+      rect(u,top+1,1,1,phase%4===n?pulse:amber)
+      rect(u,hub+3,1,y-hub-3,n%2?teal:amber)
+      if(n<2)rect(u,y-3-(phase%4)*2,1,2,pulse)
+    }
+    for(let j=-3;j<=3;j++){
+      const v=hub+3*j
+      const end=x+Math.floor(k*(1.12-.085*Math.abs(j)))+(j%2===0?1:0)
+      const dy=j<0?-1:1
+      const hue=j%2===0?teal:amber
+      rect(x+3,v,end-x-5,1,hue)
+      rect(end-2,v+dy,1,1,hue)
+      rect(end-1,v+dy*2,4,1,hue)
+      rect(end+1,v+dy*2-1,3,3,'#19303b')
+      rect(end+2,v+dy*2,1,1,j+3===phase%7?pulse:hue)
+      rect(x+4+((phase*3+j+4)%Math.max(1,end-x-6)),v,2,1,pulse)
+    }
+    const left=x+Math.floor(k*.19),top=hub-4
+    for(let n=0;n<4;n++){
+      rect(left-2,top+n*2+1,13,1,amber)
+      rect(left+1+n*2,top-2,1,13,amber)
+    }
+    rect(left,top,9,9,'#09202f')
+    rect(left+1,top+1,7,7,'#3b8580')
+    rect(left+2,top+2,5,5,'#132f43')
+    rect(left+3,top+3,3,3,phase%3===1?pulse:teal)
+    rect(left+7,top+1,1,1,pulse)
+    // Secondary components and a branching trace above the processor.
+    rect(x+r,hub-14,1,7,teal)
+    rect(x+r+1,hub-15,3,1,teal)
+    rect(x+r+4,hub-18,1,4,teal)
+    rect(x+r+3,hub-19,3,3,amber)
+    rect(x+r+4,hub-18,1,1,'#113440')
+    rect(x+3,hub+12,6,4,'#0e2932')
+    for(let j=0;j<3;j++)rect(x+4+j*2,hub+13,1,2,j===phase%3?pulse:teal)
   }
   for(let i=0;i<w*h/165;i++){
     const x=rand()*w,y=ground+13+rand()*(h-ground-12)
     rect(x,y,3,1,color('#78ad59','#335461'));rect(x+1,y-1,1,1,color('#85b957','#385b63'))
     if(i%4===0){
       rect(x+1,y-3,1,3,color('#508e52','#244d56'))
+      pin('flower',Math.round(x)+1,Math.round(y)-3)
       const petal=night?'#c7a6c2':['#fffbe0','#ffc04f','#ff9180'][i%3]
       rect(x,y-3,3,1,petal);rect(x+1,y-4,1,3,petal);rect(x+1,y-3,1,1,'#ffe974')
     }
   }
+  return anchors
 }

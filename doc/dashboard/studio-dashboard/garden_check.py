@@ -1,69 +1,108 @@
-"""Validate visible changes, not just which effect was selected."""
+"""Exercise the production-independent meadow, including spontaneous events."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
-out=Path(__file__).resolve().parents[2]/'screenshots/studio-dashboard'
-url='http://127.0.0.1:8745/'
-effects=['tree','fence','title','button','cloud']
+out = Path(__file__).resolve().parents[2] / 'screenshots/studio-dashboard'
+url = 'http://127.0.0.1:8745/'
 with sync_playwright() as p:
-    browser=p.chromium.launch(channel='chrome')
+    browser = p.chromium.launch(channel='chrome')
     print(browser.version)
     for w,h in [(1400,870),(390,844)]:
-        page=browser.new_page(viewport=dict(width=w,height=h),color_scheme='light',reduced_motion='reduce')
-        errors=[]
-        page.on('pageerror',lambda e: errors.append(str(e)))
+        page = browser.new_page(viewport=dict(width=w,height=h),color_scheme='light',reduced_motion='reduce')
         page.set_default_timeout(5000)
-        page.goto(url+'spirits/garden.html')
-        expect(page.locator('article')).to_have_count(4)
-        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        if w==1400:
-            page.locator('main').screenshot(path=out/'garden.png')
-        for i,key in enumerate(['pip','pot','iris','cap']):
-            page.locator('.sky').nth(i).click()
-        if w==1400:
-            page.locator('main').screenshot(path=out/'garden-awake.png')
-        for i,key in enumerate(['pip','pot','iris','cap','pip']):
-            page.locator('footer a').nth(i).click()
-            expect(page.locator('body')).to_have_attribute('data-echo',effects[i])
-            def sky():
-                return page.locator('#meadow').evaluate('c=>c.toDataURL()')
-            changed=sky()
-            if i in (2,3):
-                target='#titlemark' if i==2 else '.arrival .gold'
-                assert page.locator(target).evaluate("""el=>{
-                    const style=getComputedStyle(el,'::after')
-                    return style.content!=='none' && style.clipPath==='none' && style.animationName==='none'
+        errors = []
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.goto(url+'spirits/echoes.html')
+        page.wait_for_selector('option',state='attached')
+        names = page.locator('option').evaluate_all('items=>items.map(item=>item.value)')
+        assert len(names)==14
+        for name in names:
+            page.select_option('select',name)
+            frame=page.frames[-1]
+            frame.wait_for_url('**/sun.html?*demo='+name)
+            frame.wait_for_selector(f'body[data-echo="{name}"]')
+            assert frame.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            if name in ('tree','cloud','fence'):
+                assert frame.evaluate("""async()=>{
+                    const {paint}=await import('./meadow.mjs')
+                    const normal=document.createElement('canvas')
+                    paint(normal,false)
+                    return normal.toDataURL()!==document.querySelector('#meadow').toDataURL()
                 }""")
-            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-            page.screenshot(path=out/f'garden-{effects[i]}-{w}.png')
-            page.click('.arrival .spirit')
-            assert page.get_attribute('body','data-echo') is None
-            assert (changed!=sky())==(i in (0,1,4))
-            page.click('.arrival a')
-            page.wait_for_selector('.world-stage canvas')
-            assert 'spirit='+key in page.url
-            page.click('.speech .spirit')
-            page.click('.speech .spirit')
-            page.click('#read')
-            page.click('#close')
-            page.click('footer a:first-child')
+            elif name in ('title','button'):
+                target='#titlemark' if name=='title' else '.arrival .gold'
+                assert frame.locator(target).evaluate("""el=>{
+                    const style=getComputedStyle(el,'::after')
+                    return style.content!=='none' && style.animationName==='none'
+                }""")
+            else:
+                assert frame.locator('.leak').evaluate("""el=>{
+                    const r=el.getBoundingClientRect()
+                    return r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight
+                }""")
+            if name in ('tree','cloud','flower','star','memory','title','button','fence'):
+                page.screenshot(path=out/f'garden-{name}-{w}.png')
+            # The spirit cannot cancel or replace an independently staged effect.
+            frame.locator('.spirit:visible').click()
+            assert frame.get_attribute('body','data-echo')==name
         assert not errors,errors
         page.close()
-    page=browser.new_page(color_scheme='dark',reduced_motion='no-preference')
-    page.goto(url+'sun.html?welcome&spirit=pip')
-    before=page.locator('#meadow').evaluate('c=>c.toDataURL()')
-    for name in effects:
-        page.click('.arrival .spirit')
-        page.wait_for_selector(f'body[data-echo="{name}"]')
-        page.wait_for_selector('body:not([data-echo])')
-        assert page.locator('#meadow').evaluate('c=>c.toDataURL()')==before
-    # Drive the first spontaneous landscape response without user input.
+
+    # Instrument time and random draws without touching scene state.
+    for room in [False,True]:
+        page=browser.new_page(color_scheme='light',reduced_motion='no-preference')
+        page.clock.install()
+        page.add_init_script('Math.random=()=>0.12')
+        page.goto(url+'sun.html'+('' if room else '?welcome'))
+        if room:
+            page.wait_for_selector('.world-stage canvas')
+        button=page.locator('.spirit:visible')
+        def sky():
+            return page.locator('#meadow').evaluate('el=>el.toDataURL()')
+        def face():
+            return button.locator('canvas').evaluate('el=>el.toDataURL()')
+        base=sky()
+        neutral=face()
+        for _ in range(3):
+            button.click()
+            assert face()!=neutral
+            page.clock.run_for(450)
+            assert sky()==base and page.get_attribute('body','data-echo') is None
+            page.clock.run_for(700)
+            assert face()==neutral
+        if room:
+            page.click('#read')
+            page.clock.fast_forward(60000)
+            assert page.get_attribute('body','data-echo') is None
+            page.click('#close')
+        page.close()
+
+    # No click. First event at 45s, not before. No consecutive duplicates.
     auto=browser.new_page(reduced_motion='no-preference')
     auto.clock.install()
-    auto.add_init_script('Math.random=()=>0.15')
-    auto.goto(url+'sun.html?welcome&spirit=pip')
+    auto.add_init_script("Math.random=()=>0")
+    auto.goto(url+'sun.html?welcome')
     auto.wait_for_selector('.arrival .spirit')
-    auto.clock.run_for(11700)
-    expect(auto.locator('body')).to_have_attribute('data-echo','tree')
-    auto.clock.run_for(1800)
+    initial=auto.locator('#meadow').evaluate('c=>c.toDataURL()')
+    auto.clock.run_for(43500)
     assert auto.get_attribute('body','data-echo') is None
+    auto.clock.run_for(1700)
+    assert auto.get_attribute('body','data-echo')=='tree'
+    auto.clock.run_for(2400)
+    assert auto.locator('#meadow').evaluate('c=>c.toDataURL()')==initial
+    auto.clock.run_for(72600)
+    assert auto.get_attribute('body','data-echo')=='cloud'
+
+    # Disallow environment events when the user has disabled motion, and during a greeting.
+    for mode in ('reduce','no-preference'):
+        page=browser.new_page(reduced_motion=mode)
+        page.clock.install()
+        page.add_init_script("Math.random=()=>0")
+        page.goto(url+'sun.html?welcome')
+        page.wait_for_selector('.arrival .spirit')
+        page.clock.run_for(42500)
+        if mode=='no-preference':
+            page.click('.arrival .spirit')
+        page.clock.run_for(3000)
+        assert page.get_attribute('body','data-echo') is None
+        page.close()

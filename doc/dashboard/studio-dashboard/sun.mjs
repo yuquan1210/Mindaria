@@ -1,3 +1,4 @@
+import {worldEvents,exhibits} from './spirits/echo.mjs'
 import {bots,mountBot} from './spirits/bots.mjs'
 import {cast,mountSpirit} from './spirits/art.mjs'
 import {paint} from './meadow.mjs'
@@ -56,12 +57,15 @@ if(/^[abcd]$/.test(variant)){
    $('.brand a').href='?welcome&logo='+variant
  }
 }else if(document.body.classList.contains('opening'))$('#titlemark').innerHTML=wordmark()
+const preview=new URLSearchParams(location.search).get('demo')
+const demo=Object.hasOwn(exhibits,preview)?preview:''
 let night=sessionStorage.getItem('mindoria-theme')===null ? matchMedia('(prefers-color-scheme:dark)').matches : sessionStorage.getItem('mindoria-theme')==='night'
+if(demo)night=demo==='star'
 let paused=matchMedia('(prefers-reduced-motion:reduce)').matches
 let renderer
 const query=new URLSearchParams(location.search)
 const choice=query.get('spirit')
-const spirit=Object.hasOwn(cast,choice)||Object.hasOwn(bots,choice)?choice:'pip'
+const spirit=Object.hasOwn(cast,choice)?choice:'pip'
 const robot=Object.hasOwn(bots,spirit)
 const opening=document.body.classList.contains('opening')
 const button=$(opening?'.arrival .spirit':'.speech .spirit')
@@ -69,91 +73,64 @@ const draw=(robot?mountBot:mountSpirit)(button.querySelector('canvas'),spirit)
 button.title=(robot?bots:cast)[spirit][0]+' · 点一下'
 button.setAttribute('aria-label',button.title)
 if(!variant){
- const gallery=robot?'spirits/garden.html':'spirits/'
+ const gallery=robot?'spirits/echoes.html':'spirits/'
  $('.arrival a').href='sun.html?spirit='+spirit
  $('.brand a').href='?welcome&spirit='+spirit
- if(opening)$('header').insertAdjacentHTML('afterbegin',`<a id="compare" href="${gallery}">← 精灵对比</a>`)
- else $('footer').insertAdjacentHTML('afterbegin',`<a href="${gallery}">精灵对比</a>　·　`)
+ if(!robot&&opening)$('header').insertAdjacentHTML('afterbegin',`<a id="compare" href="${gallery}">← 精灵对比</a>`)
+ else if(!robot)$('footer').insertAdjacentHTML('afterbegin',`<a href="${gallery}">精灵对比</a>　·　`)
 }
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
-const effects=['tree','fence','title','button','cloud']
-const terrain=['tree','fence','cloud']
-let index=robot?effects.indexOf(bots[spirit][3]):4
-let fault=false,activeEffect='',timers=[]
+let reacting=false,spiritTimers=[],lastTouch=-Infinity
 function resetSpirit(){
- for(const timer of timers)clearTimeout(timer)
- timers=[]
- if(terrain.includes(activeEffect))paint($('#meadow'),night)
- document.body.removeAttribute('data-echo')
- activeEffect=''
- fault=false
+ spiritTimers.forEach(clearTimeout)
+ spiritTimers=[]
+ reacting=false
+ button.classList.remove('hop')
  draw(0)
 }
-function reveal(effect,phase){
- if(!effect)return
- activeEffect=effect
- document.body.dataset.echo=effect
- if(terrain.includes(effect))paint($('#meadow'),night,effect,phase)
-}
-function signal(effect='',demo=false){
- const wasActive=fault
+function greet(){
+ const held=reacting
  resetSpirit()
  if(reduced.matches||paused){
-   fault=!wasActive
-   draw(fault?2:0)
-   if(fault)reveal(effect,1)
+   reacting=!held
+   draw(reacting?2:0)
    return
  }
- fault=true
- const duration=demo?3600:robot?1550:360
+ reacting=true
+ button.classList.add('hop')
  draw(2)
- timers.push(setTimeout(()=>{
-   draw(3)
-   reveal(effect,0)
- },robot?230:180),setTimeout(resetSpirit,duration))
- if(robot){
-   for(const phase of [1,2])timers.push(setTimeout(()=>reveal(effect,phase),230+phase*280))
-   timers.push(setTimeout(()=>draw(0),1100))
- }
+ spiritTimers.push(setTimeout(()=>draw(3),230),setTimeout(resetSpirit,1050))
 }
-function nextEffect(){
- if(!robot)return 'cloud'
- // In the narrow room view the dialogue covers the fence, and trees are offscreen.
- if(!opening&&innerWidth<790)return ['button','title'][index++%2]
- return effects[index++%effects.length]
+button.onclick=()=>{
+ lastTouch=performance.now()
+ greet()
 }
-button.onclick=()=>signal(nextEffect())
-reduced.addEventListener('change',resetSpirit)
-document.addEventListener('visibilitychange',resetSpirit)
-function free(){
- return !document.hidden&&!paused&&!reduced.matches&&!fault&&!$('dialog').open
+function unavailable(){
+ return document.hidden||paused||reduced.matches||$('dialog').open
 }
 function quietMoment(){
- if(free()){
-   draw(1)
-   timers.push(setTimeout(resetSpirit,robot?180:360))
+ if(!unavailable()&&!reacting){
+   if(Math.random()<.1)greet()
+   else{
+     draw(1)
+     spiritTimers.push(setTimeout(resetSpirit,robot?180:360))
+   }
  }
  setTimeout(quietMoment,3400+Math.random()*2900)
 }
-function anomaly(){
- if(free()){
-   if(robot){
-     // A quiet response is more common than a visible break in the scenery.
-     const roll=Math.random()
-     if(roll<.25)signal(nextEffect())
-     else if(roll<.6)signal()
-     else{
-       fault=true
-       document.body.dataset.echo='float'
-       timers.push(setTimeout(resetSpirit,1300))
-     }
-   }else signal(Math.random()<.35?'cloud':'')
- }
- setTimeout(anomaly,18000+Math.random()*20000)
-}
 setTimeout(quietMoment,2400)
-setTimeout(anomaly,10000+Math.random()*8000)
-if(robot&&effects.includes(query.get('demo')))signal(query.get('demo'),true)
+const events=worldEvents({
+ paintScene:(effect,phase)=>paint($('#meadow'),night,effect,phase),
+ night:()=>night,opening,demo,
+ blocked:()=>unavailable()||reacting||performance.now()-lastTouch<5000
+})
+function suspend(){
+ resetSpirit()
+ events.clear()
+}
+reduced.addEventListener('change',suspend)
+document.addEventListener('visibilitychange',suspend)
+window.addEventListener('scroll',()=>{if(!demo)events.clear()},{passive:true})
 function control(id,label,name){
  const button=$(id)
  button.title=label
@@ -164,7 +141,7 @@ function light(){
  if((variant==="b"||variant==="c") && $("#titlemark img"))$("#titlemark img").src="logos/"+variant+(night?"-night":"")+".svg"
  document.documentElement.classList.toggle('night',night)
  control('#theme',night?'切到白天':'切到夜晚',night?'sun':'moon')
- paint($('#meadow'),night,activeEffect,1)
+ events.refresh()
 }
 function playback(){
  document.body.toggleAttribute('data-still',paused)
@@ -172,8 +149,8 @@ function playback(){
  if(paused)renderer?.pause()
  else renderer?.resume()
 }
-$('#theme').onclick=()=>{night=!night;sessionStorage.setItem('mindoria-theme',night?'night':'day');light()}
-$('#play').onclick=()=>{paused=!paused;resetSpirit();playback()}
+$('#theme').onclick=()=>{night=!night;if(!demo)sessionStorage.setItem('mindoria-theme',night?'night':'day');light()}
+$('#play').onclick=()=>{paused=!paused;suspend();playback()}
 window.addEventListener('resize',light)
 light()
 playback()
@@ -261,7 +238,7 @@ document.addEventListener('click',e=>{
  if(!button)return
  const s=stack.at(-1)
  if(button.dataset.open){
-   if(!s)resetSpirit()
+   if(!s)suspend()
    if(s)Object.assign(s,{scroll:content.scrollTop,focus:`#content [data-open="${button.dataset.open}"]`,source:$('#source')?.open,url:$('#url')?.open})
    stack.push({id:button.dataset.open,pick:0})
    render()

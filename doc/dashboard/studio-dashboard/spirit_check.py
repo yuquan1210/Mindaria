@@ -43,6 +43,7 @@ with sync_playwright() as p:
     meadow=page.locator('#meadow')
     initial=meadow.evaluate('c=>c.toDataURL()')
     page.click('.arrival .spirit')
-    page.wait_for_function("base=>document.querySelector('#meadow').toDataURL()!==base",arg=initial)
+    page.wait_for_timeout(260)
+    assert meadow.evaluate('c=>c.toDataURL()')==initial
     page.wait_for_function("base=>document.querySelector('#meadow').toDataURL()===base",arg=initial)
     expect(page.locator('html')).to_have_class('night')

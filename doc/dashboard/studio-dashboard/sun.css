@@ -150,7 +150,7 @@ blockquote{margin:12px 0;padding:12px 18px;background:var(--chip);border-left:4p
  border-inline:3px solid #47362f;pointer-events:none;animation:contacts .95s steps(7,end) both
 }
 [data-echo=button] :is(.arrival .gold,#read){box-shadow:inset 0 -4px #6de9ce,0 3px var(--shade)}
-[data-echo=float] .spirit canvas{animation:float 1.2s steps(6,end)}
+.spirit.hop canvas{animation:float 1.2s steps(6,end)}
 @keyframes float{50%{transform:translateY(-6px) rotate(6deg)}}
 @keyframes decode{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes contacts{from{clip-path:inset(0 0 100% 0);background-position:bottom,100% top}to{clip-path:inset(0);background-position:bottom,0 top}}
@@ -159,3 +159,22 @@ blockquote{margin:12px 0;padding:12px 18px;background:var(--chip);border-left:4p
  *::before,*::after{animation:none!important;transition:none!important}
 }
 body[data-still] *::after{animation:none!important}
+
+/* Non-interactive annotations point back to a flower, a star or a control. */
+.leak{position:fixed;z-index:2;pointer-events:none;--mint:#8affd5;--gold:#ffd472}
+.leak code{display:block;white-space:nowrap;background:#142d35f5;color:var(--mint);
+ font:600 clamp(12px,1vw,15px)/1.55 Menlo,monospace;letter-spacing:0;
+ padding:2px 8px;border-left:3px solid var(--gold);box-shadow:3px 3px #193b4440;animation:decode .44s steps(12,end) both}
+.leak code:after{content:'_';color:var(--gold)}
+.leak:before,.leak:after{content:"";position:absolute;left:var(--pin);transform:translateX(-50%);top:100%}
+.leak:before{width:2px;height:16px;background:#245459;border-left:1px solid var(--mint)}
+.leak:after{margin-top:12px;width:10px;height:10px;border:2px solid #15393d;outline:1px solid var(--mint)}
+.leak.below:before,.leak.below:after{bottom:100%;top:auto}
+.leak.below:after{margin-bottom:12px}
+.leak.element:after{width:3px;height:3px;background:var(--gold);margin-block:11px}
+.leak.element:before{height:13px}
+@media(prefers-reduced-motion:reduce){.leak code{animation:none}}
+.leak.dock:before,.leak.dock:after{display:none}
+.leak.dock code{font-size:11px;line-height:16px;padding:1px 6px}
+.opening header{pointer-events:none}
+.opening header :is(a,button){pointer-events:auto}
