@@ -1,3 +1,4 @@
+import {cast,mountSpirit} from './spirits/art.mjs'
 import {paint} from './meadow.mjs'
 import {readJson,mountScene} from './world/sample.mjs'
 
@@ -8,7 +9,6 @@ const icons={
  moon:['....xxx.....','...xyyx.....','..xyyox...y.','.xyyox...yyy','.xyyox....y.','.xyyox......','.xyyyox....x','.xyyyyxxxxxw','..xyyyyyyyx.','...xoyyyyx..','....xxxxx...'],
  pause:['............','..xxx..xxx..','..xyx..xyx..','..xyx..xyx..','..xyx..xyx..','..xyx..xyx..','..xyx..xyx..','..xyx..xyx..','..xxx..xxx..'],
  play:['..x.........','..xxx.......','..xyyxx.....','..xyyxx.....','..xyyyyxx...','..xyyyyyyxx.','..xyyyyxx...','..xyyxx.....','..xxx.......','..x.........'],
- bud:['........xxxx..','..xxxx.xgggx..','..xgggxggdx...','...xddxgxx....','.....xgx......','...xxxxxxx....','..xwwwwwwwx...','.xwwwwwwwwwx..','.xwwxwwwxwwx..','.xwpwwwwwpwx..','..xwwwxwwwx...','...xooooox....','....xxxxx.....'],
  book:['..xxxxxxxxxx.','.xdggggggggx.','.xdgwwwwwggx.','.xdggggggggx.','.xdgggyggggx.','.xdggyyygggx.','.xdgggyggggx.','.xdggggggggx.','.xxxxxxxxxxx.','.xwwwwwwwwwx.','.xwwwrrwwwwx.','..xxxrrxxxxx.','.....r.......'],
  chest:['..............','..xxxxxxxxxx..','.xtoyooooyotx.','xttoyooooyottx','xttoyooooyottx','xxxxxxxxxxxxxx','xyyyyxxxyyyyyx','xtttxyyyxttttx','xtttxyxyxttttx','xtttxxxxxttttx','xttttttttttttx','.xxxxxxxxxxxx.'],
  map:['.........xxx..','....xxx.xwwx..','..xxwwwxwwwxx.','.xwwggwwwwwbx.','.xwgggwwwrwbx.','.xwwwwwwrwwbx.','.xwwrrwrwwbbx.','.xwrwwrwwbbwx.','.xwwwwwwbwwwx.','.xwwggwwwwxxx.','.xxxxwwxxx....','.....xx.......']
@@ -58,6 +58,60 @@ if(/^[abcd]$/.test(variant)){
 let night=sessionStorage.getItem('mindoria-theme')===null ? matchMedia('(prefers-color-scheme:dark)').matches : sessionStorage.getItem('mindoria-theme')==='night'
 let paused=matchMedia('(prefers-reduced-motion:reduce)').matches
 let renderer
+const query=new URLSearchParams(location.search)
+const spirit=Object.hasOwn(cast,query.get('spirit'))?query.get('spirit'):'dew'
+const opening=document.body.classList.contains('opening')
+const button=$(opening?'.arrival .spirit':'.speech .spirit')
+const draw=mountSpirit(button.querySelector('canvas'),spirit)
+button.title=cast[spirit][0]+' · 查看异常'
+button.setAttribute('aria-label',button.title)
+if(!variant){
+ $('.arrival a').href='sun.html?spirit='+spirit
+ $('.brand a').href='?welcome&spirit='+spirit
+ const link='<a id="compare" href="spirits/">← 精灵对比</a>'
+ if(opening)$('header').insertAdjacentHTML('afterbegin',link)
+ else $('footer').insertAdjacentHTML('afterbegin','<a href="spirits/">精灵对比</a>　·　')
+}
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+let fault=false,drift=false,timers=[]
+function resetSpirit(){
+ for(const timer of timers)clearTimeout(timer)
+ timers=[]
+ if(drift)paint($('#meadow'),night)
+ drift=false
+ fault=false
+ draw(0)
+}
+function signal(echo=false){
+ const wasBroken=fault
+ resetSpirit()
+ if(reduced.matches||paused){
+   fault=!wasBroken
+   draw(fault?2:0)
+   return
+ }
+ fault=true
+ draw(2)
+ timers.push(setTimeout(()=>{
+   draw(3)
+   if(echo){drift=true;paint($('#meadow'),night,true)}
+ },180),setTimeout(resetSpirit,360))
+}
+button.onclick=()=>signal(true)
+reduced.addEventListener('change',resetSpirit)
+function quietMoment(){
+ if(!document.hidden&&!paused&&!reduced.matches&&!fault&&!$('dialog').open){
+   draw(1)
+   timers.push(setTimeout(resetSpirit,360))
+ }
+ setTimeout(quietMoment,3400+Math.random()*2900)
+}
+function anomaly(){
+ if(!document.hidden&&!paused&&!reduced.matches&&!fault&&!$('dialog').open)signal(Math.random()<.35)
+ setTimeout(anomaly,26000+Math.random()*29000)
+}
+setTimeout(quietMoment,2400)
+setTimeout(anomaly,10500+Math.random()*5000)
 function control(id,label,name){
  const button=$(id)
  button.title=label
@@ -76,7 +130,7 @@ function playback(){
  else renderer?.resume()
 }
 $('#theme').onclick=()=>{night=!night;sessionStorage.setItem('mindoria-theme',night?'night':'day');light()}
-$('#play').onclick=()=>{paused=!paused;playback()}
+$('#play').onclick=()=>{paused=!paused;resetSpirit();playback()}
 window.addEventListener('resize',light)
 light()
 playback()

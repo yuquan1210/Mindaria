@@ -1,5 +1,5 @@
 // Draw the landscape outside the existing 4:3 room on a low-resolution grid.
-export function paint(canvas,night){
+export function paint(canvas,night,drift=false){
   const unit=innerWidth<650?3:4
   const w=canvas.width=Math.ceil(innerWidth/unit)
   const h=canvas.height=Math.ceil(innerHeight/unit)
@@ -45,6 +45,13 @@ export function paint(canvas,night){
   }
   cloud(w*.09,h*.26,1.15);cloud(w*.87,h*.19,1.5)
   cloud(w*.22,h*.105,.55);cloud(w*.98,h*.37,.7)
+  if(drift){
+    const x=Math.round(w*.87),y=Math.round(h*.19)-3
+    c.drawImage(canvas,x-33,y,52,3,x-29,y,52,3)
+    rect('#76eff1',x-24,y,6,1)
+    rect('#fa95a5',x-20,y+5,3,1)
+    rect(color('#fffdf1','#706496'),x-31,y-2,2,2)
+  }
   if(!night)for(const [x,y] of [[.16,.34],[.19,.31],[.82,.28]]){
     rect(x*w,y*h,2,1,'#568396');rect(x*w+2,y*h+1,1,1,'#568396');rect(x*w+3,y*h,2,1,'#568396')
   }

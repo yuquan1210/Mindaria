@@ -11,6 +11,7 @@ with tempfile.TemporaryDirectory() as folder:
     for name in ("index.html", "design.css", "room.png", "second.css", "second.mjs", "sun.html", "sun.css", "sun.mjs", "meadow.mjs", "logos.html"):
         shutil.copy(root / name, folder)
     shutil.copytree(root / "logos", Path(folder) / "logos")
+    shutil.copytree(root / "spirits", Path(folder) / "spirits")
     dashboard = root.parents[2] / "dashboard"
     for asset in ("assets/assets_manifest.json", "assets/studio.png", "assets/desk.png",
                   "assets/tea.png", "assets/resident.png", "fixtures/studio-furnished-v1.json",

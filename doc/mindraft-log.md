@@ -1314,3 +1314,5 @@ PR #35 已合并（88fe88b），main 同步后建立 codex/studio-entertainment�
 2026-12-18 · 用户确认品牌 **Mindoria**，标语「A little world made of you.」「一个由你构成的小世界。」[隔离原型](dashboard/studio-dashboard/SUN.md)增加像素字标和「Welcome back to Mindoria.」启动画面。Chrome 双视口昼夜切换、主题保留、进屋与既有路径及 14 组宽高检查通过。未更改生产界面、仓库名和技术路径。
 
 2026-12-18 · Mindoria [四版标志](dashboard/studio-dashboard/SUN.md#mindoria-标志选向)已制作，含独立 SVG 图标及 B、C 的浅色字标。仅隔离原型供选向，未替换默认品牌图形。
+
+2026-12-18 · 用户希望温馨草地偶尔显露模拟世界的异常。完成[缝光、逆露、迟羽、重影四版精灵](dashboard/studio-dashboard/SPIRITS.md)，移除原型及 A、D 字标上的植物。Chrome 运行 spirit_check.py、sun_check.py、logo_check.py 通过，覆盖两类精灵状态、云层复原、昼夜、导航与阅读。待用户选向，未改动生产功能。

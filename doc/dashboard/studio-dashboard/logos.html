@@ -24,7 +24,7 @@ footer a{margin-left:12px}
 <header><h1>Mindoria</h1><span>点击字标查看启动画面　·　<a href="sun.html?welcome">原版</a></span></header>
 <main></main>
 <script>
-document.querySelector('main').innerHTML=['新芽','书页山谷','星门','小芽'].map((title,i)=>{
+document.querySelector('main').innerHTML=['星点','书页山谷','星门','水镜'].map((title,i)=>{
  const k='abcd'[i],url='sun.html?welcome&logo='+k
  return `<section><div class="row"><span>${k.toUpperCase()}　${title}</span><a href="${url}">启动预览 ↗</a></div>
  <a class="full" href="${url}"><img src="logos/${k}.svg" alt="Mindoria ${title}"></a>

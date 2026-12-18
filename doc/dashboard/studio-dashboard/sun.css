@@ -126,3 +126,9 @@ blockquote{margin:12px 0;padding:12px 18px;background:var(--chip);border-left:4p
 .night #titlemark img{filter:drop-shadow(1px 1px 0 #fff8d8) drop-shadow(-1px -1px 0 #fff8d8) drop-shadow(0 0 8px #f2f3ff55)}
 .brand img{width:40px;height:40px}
 #compare{margin-right:auto;font-size:14px;background:var(--cream);padding:6px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.spirit{flex:none;position:relative;line-height:0;border-radius:10px}
+.spirit canvas{width:100%;height:auto;image-rendering:pixelated}
+.arrival .spirit{width:clamp(78px,12vh,118px);filter:drop-shadow(0 5px 0 #28594333)}
+.arrival:has(.spirit){margin-top:clamp(24px,7vh,98px)}
+.speech .spirit{width:72px}
+@media(max-width:650px){.speech .spirit{width:50px}.arrival .spirit{width:88px}}

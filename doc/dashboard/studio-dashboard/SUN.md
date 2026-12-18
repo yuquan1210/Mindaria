@@ -6,15 +6,17 @@
 
 2026-12-18 · D 品牌版，基于 1e13d20。用户选定 D 的生活游戏方向，希望这里像属于自己的虚拟精神世界。用户确认品牌名 Mindoria 和双语标语，取代暂名「晴间」。原型与实施范围待确认。
 
+当前探索[四版 AI 精灵](SPIRITS.md)。字标 A 和 D 已去掉植物。
+
 ## 启动画面
 
-小芽在草地上说「Welcome back to Mindoria.」。点「进入小屋」继续，点左上角品牌可回看。昼夜选择在当前标签页内保留。仍可直接打开小屋，启动画面是否每次显示留待试用。
+精灵在草地上说「Welcome back to Mindoria.」。点「进入小屋」继续，点左上角品牌可回看。昼夜选择在当前标签页内保留。仍可直接打开小屋，启动画面是否每次显示留待试用。
 
 [白天](../../screenshots/studio-dashboard/sun-welcome-1440.png) · [夜晚](../../screenshots/studio-dashboard/sun-welcome-night-1440.png) · [手机白天](../../screenshots/studio-dashboard/sun-welcome-390.png) · [手机夜晚](../../screenshots/studio-dashboard/sun-welcome-night-390.png)
 
 ## 一次回家
 
-第一次打开时，先让人认出自己的小屋。小人在做什么、屏幕下方的小芽说了什么，任意一个都可以成为停留的理由。小芽是对话框图标，不新增房间角色。玩家可以看看就走。再次回来时，熟悉的物件保留原位，观察和记忆随笔记变化。无需签到、积分、任务或连续打卡。
+第一次打开时，先让人认出自己的小屋。小人在做什么、屏幕下方的精灵说了什么，任意一个都可以成为停留的理由。精灵是对话框图标，不新增房间角色。玩家可以看看就走。再次回来时，熟悉的物件保留原位，观察和记忆随笔记变化。无需签到、积分、任务或连续打卡。
 
 | 白天 | 夜晚 |
 | --- | --- |
@@ -26,7 +28,7 @@
 | 当前能力 | 设计与原型路径 | 正式版需覆盖 |
 | --- | --- | --- |
 | 概览、时间、房间、播放 | 小屋常驻。右上暂停与昼夜只影响播放或界面。关面板后原场景接着走 | 自定义标题、真实更新时间、示例标识、房间说明、禁用和静态降级，保持现有主题偏好 |
-| 每日一句、近期笔记 | 小芽对话框轮换 AI 观察、周快照、旧笔记。黄色按钮写明去处 | 近期笔记供自行对照，不作逐句证据。无快照跳过该页。旧笔记从现有列表选择，避免产生模型调用 |
+| 每日一句、近期笔记 | 精灵对话框轮换 AI 观察、周快照、旧笔记。黄色按钮写明去处 | 近期笔记供自行对照，不作逐句证据。无快照跳过该页。旧笔记从现有列表选择，避免产生模型调用 |
 | [记忆档案](../../screenshots/studio-dashboard/sun-memory-1440.png) | 记忆匣 → 成长时间轴和近期笔记、五域观察和标签、性格侧写。关掉回原对话页。[手机](../../screenshots/studio-dashboard/sun-memory-390.png) | 兼容周快照和压缩节点，保留累计数、归档时间、标签，缺项分别提示 |
 | [分类笔记](../../screenshots/studio-dashboard/sun-note-1440.png) | 笔记本 → 领域与子类 → 分析段落 → 展开模拟原文 → 相关段落 → 返回。[手机](../../screenshots/studio-dashboard/sun-note-390.png) | 保留分页、双布局、现有深链、目标块定位、来源和阅读位置。原文内嵌仅示意，正式版依现有可用来源决定，不增加读取接口 |
 | 网页摘要 | 首篇笔记 → 模拟网页摘要 → 生成 → 首次失败 → 重试成功 | 复用现有请求、缓存与错误处理。原型不发请求 |
@@ -56,9 +58,9 @@
 
 | 版本 | 设计取舍 | 桌面 | 手机 |
 | --- | --- | --- | --- |
-| A 新芽 | 保留蜂蜜色像素字，首字母长出新芽，适合日夜场景 | [白天](../../screenshots/studio-dashboard/logo-a-day-1280.png) · [夜晚](../../screenshots/studio-dashboard/logo-a-night-1280.png) | [白天](../../screenshots/studio-dashboard/logo-a-day-390.png) · [夜晚](../../screenshots/studio-dashboard/logo-a-night-390.png) |
+| A 星点 | 保留蜂蜜色像素字，首字母上方出现青色星点 | [白天](../../screenshots/studio-dashboard/logo-a-day-1280.png) · [夜晚](../../screenshots/studio-dashboard/logo-a-night-1280.png) | [白天](../../screenshots/studio-dashboard/logo-a-day-390.png) · [夜晚](../../screenshots/studio-dashboard/logo-a-night-390.png) |
 | B 书页山谷 | 翻开笔记就是山谷与日出，阅读感最强 | [白天](../../screenshots/studio-dashboard/logo-b-day-1280.png) · [夜晚](../../screenshots/studio-dashboard/logo-b-night-1280.png) | [白天](../../screenshots/studio-dashboard/logo-b-day-390.png) · [夜晚](../../screenshots/studio-dashboard/logo-b-night-390.png) |
 | C 星门 | 把 o 变成一扇门，星光下的小路通往内心世界。小图标会损失山路细节 | [白天](../../screenshots/studio-dashboard/logo-c-day-1280.png) · [夜晚](../../screenshots/studio-dashboard/logo-c-night-1280.png) | [白天](../../screenshots/studio-dashboard/logo-c-day-390.png) · [夜晚](../../screenshots/studio-dashboard/logo-c-night-390.png) |
-| D 小芽 | 用对话框的小芽和圆润的字形增强陪伴感 | [白天](../../screenshots/studio-dashboard/logo-d-day-1280.png) · [夜晚](../../screenshots/studio-dashboard/logo-d-night-1280.png) | [白天](../../screenshots/studio-dashboard/logo-d-day-390.png) · [夜晚](../../screenshots/studio-dashboard/logo-d-night-390.png) |
+| D 水镜 | 用倒映黄昏的水滴与圆润的字形增强陪伴感 | [白天](../../screenshots/studio-dashboard/logo-d-day-1280.png) · [夜晚](../../screenshots/studio-dashboard/logo-d-night-1280.png) | [白天](../../screenshots/studio-dashboard/logo-d-day-390.png) · [夜晚](../../screenshots/studio-dashboard/logo-d-night-390.png) |
 
 沿用上面的预览服务，运行 `python doc/dashboard/studio-dashboard/logo_check.py`。在 Chrome、默认缩放、DPR 1、1280×900 和 390×844 顶部对比相同合成场景。逐一打开、切换昼夜、进入小屋、返回字标与对比页。对比页另列 48、32、16 px 图标。B、C 夜版改用浅色字形。
