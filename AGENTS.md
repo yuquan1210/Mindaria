@@ -23,9 +23,8 @@ Mindraft 是本地运行的个人笔记分析引擎。用户用 Obsidian 在 `no
 
 ## 当前状态
 
-- **工作室首发尚未完成（2026-12-18）。第 4 阶段[轻量盘点](doc/pixel-world/COVERAGE.md)已完成，已批准新增 15 件，[4B 运动批](doc/pixel-world/batches/studio-sports/README.md)五件已通过用户验收（PR #35）。[B 批娱乐两件](doc/pixel-world/batches/studio-entertainment/README.md)已通过用户验收（PR #36），累计 44 件。[C 批宠物](doc/pixel-world/batches/studio-pets/README.md)已验收（PR #37），累计 46 件。[D–F 六件合批](doc/pixel-world/batches/studio-finale/README.md)已验收（PR #38），累计 52 件。第 4 阶段完成，第 5 阶段未启动。** 新会话先读[七阶段路线图](doc/pixel-world/PLAN.md#roadmap)和[当前停点](doc/pixel-world/HANDOFF.md#当前停点)。工作室阶段编号独立于下方项目 Phase。
-- 第 1–3 阶段已完成多件放置（PR #25）、[原有 37 件复核](doc/pixel-world/CATALOG.md#美术复核进度)（PR #26–31）及[居民四向动作](doc/pixel-world/resident/README.md)（PR #32）。脚凳以第三批、唱机以第四批重导版为准。
-- 第 4 阶段按个人辨识度和房间差异验收，按已批准清单分批制作并逐类验收。第 5 阶段复核整个 Dashboard 并完成确认的 UI 改进，保持像素世界和后端逻辑不变。两阶段均为首发必需。第 6 阶段房间整理、第 7 阶段收纳、轮换和专属动画留到首发后。
+- **工作室首发尚未完成（2026-12-18）。** 第 1–4 阶段已验收，原有 37 件和新增 15 件共 52 件（截至 PR #38）。第 5 阶段尚未启动，完成后再做首发检查。第 6–7 阶段留到首发后。工作室编号独立于项目 Phase。
+- 新会话先读[七阶段路线图](doc/pixel-world/PLAN.md#roadmap)和[当前停点](doc/pixel-world/HANDOFF.md#当前停点)。按任务选择下方工作流。
 - **交接维护。** 阶段变更时在同一 PR 同步本节、路线图、交接、[产品方案 §9](doc/Mindraft.md#studio-release)和[实现日志](doc/mindraft-log.md)。如记录冲突，先核对当前分支、对应 PR 和最新 `origin/main` 的路线图与交接，保留进行中的分支工作。区分分支提案和已合并进度，合并后从更新的 main 核验下一步。
 
 - **Phase 1–3 已完成**，用户于 2026-09-12 确认 API 配置和人工测试通过。**Phase 4A–4C 已合并**，用户于 2026-12-07 验收像素世界 MVP。
@@ -96,32 +95,11 @@ python -m pytest tests/           # 测试（test_llm_real.py 有配置 key 时�
 - 遇到设计或实现问题，先查项目已有证据，再在线搜索同类游戏、设计工具或项目中的相似问题。优先看官方文档、开发者记录、源代码和论文。对照 Mindraft 的网格、交互、数据兼容和交付范围，判断这些做法适用的条件与代价。优先复用适用的做法，有明确缺口时再设计新的方案。
 - 验证改动时按下方 PR 验收规则选择相关自动化测试、真实 vault 场景和合成场景。需要纯离线 Python 回归时，可用 `python -m pytest tests/ --ignore=tests/test_llm_real.py`。
 
-## 像素世界持续开发
+## 专项工作流
 
-新增物件或调整已有物件的造型、尺寸、采样或位置时按[像素世界物件批次工作流](doc/pixel-world/WORKFLOW.md)执行。主 Agent 组织批次，使用独立子 Agent 复核成品，完成可见比例、房间和发布验证后统一交给用户验收。持续更新分支上的批次记录，便于新会话从最后一个已验证步骤继续。
-
-### 美术比例与渲染
-
-- **首版导出就做同屏对照。** 按[首版检查表](doc/pixel-world/WORKFLOW.md#first-export-review)先保存同机位基线。每件指定同类物件作比例参照，用已验收书桌作边线参照。写明预期的可见宽高关系和最重要的辨识细节。第一次导出就在实际 Dashboard 检查桌面和窄屏 DPR 1，再看 DPR 2。已验收物件作为固定参照，通常不重开。发现共性问题时横查本批同类物件，只重导受影响项。
-- **先看整间房，再看单件。** 独立复核者先看无标注的完整 Dashboard，读制作目标和尺寸前回答「如果能调整这间房的画面，你最想改哪几处，为什么？」最多三处，没有明显问题可直接说明。检查配色、留白和视觉重心。若物件能认出却仍显突兀，尝试不同造型或配色，在同机位比较后选定。见[美术 03 对照](doc/pixel-world/WORKFLOW.md#studio-art-03-checks)。
-- **分开检查细节密度和内部比例。** 在桌面与窄屏 DPR 1 下，把纹理、高光和细线与书桌及同类物件对照。若细节缩成杂点、显得过亮或比周围物件精细太多，先合并次要线条和明暗色块。重画前记录关键部位的相对长度，重画后同尺寸复核，避免简化时改变原有比例。见[美术 04 大提琴](doc/pixel-world/WORKFLOW.md#studio-art-04-checks)。
-- **复核参照选择和附属物。** 独立复核者自己选最接近的比例参照，包含同批物件，再对照制作目标。按用途比较实际相关的部位，例如桌面可用空间、座面内宽或并排画框的外沿。若更近的参照暴露比例问题，先解决差异再放行。桌面和窄屏 DPR 1 下检查显眼的附属物能否看懂、与主体的关系是否清楚。缩小后若配件挤成一团，优先简化配件并保留主体辨识点。见[美术 02 对照](doc/pixel-world/WORKFLOW.md#studio-art-02-checks)。
-- **逐件记录比例、清晰度和整体协调性。** 生产者和独立复核者分别检查。比例上限通过仍需看有无过大、过小。逐项对照书桌的直边、斜线、脚点和明暗分界，关键轮廓断裂、比书桌明显模糊或小件融入承托面时先修正。参考[已验收手冲与手记](doc/screenshots/studio-art-01/after/notebook-desktop.png)和[窄屏计时器与茶桌](doc/screenshots/studio-art-01/after/timer-narrow.png)。
-
-- **以当前像素世界的实际 Dashboard 画面为基准。** 沿用正交俯视视角、中性室内底色和清晰的像素轮廓。当前房间为 16×12 格，每格 16 逻辑像素，居民帧为 16×24 逻辑像素。用[已确认的家具比例图](doc/screenshots/pixel-world-option-a/furniture-scale.png)比对新物件。参考尺寸和当前导出倍率见[素材说明](dashboard/assets/README.md)，实际尺寸以[素材清单](dashboard/assets/assets_manifest.json)为准。
-- **分别核对角色比例、地面占地和放置锚点。** 用相同镜头和地面基准把新物件与角色、相近家具并排查看。检查椅面与桌面的关系、不同茶具的相对大小、物件脚点落在哪里，以及它会占用哪些可走格。新地面位置按物件占地和路径校验，桌面和墙面使用房间锚点。仍需在房间内核对深度、遮挡、承托家具与站点。
-- **在有家具的房间里判断大小和风格。** 每件物品都要和居民、相近的已验收家具同屏查看。按正常浏览距离判断能否一眼辨认、比例是否合适、轮廓粗细、明暗、配色和透视是否与房间协调。检查静止、居民经过和交互时的间距与遮挡。比例上限只能排除过大的物件，过小或难以辨认也要修正。
-- **逐件验收清晰度。** 记录逻辑尺寸、可见边界、PNG 分辨率及清单的 `sprite_scale`（当前 4×，房间 PNG 为 1024×768）。逻辑网格用于摆放与寻路，脚点决定前后遮挡，显示尺寸由 Dashboard 适配。用最终导出在 Dashboard 正常缩放下查看桌面、窄屏和高像素密度屏幕，比较周围家具的清晰度，检查模糊、断线、锯齿、白边和细节丢失。调整尺寸或采样时从高分辨率源图重导，重新测量、截图并独立复核。批次记录写明各视口的结论及仍可见的限制。参考[墙架验收示例](doc/pixel-world/WORKFLOW.md#in-room-visual-review)。
-
-### 批次交付与兼容
-
-- **按习惯覆盖规划独立物件。** 见[工作室首发计划](doc/pixel-world/PLAN.md)和[物件目录](doc/pixel-world/CATALOG.md)。以已验收的 37 件为比例和风格参照。新增前记录习惯依据、现有替代方案、位置和交互，按覆盖缺口排批次。入库时记录稳定 ID、适用槽位、交互、可用于重导出的源图及设置、来源和许可。概念预览经用户确认后，仍需完成运行时导出、清单登记及房间验证，才计入已交付目录。
-- **房间由笔记与记忆驱动。** 首发按独立、持续、尚未表达的习惯选择物件。一次导演调用可提议多件，逐件试放并重算位置，整批验证后一次保存。无统一件数上限，18 件仅为密度参考。缺位置时跳过该件并继续检查其他有依据的候选，全部落空仍可更新行为。目录扩大时检查候选输入规模，按习惯证据、占地、锚点和可达性筛选，并按需加载场景使用的图像。
-- **优先做兼容的素材更新。** 追加素材时沿用兼容的清单版本，保留已发布 ID 与已有交互。改变房间、槽位、碰撞占地或已保存物件的引用时，先用旧存档验证升级方案并保留场景演化记录。迁移失败时保留原状态并报告原因。若用户明确选择重新开始房间，使用仅重置场景的 `--reset-world`。笔记、分析产物和记忆继续供新场景使用。
-- **每批验收都提供实时预览。** 提交用户复核或复验前，用本批最新素材启动本机 Dashboard 示例房间，在浏览器确认画面、行走与交互正常，验收期间保持服务运行。只在聊天里发送可点击的预览链接，分组时标明各链接覆盖的物件。不要把预览地址写入 PR 正文、评论或仓库文件。跨会话先检查服务与素材版本，必要时重启并在聊天里更新链接。
-- **在实际 Dashboard 验收。** 物件批次验收截图须在浏览器打开正常的 Dashboard 页面后截取完整可见视口，保留周围界面和实际显示比例。比例图和局部图用于辅助检查。素材和渲染变更检查 PNG 尺寸、透明边缘、角色比例、走动与遮挡，并打开受影响的现有场景。布局或导演变更补查站点可达、证据匹配、满槽及降级行为。按下方 PR 规则运行相关自动化测试并提供脱敏截图。仅调整展示时可复用真实 vault 的已有场景。
-
-外部参考见 [Unity 像素对齐](https://docs.unity.com/en-us/engine/6000.7/manual/unity2d/2d-urp/2d-pixelperfect/prep-sprites)、[Godot 分辨率与整数缩放](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html)、[Tiled 锚点与碰撞](https://docs.mapeditor.org/en/latest/manual/editing-tilesets/)、[LimeZu 室内素材分批](https://limezu.itch.io/moderninteriors)、[Unity 稳定素材引用](https://docs.unity.com/en-us/engine/6000.0/manual/assets-and-media/import-assets/asset-metadata)和 [Factorio 存档迁移](https://lua-api.factorio.com/latest/auxiliary/migrations.html)。
+- **Dashboard UI**：全站设计复核及后续修订按 [UI 复核工作流](doc/dashboard/WORKFLOW.md)执行。工作室第 5 阶段先交付带截图的优先级清单，由用户确认范围后再实施、独立复核和复验。保持像素世界画面、行为和后端逻辑不变。
+- **像素世界物件**：新增物件或改变造型、尺寸、采样、位置时按[物件批次工作流](doc/pixel-world/WORKFLOW.md)执行。主 Agent 组织批次、维护记录，使用独立子 Agent 复核成品，完成比例、实景和发布验证后提供实时预览，统一交用户验收。
+- **房间与存档**：按[首发计划](doc/pixel-world/PLAN.md)用笔记与记忆驱动添置。保留已发布 ID、交互和演化记录。涉及旧场景时遵守[兼容与迁移规则](doc/pixel-world/WORKFLOW.md#scene-compatibility)，仅在用户明确选择时用 `--reset-world` 重置场景。
 
 ## 阶段分支与 PR
 
