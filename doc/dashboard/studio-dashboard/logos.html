@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mindoria · Logo 选向</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.6 "PingFang SC",sans-serif;color:#263c38;background:#f8f6ed;margin:2vw auto;padding:0 3vw;max-width:1420px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+h1{font:700 32px Georgia;margin:12px 0}
+a{color:inherit;text-underline-offset:4px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px auto}
+section{padding:22px 26px;border-radius:18px}
+section:nth-child(1){background:#feeac2}section:nth-child(2){background:#d9ebdc}section:nth-child(3){background:#e7e1f6}section:nth-child(4){background:#ffdfd6}
+.row{font-size:15px;font-weight:600;letter-spacing:.06em}
+.full{height:clamp(140px,13vw,192px);display:flex;align-items:center;justify-content:center}
+.full img{width:90%;height:83%;object-fit:contain}
+.icons{display:flex;align-items:center;gap:20px}
+.icons img{object-fit:contain}
+footer{border-top:1px solid #3c3d3726;padding-top:13px;font-size:14px}
+footer a{margin-left:12px}
+@media(max-width:760px){main{grid-template-columns:1fr}header{align-items:start;flex-direction:column;gap:0}section{padding:18px}footer{font-size:13px}.icons{gap:10px}.row{font-size:14px}}
+</style>
+<header><h1>Mindoria</h1><span>点击字标查看启动画面　·　<a href="sun.html?welcome">原版</a></span></header>
+<main></main>
+<script>
+document.querySelector('main').innerHTML=['新芽','书页山谷','星门','小芽'].map((title,i)=>{
+ const k='abcd'[i],url='sun.html?welcome&logo='+k
+ return `<section><div class="row"><span>${k.toUpperCase()}　${title}</span><a href="${url}">启动预览 ↗</a></div>
+ <a class="full" href="${url}"><img src="logos/${k}.svg" alt="Mindoria ${title}"></a>
+ <footer><div class="icons">${[48,32,16].map(size=>`<img width="${size}" height="${size}" src="logos/${k}-icon.svg" alt="${size} px">`).join('')}</div>
+ <div>${i===1||i===2?`<a download href="logos/${k}-night.svg">夜版 ↓</a>`:"SVG"}<a download href="logos/${k}.svg">字标 ↓</a><a download href="logos/${k}-icon.svg">图标 ↓</a></div></footer></section>`
+}).join('')
+</script>
+</html>

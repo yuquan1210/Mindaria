@@ -43,7 +43,18 @@ function wordmark(){
  <use href="#letters" stroke="#56372a" stroke-width=".85" fill="#56372a"/>
  <use href="#letters" fill="url(#honey)"/></svg>`
 }
-if(document.body.classList.contains('opening'))$('#titlemark').innerHTML=wordmark()
+const variant=new URLSearchParams(location.search).get('logo')||''
+if(/^[abcd]$/.test(variant)){
+ const opening=document.body.classList.contains('opening')
+ if(opening){
+   $('#titlemark').innerHTML=`<img src="logos/${variant}.svg" alt="Mindoria">`
+   $('.arrival a').href='sun.html?logo='+variant
+   $('header').insertAdjacentHTML('afterbegin','<a id="compare" href="logos.html">← 四版对比</a>')
+ }else{
+   $('.brand span').innerHTML=`<img src="logos/${variant}-icon.svg" alt="">`
+   $('.brand a').href='?welcome&logo='+variant
+ }
+}else if(document.body.classList.contains('opening'))$('#titlemark').innerHTML=wordmark()
 let night=sessionStorage.getItem('mindoria-theme')===null ? matchMedia('(prefers-color-scheme:dark)').matches : sessionStorage.getItem('mindoria-theme')==='night'
 let paused=matchMedia('(prefers-reduced-motion:reduce)').matches
 let renderer
@@ -54,6 +65,7 @@ function control(id,label,name){
  button.innerHTML=icon(name)
 }
 function light(){
+ if((variant==="b"||variant==="c") && $("#titlemark img"))$("#titlemark img").src="logos/"+variant+(night?"-night":"")+".svg"
  document.documentElement.classList.toggle('night',night)
  control('#theme',night?'切到白天':'切到夜晚',night?'sun':'moon')
  paint($('#meadow'),night)

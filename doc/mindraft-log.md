@@ -1312,3 +1312,5 @@ PR #35 已合并（88fe88b），main 同步后建立 codex/studio-entertainment�
 2026-12-18 · 用户选定 D，方向为属于自己的生活游戏。完成[晴间 v1](dashboard/studio-dashboard/SUN.md)隔离原型，沿用已验收的房间和行为。Chrome 桌面和手机路径、12 组额外宽高与键盘返回通过。待用户试用并确认范围，尚未实施生产改动。
 
 2026-12-18 · 用户确认品牌 **Mindoria**，标语「A little world made of you.」「一个由你构成的小世界。」[隔离原型](dashboard/studio-dashboard/SUN.md)增加像素字标和「Welcome back to Mindoria.」启动画面。Chrome 双视口昼夜切换、主题保留、进屋与既有路径及 14 组宽高检查通过。未更改生产界面、仓库名和技术路径。
+
+2026-12-18 · Mindoria [四版标志](dashboard/studio-dashboard/SUN.md#mindoria-标志选向)已制作，含独立 SVG 图标及 B、C 的浅色字标。仅隔离原型供选向，未替换默认品牌图形。

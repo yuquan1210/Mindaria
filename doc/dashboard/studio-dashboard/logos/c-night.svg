@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 116" role="img" aria-label="Mindoria">
+<g transform="translate(10 24) scale(1)" color="#fff0cf">
+<g transform="translate(0 0) scale(1)" >
+<path d="M0 0H21L46 50L72 0H90L84 7V68L91 75H63L69 68V19L40 77L10 19V66L18 75H0L6 66V7Z" fill="currentColor" fill-rule="evenodd"/>
+</g>
+<g transform="translate(96 0) scale(1)" >
+<path d="M0 30L17 21V69L23 75H0L5 69V36Z" fill="currentColor" fill-rule="evenodd"/>
+</g>
+<g transform="translate(124 0) scale(1)" >
+<path d="M0 30L17 21V34Q47 7 48 40V68L54 75H32L36 68V42Q36 24 17 39V68L22 75H0L5 68V36Z" fill="currentColor" fill-rule="evenodd"/>
+</g>
+<g transform="translate(182 0) scale(1)" >
+<path d="M24 0L44-9V65L50 70L33 78V68C-8 102-14 12 32 25V7ZM32 34C14 13 1 86 32 63Z" fill="currentColor" fill-rule="evenodd"/>
+</g>
+<g transform="translate(303 0) scale(1)" >
+<path d="M0 30L17 21V38Q30 16 42 25L36 39Q26 30 17 44V68L24 75H0L5 68V36Z" fill="currentColor" fill-rule="evenodd"/>
+</g>
+<g transform="translate(348 0) scale(1)" >
+<path d="M0 30L17 21V69L23 75H0L5 69V36Z" fill="currentColor" fill-rule="evenodd"/>
+</g>
+<g transform="translate(376 0) scale(1)" >
+<path d="M30 46Q33 14 3 38L11 25Q43 15 42 39V66L49 69L33 78L30 68Q5 88 1 66Q-2 52 30 46ZM30 50Q6 55 16 68Q20 73 30 63Z" fill="currentColor" fill-rule="evenodd"/>
+</g>
+<g transform="translate(107 7) scale(1)" >
+<path d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z" fill="#ea9541" />
+</g>
+<g transform="translate(359 7) scale(1)" >
+<path d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z" fill="#ea9541" />
+</g>
+<g transform="translate(235 19) scale(0.62)" >
+<path d="M7 88V43A43 43 0 0 1 93 43V88Z" fill="#332353" />
+<path d="M15 80V43A35 35 0 0 1 85 43V80Z" fill="#8367ba" />
+<path d="M19 80V43A31 31 0 0 1 81 43V80Z" fill="#382e69" />
+<path d="M18 72L31 57L41 66L56 48L64 57L72 52L82 64V80H18Z" fill="#986dca" />
+<path d="M18 76L34 68L41 72L63 59L82 70V80H18Z" fill="#6051a3" />
+<path d="M51 65Q71 68 54 74Q31 81 72 88H32Q20 80 46 73Q63 68 51 65" fill="#fff0bc" />
+<g transform="translate(48 36) scale(1.9)" >
+<path d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z" fill="#ffefb6" />
+</g>
+<g transform="translate(69 32) scale(0.5)" >
+<path d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z" fill="#fff" />
+</g>
+<g transform="translate(30 45) scale(0.4)" >
+<path d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z" fill="#fff" />
+</g>
+<path d="M2 89H98V95H2Z" fill="#332353" />
+</g>
+</g>
+
+</svg>

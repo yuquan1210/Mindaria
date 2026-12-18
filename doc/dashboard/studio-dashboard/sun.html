@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="world/stage.css">
 <link rel="stylesheet" href="sun.css">
 <body>
-<script>if(location.search==='?welcome')document.body.classList.add('opening')</script>
+<script>if(new URLSearchParams(location.search).has('welcome'))document.body.classList.add('opening')</script>
 <section class="welcome" aria-label="欢迎回到 Mindoria">
  <h1 id="titlemark" lang="en">Mindoria</h1>
  <p lang="en">A little world made of you.</p>

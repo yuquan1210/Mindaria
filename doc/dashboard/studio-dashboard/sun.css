@@ -122,3 +122,7 @@ blockquote{margin:12px 0;padding:12px 18px;background:var(--chip);border-left:4p
  .welcome>p{font-size:15px}
 }
 @media(max-height:600px){.opening .welcome{padding-block:74px 30px}.arrival{margin-top:26px}}
+#titlemark img{display:block;width:100%;height:auto}
+.night #titlemark img{filter:drop-shadow(1px 1px 0 #fff8d8) drop-shadow(-1px -1px 0 #fff8d8) drop-shadow(0 0 8px #f2f3ff55)}
+.brand img{width:40px;height:40px}
+#compare{margin-right:auto;font-size:14px;background:var(--cream);padding:6px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}

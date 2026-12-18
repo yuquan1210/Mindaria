@@ -49,3 +49,16 @@
 ## 复现和检查
 
 从仓库根目录运行 `python doc/dashboard/studio-dashboard/preview.py`，另一个终端运行 `python doc/dashboard/studio-dashboard/sun_check.py`。预览只复制白名单内的设计稿、原渲染器、素材和 studio-furnished-v1，未读写真实笔记。Chrome 159.0.8154.108，DPR 1，默认缩放，1440×900 和 390×844，从顶部进入，截图按脚本操作。日夜与播放、观察翻页、三类记忆、按领域选笔记、原文展开、模拟失败与重试、关联跳转和返回、图节点选择与恢复均通过。另测 320–1920 的 14 组宽高、减少动态效果初始暂停、键盘进入和 Esc 焦点恢复。修复 1101 和 1251 宽标题区与房间相交后复测通过。未测试真实数据与生产页面。
+
+## Mindoria 标志选向
+
+基于 cfde0b8。[四版并排](../../screenshots/studio-dashboard/logos.png) · [SVG 原件](logos/)。保留原像素字标作为基线。独立设计的路径字形不需要本机字体。启动画面用完整字标，进入小屋后左上显示独立图标，点品牌可回看，未变更默认方案。
+
+| 版本 | 设计取舍 | 桌面 | 手机 |
+| --- | --- | --- | --- |
+| A 新芽 | 保留蜂蜜色像素字，首字母长出新芽，适合日夜场景 | [白天](../../screenshots/studio-dashboard/logo-a-day-1280.png) · [夜晚](../../screenshots/studio-dashboard/logo-a-night-1280.png) | [白天](../../screenshots/studio-dashboard/logo-a-day-390.png) · [夜晚](../../screenshots/studio-dashboard/logo-a-night-390.png) |
+| B 书页山谷 | 翻开笔记就是山谷与日出，阅读感最强 | [白天](../../screenshots/studio-dashboard/logo-b-day-1280.png) · [夜晚](../../screenshots/studio-dashboard/logo-b-night-1280.png) | [白天](../../screenshots/studio-dashboard/logo-b-day-390.png) · [夜晚](../../screenshots/studio-dashboard/logo-b-night-390.png) |
+| C 星门 | 把 o 变成一扇门，星光下的小路通往内心世界。小图标会损失山路细节 | [白天](../../screenshots/studio-dashboard/logo-c-day-1280.png) · [夜晚](../../screenshots/studio-dashboard/logo-c-night-1280.png) | [白天](../../screenshots/studio-dashboard/logo-c-day-390.png) · [夜晚](../../screenshots/studio-dashboard/logo-c-night-390.png) |
+| D 小芽 | 用对话框的小芽和圆润的字形增强陪伴感 | [白天](../../screenshots/studio-dashboard/logo-d-day-1280.png) · [夜晚](../../screenshots/studio-dashboard/logo-d-night-1280.png) | [白天](../../screenshots/studio-dashboard/logo-d-day-390.png) · [夜晚](../../screenshots/studio-dashboard/logo-d-night-390.png) |
+
+沿用上面的预览服务，运行 `python doc/dashboard/studio-dashboard/logo_check.py`。在 Chrome、默认缩放、DPR 1、1280×900 和 390×844 顶部对比相同合成场景。逐一打开、切换昼夜、进入小屋、返回字标与对比页。对比页另列 48、32、16 px 图标。B、C 夜版改用浅色字形。
