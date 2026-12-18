@@ -23,7 +23,7 @@ Mindraft 是本地运行的个人笔记分析引擎。用户用 Obsidian 在 `no
 
 ## 当前状态
 
-- **工作室首发尚未完成（2026-12-18）。** 第 1–4 阶段已验收，原有 37 件和新增 15 件共 52 件（截至 PR #38）。第 5 阶段已启动，[第二轮概念](doc/dashboard/studio-dashboard/README.md)待用户选向，完成后再做首发检查。第 6–7 阶段留到首发后。工作室编号独立于项目 Phase。
+- **工作室首发尚未完成（2026-12-18）。** 第 1–4 阶段已验收，原有 37 件和新增 15 件共 52 件（截至 PR #38）。第 5 阶段已启动，[晴间交互原型](doc/dashboard/studio-dashboard/SUN.md)待用户确认体验与范围，完成后再做首发检查。第 6–7 阶段留到首发后。工作室编号独立于项目 Phase。
 - 新会话先读[七阶段路线图](doc/pixel-world/PLAN.md#roadmap)和[当前停点](doc/pixel-world/HANDOFF.md#当前停点)。按任务选择下方工作流。
 - **交接维护。** 阶段变更时在同一 PR 同步本节、路线图、交接、[产品方案 §9](doc/Mindraft.md#studio-release)和[实现日志](doc/mindraft-log.md)。如记录冲突，先核对当前分支、对应 PR 和最新 `origin/main` 的路线图与交接，保留进行中的分支工作。区分分支提案和已合并进度，合并后从更新的 main 核验下一步。
 

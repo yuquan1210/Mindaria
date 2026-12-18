@@ -59,7 +59,7 @@ if(/^[abc][012]?$/.test(key)){
    d:'在晴空下看一会儿小人，再翻开一篇日记。', e:'把房间和观察装订在一起，按日期翻读。', f:'在今天和上周之间切换，听听自己的变化。'
  }
  const lineup=keys=>`<main>${[...keys].map(k=>`<a href="?${k}"><img alt="${names[k]}首屏" src="${k}.png"><h3>${k.toUpperCase()}　${names[k]}　↗</h3>${captions[k]}</a>`).join('')}</main>`
- document.body.innerHTML=`<header>${brand} 工作室 · 05</header>
+ document.body.innerHTML=`<header>${brand} <a href="sun.html">进入晴间精炼版　→</a></header>
  <h2>第二轮　住在笔记里的自己</h2>
  <p>三间相同的工作室，三种回看自己的方式。点击画面试读，点击左上角名字返回。均为合成内容，第二轮房间实时播放，家具不可点。</p>
  ${lineup('def')}<hr><h2>第一轮　写完之后，如何再遇见自己？</h2><p>初版概念中的房间与导航为静态示意。</p>${lineup('abc')}`
