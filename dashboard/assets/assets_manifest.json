@@ -645,6 +645,84 @@
         2,
         1
       ]
+    },
+    "healthy-meal-station": {
+      "src": "healthy-meal-station.png",
+      "width": 24,
+      "height": 22,
+      "slot_type": "surface",
+      "interactions": [
+        "cook"
+      ],
+      "footprint": [
+        2,
+        1
+      ]
+    },
+    "vocal-mic": {
+      "src": "vocal-mic.png",
+      "width": 12,
+      "height": 24,
+      "slot_type": "surface",
+      "interactions": [
+        "play"
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    "headphone-stand": {
+      "src": "headphone-stand.png",
+      "width": 12,
+      "height": 18,
+      "slot_type": "surface",
+      "interactions": [
+        "listen"
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    "suitcase": {
+      "src": "suitcase.png",
+      "width": 12,
+      "height": 17,
+      "slot_type": "surface",
+      "interactions": [
+        "pack"
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    "vanity-table": {
+      "src": "vanity-table.png",
+      "width": 24,
+      "height": 29,
+      "slot_type": "surface",
+      "interactions": [
+        "wind_down"
+      ],
+      "footprint": [
+        2,
+        1
+      ]
+    },
+    "sofa": {
+      "src": "sofa.png",
+      "width": 40,
+      "height": 24,
+      "slot_type": "surface",
+      "interactions": [
+        "wind_down"
+      ],
+      "footprint": [
+        3,
+        2
+      ]
     }
   }
 }

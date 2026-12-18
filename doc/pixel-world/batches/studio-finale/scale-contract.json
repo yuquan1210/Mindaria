@@ -1,0 +1,8 @@
+{
+  "healthy-meal-station": {"canvas": [24, 22], "reference": "baking-station", "max_width_ratio": 1.04, "max_height_ratio": 1.27},
+  "vocal-mic": {"canvas": [12, 24], "reference": "guitar-stand", "max_width_ratio": 1.05, "max_height_ratio": 0.96},
+  "headphone-stand": {"canvas": [12, 18], "reference": "record-player", "max_width_ratio": 0.79, "max_height_ratio": 0.9},
+  "suitcase": {"canvas": [12, 17], "reference": "hiking-kit", "max_width_ratio": 0.65, "max_height_ratio": 1.06},
+  "vanity-table": {"canvas": [24, 29], "reference": "bedtime-table", "max_width_ratio": 1.57, "max_height_ratio": 1.16},
+  "sofa": {"canvas": [40, 24], "reference": "reading-chair", "max_width_ratio": 1.84, "max_height_ratio": 0.95}
+}

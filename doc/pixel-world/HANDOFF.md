@@ -1,14 +1,14 @@
 # 工作室开发交接 · 第 4 阶段
 
-**2026-12-17 · 首发尚未完成。** [七阶段路线图](PLAN.md#roadmap)第 1–3 阶段已完成。多件放置见 [PR #25](batches/studio-multi-item/README.md)，原有 37 件见[六批验收](CATALOG.md#美术复核进度)，四向行走和交互朝向见 [PR #32](resident/README.md)（合并提交 5320b37）。
+**2026-12-18 · 首发尚未完成。** [七阶段路线图](PLAN.md#roadmap)第 1–3 阶段已完成。多件放置见 [PR #25](batches/studio-multi-item/README.md)，原有 37 件见[六批验收](CATALOG.md#美术复核进度)，四向行走和交互朝向见 [PR #32](resident/README.md)（合并提交 5320b37）。
 
 ## 当前停点
 
-4A [轻量盘点](COVERAGE.md)已完成。用户已确认简化方法，已批准[新增 17 件](COVERAGE.md#已批准清单)。PR #34 已合并（25000de）。[运动批五件](batches/studio-sports/README.md)通过用户验收（PR #35，视觉版 68f03c9），累计 42 件。原有 33 张选址轮廓及新增两张均保留。
+4A [轻量盘点](COVERAGE.md)已完成。用户已确认简化方法，已批准[新增 15 件](COVERAGE.md#已批准清单)。PR #34 已合并（25000de）。[运动批五件](batches/studio-sports/README.md)通过用户验收（PR #35，视觉版 68f03c9），累计 42 件。原有 33 张选址轮廓及新增两张均保留。
 
-1. PR #35 已合并（88fe88b）。PR #36（视觉版 5ebbb85）新增[电视矮柜和主机游戏柜](batches/studio-entertainment/README.md)，两件已通过用户验收，累计 44 件。[C 批宠物](batches/studio-pets/README.md)已验收（PR #37），累计 46 件。以缩小版 5051119 为准。用户希望扩大下一批，建议合并 D–F 剩余八件统一送审。
-2. [十二组实测](batches/studio-entertainment/replay.md)已补测 S2 的追剧、电影与追剧并存、短视频变体。后续批次继续复用同一组观察，注意 S9、S12 误选。见 [C 批回放](batches/studio-pets/replay.md)。
-3. 全部 17 件及对应习惯通过验收后，进入第 5 阶段全站 UI 复核。保持像素世界和后端逻辑不变。发布检查后首发，第 6–7 阶段后置。
+1. PR #35 已合并（88fe88b）。PR #36（视觉版 5ebbb85）新增[电视矮柜和主机游戏柜](batches/studio-entertainment/README.md)，两件已通过用户验收，累计 44 件。[C 批宠物](batches/studio-pets/README.md)已验收（PR #37），累计 46 件。以缩小版 5051119 为准。PR #37 已合并（3c63e89）。[D–F 剩余六件](batches/studio-finale/README.md)在 codex/studio-finale（PR #38）统一复验。用户已确认取消学习台和瑜伽套装，分别复用书桌和拉伸垫。用户已验收视觉版 f3fb8d4，采用去掉叉子的居中沙拉碗。第 4 阶段完成，累计 52 件。
+2. [十二组实测](batches/studio-entertainment/replay.md)已补测 S2 的追剧、电影与追剧并存、短视频变体。[D–F 回放](batches/studio-finale/replay.md)已复测 S9、S12，第二轮 S9 自动重试成功。见 [C 批回放](batches/studio-pets/replay.md)。
+3. 下一步为第 5 阶段全站 UI 复核，尚未启动。保持像素世界和后端逻辑不变。发布检查后首发，第 6–7 阶段后置。
 
 ## 历史记录
 

@@ -1,0 +1,47 @@
+PASS
+Mindraft visible-sprite preflight v1
+Sprite scale: 4×. Visible alpha threshold: >8/255.
+New objects checked: healthy-meal-station, vocal-mic, headphone-stand, suitcase, vanity-table, sofa
+
+healthy-meal-station: canvas approved 24×22; staged 24×22 logical px
+  Reference catalog ID baking-station; approved maximum width ratio 1.04; approved maximum height ratio 1.27
+  PNG 96×88; SHA-256 db18b37f65318ac025be2b54bb8a20fe18ee141705206810bbaf0173133997ef
+  Visible 18×15.5 logical px; baking-station 23×17
+  Visible width ratio 0.783 (max 1.04); height ratio 0.912 (max 1.27)
+  Maximum visible dimensions 23.92×21.59 logical px
+  Reference PNG SHA-256 3309d1222c1ae62bfba64ab6da4b3557ad686d5867e5ae3d9f5d61b49b37730e
+vocal-mic: canvas approved 12×24; staged 12×24 logical px
+  Reference catalog ID guitar-stand; approved maximum width ratio 1.05; approved maximum height ratio 0.96
+  PNG 48×96; SHA-256 d537567d3879c1b5b08e720e7809ef5c8f434ae5fb1f1a7c124adfd8312556b2
+  Visible 8.25×18.75 logical px; guitar-stand 10.5×24.75
+  Visible width ratio 0.786 (max 1.05); height ratio 0.758 (max 0.96)
+  Maximum visible dimensions 11.025×23.76 logical px
+  Reference PNG SHA-256 b35b33f03126c549ae770a7cf2526c0e8d7adc35e0c5f2fecc73c84268aa2e63
+headphone-stand: canvas approved 12×18; staged 12×18 logical px
+  Reference catalog ID record-player; approved maximum width ratio 0.79; approved maximum height ratio 0.9
+  PNG 48×72; SHA-256 d9001972c8fe23ee16ee750e11399eacb53a6cbd40ea08cb5df1e9d9b87421e7
+  Visible 7×10.5 logical px; record-player 14.5×20
+  Visible width ratio 0.483 (max 0.79); height ratio 0.525 (max 0.9)
+  Maximum visible dimensions 11.455×18 logical px
+  Reference PNG SHA-256 40b9b0b10afef62690eea6d1e4f38dee75c1b20b50175b55512aec4a3afc3c43
+suitcase: canvas approved 12×17; staged 12×17 logical px
+  Reference catalog ID hiking-kit; approved maximum width ratio 0.65; approved maximum height ratio 1.06
+  PNG 48×68; SHA-256 47829463ed9f6aaf58254e26ab514183daf1bfb873dee05c8de0a657808c780b
+  Visible 10.25×16 logical px; hiking-kit 17.5×16
+  Visible width ratio 0.586 (max 0.65); height ratio 1.000 (max 1.06)
+  Maximum visible dimensions 11.375×16.96 logical px
+  Reference PNG SHA-256 e07715709622c4fc4b18e63e0f35b310a34cd10f1cd7c49f12fc802dab530f17
+vanity-table: canvas approved 24×29; staged 24×29 logical px
+  Reference catalog ID bedtime-table; approved maximum width ratio 1.57; approved maximum height ratio 1.16
+  PNG 96×116; SHA-256 23ebe8860eeb77e18ddd558973775bb36856d17c198c801ebe82427756b12426
+  Visible 19×24 logical px; bedtime-table 15×24.75
+  Visible width ratio 1.267 (max 1.57); height ratio 0.970 (max 1.16)
+  Maximum visible dimensions 23.55×28.71 logical px
+  Reference PNG SHA-256 724140dd1be88b1ec6eb861e884bc5627bd8c6e230c80aaa353cb1f44e038567
+sofa: canvas approved 40×24; staged 40×24 logical px
+  Reference catalog ID reading-chair; approved maximum width ratio 1.84; approved maximum height ratio 0.95
+  PNG 160×96; SHA-256 1c138f0d0c5808e705c0e5c8758803086de95dc4c5156995bb213c96f0221bbf
+  Visible 37.5×22.25 logical px; reading-chair 21.5×25
+  Visible width ratio 1.744 (max 1.84); height ratio 0.890 (max 0.95)
+  Maximum visible dimensions 39.56×23.75 logical px
+  Reference PNG SHA-256 5331cb14dd827765aa5d51921166a04a2fcd979111d559fe8d5e7d05f1eeedfb

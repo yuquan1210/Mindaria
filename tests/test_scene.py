@@ -591,11 +591,11 @@ def test_nineteen_then_sports_then_full_twenty_updates(world):
     scene.generate_scene(config, memory_for())
     full = scene._read_json(export)
     assert [p["asset_id"] for p in full["props"]] == keys
-    # The old full room still has space for small sports gear. Recompute after each addition.
+    # The remaining gap fits only some single-tile items. Recompute after each addition.
     director.chat_json.return_value = batch(["running-shoes", "basketball-stand"])
     scene.generate_scene(config, memory_for(value="每周跑步和打篮球"))
     offered = json.loads(director.chat_json.call_args.kwargs["user"])["catalog"]["candidate_props"]
-    assert set(offered) == {"running-shoes", "basketball-stand"}
+    assert set(offered) == {"running-shoes", "basketball-stand", "headphone-stand", "suitcase"}
     full = scene._read_json(export)
     assert [p["asset_id"] for p in full["props"]] == keys + ["running-shoes"]
     for i in range(20):
@@ -902,3 +902,73 @@ def test_pet_stations_and_replay(world):
     offered = json.loads(director.chat_json.call_args.kwargs["user"])["catalog"]["candidate_props"]
     assert set(pets).isdisjoint(offered)
     assert scene._read_json(export)["props"] == room["props"]
+
+
+FINAL_HABITS = [
+    ("healthy-meal-station", "按营养计划称量并分装备餐", "做饭", "cook"),
+    ("vocal-mic", "练唱", "线上会议", "play"),
+    ("headphone-stand", "听播客", "听音乐", "listen"),
+    ("suitcase", "出行打包", "规划行程", "pack"),
+    ("vanity-table", "护肤", "普通洗漱", "wind_down"),
+    ("sofa", "在沙发放松", "一次疲劳", "wind_down"),
+]
+
+
+@pytest.mark.parametrize("key,positive,negative,action", FINAL_HABITS)
+def test_studio_final_habits(world, key, positive, negative, action):
+    config, _, export, director, _ = world
+    for pattern in ["我想尝试{}", "朋友每周都在{}", "我只试过一次{}", "我从不{}", "我已经停止{}"]:
+        assert scene.counterexample(scene.PURPOSE[key], [pattern.format(positive)])
+    proposal = batch([key], key, action)
+    director.chat_json.return_value = proposal
+    scene.generate_scene(config, memory_for(value="每周" + negative))
+    assert not scene._read_json(export)["props"]
+    memory = memory_for(value="每周" + positive)
+    scene.generate_scene(config, memory)
+    room = scene._read_json(export)
+    assert [p["asset_id"] for p in room["props"]] == [key]
+    assert room["script"][1]["interaction"] == action
+    export.unlink()
+    scene.generate_scene(config, memory)
+    assert scene._read_json(export) == room
+    assert director.chat_json.call_count == 2
+
+
+@pytest.mark.parametrize("signal,proposed,expected", [
+    ("每周按营养计划称量并分装备餐", "kitchen-prep-cart healthy-meal-station", "healthy-meal-station"),
+    ("每天按营养称量分装食材", "kitchen-prep-cart healthy-meal-station", "healthy-meal-station"),
+    ("每天做饭，每周按营养计划分装备餐", "kitchen-prep-cart healthy-meal-station",
+     "kitchen-prep-cart healthy-meal-station"),
+    ("每天听有声书，每天练普拉提", "record-player stretching-mat headphone-stand",
+     "stretching-mat headphone-stand"),
+    ("每晚听音乐，每周练唱、数字绘画、拼装模型", "sewing-station sketching-easel watercolor-set record-player vocal-mic",
+     "record-player vocal-mic"),
+    ("每周旅行打包，我没有规划行程", "wall-map suitcase", "suitcase"),
+    ("每天备考，每周出行打包", "writing_desk hiking-kit wall-map suitcase", "writing_desk suitcase"),
+])
+def test_specific_activities_do_not_imply_other_props(world, signal, proposed, expected):
+    config, _, export, director, _ = world
+    director.chat_json.return_value = batch(proposed.split())
+    scene.generate_scene(config, memory_for(value=signal))
+    assert [p["asset_id"] for p in scene._read_json(export)["props"]] == expected.split()
+
+
+@pytest.mark.parametrize("key,habit,related,action", [
+    ("writing_desk", "备考", "写作", "write"),
+    ("stretching-mat", "练瑜伽", "拉伸", "stretch"),
+])
+def test_existing_studio_assets_cover_related_habits(world, key, habit, related, action):
+    config, _, export, director, _ = world
+    for pattern in ["我想尝试{}", "朋友每周都在{}", "我只试过一次{}", "我从不{}", "我已经停止{}"]:
+        assert scene.counterexample(scene.PURPOSE[key], [pattern.format(habit)])
+    director.chat_json.return_value = batch([key], key, action)
+    scene.generate_scene(config, memory_for(value="每天" + habit))
+    room = scene._read_json(export)
+    assert [p["asset_id"] for p in room["props"]] == [key]
+    assert room["script"][1]["interaction"] == action
+    director.chat_json.return_value = behavior(script=room["script"])
+    scene.generate_scene(config, memory_for(value=f"每天{related}，每周{habit}"))
+    catalog = json.loads(director.chat_json.call_args.kwargs["user"])["catalog"]
+    assert key not in catalog["candidate_props"]
+    assert scene._read_json(export)["props"] == room["props"]
+    assert director.chat_json.call_count == 2
