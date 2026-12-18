@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="116" stroke="#291d21" stroke-width="2.45" stroke-linejoin="round">
-  <g transform="translate(48 113) scale(0.76) translate(-48 -113)">
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="116" stroke="#291d21" stroke-width="2.25" stroke-linejoin="round">
+  <g transform="translate(48 113) scale(0.87) translate(-48 -113)">
   <path d="M9 68H17V112H9ZM79 68H87V112H79Z" fill="#754638"/>
   <path d="M12 88V109M82 88V109" fill="none" stroke="#c58c64"/>
   <rect x="8" y="64" width="80" height="24" rx="2" fill="#82473b"/>

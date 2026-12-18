@@ -26,11 +26,11 @@
 
 | ID | 逻辑 | PNG | 可见框 | 可见逻辑 | 站点 | 桌面走近 / 窄屏交互 |
 |---|---|---|---|---|---|---|
-| healthy-meal-station | 24×22 | 96×88 | 12,11–84,84 | 18×18.25 | 13,4 | [走近](../../../screenshots/studio-finale/after/practice/healthy-meal-station-desktop-walk.png) / [交互](../../../screenshots/studio-finale/after/practice/healthy-meal-station-narrow-use.png) |
-| vocal-mic | 12×24 | 48×96 | 7,14–42,94 | 8.75×20 | 10,10 | [走近](../../../screenshots/studio-finale/after/practice/vocal-mic-desktop-walk.png) / [交互](../../../screenshots/studio-finale/after/practice/vocal-mic-narrow-use.png) |
+| healthy-meal-station | 24×22 | 96×88 | 12,22–84,84 | 18×15.5 | 13,4 | [走近](../../../screenshots/studio-finale/after/practice/healthy-meal-station-desktop-walk.png) / [交互](../../../screenshots/studio-finale/after/practice/healthy-meal-station-narrow-use.png) |
+| vocal-mic | 12×24 | 48×96 | 8,19–41,94 | 8.25×18.75 | 10,10 | [走近](../../../screenshots/studio-finale/after/practice/vocal-mic-desktop-walk.png) / [交互](../../../screenshots/studio-finale/after/practice/vocal-mic-narrow-use.png) |
 | headphone-stand | 12×18 | 48×72 | 10,28–38,70 | 7×10.5 | 1,7 | [走近](../../../screenshots/studio-finale/after/practice/headphone-stand-desktop-walk.png) / [交互](../../../screenshots/studio-finale/after/practice/headphone-stand-narrow-use.png) |
 | suitcase | 12×17 | 48×68 | 4,2–45,66 | 10.25×16 | 1,7 | [走近](../../../screenshots/studio-finale/after/study/suitcase-desktop-walk.png) / [交互](../../../screenshots/studio-finale/after/study/suitcase-narrow-use.png) |
-| vanity-table | 24×29 | 96×116 | 14,29–82,113 | 17×21 | 10,10 | [走近](../../../screenshots/studio-finale/after/study/vanity-table-desktop-walk.png) / [交互](../../../screenshots/studio-finale/after/study/vanity-table-narrow-use.png) |
+| vanity-table | 24×29 | 96×116 | 10,17–86,113 | 19×24 | 10,10 | [走近](../../../screenshots/studio-finale/after/study/vanity-table-desktop-walk.png) / [交互](../../../screenshots/studio-finale/after/study/vanity-table-narrow-use.png) |
 | sofa | 40×24 | 160×96 | 5,4–155,93 | 37.5×22.25 | 6,9 | [走近](../../../screenshots/studio-finale/after/rest/sofa-desktop-walk.png) / [交互](../../../screenshots/studio-finale/after/rest/sofa-narrow-use.png) |
 
 ### 制作与独立复核
@@ -43,11 +43,11 @@
 
 | 物件 | 制作检查 | 独立复核 |
 |---|---|---|
-| healthy-meal-station | 绿叶、番茄、瓷碗组成主轮廓。木台比原版窄两成，叉齿在窄屏简化 | 宽约烘焙台 78%，比旧餐盒更好认，使用时挡左桌脚 |
-| vocal-mic | 源图缩至 90%，杆与底盘连续，头部低于吉他 | 麦头与防喷罩分开，居民挡底座，麦头保持可见 |
+| healthy-meal-station | 碗缩至第二版的 73%，木台宽度保持 18，叉齿在窄屏简化 | 宽约烘焙台 78%，比旧餐盒更好认，使用时挡左桌脚 |
+| vocal-mic | 源图缩至 84%，杆与底盘连续，头部低于吉他 | 麦头与防喷罩分开，居民挡底座，麦头保持可见 |
 | headphone-stand | 缩至 61%，简化横梁并加深耳罩。桌面和 DPR 2 拱梁清晰 | 高约唱机一半，窄屏只占约 8×12 显示像素，交互时头发遮一侧 |
 | suitcase | 保持原图，箱纹直线和轮子分开 | 与徒步组合等高，宽度更小，走近时遮下角 |
-| vanity-table | 缩至 76%，保留镜框和两脚间隙，镜面斜光与书桌斜笔清晰度接近 | 比床头柜宽 13%，窄屏瓶罐为色块，使用时遮抽屉和腿 |
+| vanity-table | 缩至 87%，保留镜框和两脚间隙，镜面斜光与书桌斜笔清晰度接近 | 比床头柜宽 27%，窄屏瓶罐为色块，使用时遮抽屉和腿 |
 | sofa | 双席内宽约 26，软化直扶手，暖色抱枕与青绿色面料分层 | 总宽约单椅 1.74 倍，双靠枕更平衡，使用时只挡前沿，座缝清楚 |
 
 ### 复现
@@ -80,3 +80,12 @@ python "$B/room.py" check "$room" "$preview_url"
 ```
 
 离线 Python 194、Node 19、Chrome 800/1200 通过。三房实时预览逐一核验素材字节、行走、动作和帧变化。
+
+### 第三轮制作 · 2026-12-18
+
+以 [14e88c0 同机位](../../../screenshots/studio-finale/revision2/)为基线。用户希望沙拉碗更小，梳妆台稍大，立麦再小一点。保持现有上限。碗口约占木台宽度的 2/3，目标改为一半，阴影随碗缩放，木台与叉子不变。梳妆台在前两版之间取值，镜台略低于床头灯。立麦保持底盘脚点，麦头仍接近居民脸高。行李箱、耳机架和沙发不变。
+
+- [沙拉碗与立麦](../../../screenshots/studio-finale/after/practice/desktop.png) · 碗与投影以 (44,54) 为基点缩至 73%，水平左移 2 导出像素。碗口从约 12 缩至 8.75 逻辑像素，和烘焙碗接近，叉子与碗之间留出空隙。立麦沿原脚点从首版 90% 改为 84%，杆身、底盘与防喷罩连续。
+- [梳妆台](../../../screenshots/studio-finale/after/study/desktop.png) · 沿原脚点从首版 76% 调至 87%，可见尺寸从 17×21 增至 19×24，低于首版 22×27.5。镜面与居民头宽接近，桌脚和抽屉与书桌线宽协调。
+- 独立复核先看无标注整屋，提到原耳机架位置略孤立和镜旁小瓶偏挤。对照烘焙碗、吉他、居民、书桌和床头柜后，三件比例、清晰度和遮挡均通过。窄屏叉齿较淡，右侧瓶子靠镜缘。立麦正面交互时头发遮住杆身下段和底盘。走动无穿插。
+- 重跑比例及哈希、三视口、三房实机、14 件密集房和旧档只读校验。复用第二轮 36 组模型输出重新试放，所有位置一致，脚本可用。重新截取 S9–11 与真实库隔离副本画面。本轮没有新增模型调用。

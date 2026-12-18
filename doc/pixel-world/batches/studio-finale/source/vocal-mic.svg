@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="96" stroke="#291d21" stroke-width="2.2" stroke-linejoin="round">
-  <g transform="translate(24 94) scale(0.9) translate(-24 -94)">
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="96" stroke="#291d21" stroke-width="2.35" stroke-linejoin="round">
+  <g transform="translate(24 94) scale(0.84) translate(-24 -94)">
   <ellipse cx="23" cy="85" rx="17" ry="8" fill="#35313a"/>
   <ellipse cx="23" cy="82" rx="17" ry="7" fill="#58606a"/>
   <path d="M10 82Q12 77 21 78" fill="none" stroke="#939595"/>

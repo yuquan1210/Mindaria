@@ -1294,3 +1294,5 @@ PR #35 已合并（88fe88b），main 同步后建立 codex/studio-entertainment�
 2026-12-17 · [4B D–F 八件合批](pixel-world/batches/studio-finale/README.md)分支待验收。新增八种用途和地面物件，保持 2.0.0、旧存档、选址图和通用动作。导演提示区分相近习惯，按证据分句拦截误选。初版瑜伽砖遮住卷口，翻转垫子后重新导出。三视口、16 件同屏、独立复核、三套实时预览、旧档及[隔离回放](pixel-world/batches/studio-finale/replay.md)验证完成。离线 Python 194、Node 19、Chrome 800/1200 通过。已验收 46 件，分支 54 件。等待用户验收。
 
 2026-12-18 · PR #38 [D–F 第二轮](pixel-world/batches/studio-finale/README.md)。按用户决定取消独立学习台、瑜伽套装，备考与瑜伽复用书桌和拉伸垫。4B 新增范围由 17 调整为 15，已验收 46 件，分支 52 件。改用沙拉碗，缩小立麦、耳机架和梳妆台，重画沙发，行李箱不变。重新复核六件三视口、三套实机、14 件同屏、旧档和真实库隔离副本。离线 Python 194、Node 19、Chrome 800/1200 和 [36 组真实导演回放](pixel-world/batches/studio-finale/replay.md)通过。等待用户复验，第 5 阶段未开始。
+
+2026-12-18 · PR #38 [第三轮复验](pixel-world/batches/studio-finale/README.md)。沙拉碗和阴影缩至第二版的 73%，不动桌面与叉子。立麦可见高度从 20 降至 18.75，梳妆台由 17×21 调至 19×24。其余三件未改。三视口、实机交互、独立复核、真实库原场景及 36 组回放位置校验通过。等待用户复验。
