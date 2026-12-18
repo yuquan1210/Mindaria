@@ -5,10 +5,29 @@ sampling or placement. For a revision, repeat the affected checks and review.
 The coding agent owns the batch from the first draft through release
 verification. The owner sees one finished batch after independent review.
 
-For the approved studio release, start with the [engineering handoff](HANDOFF.md).
-PR #25 completed multi-item furnishing and placement checks. Finish reviewing
-the existing 37 items before scheduling additional artwork. The examples below describe
-the art workflow and do not start a new production batch.
+Check the [engineering handoff](HANDOFF.md) for the current scope and the
+[catalog](CATALOG.md) for accepted versions. Examples here are historical.
+For changes to the surrounding Dashboard UI, use the [UI workflow](../dashboard/WORKFLOW.md).
+
+### Scene compatibility
+
+- Follow the [studio plan](PLAN.md) for independent, ongoing habits the room
+  has yet to express. One director call may propose multiple items. Recompute
+  placements after each success, skip blocked candidates, validate the batch
+  and save once. Behavior can still change if nothing fits. The 18-item room
+  is a density example, never a cap.
+- As the catalog grows, check the director input size. Filter by evidence,
+  footprint, anchors and reachability. Load only the images the scene uses.
+  Test occupied slots, evidence matching, reachable stations and fallback
+  behavior when changing the layout or director.
+- Keep the manifest version for compatible additions. Preserve published IDs,
+  interactions and scene history. Test changes to rooms, slots, collision
+  footprints or saved references against old saves before migration. On
+  failure retain the original state and report why. Only use `--reset-world`
+  when the owner explicitly requests a fresh scene. Retain notes, analysis
+  and memory.
+- Count an item as delivered only after runtime export, manifest registration
+  and in-room verification. Concept approval alone leaves these steps open.
 
 ## 1. Plan a small, related batch
 
@@ -37,6 +56,15 @@ existing catalog ID or `resident`, and `max_width_ratio` and
 `max_height_ratio` for the visible sprite. Derive the bounds from the nearest
 approved example in the same family. Keep the limits fixed during production
 and document the reason for any requested change in scope.
+
+Use the [approved scale sheet](../screenshots/pixel-world-option-a/furniture-scale.png)
+and original 37 items as style references. Keep the orthographic top-down view,
+neutral room colors and crisp pixel edges. Check the [asset guide](../../dashboard/assets/README.md)
+and [manifest](../../dashboard/assets/assets_manifest.json) for current dimensions.
+The 16×12 grid uses 16 logical pixels per tile, a 16×24 resident frame and a
+1024×768 room PNG at 4×. Use footprints and paths for floor placement, room
+anchors for walls and tabletops, and foot points for depth. Compare usable
+surfaces and seat heights on the same ground plane at Dashboard display size.
 
 ### First export review
 
@@ -282,6 +310,12 @@ add furniture through the resolver without changing the starter room.
    correct it before handoff. Resize from the original high-resolution source,
    rerun the shared checker, replace affected captures and get a fresh review.
 
+For edge and contrast comparisons see the [pour-over set and notebook](../screenshots/studio-art-01/after/notebook-desktop.png)
+and [timer and tea table](../screenshots/studio-art-01/after/timer-narrow.png).
+Compare straight lines, diagonals, feet and shading boundaries with the desk.
+Fix broken silhouettes, noticeably softer edges and small items that disappear
+against their support.
+
 The approved `wall-bookshelf` illustrates why the room matters. The 16×10.25
 and 20×13 versions passed their respective size ceilings but looked too small.
 The owner chose 23×15 logical pixels (92×60 PNG at 4×). Compare the shelf,
@@ -376,3 +410,7 @@ separates a game's design size from viewport scaling. Those distinctions
 match Mindraft's separate checks for visual scale, placement, and rendered
 viewport. [Tiled tileset properties](https://docs.mapeditor.org/en/latest/manual/editing-tilesets/) ·
 [Godot multiple resolutions](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html)
+
+## References
+
+外部参考见 [Unity 像素对齐](https://docs.unity.com/en-us/engine/6000.7/manual/unity2d/2d-urp/2d-pixelperfect/prep-sprites)、[Godot 分辨率与整数缩放](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html)、[Tiled 锚点与碰撞](https://docs.mapeditor.org/en/latest/manual/editing-tilesets/)、[LimeZu 室内素材分批](https://limezu.itch.io/moderninteriors)、[Unity 稳定素材引用](https://docs.unity.com/en-us/engine/6000.0/manual/assets-and-media/import-assets/asset-metadata)和 [Factorio 存档迁移](https://lua-api.factorio.com/latest/auxiliary/migrations.html)。

@@ -1038,7 +1038,7 @@ run.py 执行
 
 - **第 1–3 阶段已完成。** 多件添置和放置校验（PR #25）、原有 37 件复核（PR #26–31）、[居民四向行走与面向物件交互](pixel-world/resident/README.md)（PR #32）。
 - **第 4 阶段已完成。** [轻量盘点](pixel-world/COVERAGE.md)已完成，新增 15 件均已验收。以个人辨识和不同生活方式的房间差异为目标，[运动批五件](pixel-world/batches/studio-sports/README.md)已验收，[娱乐批两件](pixel-world/batches/studio-entertainment/README.md)已验收，[C 批宠物](pixel-world/batches/studio-pets/README.md)已验收（PR #37），累计 46 件。[D–F 六件合批](pixel-world/batches/studio-finale/README.md)已验收（PR #38），累计 52 件。第 4 阶段完成，第 5 阶段未启动。
-- **第 5 阶段完成后首发。** 复核 Dashboard 全站 UI，实施并复验确认的改进，保持像素世界和后端逻辑不变。
+- **第 5 阶段完成后首发。** 围绕个人反思、记忆积累和发现笔记间的联系，[从零设计 Dashboard](dashboard/WORKFLOW.md)，让用户愿意主动探索并再次打开。用户选定方向、确认交互原型与范围后实施并复验。保留像素世界画面、行为和后端逻辑。
 - **首发后**安排第 6 阶段房间整理与布局优化、第 7 阶段收纳、轮换与专属动画。
 
 [ADR-021](mindraft-log.md#adr-021)取代 4C 每轮单件限制。批量与日常导入共用规则。一次导演调用识别独立且持续的习惯，复用已有物件，逐件检查占地、通路、承托与遮挡，保留旧物原位，整批验证后一次保存。某件放不下时继续尝试其他候选。[18 件房间](screenshots/studio-planning/items-18-desktop.png)仅作密度参考，见[容量实测](pixel-world/CAPACITY.md)。
