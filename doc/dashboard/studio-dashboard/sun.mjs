@@ -10,7 +10,7 @@ import {paint} from './meadow.mjs'
 import {readJson,mountScene} from './world/sample.mjs'
 
 const $=selector=>document.querySelector(selector)
-const colors={x:'#463528',y:'#ffcc49',o:'#dd8539',w:'#fff6cd',g:'#76c554',d:'#348467',r:'#db6952',b:'#73b7d9',t:'#ac6941',p:'#f9b38e',l:'#bbdf69',m:'#42638b'}
+const colors={x:'#463528',y:'#ffcc49',o:'#dd8539',w:'#fff6cd',g:'#76c554',d:'#348467',r:'#db6952',b:'#73b7d9',t:'#ac6941',p:'#f9b38e',l:'#bbdf69',m:'#42638b',c:'#a0deda'}
 const icons={
  sun:['......y......','..y.......y..','....xxxxx....','...xyyyyyx...','..xywwyyyyx..','..xywyyyyyx..','y.xyyyyyyyx.y','..xyyyyyyox..','..xyyyyyoox..','...xoooox...','....xxxxx....','..y.......y..','......y......'],
  moon:['....xxx.....','...xyyx.....','..xyyox...y.','.xyyox...yyy','.xyyox....y.','.xyyox......','.xyyyox....x','.xyyyyxxxxxw','..xyyyyyyyx.','...xoyyyyx..','....xxxxx...'],
@@ -25,14 +25,12 @@ function icon(name){
 }
 const query=new URLSearchParams(location.search)
 const comparing=query.has('memories')
-const memoryKey=Object.hasOwn(memories,query.get('memory'))?query.get('memory'):'file'
-const memoryChoice=memories[memoryKey]
-icons.memory=memoryChoice.art
-$('#memory-name').textContent=memoryChoice.name
+const memoryKey=Object.hasOwn(memories,query.get('memory'))?query.get('memory'):'window'
+icons.memory=memories[memoryKey].art
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
 if(comparing){
  document.body.classList.add('comparing')
- document.title='Mindoria · 小屋入口对比'
+ document.title='Mindoria · 观察室'
  $('#close').setAttribute('aria-label','回到四版对比')
  $('#gallery').hidden=false
  $('#designs').innerHTML=Object.entries(memories).map(([key,entry],i)=>{
@@ -202,7 +200,7 @@ const notes=[
 ]
 const pages=[
  ['今日观察 · AI','你最近几次理清思路，都发生在离开书桌之后。','读「绕远路回家」 ▸','n0'],
- ['上周的记忆','你开始在工作间隙出门走走。有时带着播客，有时只听街上的声音。',`打开${memoryChoice.name} ▸`,'memory'],
+ ['上周的记忆','你开始在工作间隙出门走走。有时带着播客，有时只听街上的声音。','打开观察室 ▸','memory'],
  ['翻到一篇旧笔记','“走到河边才发现耳机没电了。听了一路自行车铃，昨天没写完的那段话，慢慢有了下文。”','读「不戴耳机的散步」 ▸','n2']
 ]
 let turn=0
@@ -229,11 +227,18 @@ function list(s){
  ${notes.map((n,j)=>(!s.domain||s.domain===n[1])&&(!s.topic||s.topic===n[2])?row(j):'').join('')}`
 }
 function memory(s){
- const tabs=['成长时间轴','五域观察','性格侧写']
+ const tabs=['最近的我','五域观察','成长时间轴']
  const views=[
- `<small>12 月 11 日　·　周快照</small><p>${pages[1][1]}</p><small>12 月 4 日　·　周快照</small><p>忙起来时，你总想把每一分钟填满。河边安静的那段路，让你想给自己多留一点空白。</p><h3>最近的笔记</h3>${notes.map((_,j)=>row(j)).join('')}`,
- `<small>活跃标签　#散步　#评审　#表达</small>${['工作 · 开场从讲过程变成讲一个人的故事。','生活 · 回家的路上，你开始愿意绕远。','成长 · 你在试着用更少的页数讲清一件事。','身心 · 散步时偶尔也愿意摘下耳机。','自我 · 你开始在意自己是怎样找到答案的。'].map(t=>`<p>${t}</p>`).join('')}`,
- '<small>AI 侧写 · 基于近期记忆</small><p>你会认真留意别人听懂的瞬间，也会记住自己想通的过程。比起同事的夸奖，那十分钟的路反倒更让你在意。</p>']
+ `<div class="portrait">
+   ${icon(s.choice||'memory')}
+   <div><small>AI 侧写 · 根据近期笔记生成</small>
+    <p>你似乎很在意，听的人能不能跟上你的思路。</p></div>
+  </div>
+  <p>准备评审时，你把七页开场缩成两页，决定先讲一个人怎么用产品。</p>
+  <p>还有一次，同事夸你讲得清楚。你写下想记住的，却是自己下楼买茶、想通怎么开场的那十分钟。</p>
+  <h3>回看最近的笔记</h3>${notes.map((_,j)=>row(j)).join('')}`,
+ `<small>AI 观察 · 活跃标签　#散步　#评审　#表达</small>${['工作 · 开场从讲过程变成讲一个人的故事。','生活 · 回家的路上，你开始愿意绕远。','成长 · 你在试着用更少的页数讲清一件事。','身心 · 散步时偶尔也愿意摘下耳机。','自我 · 你开始在意自己是怎样找到答案的。'].map(t=>`<p>${t}</p>`).join('')}`,
+ `<small>12 月 11 日　·　AI 周快照</small><p>${pages[1][1]}</p><small>12 月 4 日　·　AI 周快照</small><p>忙起来时，你总想把每一分钟填满。河边安静的那段路，让你想给自己多留一点空白。</p>`]
  return `<div class="filters">${tabs.map((t,j)=>`<button data-pick="${j}" aria-pressed="${j===s.pick}">${t}</button>`).join('')}</div><div class="tab-page">${views[s.pick]}</div>`
 }
 function graph(s){
@@ -251,7 +256,7 @@ function detail(s){
  ${j===0?`<details id="url" ${s.url?'open':''}><summary>网页摘要 · 模拟</summary><p>收藏的文章《怎样讲好开场》</p><div id="summary" role="status"><button class="soft" id="fetch">生成摘要</button></div></details>`:''}
  <h3>相关段落</h3>${(j?[0]:[1,2]).map(i=>row(i)+`<p>${notes[i][4]}</p>`).join('')}`
 }
-const views={list:['笔记本',list],memory:[memoryChoice.name,memory],map:['关系图',graph],about:['关于 Mindoria',()=>'<p><i lang="en">A little world made of you.</i><br>一个由你构成的小世界。</p><p>这是交互原型。笔记、原文、记忆和日期都是虚构示例。房间播放离线剧本，暂不支持点击家具。</p><p>翻页可以看到观察、快照和旧笔记。近期笔记供你自行对照，不代表 AI 观察的逐句来源。</p><p>网页摘要演示首次失败和重试成功，不访问网络。关系图只演示三个节点。</p>']}
+const views={list:['笔记本',list],memory:['观察室',memory],map:['关系图',graph],about:['关于 Mindoria',()=>'<p><i lang="en">A little world made of you.</i><br>一个由你构成的小世界。</p><p>这是交互原型。笔记、原文、记忆和日期都是虚构示例。房间播放离线剧本，暂不支持点击家具。</p><p>翻页可以看到观察、快照和旧笔记。近期笔记供你自行对照，不代表 AI 观察的逐句来源。</p><p>网页摘要演示首次失败和重试成功，不访问网络。关系图只演示三个节点。</p>']}
 // Keep the sheet at its natural size. Only interpolate the outside frame,
 // so text stays sharp even when switching from the longest to the shortest tab.
 let panelHeight=0,resizeMotion,pageMotion
@@ -271,7 +276,7 @@ function render(focus){
  const s=stack.at(-1)
  const [title,template]=views[s.id]||['笔记段落',detail]
  const heading=$('#heading')
- heading.textContent=s.choice?memories[s.choice].name:title
+ heading.textContent=title
  if(s.id==='memory')heading.insertAdjacentHTML('afterbegin',icon(s.choice||'memory'))
  $('#back').textContent=stack.length>1||comparing?'← 返回':'← 小屋'
  sheet.innerHTML=template(s)
@@ -317,7 +322,9 @@ document.addEventListener('click',e=>{
  if(button.dataset.open){
    if(!s)suspend()
    if(s)Object.assign(s,{scroll:content.scrollTop,focus:`#content [data-open="${button.dataset.open}"]`,source:$('#source')?.open,url:$('#url')?.open})
-   stack.push({id:button.dataset.open,pick:0,choice:button.dataset.choice})
+   // The weekly card goes straight to its timeline. The main entrance opens the profile.
+   const weekly=button.id==='read'&&button.dataset.open==='memory'
+   stack.push({id:button.dataset.open,pick:weekly?2:0,choice:button.dataset.choice})
    render()
  }else if(button.dataset.pick){
    if(s.pick===Number(button.dataset.pick))return

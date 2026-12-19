@@ -16,16 +16,20 @@
 
 ## 记忆入口与窗口动效
 
-2026-12-19 · 在 `aa7e124` 后继续细化。原「记忆匣」入口有四个候选，默认先看 A，待用户选定。打开 [四版对比](sun.html?memories) 可点每个图标试读同一份成长时间轴、五域观察和性格侧写。点「在小屋里看」核对导航、观察下的按钮和窗口标题。经品牌返回启动页再进屋也保留选项。
+2026-12-19 · 用户提出「观察室」，想看从笔记里分析出的自己。「自画像」最接近想表达的意思，「成长档案」显得严肃，「时光树」不够直观。保留[上轮对比图](../../screenshots/studio-dashboard/memory-options-day-1280.png)作记录。
 
-| 方案 | 图标与侧重 |
+本轮在 [四版对比](sun.html?memories) 中统一使用「观察室」，四个图标都能看见小屋里的自己。点图标预览窗口，点「在小屋里看」对比导航。预览暂用 A，图标和页序待用户选择。
+
+| 图标 | 想表达的意思 |
 | --- | --- |
-| [A 成长档案](sun.html?memory=file) | 带人物照的档案夹。强调每周积累与个人侧写。 |
-| [B 时光树](sun.html?memory=tree) | 结出不同颜色果实的树。把多个领域的变化放在同一段成长经历里。 |
-| [C 自画像](sun.html?memory=self) | 画架上的半身像。强调从笔记认识自己。 |
-| [D 观测台](sun.html?memory=scope) | 铜色支架的望远镜。拉远视角，回看一段时间里的生活轨迹。 |
+| [A 窗里的我](sun.html?memory=window) | 走到窗外，回头看看自己平常的样子。 |
+| [B 细看自己](sun.html?memory=lens) | 放大镜里是自己的脸，留意日常小习惯。 |
+| [C 像素显影](sun.html?memory=pixel) | 一台小终端把笔记拼成屏幕里的你。 |
+| [D 书页之间](sun.html?memory=pages) | 从摊开的书里探出头，直接表达「笔记里的我」。 |
 
-[白天对比](../../screenshots/studio-dashboard/memory-options-day-1280.png) · [夜间对比](../../screenshots/studio-dashboard/memory-options-night-1280.png) · [手机白天](../../screenshots/studio-dashboard/memory-options-day-390.png) · [手机夜晚](../../screenshots/studio-dashboard/memory-options-night-390.png)
+[白天对比](../../screenshots/studio-dashboard/observation-options-day-1280.png) · [夜间对比](../../screenshots/studio-dashboard/observation-options-night-1280.png) · [手机白天](../../screenshots/studio-dashboard/observation-options-day-390.png) · [手机夜晚](../../screenshots/studio-dashboard/observation-options-night-390.png)
+
+小屋导航默认打开「最近的我」，标明 AI 侧写与近期笔记的关系，使用试探性口吻，下面可回看近期笔记。列表只供自行对照。另有「五域观察」和「成长时间轴」，从「上周的记忆」进来直达时间轴。全部内容均为合成演示。正式版沿用已有侧写，缺项时使用现有观察或时间轴，不额外生成结论。
 
 窗口和遮罩同时淡入、淡出，开合均为 200 毫秒，垂直位移 14px。关闭、顶层返回与 Esc 共用退出动作。切页时内容淡入 190 毫秒，外框高度在 260 毫秒内过渡，快速切页从当前高度继续。展开摘录和异步摘要也随内容调整高度。减少动态效果时直接切换。小屋左上只保留品牌和日期，右上保留主题切换。
 
@@ -44,7 +48,7 @@
 | --- | --- | --- |
 | 概览、时间、房间、播放 | 小屋常驻。右上暂停与昼夜只影响播放或界面。关面板后原场景接着走 | 自定义标题、真实更新时间、示例标识、房间说明、禁用和静态降级，保持现有主题偏好 |
 | 每日一句、近期笔记 | 精灵对话框轮换 AI 观察、周快照、旧笔记。黄色按钮写明去处 | 近期笔记供自行对照，不作逐句证据。无快照跳过该页。旧笔记从现有列表选择，避免产生模型调用 |
-| [记忆档案](../../screenshots/studio-dashboard/sun-memory-1440.png) | 记忆入口 → 成长时间轴和近期笔记、五域观察和标签、性格侧写。关掉回原对话页。[手机](../../screenshots/studio-dashboard/sun-memory-390.png) | 兼容周快照和压缩节点，保留累计数、归档时间、标签，缺项分别提示 |
+| [观察室](../../screenshots/studio-dashboard/sun-memory-1440.png) | 观察室 → 最近的我、五域观察和标签、成长时间轴。关掉回原对话页。[手机](../../screenshots/studio-dashboard/sun-memory-390.png) | 兼容周快照和压缩节点，保留累计数、归档时间、标签，缺项分别提示 |
 | [分类笔记](../../screenshots/studio-dashboard/sun-note-1440.png) | 笔记本 → 领域与子类 → 分析段落 → 展开模拟原文 → 相关段落 → 返回。[手机](../../screenshots/studio-dashboard/sun-note-390.png) | 保留分页、双布局、现有深链、目标块定位、来源和阅读位置。原文内嵌仅示意，正式版依现有可用来源决定，不增加读取接口 |
 | 网页摘要 | 首篇笔记 → 模拟网页摘要 → 生成 → 首次失败 → 重试成功 | 现有生成入口是命令行。保留已有摘要和生成文件的阅读路径。原型不发请求，网页内生成需另定范围 |
 | [关系图](../../screenshots/studio-dashboard/sun-map-1440.png) | 选节点看摘要 → 阅读 → 返回原选择。[手机](../../screenshots/studio-dashboard/sun-map-390.png) | 三节点仅示意。保留全库画布、缩放、适应画布、图例、定位、孤立节点、关系详情和恢复视野 |

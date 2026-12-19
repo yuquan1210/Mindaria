@@ -232,3 +232,18 @@ body[data-still] *::after{animation:none!important}
 @media(max-width:650px) and (min-height:720px){
  #gallery{margin-top:clamp(36px,9vh,90px)}
 }
+
+/* Keep the interpretation distinct from the notes below it. */
+.portrait{display:flex;align-items:center;gap:22px;background:var(--chip);border-radius:12px;padding:18px 22px}
+.portrait svg{flex:none;width:72px;height:72px}
+#content .portrait small{color:var(--accent);font-weight:600}
+#content .portrait p{font-size:19px;line-height:1.6;font-weight:600;margin:5px 0 0}
+@media(max-width:650px){
+ .portrait{align-items:start;gap:12px;padding:14px 12px}
+ .portrait svg{width:48px;height:48px;margin-top:4px}
+ #content .portrait p{font-size:16px}
+ #content .portrait small{font-size:12px}
+}
+@media(max-width:370px){
+ .filters button[data-pick]{font-size:13px;padding:9px 5px}
+}

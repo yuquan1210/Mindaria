@@ -34,8 +34,9 @@ with sync_playwright() as p:
         shot('night')
         click('#theme')
         click('#play')
-        click('#turn')
-        click('#read')
+        click('nav [data-open="memory"]')
+        expect(page.locator('#heading')).to_have_text('观察室')
+        expect(page.locator('.portrait small')).to_contain_text('AI 侧写')
         shot('memory')
         # Sample the actual rendered frame at both ends and in the middle.
         for tab in [1,2,0]:
@@ -57,7 +58,8 @@ with sync_playwright() as p:
             assert min(start,end)<middle<max(start,end),heights
         click('#close')
         expect(page.locator('dialog')).to_be_hidden()
-        expect(page.locator('#read')).to_be_focused()
+        expect(page.locator('nav [data-open="memory"]')).to_be_focused()
+        click('#turn')
         click('[data-open="list"]')
         page.select_option('#domain',label='生活')
         click('[data-open="n0"]')
@@ -109,12 +111,14 @@ with sync_playwright() as p:
         page.wait_for_selector('#designs article')
         for theme in ['day','night']:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-            page.screenshot(path=out/f'memory-options-{theme}-{w}.png')
+            page.screenshot(path=out/f'observation-options-{theme}-{w}.png')
             click('#theme')
-        for key,label in zip(['file','tree','self','scope'],['成长档案','时光树','自画像','观测台']):
+        for key in ('window','lens','pixel','pages'):
             choice=f'[data-choice="{key}"]'
             click(choice)
-            expect(page.locator('#heading')).to_have_text(label)
+            expect(page.locator('#heading')).to_have_text('观察室')
+            expect(page.locator('.portrait small')).to_contain_text('AI 侧写')
+            assert page.locator(choice+' svg').inner_html()==page.locator('.portrait svg').inner_html()
             expect(page.locator('#heading svg')).to_be_visible()
             page.wait_for_timeout(260)
             page.evaluate('''()=>{
@@ -132,11 +136,12 @@ with sync_playwright() as p:
             expect(page.locator(choice)).to_be_focused()
         click('article:nth-child(2) a')
         page.wait_for_selector('.world-stage canvas')
-        expect(page.locator('nav [data-open="memory"]')).to_have_text('时光树')
+        expect(page.locator('nav [data-open="memory"]')).to_have_text('观察室')
         click('#turn')
-        expect(page.locator('#read')).to_contain_text('时光树')
+        expect(page.locator('#read')).to_contain_text('观察室')
         click('#read')
-        expect(page.locator('#heading')).to_have_text('时光树')
+        expect(page.locator('#heading')).to_have_text('观察室')
+        expect(page.locator('.tab-page')).to_contain_text('周快照')
         click('#back')
         expect(page.locator('dialog')).to_be_hidden()
         page.close()
