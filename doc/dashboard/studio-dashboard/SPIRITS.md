@@ -45,6 +45,8 @@
 
 **日常动作。** 2026-12-19 · [草地实录](../../screenshots/studio-dashboard/garden-breeze.gif)。芽点在空闲时眨眼，偶尔连眨两下。风从一侧掠过，草叶前后错开弯腰。树叶在枝头下方轻轻翻转，左右摆幅最多约两个原画像素，落在树下后短暂停留。夜晚有少数星星轻轻闪烁。场景动作单独绘制，阅读、暂停、隐藏或减少动态效果时停用。
 
+**配色。** 全部异常去掉额外彩边。山脊、云层与字标切片保留原景色彩。代码提示去掉装饰色条和外发光，保留文字、指向线和定位点。字标保留「余晖」微光，按钮接点、芯片和电路仍有自己的颜色。
+
 **偶然撞见。** 启动页与小屋共用 9–21 秒的随机间隔，空闲时平均每 15 秒一次。遇到正在回应、点击后保护期或阅读等情况跳过本轮，不补播。每次只选一种，避开上一次和不适合当前主题、视口的效果。坠星、飞鸟跳帧和松树平移用时 576 毫秒，其中约 480 毫秒可见错位。云层错位 440 毫秒，六种画面分块 480 毫秒，树木和栅栏电路 660 毫秒，短代码和按钮接点 840 毫秒。六种分块异常合用一次抽选机会，只有启动页可以看到字标错行。打开阅读面板、暂停、隐藏或启用减少动态效果时，停止并跳过自动异常。素材仍来自本地。代码文字均为虚构，不读笔记或运行时代码。
 
 | 地方 | 变化 |
@@ -57,7 +59,7 @@
 | [花](../../screenshots/studio-dashboard/garden-flower-390.png)、[星星](../../screenshots/studio-dashboard/garden-star-390.png)、山和鸟 | 从画布的实际位置取点，以短线指向一朵花、一颗露出的星、山脊或日间飞鸟 |
 | 标题、主题开关、日期、[记忆匣](../../screenshots/studio-dashboard/garden-memory-390.png)、笔记本、关系图 | 保留 world.seed(0x18)，增加不同的短代码。提示不参与点击，不覆盖正文 |
 | [栅栏](../../screenshots/studio-dashboard/garden-fence-390.png)、[按钮](../../screenshots/studio-dashboard/garden-button-390.png) | 保留通电和金属接点 |
-| [方块漂移](../../screenshots/studio-dashboard/garden-slide-1400.png)、[错行的名字](../../screenshots/studio-dashboard/garden-tear-390.png) | 方块漂移只移动原画面，字标移开后露出后面的景色。错行的名字单独保留青红色边缘 |
+| [方块漂移](../../screenshots/studio-dashboard/garden-slide-1400.png)、[错行的名字](../../screenshots/studio-dashboard/garden-tear-390.png) | 方块漂移和字标错行都只移动原画面，字标移开后露出后面的景色 |
 | [尚未加载](../../screenshots/studio-dashboard/garden-missing-390.png)、[漏进来的夜晚](../../screenshots/studio-dashboard/garden-dusk-1400.png) | 黑块逐格补全，或几个格子提前切换昼夜 |
 | [地平线脱轨](../../screenshots/studio-dashboard/garden-zipper-1400.png)、[分辨率遗失](../../screenshots/studio-dashboard/garden-coarse-1400.png) | 山脊上下分层错开，或树木和草地变成粗像素后分级复原 |
 

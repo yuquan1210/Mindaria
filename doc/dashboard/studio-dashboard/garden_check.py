@@ -49,21 +49,20 @@ with sync_playwright() as p:
                 }""")
             elif name in fragments:
                 canvases=frame.locator('.fragment canvas')
-                expect(canvases).to_have_count(2 if name=='slide' else 1)
+                expect(canvases).to_have_count(2 if name in ('slide','tear') else 1)
                 for canvas in canvases.all():
                     expect(canvas).to_be_visible()
                 expect(frame.locator('.fragment')).to_have_css('pointer-events','none')
                 if name in ('slide','tear'):
                     expect(frame.locator('.slice svg')).to_be_visible()
-                    if name=='slide':
-                        assert frame.evaluate("""()=>{
-                            const sky=document.querySelector('#meadow').toDataURL()
-                            const layers=[...document.querySelectorAll('.slice')]
-                            return layers.length===2 && layers.every(el=>
-                                getComputedStyle(el).boxShadow==='none' &&
-                                getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)' &&
-                                el.querySelector('canvas').toDataURL()===sky)
-                        }""")
+                    assert frame.evaluate("""()=>{
+                        const sky=document.querySelector('#meadow').toDataURL()
+                        const layers=[...document.querySelectorAll('.slice')]
+                        return layers.length===2 && layers.every(el=>
+                            getComputedStyle(el).boxShadow==='none' &&
+                            getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)' &&
+                            el.querySelector('canvas').toDataURL()===sky)
+                    }""")
                 else:
                     x, y = frame.evaluate('''()=>{
                         const pixels=c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data
@@ -79,6 +78,12 @@ with sync_playwright() as p:
                         if(!n)throw Error('No changed pixels')
                         return [x/n/sky.width,y/n/sky.height]
                     }''')
+                    if name=='zipper':
+                        assert frame.evaluate("""()=>{
+                            const pixels=c=>new Uint32Array(c.getContext('2d').getImageData(0,0,c.width,c.height).data.buffer)
+                            const colors=new Set(pixels(document.querySelector('#meadow')))
+                            return pixels(document.querySelector('.fragment canvas')).every(p=>colors.has(p))
+                        }""")
                     if name=='missing':
                         assert x<.45 and y>.75
                     if name=='dusk':
@@ -89,12 +94,22 @@ with sync_playwright() as p:
                 target='#titlemark' if name=='title' else '.arrival .gold'
                 assert frame.locator(target).evaluate("""el=>{
                     const style=getComputedStyle(el,'::after')
-                    return style.content!=='none' && style.animationName==='none'
+                    const logo=el.querySelector('svg')
+                    const read=()=>logo?getComputedStyle(logo).filter:getComputedStyle(el).boxShadow
+                    const during=read(),effect=document.body.dataset.echo
+                    const visible=style.content!=='none' && style.animationName==='none' && style.boxShadow==='none'
+                    delete document.body.dataset.echo
+                    const normal=read()
+                    document.body.dataset.echo=effect
+                    return visible&&during===normal
                 }""")
             else:
                 assert frame.locator('.leak').evaluate("""el=>{
                     const r=el.getBoundingClientRect()
-                    return r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight
+                    const code=getComputedStyle(el.querySelector('code'))
+                    const pin=getComputedStyle(el,'::after')
+                    return code.borderLeftWidth==='0px'&&code.boxShadow==='none'&&pin.outlineStyle==='none'&&
+                        r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight
                 }""")
             if name in fragments+shifts or name in ('tree','cloud','flower','star','memory','title','button','fence'):
                 page.screenshot(path=out/f'garden-{name}-{w}.png')

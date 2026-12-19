@@ -84,22 +84,16 @@ export function fragment(name,demo,night,ground,slow){
       logo.querySelector('defs')?.remove()
       logo.style.cssText=`position:absolute;left:${bounds.left-x}px;top:${bounds.top-y}px;width:${bounds.width}px;height:${bounds.height}px`
       slice.append(logo)
-    }
-    if(torn||across){
+      // Both wordmark effects reveal the actual meadow behind the shifted glyphs.
       const hole=slice.cloneNode(false)
-      if(torn)hole.classList.add('void')
-      else{
-        // Moving part of the wordmark reveals the meadow already behind it.
-        const backdrop=surface(source)
-        backdrop.style.cssText=layer.style.cssText
-        hole.append(backdrop)
-      }
+      const backdrop=surface(source)
+      backdrop.style.cssText=layer.style.cssText
+      hole.append(backdrop)
       stage.append(hole)
     }
     stage.append(slice)
     function move(dx,dy){
       slice.style.transform=`translate(${dx}px,${dy}px)`
-      if(torn)slice.style.boxShadow='-4px 0 #4be3d2, 4px 0 #ef6488'
     }
     const dx=bank*step*(name==='tear'?2:3)
     move(dx,name==='tear'?0:step)
@@ -138,7 +132,6 @@ export function fragment(name,demo,night,ground,slow){
           const y=low-(7-i)*height
           const x=left+(side?0:-breadth)
           ctx.drawImage(source,x,y,breadth,height,x+Math.round(offset*m),y,breadth,height)
-          if(i%2)rect(side?breadth-6:x+3,y,Math.abs(offset),1,i===3?'#ff9e8a':'#8efdeb')
         })
       }
       shear(1)
