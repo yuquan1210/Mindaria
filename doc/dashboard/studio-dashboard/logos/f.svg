@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 119" role="img" aria-label="Mindoria">
+<g transform="translate(8 3)">
+<path d="M12 92V20H18L49 58L80 20H86V92 M118 48V92 M150 92V46H191L201 56V92 M279 17V92H237L228 83V55L237 46H279 M319 46H350L360 56V82L350 92H319L309 82V56Z M390 92V55L399 46H425 M451 48V92 M484 46H523L532 55V92H490L481 83V76L489 68H531" fill="none" stroke="#173945" stroke-width="25" stroke-linecap="square" stroke-linejoin="round"/>
+<path d="M12 92V20H18L49 58L80 20H86V92 M118 48V92 M150 92V46H191L201 56V92 M279 17V92H237L228 83V55L237 46H279 M319 46H350L360 56V82L350 92H319L309 82V56Z M390 92V55L399 46H425 M451 48V92 M484 46H523L532 55V92H490L481 83V76L489 68H531" fill="none" stroke="#fff7d7" stroke-width="13" stroke-linecap="square" stroke-linejoin="round"/>
+<rect x="108" y="6" width="20" height="20" rx="2" fill="#173945"/><path d="M113 11h10v10h-10Z" fill="#54efd1" />
+<rect x="441" y="6" width="20" height="20" rx="2" fill="#173945"/><path d="M446 11h10v10h-10Z" fill="#54efd1" />
+<path d="M-1 68h20v7H-1ZM62 35H97V42H62Z" fill="#173945" />
+<path d="M5 69h21v4H5ZM73 36h28v4H73Z" fill="#54efd1" />
+<rect x="325" y="59" width="20" height="20" rx="2" fill="#173945"/><path d="M330 64h10v10h-10Z" fill="#54efd1" />
+</g>
+
+</svg>

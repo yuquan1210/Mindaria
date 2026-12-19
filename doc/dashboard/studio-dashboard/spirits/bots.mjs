@@ -5,7 +5,10 @@ const colors={
  r:'#d64f40',R:'#873349',h:'#fffdf1',u:'#8cd2dd',v:'#696087'
 }
 export const bots={
- pip:['芽点','两片叶子，一块会笑的屏幕。','它把叶子竖成天线，树皮下亮起一枚芯片。','tree'],
+ pip:['芽点','两片叶子，一块会笑的屏幕。','它把叶子竖成天线，屏幕上露出笑脸。','tree'],
+ honey:['芽点 · 蜜糖','方方的蜂蜜色小外壳。','收到信号时，两边的耳灯一起亮起来。'],
+ mist:['芽点 · 水晶','叶芽长在一颗透明水珠里。','屏幕亮起，水珠上浮出一颗心。'],
+ courier:['芽点 · 信使','戴着围巾，挎着一封小小的信。','一阵风吹过，它朝你眨眼。'],
  pot:['掌心','把自己种在充电座里的小仙人掌。','它攒够阳光，就把多余的电送给栅栏。','fence'],
  iris:['向阳','花心是一枚跟着光线转动的镜头。','它对焦时，能看见世界的名字是怎么写出来的。','title'],
  cap:['伞频','蘑菇帽下面藏着一台小小的接收机。','它顶起伞盖，按钮下方露出一排金色接点。','button']
@@ -31,6 +34,69 @@ const shapes={
  '..xswwwwwwwwwwwwsx..',
  '...xxsssssossssxx...',
  '.....xxxxxxxxxx.....'
+ ],
+ honey:[
+ '...xxxxx....xxxxx...',
+ '...xlllgx..xglllx...',
+ '....xggGxxxxGggx....',
+ '.....xxxxggxxxx.....',
+ '........xyyx........',
+ '....xxxxxxxxxxxx....',
+ '...xyhhyyyyyyyyox...',
+ '..xyyyyyyyyyyyyyox..',
+ 'xxxxiiiiiiiiiiiixxxx',
+ 'xbxiiiiaaiiaaiiiixbx',
+ 'xuxiiiiaaiiaaiiiixux',
+ 'xbxiiiiiiiiiiiiiixbx',
+ 'xxxxippiiiiiippixxxx',
+ '..xoxxxxxxxxxxxxox..',
+ '..xoyyyyyyyyyyyyox..',
+ '...xxooyyyyyyooxx...',
+ '.....xxxxxxxxxx.....',
+ '.....xGGx..xGGx.....',
+ '.....xxxx..xxxx.....'
+ ],
+ mist:[
+ '..........xxxxxx....',
+ '....xxxxx.xhllgx....',
+ '....xlllgxggGGx.....',
+ '.....xgGGxGxxx......',
+ '......xxxxxx........',
+ '.....xxuuuuuxx......',
+ '....xuhhuuuuubx.....',
+ '...xuhhuubbbbuux....',
+ '..xuhhubbiiiibuux...',
+ '..xuhubiiiiiiibux...',
+ '.xuuubiaaiiiaaibux..',
+ '.xuuubiaaiiiaaibux..',
+ '.xububiiiiiiiiibux..',
+ '..xububiiiiiiibux...',
+ '..xbbuubbbbbbuubx...',
+ '...xvbuuuuuhuubx....',
+ '....xxvbbbbbvxx.....',
+ '......xxxxxxx.......',
+ '........xax.........'
+ ],
+ courier:[
+ '..........xxxxxxx...',
+ '......xx.xllggGxx...',
+ '.....xlgxggGxxx.....',
+ '.....xgGGGxx........',
+ '......xxxxx.........',
+ '....xxwwwwwxx.......',
+ '...xwhwwwwwwwx......',
+ '..xwwiiiiiiiixx.....',
+ '..xwiiiaiiiaiiwx....',
+ '..xwiiiaiiiaiiwx....',
+ '..xwpiiiiiiiipwx....',
+ '...xwwwwwwwwwwx..xx.',
+ '...xrrrrrrrrrrxxxprx',
+ '....xRRRyyRRRxrrrxx.',
+ '....xwwxoowwsxxxx...',
+ '...xswxwwwwssx......',
+ '...xxxxssssxx.......',
+ '.....xxxxxxx........',
+ '.....xox.xox........'
  ],
  pot:[
  '.........xx.........',
@@ -129,6 +195,31 @@ export function mountBot(canvas,id){
        stamp(5,13,'iiaiiiiaii')
        stamp(5,14,'iaiaiiaiai')
        if(frame===3){stamp(3,1,'aaa.........aaa');stamp(2,2,'a.a.........a.a')}
+     }
+   }
+   if(id==='honey'){
+     if(blink||active)stamp(6,10,'iiiiiiii')
+     if(active){
+       stamp(6,10,'iaiiiiai')
+       stamp(6,11,'aiaiiaia')
+       stamp(1,10,'a');stamp(18,10,'a')
+       if(frame===3){stamp(0,6,'yy');stamp(18,6,'yy');stamp(9,5,'aa')}
+     }
+   }
+   if(id==='mist'){
+     if(blink)stamp(7,11,'iiiiiii')
+     if(active){
+       stamp(7,10,'ippippi');stamp(7,11,'ppppppp')
+       stamp(7,12,'ipppppi');stamp(7,13,'iipppii');stamp(7,14,'iiipiii')
+       if(frame===3){stamp(1,5,'h');stamp(16,6,'hh');stamp(18,15,'a')}
+     }
+   }
+   if(id==='courier'){
+     if(blink)stamp(6,9,'iiiiii')
+     if(active){
+       stamp(10,9,'iii');stamp(10,10,'aaa')
+       stamp(7,15,'xxxxxx');stamp(7,16,'xyswyx');stamp(7,17,'xwwwsx');stamp(7,18,'xxxxxx')
+       if(frame===3){stamp(16,11,'xprx');stamp(17,10,'px')}
      }
    }
    if(id==='pot'){

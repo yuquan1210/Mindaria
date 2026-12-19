@@ -45,40 +45,39 @@ function wordmark(){
  <use href="#letters" stroke="#56372a" stroke-width=".85" fill="#56372a"/>
  <use href="#letters" fill="url(#honey)"/></svg>`
 }
-const variant=new URLSearchParams(location.search).get('logo')||''
-if(/^[abcd]$/.test(variant)){
- const opening=document.body.classList.contains('opening')
- if(opening){
-   $('#titlemark').innerHTML=`<img src="logos/${variant}.svg" alt="Mindoria">`
-   $('.arrival a').href='sun.html?logo='+variant
-   $('header').insertAdjacentHTML('afterbegin','<a id="compare" href="logos.html">← 四版对比</a>')
- }else{
-   $('.brand span').innerHTML=`<img src="logos/${variant}-icon.svg" alt="">`
-   $('.brand a').href='?welcome&logo='+variant
- }
-}else if(document.body.classList.contains('opening'))$('#titlemark').innerHTML=wordmark()
+const query=new URLSearchParams(location.search)
+const variant=/^[a-g]$/.test(query.get('logo')||'')?query.get('logo'):''
+const choice=query.get('spirit')
+const pair=['pip','honey','mist','courier'].includes(query.get('pair'))?query.get('pair'):''
+const spirit=pair||(Object.hasOwn(cast,choice)?choice:'pip')
+const robot=Object.hasOwn(bots,spirit)
+const opening=document.body.classList.contains('opening')
+if(variant){
+ $('#titlemark').innerHTML=`<img src="logos/${variant}.svg" alt="Mindoria">`
+ $('.brand span').innerHTML=`<img src="logos/${variant}-icon.svg" alt="">`
+}else if(opening)$('#titlemark').innerHTML=wordmark()
+const selection=new URLSearchParams()
+if(pair)selection.set('pair',pair)
+else if(!robot)selection.set('spirit',spirit)
+if(variant)selection.set('logo',variant)
+$('.arrival a').href='sun.html'+(selection.size?'?'+selection:'')
+$('.brand a').href='?welcome'+(selection.size?'&'+selection:'')
+const gallery=pair?`spirits/pairs.html#${pair}-${variant}`:variant?'logos.html':!robot?'spirits/':''
+if(gallery){
+ const label=pair?'搭配对比':variant?'字标对比':'精灵对比'
+ if(opening)$('header').insertAdjacentHTML('afterbegin',`<a id="compare" href="${gallery}">← ${label}</a>`)
+ else $('footer').insertAdjacentHTML('afterbegin',`<a href="${gallery}">${label}</a>　·　`)
+}
 const preview=new URLSearchParams(location.search).get('demo')
 const demo=Object.hasOwn(exhibits,preview)?preview:''
 let night=sessionStorage.getItem('mindoria-theme')===null ? matchMedia('(prefers-color-scheme:dark)').matches : sessionStorage.getItem('mindoria-theme')==='night'
 if(demo)night=demo==='star'
 let paused=matchMedia('(prefers-reduced-motion:reduce)').matches
 let renderer
-const query=new URLSearchParams(location.search)
-const choice=query.get('spirit')
-const spirit=Object.hasOwn(cast,choice)?choice:'pip'
-const robot=Object.hasOwn(bots,spirit)
-const opening=document.body.classList.contains('opening')
 const button=$(opening?'.arrival .spirit':'.speech .spirit')
 const draw=(robot?mountBot:mountSpirit)(button.querySelector('canvas'),spirit)
 button.title=(robot?bots:cast)[spirit][0]+' · 点一下'
 button.setAttribute('aria-label',button.title)
-if(!variant){
- const gallery=robot?'spirits/echoes.html':'spirits/'
- $('.arrival a').href='sun.html?spirit='+spirit
- $('.brand a').href='?welcome&spirit='+spirit
- if(!robot&&opening)$('header').insertAdjacentHTML('afterbegin',`<a id="compare" href="${gallery}">← 精灵对比</a>`)
- else if(!robot)$('footer').insertAdjacentHTML('afterbegin',`<a href="${gallery}">精灵对比</a>　·　`)
-}
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 let reacting=false,spiritTimers=[],lastTouch=-Infinity
 function resetSpirit(){

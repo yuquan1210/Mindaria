@@ -4,6 +4,7 @@ from playwright.sync_api import sync_playwright, expect
 
 out = Path(__file__).resolve().parents[2] / 'screenshots/studio-dashboard'
 url = 'http://127.0.0.1:8745/'
+fragments = ('slide','missing','zipper','dusk','coarse','tear')
 with sync_playwright() as p:
     browser = p.chromium.launch(channel='chrome')
     print(browser.version)
@@ -15,7 +16,7 @@ with sync_playwright() as p:
         page.goto(url+'spirits/echoes.html')
         page.wait_for_selector('option',state='attached')
         names = page.locator('option').evaluate_all('items=>items.map(item=>item.value)')
-        assert len(names)==14
+        assert len(names)==20 and set(fragments)<=set(names)
         for name in names:
             page.select_option('select',name)
             frame=page.frames[-1]
@@ -29,6 +30,14 @@ with sync_playwright() as p:
                     paint(normal,false)
                     return normal.toDataURL()!==document.querySelector('#meadow').toDataURL()
                 }""")
+            elif name in fragments:
+                expect(frame.locator('.fragment canvas')).to_be_visible()
+                expect(frame.locator('.fragment')).to_have_css('pointer-events','none')
+                if name in ('slide','tear'):
+                    expect(frame.locator('.slice svg')).to_be_visible()
+                else:
+                    assert frame.evaluate('''document.querySelector('.fragment canvas').toDataURL()
+                        !==document.querySelector('#meadow').toDataURL()''')
             elif name in ('title','button'):
                 target='#titlemark' if name=='title' else '.arrival .gold'
                 assert frame.locator(target).evaluate("""el=>{
@@ -40,13 +49,25 @@ with sync_playwright() as p:
                     const r=el.getBoundingClientRect()
                     return r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight
                 }""")
-            if name in ('tree','cloud','flower','star','memory','title','button','fence'):
+            if name in fragments or name in ('tree','cloud','flower','star','memory','title','button','fence'):
                 page.screenshot(path=out/f'garden-{name}-{w}.png')
             # The spirit cannot cancel or replace an independently staged effect.
             frame.locator('.spirit:visible').click()
             assert frame.get_attribute('body','data-echo')==name
         assert not errors,errors
         page.close()
+
+    # Moving slices must restore the scene and leave the entry link clickable.
+    moving=browser.new_page(reduced_motion='no-preference')
+    moving.clock.install()
+    for name in fragments:
+        moving.goto(url+'sun.html?welcome&demo='+name)
+        moving.wait_for_selector('.fragment')
+        moving.locator('.arrival a').click(trial=True)
+        moving.clock.fast_forward(3300)
+        assert moving.locator('.fragment').count()==0
+        assert moving.get_attribute('body','data-echo') is None
+    moving.close()
 
     # Instrument time and random draws without touching scene state.
     for room in [False,True]:
@@ -68,7 +89,8 @@ with sync_playwright() as p:
             assert face()!=neutral
             page.clock.run_for(450)
             assert sky()==base and page.get_attribute('body','data-echo') is None
-            page.clock.run_for(700)
+            # Sample after the 2.4s idle blink on the second greeting.
+            page.clock.run_for(950)
             assert face()==neutral
         if room:
             page.click('#read')

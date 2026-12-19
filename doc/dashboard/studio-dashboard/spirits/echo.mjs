@@ -1,6 +1,8 @@
+import {fragment,fragments} from './fragments.mjs'
 // All strings are fictional scenery. Never inspect a note to create an effect.
 export const exhibits={
   tree:['树的另一半','树冠内侧翻出铜线，信号沿着树干向上走。'],
+  ...fragments,
   cloud:['被剪开的云','风把同一朵云吹向了两个方向。'],
   flower:['一朵花的记忆','花瓣知道自己是哪一次春天。'],
   star:['迟到的星光','夜空里的一颗星还没收到昨天的光。'],
@@ -95,8 +97,10 @@ function place(name,anchors,demo){
 }
 
 export function worldEvents({paintScene,night,opening,blocked,demo}){
-  let anchors,running='',last='',timers=[]
+  let anchors,running='',last='',timers=[],removeFragment
   function clear(){
+    removeFragment?.()
+    removeFragment=null
     timers.forEach(clearTimeout)
     timers=[]
     if(terrain.includes(running))anchors=paintScene()
@@ -106,6 +110,7 @@ export function worldEvents({paintScene,night,opening,blocked,demo}){
   }
   function show(name){
     if(snippets[name]&&!place(name,anchors,demo))return false
+    if(Object.hasOwn(fragments,name))removeFragment=fragment(name,demo,night())
     running=last=name
     document.body.dataset.echo=name
     if(terrain.includes(name)){
@@ -118,17 +123,23 @@ export function worldEvents({paintScene,night,opening,blocked,demo}){
         }
       }
     }
-    if(!demo)timers.push(setTimeout(clear,name==='cloud'?1100:2250))
+    if(removeFragment&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+      timers.push(setTimeout(clear,demo?3100:1100))
+    }else if(!demo)timers.push(setTimeout(clear,name==='cloud'?1100:2250))
     return true
   }
   function randomEvent(){
     if(!blocked()&&!running){
+      // Strong distortions share one slot, so adding variants doesn't increase their frequency.
+      const strong=Object.keys(fragments).filter(key=>key!==last&&(opening||key!=='tear')&&(opening||innerWidth>=900))
       const pool=Object.keys(exhibits).filter(key=>{
+        if(Object.hasOwn(fragments,key))return false
         if(key===last||opening&&exhibits[key][2]==='room')return false
         if(!opening&&innerWidth<900&&terrain.includes(key))return false
         if(key==='star'&&!night()||key==='bird'&&night())return false
         return true
       })
+      if(strong.length)pool.push(pick(strong))
       while(pool.length){
         const [choice]=pool.splice(Math.floor(Math.random()*pool.length),1)
         if(show(choice))break

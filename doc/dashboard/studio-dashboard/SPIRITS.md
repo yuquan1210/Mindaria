@@ -1,12 +1,24 @@
 # 草地上的异常 · AI 精灵选向
 
+## 芽点与字标 · 三套新搭配
+
+2026-12-19 · 在 [搭配页](spirits/pairs.html) 点击芽点看回应。可分别替换芽点和字标，包括原版，共 16 种搭配。进屋时字标换成配套图标，返回启动页仍保留选择。默认形象仍是 A。
+
+[三套并排](../../screenshots/studio-dashboard/pairs.png) · [点击后的表情](../../screenshots/studio-dashboard/pairs-awake.png)
+
+| 芽点与字标 | 细节 |
+| --- | --- |
+| [蜜糖 × 落日存档](../../screenshots/studio-dashboard/pair-honey-1400.png) | 方形外壳、双耳灯，字标从奶油色过渡到晚霞橙 |
+| [水晶 × 回声信号](../../screenshots/studio-dashboard/pair-mist-1400.png) | 透明水滴里的屏幕亮起爱心，字母 o 里嵌着一个发光像素 |
+| [信使 × 手写来信](../../screenshots/studio-dashboard/pair-courier-1400.png) | 红围巾、小信封，手写连笔下留一条邮戳弧线 |
+
 ## 用户选定 A 芽点 · 环境独立变化
 
 2026-12-19 · 基于 e446854。用户选定植物机器人 A，继续保留温馨自然、神秘和不确定感的 80／15／5 基调。以下为当前体验，后面的选向稿保留历史背景。未改动生产界面、房间素材和行为。
 
 **点击只回应自己。** 芽点笑起来、竖起叶子、轻轻跳一下。小屋与启动页共用同一形象。精灵和环境分别计时。点击不会启动、停止或切换环境异常，点击后五秒内不开始新异常。正常界面没有手动触发异常的入口。
 
-**偶然撞见。** 当前试用参数为首次 45–100 秒，再次间隔 75–165 秒。每次只选一种，避开上一次和不适合当前主题、视口的效果。云层错位持续 1.1 秒，其余 2.25 秒。打开阅读面板、暂停、隐藏或启用减少动态效果时，停止并跳过自动异常。素材仍来自本地。代码文字均为虚构，不读笔记或运行时代码。
+**偶然撞见。** 当前试用参数为首次 45–100 秒，再次间隔 75–165 秒。每次只选一种，避开上一次和不适合当前主题、视口的效果。云层错位和六种新增画面异常持续 1.1 秒，其余 2.25 秒。六种新增异常合用一次抽选机会，只有启动页可以看到字标错行。打开阅读面板、暂停、隐藏或启用减少动态效果时，停止并跳过自动异常。素材仍来自本地。代码文字均为虚构，不读笔记或运行时代码。
 
 | 地方 | 变化 |
 | --- | --- |
@@ -15,8 +27,11 @@
 | [花](../../screenshots/studio-dashboard/garden-flower-390.png)、[星星](../../screenshots/studio-dashboard/garden-star-390.png)、山和鸟 | 从画布的实际位置取点，以短线指向一朵花、一颗露出的星、山脊或日间飞鸟 |
 | 标题、主题开关、日期、[记忆匣](../../screenshots/studio-dashboard/garden-memory-390.png)、笔记本、关系图 | 保留 world.seed(0x18)，增加不同的短代码。提示不参与点击，不覆盖正文 |
 | [栅栏](../../screenshots/studio-dashboard/garden-fence-390.png)、[按钮](../../screenshots/studio-dashboard/garden-button-390.png) | 保留通电和金属接点 |
+| [方块漂移](../../screenshots/studio-dashboard/garden-slide-1400.png)、[错行的名字](../../screenshots/studio-dashboard/garden-tear-390.png) | 草地或字标的一整块偏移，或只有字标中的一行偏移，边缘露出青红两色 |
+| [尚未加载](../../screenshots/studio-dashboard/garden-missing-390.png)、[漏进来的夜晚](../../screenshots/studio-dashboard/garden-dusk-1400.png) | 黑块逐格补全，或几个格子提前切换昼夜 |
+| [地平线脱轨](../../screenshots/studio-dashboard/garden-zipper-1400.png)、[分辨率遗失](../../screenshots/studio-dashboard/garden-coarse-1400.png) | 山脊上下分层错开，或树木和草地变成粗像素后分级复原 |
 
-**独立试播。** spirits/echoes.html 可选择、重播 14 项效果。试播会延长显示，星星自动使用夜景。正常预览仍使用 sun.html。启动 preview.py 后从仓库根目录运行同目录下的 garden_check.py、sun_check.py、spirit_check.py 和 logo_check.py。Chrome 159，DPR 1。试播截图为 1400×870 和 390×844 顶部，减少动态效果以固定瞬间。模拟时钟检查未点击时自动出现、复原、避免连选，点击后抑制、阅读状态和减少动态效果。实际节奏仍需用户试用。
+**独立试播。** [试播页](spirits/echoes.html#slide) 可选择、重播 20 项效果。试播会延长显示，星星自动使用夜景。正常预览仍使用 sun.html。启动 preview.py 后从仓库根目录运行同目录下的 pairs_check.py、garden_check.py、sun_check.py、spirit_check.py 和 logo_check.py。Chrome 159，DPR 1。试播截图为 1400×870 和 390×844 顶部，减少动态效果以固定瞬间。模拟时钟检查未点击时自动出现、复原、避免连选，点击后抑制、阅读状态和减少动态效果。实际节奏仍需用户试用。
 
 ## 第二轮 · 草地上的小机器（历史选向稿）
 
