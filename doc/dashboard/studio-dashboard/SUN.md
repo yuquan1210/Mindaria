@@ -6,7 +6,7 @@
 
 2026-12-18 · D 品牌版，基于 1e13d20。用户选定 D 的生活游戏方向，希望这里像属于自己的虚拟精神世界。用户确认品牌名 Mindoria 和双语标语，取代暂名「晴间」。2026-12-19 原型 `7503afd` 已完成[设计终审与实施交接](IMPLEMENTATION.md)，待用户确认范围后实施。
 
-已选 [A 芽点](SPIRITS.md)，点击只回应自己的动作。加入[连眨、风吹草动和树下落叶](../../screenshots/studio-dashboard/garden-breeze.gif)。环境异常独立随机出现，新增[单颗坠星、飞鸟和松树平移](../../screenshots/studio-dashboard/garden-realtime.gif)，从当前画面取像素叠出残影，约半秒后恢复。启动页与小屋均保留自然动作和异常，空闲时平均每 15 秒一次。字标选定微光方案 A「余晖」。24 种环境异常保留原景配色，去掉装饰彩边。仅启动页会出现[一瞬的疑问](../../screenshots/studio-dashboard/garden-question.gif)，英文标语末尾的句号闪成问号，0.36 秒后恢复。
+已选 [A 芽点](SPIRITS.md)，点击只回应自己的动作。加入[连眨、风吹草动和树下落叶](SPIRITS.md)。环境异常独立随机出现，新增[单颗坠星、飞鸟和松树平移](../../screenshots/studio-dashboard/garden-realtime.gif)，从当前画面取像素叠出残影，约半秒后恢复。启动页与小屋均保留自然动作和异常，空闲时平均每 15 秒一次。字标选定微光方案 A「余晖」。24 种环境异常保留原景配色，去掉装饰彩边。仅启动页会出现[一瞬的疑问](../../screenshots/studio-dashboard/garden-question.gif)，英文标语末尾的句号闪成问号，0.36 秒后恢复。
 
 ## 启动画面
 
@@ -18,13 +18,13 @@
 
 2026-12-19 · 用户提出「观察室」，想看从笔记里分析出的自己。「自画像」最接近想表达的意思，「成长档案」显得严肃，「时光树」不够直观。保留[上轮对比图](../../screenshots/studio-dashboard/memory-options-day-1280.png)作记录。
 
-本轮在 [四版对比](sun.html?memories) 中统一使用「观察室」，四个图标都能看见小屋里的自己。点图标预览窗口，点「在小屋里看」对比导航。预览暂用 A，图标和页序待用户选择。
+本轮在 [四版对比](sun.html?memories) 中统一使用「观察室」，四个图标都能看见小屋里的自己。点图标预览窗口，点「在小屋里看」对比导航。用户选定 **C「像素显影」**。导航、标题和侧写都只显示带人物的屏幕，移除底座。默认进入小屋使用 C，其他方案仅供回看。
 
 | 图标 | 想表达的意思 |
 | --- | --- |
 | [A 窗里的我](sun.html?memory=window) | 走到窗外，回头看看自己平常的样子。 |
 | [B 细看自己](sun.html?memory=lens) | 放大镜里是自己的脸，留意日常小习惯。 |
-| [C 像素显影](sun.html?memory=pixel) | 一台小终端把笔记拼成屏幕里的你。 |
+| [C 像素显影](sun.html?memory=pixel) | 已选。屏幕里的小人由笔记拼成，图标保留 20 × 15 像素的显示屏。 |
 | [D 书页之间](sun.html?memory=pages) | 从摊开的书里探出头，直接表达「笔记里的我」。 |
 
 [白天对比](../../screenshots/studio-dashboard/observation-options-day-1280.png) · [夜间对比](../../screenshots/studio-dashboard/observation-options-night-1280.png) · [手机白天](../../screenshots/studio-dashboard/observation-options-day-390.png) · [手机夜晚](../../screenshots/studio-dashboard/observation-options-night-390.png)

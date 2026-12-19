@@ -320,7 +320,10 @@ with sync_playwright() as p:
     air=snapshot('#air')
     auto.clock.run_for(2000)
     assert air!=snapshot('#air') and initial==snapshot('#meadow')
-    auto.clock.run_for(8000)
+    # The breeze has passed by 9s. The first leaf does not fall until 10s.
+    auto.clock.run_for(7000)
+    assert snapshot('#air')==air
+    auto.clock.run_for(1000)
     assert auto.get_attribute('body','data-echo') is None
     # .1499 maps to a 10,798 ms interval.
     auto.clock.run_for(1000)

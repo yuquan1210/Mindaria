@@ -11,12 +11,12 @@ export function breeze(canvas){
       c.fillStyle=color
       c.fillRect(Math.round(x),Math.round(y),width,1)
     }
-    // A gust crosses the grass from one side, with a small delay by depth.
+    // One gentle pass, then hold the grass still until the next breeze.
+    const breezeTime=t%22
     for(const [x,y] of wind.grass){
       const delay=x/w*3.6+(h-y)/h*1.9
-      const angle=(t-delay)*1.08
-      const gust=Math.max(0,Math.sin(angle*.53))
-      const bend=Math.round(gust*(1.25+1.15*Math.sin(angle*2.4))+.38*Math.sin(t*1.65+x))
+      const phase=breezeTime-delay
+      const bend=phase>0&&phase<5?Math.round(Math.sin(Math.PI*phase/5)):0
       const stem=night?'#294f59':'#639b49',edge=night?'#699484':'#e4eb82'
       dot(x,y-1,1,stem)
       dot(x+Math.round(bend/2),y-2,1,stem)

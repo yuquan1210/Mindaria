@@ -37,6 +37,10 @@ with sync_playwright() as p:
         click('nav [data-open="memory"]')
         expect(page.locator('#heading')).to_have_text('观察室')
         expect(page.locator('.portrait small')).to_contain_text('AI 侧写')
+        display=page.locator('nav [data-open="memory"] svg')
+        expect(display).to_have_attribute('viewBox','0 0 20 15')
+        for target in ('#heading svg','.portrait svg'):
+            assert page.locator(target).inner_html()==display.inner_html()
         shot('memory')
         # Sample the actual rendered frame at both ends and in the middle.
         for tab in [1,2,0]:

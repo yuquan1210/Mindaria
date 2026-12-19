@@ -278,7 +278,7 @@ export function paint(canvas,night,effect="",phase=0,starIndex=0){
     const x=rand()*w,y=ground+13+rand()*(h-ground-12)
     rect(x,y,3,1,color('#78ad59','#335461'));rect(x+1,y-1,1,1,color('#85b957','#385b63'))
     if(i%7===1&&i%4!==0&&y<h-1)wind.grass.push([Math.round(x)+1,Math.round(y)])
-    if(i%4===0&&i%16!==12){
+    if(i%8===0){
       rect(x+1,y-3,1,3,color('#508e52','#244d56'))
       pin('flower',Math.round(x)+1,Math.round(y)-3)
       const petal=night?'#c7a6c2':['#fffbe0','#ffc04f','#ff9180'][i%3]

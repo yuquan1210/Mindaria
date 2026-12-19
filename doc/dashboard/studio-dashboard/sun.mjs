@@ -25,7 +25,7 @@ function icon(name){
 }
 const query=new URLSearchParams(location.search)
 const comparing=query.has('memories')
-const memoryKey=Object.hasOwn(memories,query.get('memory'))?query.get('memory'):'window'
+const memoryKey=Object.hasOwn(memories,query.get('memory'))?query.get('memory'):'pixel'
 icons.memory=memories[memoryKey].art
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
 if(comparing){

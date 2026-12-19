@@ -51,7 +51,6 @@ export const memories={
   pixel:{
     name:'像素显影',line:'把散落的文字，拼成屏幕里的你。',
     art:[
-      '....................',
       '..xxxxxxxxxxxxxxxx..',
       '.xwwwwwwwwwwwwwwwwx.',
       'xwppppppppppppppppox',
@@ -66,11 +65,7 @@ export const memories={
       'xwxmmxdggggdxmxpppox',
       'xwxxxxxxxxxxxxxpppox',
       '.xoooooooooooooooox.',
-      '..xxxxxxxxxxxxxxxx..',
-      '.......xpttx........',
-      '.....xxoooooxx......',
-      '.....xxxxxxxxx......',
-      '....................']
+      '..xxxxxxxxxxxxxxxx..']
   },
   pages:{
     name:'书页之间',line:'翻开写过的事，看见笔记里的你。',
