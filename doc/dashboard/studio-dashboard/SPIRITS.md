@@ -9,7 +9,7 @@
 - 日常回应包括笑脸、比心、眨眼暗号、哼小调、打盹和星星眼。保留原有双叶和外壳，用更细的像素画内部电路。空闲时会眨眼，偶尔自己做日常动作。
 - 点击才可能出现两种稀有动作。[放大试播两个动作](spirits/pip.html?rare)或[查看慢放动图](../../screenshots/studio-dashboard/pip-rare.gif)。首次点击或上一次回应为日常动作时，稀有动作的触发概率为 10%，两种各占 5%。稀有之后必为日常，同一动作不连播。连点中断旧动作并重新抽取，日常约 1.15 秒、稀有约 1.68 秒后复原。与环境异常分别计时。
 - **背面的秘密**。芽点翻身，整片背面的电路沿双叶、茎和机身轮廓绘制，发光信号从叶尖沿铜线传到中央芯片。
-- **检修中**。两扇门沿眼屏中缝分开，绕两侧铰链向外转动。完全打开后可见门板内衬、两枚咬合的齿轮和往复运动的活塞。关闭时原路回转。仅绘制范围临时向两边扩展，点击区域、对话与周围布局保持原位。[桌面](../../screenshots/studio-dashboard/pip-rare-1400.png) · [手机](../../screenshots/studio-dashboard/pip-rare-390.png)
+- **检修中**。两扇门沿眼屏中缝分开，绕两侧铰链向外转动。完全打开后可见门板内衬、两枚咬合的齿轮和往复运动的活塞。关闭时原路回转。待机与检修共用固定画布，左右各预留 15 个透明像素。机身、叶子、点击区域和文字在开合过程中保持原有尺寸和位置。[手机对话框慢放](../../screenshots/studio-dashboard/pip-gears-phone.gif) · [桌面](../../screenshots/studio-dashboard/pip-rare-1400.png) · [手机](../../screenshots/studio-dashboard/pip-rare-390.png)
 - **字标已选 A「余晖」**。保留像素字形、暖色渐变和轮廓微光，M 凹口不加装饰。其余三个方案留在[字标存档](spirits/pip.html#logos)。[日间](../../screenshots/studio-dashboard/pip-marks-1400.png) · [夜间](../../screenshots/studio-dashboard/pip-marks-night-1400.png) · [手机](../../screenshots/studio-dashboard/pip-marks-390.png)
 
 ## 芽点图鉴 · 四种植物（未采用）

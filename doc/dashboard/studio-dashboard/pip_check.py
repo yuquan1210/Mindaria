@@ -66,16 +66,23 @@ with sync_playwright() as p:
         draw('board',8)
         const back=pixels()
         let copper=[0,0,0,0]
-        for(let y=0;y<60;y++)for(let x=0;x<60;x++){
-            const i=(y*60+x)*4
-            if(back[i+3]!==idle[(y*60+59-x)*4+3])return false
-            if(back[i]===255&&back[i+1]===187)copper[y>=24?3:y>=21?2:x<30?0:1]++
+        for(let y=0;y<60;y++)for(let x=0;x<90;x++){
+            const i=(y*90+x)*4
+            if(back[i+3]!==idle[(y*90+89-x)*4+3])return false
+            if(back[i]===255&&back[i+1]===187)copper[y>=24?3:y>=21?2:x<45?0:1]++
         }
         if(copper.some(count=>!count))return false
         const spans=[]
         for(let i=0;i<20;i++){
             draw('gears',i)
             const data=pixels()
+            // Leaves occupy rows 0–20. Doors can pass in front of the stem
+            // in rows 21–23 as they swing out, but cannot remove any
+            // part of the original silhouette, including the outer rim.
+            for(let k=0;k<idle.length;k++){
+                if(k<21*90*4&&data[k]!==idle[k])return false
+                if(k%4===3&&idle[k]&&!data[k])return false
+            }
             let first=90,last=0
             for(let x=0;x<90;x++)if(data[4*(40*90+x)+3]){
                 first=Math.min(first,x)
@@ -103,6 +110,7 @@ with sync_playwright() as p:
         pixels = 'el=>el.querySelector("canvas").toDataURL()'
         idle = button.evaluate(pixels)
         bounds = button.bounding_box()
+        idle_canvas = button.locator('canvas').bounding_box()
         sky = page.locator('#meadow').evaluate('el=>el.toDataURL()')
 
         def click(probability, choice):
@@ -125,9 +133,10 @@ with sync_playwright() as p:
         assert button.evaluate(pixels) == poses[7]
         assert button.bounding_box() == bounds
         doors = button.locator('canvas').bounding_box()
-        if opening:
-            assert doors['width'] == bounds['width']*1.5
-        else:
+        assert doors == idle_canvas
+        assert doors['height'] == bounds['height']
+        assert doors['width'] == bounds['width']*1.5
+        if not opening:
             assert doors['x'] + doors['width'] + 4 <= page.locator('#line').bounding_box()['x']
             page.locator('.message').screenshot(path=out/'pip-gears-speech.png')
         page.clock.run_for(1030)

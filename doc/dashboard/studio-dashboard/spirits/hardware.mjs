@@ -145,7 +145,7 @@ export function hardware(c){
 
   function service(front,frame){
     // The leaves and chassis stay fixed while the face separates.
-    c.drawImage(front,0,0,20,8,0,0,60,24)
+    c.drawImage(front,0,0,60,60)
     rect(12,24,36,36,'#392e36')
     rect(6,27,48,30,'#392e36')
     rect(11,28,38,28,'#668594')

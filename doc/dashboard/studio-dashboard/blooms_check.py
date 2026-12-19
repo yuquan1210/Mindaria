@@ -11,7 +11,7 @@ keys = ['sol', 'chime', 'maple', 'pond']
 def check_heart(canvas):
     assert canvas.evaluate("""c=>{
         const ctx=c.getContext('2d')
-        const scale=c.width===60?3:1
+        const scale=c.height===60?3:1
         const pink=(x,y)=>{
             const [r,g,b]=ctx.getImageData(x*scale,y*scale,1,1).data
             return r===255&&g===145&&b===118

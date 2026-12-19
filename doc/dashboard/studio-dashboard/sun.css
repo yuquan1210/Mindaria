@@ -24,7 +24,8 @@ main{display:flex;align-items:center;flex-direction:column;gap:22px;padding:clam
 .paper{color:var(--ink);background:var(--cream);border:4px solid var(--edge);border-radius:20px;box-shadow:inset 0 0 0 5px var(--trim),0 5px var(--shade),0 10px #21291736}
 .message{position:relative;width:min(100%,760px);padding:27px 30px 19px}
 .tag{position:absolute;left:26px;top:-17px;border:3px solid var(--edge);padding:3px 18px;border-radius:10px;background:#347360;color:#fff9df;font-size:15px;font-weight:700;letter-spacing:1px}
-.speech{gap:18px}
+/* Reserve space for the fully opened doors even while the sprout is idle. */
+.speech{gap:22px}
 .speech svg{width:56px;height:56px}
 .speech p{font-size:clamp(19px,1.5vw,23px);font-weight:600;line-height:1.55;text-wrap:pretty}
 .choices{justify-content:space-between;gap:12px;margin-top:8px}
@@ -79,7 +80,7 @@ blockquote{margin:12px 0;padding:12px 18px;background:var(--chip);border-left:4p
  .house{width:100%;max-width:500px}
  .message{padding:29px 18px 19px}
  .tag{left:16px;font-size:14px;padding:3px 12px}
- .speech{gap:10px;align-items:start}
+ .speech{gap:17px;align-items:start}
  .speech svg{width:38px;height:38px}
  .speech p{font-size:17px}
  .choices{font-size:14px;gap:4px;flex-wrap:wrap;margin-top:14px}
@@ -132,7 +133,6 @@ blockquote{margin:12px 0;padding:12px 18px;background:var(--chip);border-left:4p
 .spirit canvas[data-wide]{aspect-ratio:1;transform:scaleX(1.5);pointer-events:none}
 .arrival .spirit{width:clamp(78px,12vh,118px);filter:drop-shadow(0 5px 0 #28594333)}
 .speech .spirit{width:72px}
-.speech .spirit canvas[data-wide]{transform:translateX(-3px) scale(1.32,.88)}
 @media(max-width:650px){.speech .spirit{width:50px}.arrival .spirit{width:88px}}
 
 /* A thin diagnostic seam, never a replacement for a label or a hit target. */

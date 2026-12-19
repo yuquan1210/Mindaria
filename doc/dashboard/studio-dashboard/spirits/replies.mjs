@@ -24,11 +24,16 @@ export function chooseReply(previous,touched){
 export function mountPip(canvas){
   const base=document.createElement('canvas')
   const sprite=mountBot(base,'pip')
-  canvas.width=canvas.height=60
+  // Keep the sprite on the same pixel grid throughout the animation.
+  // Reserve 15 transparent pixels on each side for the swinging doors.
+  canvas.width=90
+  canvas.height=60
+  canvas.setAttribute('data-wide','')
   canvas.setAttribute('role','img')
   canvas.setAttribute('aria-label','芽点')
   const c=canvas.getContext('2d')
   c.imageSmoothingEnabled=false
+  c.translate(15,0)
   const ink='#372e32',screen='#23363e',mint='#78f6dc',gold='#ffcf54',cream='#fff5d6',pink='#ff9176'
   function box(x,y,w,h,color){
     c.fillStyle=color
@@ -46,21 +51,10 @@ export function mountPip(canvas){
   }
   const {board,service}=hardware(c)
   function draw(name=0,phase=0){
-    // Leave space for the doors without changing the layout or click target.
-    const wide=name==='gears'
-    const width=wide?90:60
-    if(canvas.width!==width){
-      canvas.width=width
-      canvas.toggleAttribute('data-wide',wide)
-      c.imageSmoothingEnabled=false
-    }
-    c.clearRect(0,0,width,60)
-    if(wide){
+    c.clearRect(-15,0,90,60)
+    if(name==='gears'){
       sprite()
-      c.save()
-      c.translate(15,0)
       service(base,phase)
-      c.restore()
       return
     }
     if(typeof name==='number'){
