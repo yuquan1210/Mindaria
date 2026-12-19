@@ -25,6 +25,20 @@ with sync_playwright() as p:
             frame.wait_for_selector(f'body[data-echo="{name}"]')
             assert frame.evaluate('document.documentElement.scrollWidth<=innerWidth')
             if name in ('tree','cloud','fence')+shifts:
+                if name=='cloud':
+                    frame.evaluate("""async()=>{
+                        const {paint}=await import('./meadow.mjs')
+                        const c=document.createElement('canvas')
+                        const pixels=()=>new Uint32Array(c.getContext('2d').getImageData(0,0,c.width,c.height).data.buffer)
+                        for(const night of [false,true]){
+                            paint(c,night)
+                            const colors=new Set(pixels())
+                            for(let phase=0;phase<4;phase++){
+                                paint(c,night,'cloud',phase)
+                                if(pixels().some(color=>!colors.has(color)))throw Error('New cloud color')
+                            }
+                        }
+                    }""")
                 if name in shifts:
                     assert frame.evaluate("document.documentElement.classList.contains('night')") == (name=='drop')
                 assert frame.evaluate("""async()=>{
@@ -34,10 +48,22 @@ with sync_playwright() as p:
                     return normal.toDataURL()!==document.querySelector('#meadow').toDataURL()
                 }""")
             elif name in fragments:
-                expect(frame.locator('.fragment canvas')).to_be_visible()
+                canvases=frame.locator('.fragment canvas')
+                expect(canvases).to_have_count(2 if name=='slide' else 1)
+                for canvas in canvases.all():
+                    expect(canvas).to_be_visible()
                 expect(frame.locator('.fragment')).to_have_css('pointer-events','none')
                 if name in ('slide','tear'):
                     expect(frame.locator('.slice svg')).to_be_visible()
+                    if name=='slide':
+                        assert frame.evaluate("""()=>{
+                            const sky=document.querySelector('#meadow').toDataURL()
+                            const layers=[...document.querySelectorAll('.slice')]
+                            return layers.length===2 && layers.every(el=>
+                                getComputedStyle(el).boxShadow==='none' &&
+                                getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)' &&
+                                el.querySelector('canvas').toDataURL()===sky)
+                        }""")
                 else:
                     x, y = frame.evaluate('''()=>{
                         const pixels=c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data
@@ -178,23 +204,28 @@ with sync_playwright() as p:
               0x79,0x6c,0x9d,255, 0x50,0x4d,0x7c,255
             ]).buffer)
             const cloud=rgba=>cloudColors.includes(rgba)
+            const cuts=new Set()
             let removed=0,dragged=0
             for(let i=0;i<a.length;i++)if(a[i]!==b[i]){
               xs.add(i%w)
-              if(cloud(a[i])&&!cloud(b[i]))removed++
+              if(cloud(a[i])&&!cloud(b[i])){removed++;cuts.add(i%w)}
               if(!cloud(a[i])&&cloud(b[i]))dragged++
             }
             if(expectCloud){
               if(!removed||!dragged)throw Error('Cloud edge did not move with star')
             }else if(removed||dragged)throw Error('Cloud moved before contact')
+            if(expectCloud==='left'){
+              const pieces=[...cuts].filter(x=>!cuts.has(x-1))
+              if(pieces.length!==3)throw Error('Left cloud edge must separate into three pieces')
+            }
             return [...xs]
         }""",expect_cloud)
     moving.clock.run_for(1850)
-    first=changed_columns(True)
+    first=changed_columns('left')
     moving.clock.run_for(3900)
     approach=changed_columns(False)
     moving.clock.run_for(1100)
-    second=changed_columns(True)
+    second=changed_columns('right')
     assert first and second and max(first)<min(second)
     assert len(approach)==3 and set(approach)<=set(second)
     assert max(first)-min(first)==6 and max(second)-min(second)==4

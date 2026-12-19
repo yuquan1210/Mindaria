@@ -1346,3 +1346,5 @@ PR #35 已合并（88fe88b），main 同步后建立 codex/studio-entertainment�
 2026-12-19 · 基于 ca5b3ad 重画第 5 阶段原型[失重的星星](screenshots/studio-dashboard/garden-cloud-drag.gif)。两颗候选星靠近云边，触发时一颗星连同原画中的云和夜空被整块向下拖动，原位露出缺口，随后复原。保留半幅位移和原有节奏。Chrome 159 运行 garden_check.py、sun_check.py 通过。15 组尺寸分别检查启动页与小屋两处候选星，共 60 种组合均有可见云像素移出和移入，未引入新颜色。仅隔离原型。
 
 2026-12-19 · 基于 49d33ca 调整工作室第 5 阶段原型[左右两颗坠星](screenshots/studio-dashboard/garden-cloud-drag.gif)。左侧云下的星从起步带动一小块云边，宽度由 11 缩至 7 个原画像素，窄屏小屋由 7 缩至 5。右星先单独下坠，触及云顶才带动 5 × 3 范围内的云像素。两颗星仍交替触发。Chrome 159 运行 garden_check.py、sun_check.py 通过。另查 15 组视口的启动页与小屋，验证右星接近时云像素未动、两侧位移峰值可见且未添加新色。只更新隔离原型。
+
+2026-12-19 · 基于 17cf226 更新工作室第 5 阶段隔离原型。[左侧坠星](screenshots/studio-dashboard/garden-cloud-drag.gif)拖下三片错落的云屑，右侧 25 帧局部预览与上版逐帧一致。「方块漂移」去除彩色描边和深色填充，字标挪开后露出原景。「被剪开的云」仅错开原云层切片。Chrome 159 运行 garden_check.py 通过，另查 15 组尺寸下两处坠星和昼夜云层配色，以及桌面和手机的启动页与小屋共 8 组昼夜方块漂移。未改动生产界面或笔记。

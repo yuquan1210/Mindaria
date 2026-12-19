@@ -93,21 +93,15 @@ export function paint(canvas,night,effect="",phase=0,starIndex=0){
     wind.lights=wind.lights.filter(([x,y])=>skyPixels[(y*w+x)*4]===255)
   }
   if(effect==='cloud'){
-    // Independent slices of the original cloud, with chromatic edges at each tear.
+    // Slide the original cloud rows over the same sky, without edge tints.
     const shift=[-3,3,0,2][phase%4]
     for(const [dy,width,offset,depth] of [[-9,29,7,2],[-6,53,-11+shift,3],[-2,60,10,3],[2,54,-7-shift,2]]){
-      const left=cx-Math.ceil(width/2)
-      const strip=c.getImageData(left,cy+dy,width,depth)
-      rect(left,cy+dy,width,depth,sky)
+      const left=Math.max(0,cx-Math.ceil(width/2))
+      const size=Math.min(width,w-left)
+      const strip=c.getImageData(left,cy+dy,size,depth)
+      rect(left,cy+dy,size,depth,sky)
       c.putImageData(strip,left+offset,cy+dy)
     }
-    rect(cx-32+shift,cy-6,17,1,'#69ffed')
-    rect(cx+15,cy-3,13,1,'#ff7396')
-    rect(cx-22,cy+2,22,1,'#fa769d')
-    rect(cx+6,cy+1,24,1,'#75fff6')
-    rect(cx-40,cy-7,3,2,lit)
-    rect(cx-34,cy+4,5,1,'#6bfff9')
-    rect(cx+30,cy-4,2,2,lit)
   }
   // On phones the sky above the roof and the gap below the floor are
   // the only unobstructed strips. Keep the landscape behind all controls.

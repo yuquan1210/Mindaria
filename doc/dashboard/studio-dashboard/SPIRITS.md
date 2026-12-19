@@ -49,15 +49,15 @@
 
 | 地方 | 变化 |
 | --- | --- |
-| [失重的星星](spirits/echoes.html#drop) | [夜空](../../screenshots/studio-dashboard/garden-drop-1400.png)中两颗星交替下坠。左星在云下，起步便带着一小片云边，宽度缩至 7 个原画像素，窄屏小屋为 5 个。右星在云上，先单独坠落，碰到云顶后才带动 5 × 3 像素范围内的云。[局部慢放](../../screenshots/studio-dashboard/garden-cloud-drag.gif) |
+| [失重的星星](spirits/echoes.html#drop) | [夜空](../../screenshots/studio-dashboard/garden-drop-1400.png)中两颗星交替下坠。左星在云下，起步便带下三片分开的云屑，各自以不同速度下移。右星在云上，先单独坠落，碰到云顶后才带动 5 × 3 像素范围内的云。[局部慢放](../../screenshots/studio-dashboard/garden-cloud-drag.gif) |
 | [飞鸟跳帧](spirits/echoes.html#skip) | [白天](../../screenshots/studio-dashboard/garden-skip-390.png)的一只鸟保持展翅姿态横移，前几帧翅膀叠在一起，只带动周围三条短像素带 |
 | [不安分的松树](spirits/echoes.html#pine) | [栅栏后](../../screenshots/studio-dashboard/garden-pine-1400.png)从原有树林里取一棵树，沿原来的高度水平平移，留下两道重叠残影。昼夜都可发生 |
 | [树木](../../screenshots/studio-dashboard/garden-tree-1400.png) | 左树的半边树冠和树干露出铜线与芯片，沿原轮廓裁切，触点依次点亮 |
-| [云](../../screenshots/studio-dashboard/garden-cloud-1400.png) | 高积云、薄雾状碎云和横向长云各有独立轮廓。长云分成四条横切片，出现青红色边缘 |
+| [云](../../screenshots/studio-dashboard/garden-cloud-1400.png) | 高积云、薄雾状碎云和横向长云各有独立轮廓。长云分成四条横切片，只保留原来云层和天空的颜色 |
 | [花](../../screenshots/studio-dashboard/garden-flower-390.png)、[星星](../../screenshots/studio-dashboard/garden-star-390.png)、山和鸟 | 从画布的实际位置取点，以短线指向一朵花、一颗露出的星、山脊或日间飞鸟 |
 | 标题、主题开关、日期、[记忆匣](../../screenshots/studio-dashboard/garden-memory-390.png)、笔记本、关系图 | 保留 world.seed(0x18)，增加不同的短代码。提示不参与点击，不覆盖正文 |
 | [栅栏](../../screenshots/studio-dashboard/garden-fence-390.png)、[按钮](../../screenshots/studio-dashboard/garden-button-390.png) | 保留通电和金属接点 |
-| [方块漂移](../../screenshots/studio-dashboard/garden-slide-1400.png)、[错行的名字](../../screenshots/studio-dashboard/garden-tear-390.png) | 草地或字标的一整块偏移，或只有字标中的一行偏移，边缘露出青红两色 |
+| [方块漂移](../../screenshots/studio-dashboard/garden-slide-1400.png)、[错行的名字](../../screenshots/studio-dashboard/garden-tear-390.png) | 方块漂移只移动原画面，字标移开后露出后面的景色。错行的名字单独保留青红色边缘 |
 | [尚未加载](../../screenshots/studio-dashboard/garden-missing-390.png)、[漏进来的夜晚](../../screenshots/studio-dashboard/garden-dusk-1400.png) | 黑块逐格补全，或几个格子提前切换昼夜 |
 | [地平线脱轨](../../screenshots/studio-dashboard/garden-zipper-1400.png)、[分辨率遗失](../../screenshots/studio-dashboard/garden-coarse-1400.png) | 山脊上下分层错开，或树木和草地变成粗像素后分级复原 |
 
@@ -65,7 +65,7 @@
 
 试播时「尚未加载」落在左下方近景草地，「漏进来的夜晚」落在右上方云层，「分辨率遗失」落在右侧山林和栅栏。自然模式下三类效果各自在对应高度随机换位，进屋后避开中央的小屋和日记。
 
-**独立试播。** [试播页](spirits/echoes.html#slide) 可选择、重播 23 项效果。正常体验中每次只发生一种。默认按[原速](../../screenshots/studio-dashboard/garden-realtime.gif)循环，每次间隔约 2.1 秒。点「慢放」可查看细节，点「原速」恢复。星星自动使用夜景。正常预览仍使用 sun.html。启动 preview.py 后从仓库根目录运行同目录下的 pip_check.py、blooms_check.py、pairs_check.py、garden_check.py、sun_check.py、spirit_check.py 和 logo_check.py。Chrome 159，DPR 1。试播截图为 1400×870 和 390×844 顶部，减少动态效果以固定瞬间。对照原画面检查三种位移的颜色和可见位置，验证单颗坠星、左星和云边同步移动、右星接触云顶前后云像素的变化和松树逐行取色。模拟时钟检查随机间隔、未点击时自动出现、昼夜筛选、逐像素复原、避免连选，点击后抑制、阅读状态和减少动态效果。实际节奏仍需用户试用。
+**独立试播。** [试播页](spirits/echoes.html#slide) 可选择、重播 23 项效果。正常体验中每次只发生一种。默认按[原速](../../screenshots/studio-dashboard/garden-realtime.gif)循环，每次间隔约 2.1 秒。点「慢放」可查看细节，点「原速」恢复。星星自动使用夜景。正常预览仍使用 sun.html。启动 preview.py 后从仓库根目录运行同目录下的 pip_check.py、blooms_check.py、pairs_check.py、garden_check.py、sun_check.py、spirit_check.py 和 logo_check.py。Chrome 159，DPR 1。试播截图为 1400×870 和 390×844 顶部，减少动态效果以固定瞬间。对照原画面检查三种位移的颜色和可见位置，验证单颗坠星、左星带走三片分离的云屑、右星接触云顶前后云像素的变化和松树逐行取色。模拟时钟检查随机间隔、未点击时自动出现、昼夜筛选、逐像素复原、避免连选，点击后抑制、阅读状态和减少动态效果。实际节奏仍需用户试用。
 
 ## 第二轮 · 草地上的小机器（历史选向稿）
 

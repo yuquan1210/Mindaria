@@ -85,12 +85,21 @@ export function fragment(name,demo,night,ground,slow){
       logo.style.cssText=`position:absolute;left:${bounds.left-x}px;top:${bounds.top-y}px;width:${bounds.width}px;height:${bounds.height}px`
       slice.append(logo)
     }
-    const hole=slice.cloneNode(false)
-    hole.classList.add('void')
-    stage.append(hole,slice)
+    if(torn||across){
+      const hole=slice.cloneNode(false)
+      if(torn)hole.classList.add('void')
+      else{
+        // Moving part of the wordmark reveals the meadow already behind it.
+        const backdrop=surface(source)
+        backdrop.style.cssText=layer.style.cssText
+        hole.append(backdrop)
+      }
+      stage.append(hole)
+    }
+    stage.append(slice)
     function move(dx,dy){
       slice.style.transform=`translate(${dx}px,${dy}px)`
-      slice.style.boxShadow='-4px 0 #4be3d2, 4px 0 #ef6488'
+      if(torn)slice.style.boxShadow='-4px 0 #4be3d2, 4px 0 #ef6488'
     }
     const dx=bank*step*(name==='tear'?2:3)
     move(dx,name==='tear'?0:step)

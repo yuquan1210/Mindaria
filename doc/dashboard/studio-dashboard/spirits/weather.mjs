@@ -119,15 +119,22 @@ export function displace(c,name,phase,{target,fallSpan,sky,birds,trees,highSky,r
       c.putImageData(star,x-1,head-1)
       return
     }
-    // The left star already hangs below the cloud. Both parts move together.
-    const width=roomTop?5:7,height=roomTop?8:10
-    const left=x-Math.floor(width/2),top=y-height+3
-    const tile=c.getImageData(left,top,width,height)
-    c.fillRect(left,top,width,height)
-    const dest=top+distance
-    if(distance>3)c.putImageData(tile,left,dest-3,0,0,width,1)
-    c.putImageData(tile,left,dest)
-    if(distance>3)c.putImageData(tile,left,dest-2,Math.floor(width/2)-1,height-3,3,1)
+    // Lift separate flecks from the lower edge. Leave intact columns of
+    // cloud between the cuts and let each fragment fall at its own pace.
+    const star=c.getImageData(x-1,y-1,3,3)
+    const edge=y-(roomTop?4:6)
+    const pieces=roomTop
+      ? [[-2,0,1,2,.65],[0,-1,1,3,1],[2,1,1,2,.8]]
+      : [[-3,0,2,3,.62],[0,-1,1,2,.82],[2,1,2,2,1]]
+    c.fillRect(x-1,y-1,3,3)
+    for(const [dx,dy,width,height,rate] of pieces){
+      const u=x+dx,v=edge+dy
+      const piece=c.getImageData(u,v,width,height)
+      c.fillRect(u,v,width,height)
+      c.putImageData(piece,u,v+Math.round(distance*rate))
+    }
+    if(distance>3)c.putImageData(star,x-1,y+distance-3,0,1,3,1)
+    c.putImageData(star,x-1,y+distance-1)
     return
   }
   const frame=c.getImageData(0,0,w,h)
