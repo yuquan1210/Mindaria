@@ -17,7 +17,7 @@ with sync_playwright() as p:
         page.goto(url+'spirits/echoes.html')
         page.wait_for_selector('option',state='attached')
         names = page.locator('option').evaluate_all('items=>items.map(item=>item.value)')
-        assert len(names)==23 and set(fragments+shifts)<=set(names)
+        assert len(names)==24 and set(fragments+shifts+('question',))<=set(names)
         for name in names:
             page.select_option('select',name)
             frame=page.frames[-1]
@@ -90,6 +90,19 @@ with sync_playwright() as p:
                         assert x>.65 and y<.3
                     if name=='coarse':
                         assert x>.65 and .35<y<.7
+            elif name=='question':
+                assert frame.locator('.period').evaluate("""mark=>{
+                    const line=mark.parentElement
+                    const flash=getComputedStyle(mark,'::after')
+                    const visible=getComputedStyle(mark).visibility==='hidden' &&
+                        flash.visibility==='visible' && flash.content==='"?"'
+                    const box=()=>JSON.stringify(line.getBoundingClientRect())
+                    const during=box()
+                    delete document.body.dataset.echo
+                    const normal=box()
+                    document.body.dataset.echo='question'
+                    return visible && during===normal && line.textContent==='A little world made of you.'
+                }""")
             elif name in ('title','button'):
                 target='#titlemark' if name=='title' else '.arrival .gold'
                 assert frame.locator(target).evaluate("""el=>{
@@ -111,7 +124,7 @@ with sync_playwright() as p:
                     return code.borderLeftWidth==='0px'&&code.boxShadow==='none'&&pin.outlineStyle==='none'&&
                         r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight
                 }""")
-            if name in fragments+shifts or name in ('tree','cloud','flower','star','memory','title','button','fence'):
+            if name in fragments+shifts or name in ('tree','cloud','flower','star','memory','title','button','fence','question'):
                 page.screenshot(path=out/f'garden-{name}-{w}.png')
             # The spirit cannot cancel or replace an independently staged effect.
             frame.locator('.spirit:visible').click()
@@ -177,6 +190,14 @@ with sync_playwright() as p:
     # Moving slices must restore the scene and leave the entry link clickable.
     moving=browser.new_page(reduced_motion='no-preference')
     moving.clock.install()
+    for speed,ms in [('',360),('slow&',1440)]:
+        moving.goto(url+'sun.html?welcome&'+speed+'demo=question')
+        moving.wait_for_selector('body[data-echo="question"]')
+        moving.clock.run_for(ms//2)
+        assert moving.get_attribute('body','data-echo')=='question'
+        moving.clock.run_for(ms//2+50)
+        expect(moving.locator('.period')).to_be_visible()
+        assert moving.get_attribute('body','data-echo') is None
     for name in fragments:
         moving.goto(url+'sun.html?welcome&demo='+name)
         moving.wait_for_selector('.fragment')

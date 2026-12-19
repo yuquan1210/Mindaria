@@ -17,7 +17,8 @@ export const exhibits={
   time:['星期五的循环','日历差一点就要第二次翻到今天。','room'],
   memory:['记忆匣的底层','有些记忆的保存期限是永远。','room'],
   graph:['看不见的线','关系图还在寻找下一处相遇。','room'],
-  book:['书页的背面','未写的下一页已经占好了位置。','room']
+  book:['书页的背面','未写的下一页已经占好了位置。','room'],
+  question:['一瞬的疑问','英文标语末尾的句号，好像变成了问号。']
 }
 const snippets={
   flower:['petal[4].unfold()','bloom(spring % 7)','daisy.sleep(false)'],
@@ -151,7 +152,7 @@ export function worldEvents({paintScene,night,opening,blocked,demo,slow=false}){
       }
     }
     if(!still){
-      const duration=cloud?440:sliced?480:terrain.includes(name)?660:840
+      const duration=name==='question'?360:cloud?440:sliced?480:terrain.includes(name)?660:840
       finishAfter(duration*(slow?4:1))
     }
     return true
@@ -163,6 +164,7 @@ export function worldEvents({paintScene,night,opening,blocked,demo,slow=false}){
       const pool=Object.keys(exhibits).filter(key=>{
         if(Object.hasOwn(fragments,key))return false
         if(key===last||opening&&exhibits[key][2]==='room')return false
+        if(!opening&&key==='question')return false
         if(!night()&&(key==='star'||key==='drop'))return false
         if(night()&&(key==='bird'||key==='skip'))return false
         return true
