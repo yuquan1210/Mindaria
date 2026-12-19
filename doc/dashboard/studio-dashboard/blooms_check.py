@@ -11,12 +11,13 @@ keys = ['sol', 'chime', 'maple', 'pond']
 def check_heart(canvas):
     assert canvas.evaluate("""c=>{
         const ctx=c.getContext('2d')
+        const scale=c.width===60?3:1
         const pink=(x,y)=>{
-            const [r,g,b]=ctx.getImageData(x,y,1,1).data
+            const [r,g,b]=ctx.getImageData(x*scale,y*scale,1,1).data
             return r===255&&g===145&&b===118
         }
         const rows=['.xx.xx.','xxxxxxx','.xxxxx.','..xxx..','...x...']
-        for(let y=0;y<=c.height-5;y++)for(let x=0;x<=c.width-7;x++){
+        for(let y=0;y<=c.height/scale-5;y++)for(let x=0;x<=c.width/scale-7;x++){
             if(rows.every((row,j)=>[...row].every((v,i)=>(v==='x')===pink(x+i,y+j))))return true
         }
         return false
@@ -48,8 +49,7 @@ with sync_playwright() as p:
         for key in keys:
             page.click(f'#{key} a')
             expect(page.locator('html')).to_have_class('night')
-            expect(page.locator('#titlemark .glint')).to_be_visible()
-            expect(page.locator('#titlemark .glint')).to_have_css('animation-name','none')
+            expect(page.locator('#titlemark .glint')).to_have_count(0)
             for selector in ['.arrival', '.speech']:
                 if selector == '.speech':
                     page.click('.arrival a')
@@ -70,6 +70,7 @@ with sync_playwright() as p:
             page.click('.brand a')
             page.click('#compare')
             expect(page.locator('#night')).to_have_attribute('aria-pressed','true')
+        page.add_init_script('Math.random=()=>0.2')
         page.click('header a')
         page.click('.arrival .spirit')
         check_heart(page.locator('.arrival canvas'))

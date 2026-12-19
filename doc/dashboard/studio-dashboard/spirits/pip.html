@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindoria · 芽点的秘密</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1380px;margin:0 auto;padding:28px 4vw 64px;background:#faf6e9;color:#233e38;font:16px/1.6 "PingFang SC",sans-serif}
+header,nav,.heading,.name{display:flex;align-items:center;gap:14px;justify-content:space-between}
+header{border-bottom:1px solid #bec6af;padding-bottom:14px}
+strong{font:bold 32px Georgia}
+a,button{font:inherit;color:inherit;text-underline-offset:4px;cursor:pointer}
+button{border:0}
+nav{font-size:15px;flex-wrap:wrap}
+h1,h2{font-size:25px;margin:0}
+.heading{margin:28px 0 14px;flex-wrap:wrap}
+.heading button{font-size:14px;padding:7px 16px;color:white;background:#28604e;border-radius:24px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-bottom:4px}
+.card{background:#fffdf6;border-radius:14px;border:1px solid #d8c9af;box-shadow:0 3px #dfd2b7;padding:0;text-decoration:none;text-align:left;overflow:hidden;display:flex;flex-direction:column}
+.card:hover{border-color:#568971}
+.sky{display:grid;place-items:center;background:linear-gradient(#97d4f7,#e1f5f4 74%,#c6db87 74%,#aaca6a);width:100%;height:170px;position:relative;isolation:isolate}
+.sky:before,.sky:after{content:"";position:absolute;z-index:-1;width:5px;height:5px;left:12%;bottom:10%;background:#fff9cc;box-shadow:6px 5px #6f9d55,36px -8px #fff9cc,42px -3px #7ab859,-18px -5px #94c25a}
+.sky:after{left:auto;right:9%;transform:scaleX(-1) translateY(-6px)}
+.rare .sky{background:linear-gradient(#202c53,#675b88 74%,#496c79 74%,#355863)}
+.rare .sky:before,.rare .sky:after{top:19%;background:#fffed4;box-shadow:24px -12px #ffebad,0 39px #aaa9c7,-16px 19px #fdf0bf,6px 90px #fcf0bd,37px 82px #9ccfcb}
+canvas{width:120px;height:120px;image-rendering:pixelated;filter:drop-shadow(0 6px 0 #22213e28)}
+.info{padding:13px 16px 16px;width:100%}
+.name{font-weight:700;font-size:18px;margin-bottom:3px}
+small{font:500 12px/1.6 "PingFang SC",sans-serif;color:#527464}
+.rare small{color:#765773}
+.copy{text-wrap:balance;font-size:14px;color:#455e57;display:block}
+p{font-size:14px;margin:16px 0;color:#516b5c}
+#logos{scroll-margin-top:12px;margin-top:42px;border-top:1px solid #bec6af}
+#marks{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sign{width:100%;padding:6% 8%;background:linear-gradient(#8bd0fb,#d3f1fc);display:grid}
+.sign svg{width:100%;filter:drop-shadow(0 0 8px #fff7be80)}
+.night .sign{background:linear-gradient(#17234c,#4a4676)}
+.night svg{filter:drop-shadow(0 0 9px #ffac5566)}
+.glint{animation:twinkle 6s steps(4,end) infinite}
+@keyframes twinkle{0%,75%,100%{fill:#fff9ae}86%{fill:#fff;filter:drop-shadow(0 0 .65px #fff897)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ body{padding:16px 12px 34px}strong{font-size:22px}header,nav,.heading{gap:8px}nav,.heading button{font-size:12px}.heading button{padding:6px 10px}
+ h1,h2{font-size:21px}.heading{margin:20px 0 12px}
+ .grid{gap:12px 9px}.info{padding:9px 10px 11px}.name{font-size:16px;gap:4px}.copy{font-size:13px}
+ .sky{height:132px}canvas{width:100px;height:100px}.sky:before{left:7%}.sky:after{right:6%}
+ #marks{grid-template-columns:1fr}
+}
+</style>
+<header><strong>Mindoria</strong><nav><a href="#logos">对比字标</a><a href="../sun.html?welcome">进入草地 ↗</a></nav></header>
+<div class="heading"><h1>芽点的八种回应</h1><button id="all">全部慢放　▷</button></div>
+<div class="grid" id="replies"></div>
+<p><span id="hint">点击卡片慢放。</span>在草地和小屋里，点击芽点会随机收到一个回应，偶尔能撞见夜色卡片里的秘密。</p>
+<section id="logos">
+<div class="heading"><h2>同一个名字，四种微光</h2><button id="theme">查看夜景</button></div>
+<div class="grid" id="marks"></div>
+<p>点击任意字标，在草地上试用。<a href="#replies">回到芽点 ↑</a></p>
+</section>
+<script type="module">
+import {mountPip,replies,hidden,playReply} from './replies.mjs'
+import {accents,wordmark} from '../logos/accents.mjs'
+const $=s=>document.querySelector(s)
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+const cards=[]
+for(const [key,[name,copy]] of Object.entries(replies)){
+ const card=document.createElement('button')
+ const rare=hidden.includes(key)
+ card.className='card'+(rare?' rare':'')
+ card.id=key
+ card.innerHTML=`<span class="sky"><canvas></canvas></span>
+ <span class="info"><span class="name">${name}<small>${rare?'稀有':'日常'}　▷</small></span>
+ <span class="copy">${copy}</span></span>`
+ $('#replies').append(card)
+ const draw=mountPip(card.querySelector('canvas'))
+ const still=()=>draw(key,4)
+ let cancel,resting=false
+ still()
+ card.onclick=()=>{
+   cancel?.()
+   if(reduced.matches){resting=!resting;resting?draw():still();return}
+   cancel=playReply(draw,key,false,still,2)
+ }
+ cards.push(card)
+}
+function label(){
+ $('#all').textContent=reduced.matches?'切换表情':'全部慢放　▷'
+ $('#hint').textContent=reduced.matches?'已开启减少动态效果，点卡片切换静态表情。':'点击卡片慢放。'
+}
+label()
+reduced.onchange=label
+$('#all').onclick=()=>cards.forEach(card=>card.click())
+for(const [i,[key,[name,copy]]] of Object.entries(accents).entries()){
+ const card=document.createElement('a')
+ card.className='card'
+ card.href='../sun.html?welcome&accent='+key
+ card.innerHTML=`<span class="sign">${wordmark(key)}</span>
+ <span class="info"><span class="name">${'ABCD'[i]}　${name}<small>放进草地 ↗</small></span>
+ <span class="copy">${copy}</span></span>`
+ $('#marks').append(card)
+}
+let night=sessionStorage.getItem('mindoria-theme')==='night'
+function refresh(){
+ $('#marks').classList.toggle('night',night)
+ $('#theme').textContent=night?'查看白天':'查看夜景'
+}
+$('#theme').onclick=()=>{
+ night=!night
+ sessionStorage.setItem('mindoria-theme',night?'night':'day')
+ refresh()
+}
+refresh()
+</script>
+</html>

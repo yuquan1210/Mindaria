@@ -1,0 +1,113 @@
+"""Verify original sprout reactions and wordmark options on the isolated preview."""
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+out = Path(__file__).resolve().parents[2] / 'screenshots/studio-dashboard'
+url = 'http://127.0.0.1:8745/'
+replies = ['smile', 'heart', 'wink', 'tune', 'nap', 'stars', 'board', 'gears']
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(channel='chrome')
+    print(browser.version)
+    for width, height in [(1400, 870), (390, 844)]:
+        page = browser.new_page(viewport=dict(width=width, height=height),
+                                color_scheme='light', reduced_motion='reduce')
+        page.set_default_timeout(5000)
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.goto(url+'spirits/pip.html')
+        cards = page.locator('#replies canvas')
+        expect(cards).to_have_count(8)
+        poses = cards.evaluate_all('items=>items.map(c=>c.toDataURL())')
+        assert len(set(poses)) == 8
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.locator('#replies').screenshot(path=out/f'pip-replies-{width}.png')
+        page.click('#all')
+        assert len(set(cards.evaluate_all('items=>items.map(c=>c.toDataURL())'))) == 1
+        page.click('#all')
+        assert cards.evaluate_all('items=>items.map(c=>c.toDataURL())') == poses
+        page.locator('#marks').screenshot(path=out/f'pip-marks-{width}.png')
+        page.click('#theme')
+        page.locator('#marks').screenshot(path=out/f'pip-marks-night-{width}.png')
+        for i, key in enumerate(['plain','glint','orbit','stray']):
+            page.locator('#marks a').nth(i).click()
+            expect(page.locator('#titlemark svg')).to_be_visible()
+            expect(page.locator('html')).to_have_class('night')
+            expect(page.locator('#titlemark .glint')).to_have_count(int(key=='glint'))
+            if key == 'glint':
+                assert page.locator('.glint').evaluate('el=>el.getBoundingClientRect().left>innerWidth/2')
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            page.click('.arrival a')
+            page.wait_for_selector('.world-stage canvas')
+            page.click('.brand a')
+            expect(page.locator(f'#letters-{key}')).to_have_count(1)
+            page.click('#compare')
+            expect(page.locator('#marks')).to_be_in_viewport()
+        assert not errors, errors
+        page.close()
+
+    # Drive both stages through the actual click handler, including a rapid
+    # second click halfway through the flip. Keep random draws local to a click.
+    for opening in [True, False]:
+        page = browser.new_page(viewport=dict(width=390,height=844),
+                                color_scheme='light',reduced_motion='no-preference')
+        page.clock.install()
+        page.goto(url+'sun.html'+('?welcome' if opening else ''))
+        if not opening:
+            page.wait_for_selector('.world-stage canvas')
+        button = page.locator('.spirit:visible')
+        pixels = 'el=>el.querySelector("canvas").toDataURL()'
+        idle = button.evaluate(pixels)
+        sky = page.locator('#meadow').evaluate('el=>el.toDataURL()')
+
+        def click(probability, choice):
+            return button.evaluate("""(button,values)=>{
+                const normal=Math.random
+                Math.random=()=>values.shift()??.4
+                try{button.click()}finally{Math.random=normal}
+                return button.dataset.reply
+            }""", [probability, choice])
+
+        assert click(.01, .1) == 'board'
+        page.clock.run_for(730)
+        assert button.evaluate(pixels) == poses[6]
+        if opening:
+            page.screenshot(path=out/'pip-board-phone.png')
+        assert click(.001, .1) == 'smile'
+        assert click(.05, 0) == 'heart'
+        assert click(.049, .9) == 'gears'
+        page.clock.run_for(710)
+        assert button.evaluate(pixels) == poses[7]
+        if not opening:
+            page.locator('.speech').screenshot(path=out/'pip-gears-speech.png')
+        page.clock.run_for(1030)
+        assert button.evaluate(pixels) == idle
+        assert page.get_attribute('body','data-echo') is None
+        assert page.locator('#meadow').evaluate('el=>el.toDataURL()') == sky
+        page.close()
+
+    page = browser.new_page(reduced_motion='no-preference')
+    page.clock.install()
+    page.goto(url+'spirits/pip.html')
+    page.click('#all')
+    # The extended poses hold for different numbers of frames.
+    samples = [set() for _ in replies]
+    for _ in range(18):
+        page.clock.run_for(200)
+        frames = page.locator('#replies canvas').evaluate_all('items=>items.map(c=>c.toDataURL())')
+        for group, pixels in zip(samples, frames):
+            group.add(pixels)
+    for name, group in zip(replies, samples):
+        assert len(group) >= 3, name
+    assert page.locator('#replies canvas').evaluate_all('items=>items.map(c=>c.toDataURL())') == poses
+    assert page.evaluate("""async()=>{
+        const {chooseReply,hidden}=await import('./replies.mjs')
+        let previous=''
+        for(let i=0;i<1000;i++){
+            const key=chooseReply(previous,false)
+            if(hidden.includes(key)||previous===key)return false
+            previous=key
+        }
+        return true
+    }""")

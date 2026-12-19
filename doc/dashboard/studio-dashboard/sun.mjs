@@ -1,3 +1,5 @@
+import {accents,wordmark} from './logos/accents.mjs'
+import {mountPip,chooseReply,playReply} from './spirits/replies.mjs'
 import {worldEvents,exhibits} from './spirits/echo.mjs'
 import {blooms} from './spirits/blooms.mjs'
 import {bots,mountBot} from './spirits/bots.mjs'
@@ -21,35 +23,8 @@ function icon(name){
  return `<svg aria-hidden="true" viewBox="0 0 ${Math.max(...rows.map(row=>row.length))} ${rows.length}" shape-rendering="crispEdges">${rows.map((row,y)=>[...row].map((v,x)=>colors[v]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${colors[v]}"/>`:'').join('')).join('')}</svg>`
 }
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
-// The title uses a dedicated pixel alphabet. Keep the full name accessible.
-function wordmark(){
- const glyphs={
-   M:['xx.....xx','xxx...xxx','xxxx.xxxx','xx.xxx.xx','xx..x..xx','xx.....xx','xx.....xx','xx.....xx','xx.....xx'],
-   i:['xx','xx','..','xx','xx','xx','xx','xx','xx'],
-   n:['......','......','......','xxxxx.','xx..xx','xx..xx','xx..xx','xx..xx','xx..xx'],
-   d:['....xx','....xx','....xx','.xxxxx','xx..xx','xx..xx','xx..xx','xx..xx','.xxxxx'],
-   o:['......','......','......','.xxxx.','xx..xx','xx..xx','xx..xx','xx..xx','.xxxx.'],
-   r:['.....','.....','.....','xx.xx','xxx..','xx...','xx...','xx...','xx...'],
-   a:['......','......','......','.xxxx.','....xx','.xxxxx','xx..xx','xx..xx','.xxxxx']
- }
- let start=1,path=''
- for(const letter of 'Mindoria'){
-   const glyph=glyphs[letter]
-   glyph.forEach((row,y)=>[...row].forEach((cell,x)=>{
-     if(cell==='x')path+=`M${start+x} ${y+1}h1v1h-1Z`
-   }))
-   start+=glyph[0].length+1
- }
- return `<svg viewBox="0 0 ${start} 12" role="img" aria-label="Mindoria" shape-rendering="crispEdges">
- <defs><path id="letters" d="${path}"/><linearGradient id="honey" x2="0" y2="1"><stop stop-color="#fffddd"/><stop offset="0.59" stop-color="#ffe68c"/><stop offset="0.60" stop-color="#ffbf60"/><stop offset="1" stop-color="#ff9754"/></linearGradient></defs>
- <use href="#letters" stroke="#56372a" stroke-width=".85" transform="translate(0 .65)"/>
- <use href="#letters" stroke="#56372a" stroke-width=".85" fill="#56372a"/>
- <use href="#letters" fill="url(#honey)"/>
- <path fill="#56372a" d="M4 1.9h3v1.2H6V4H5v-.9H4Z"/>
- <path class="glint" fill="#fffcc3" stroke="#56372a" stroke-width=".3" d="M5 .35h1v1h1v1H6v1H5v-1H4v-1h1Z"/>
- <path fill="#fff" d="M5.15 1.5h.7v.7h-.7Z"/></svg>`
-}
 const query=new URLSearchParams(location.search)
+const accent=Object.hasOwn(accents,query.get('accent'))?query.get('accent'):''
 const variant=/^[a-g]$/.test(query.get('logo')||'')?query.get('logo'):''
 const choice=query.get('spirit')
 const pair=['pip','honey','mist','courier'].includes(query.get('pair'))?query.get('pair'):''
@@ -60,17 +35,18 @@ const opening=document.body.classList.contains('opening')
 if(variant){
  $('#titlemark').innerHTML=`<img src="logos/${variant}.svg" alt="Mindoria">`
  $('.brand span').innerHTML=`<img src="logos/${variant}-icon.svg" alt="">`
-}else if(opening)$('#titlemark').innerHTML=wordmark()
+}else if(opening)$('#titlemark').innerHTML=wordmark(accent||'plain')
 const selection=new URLSearchParams()
 if(bloom)selection.set('bloom',bloom)
 else if(pair)selection.set('pair',pair)
 else if(!robot)selection.set('spirit',spirit)
 if(variant)selection.set('logo',variant)
+if(accent)selection.set('accent',accent)
 $('.arrival a').href='sun.html'+(selection.size?'?'+selection:'')
 $('.brand a').href='?welcome'+(selection.size?'&'+selection:'')
-const gallery=bloom?'spirits/blooms.html#'+bloom:pair?`spirits/pairs.html#${pair}-${variant}`:variant?'logos.html':!robot?'spirits/':''
+const gallery=accent?'spirits/pip.html#logos':bloom?'spirits/blooms.html#'+bloom:pair?`spirits/pairs.html#${pair}-${variant}`:variant?'logos.html':!robot?'spirits/':''
 if(gallery){
- const label=bloom?'芽点对比':pair?'搭配对比':variant?'字标对比':'精灵对比'
+ const label=accent?'字标对比':bloom?'芽点对比':pair?'搭配对比':variant?'字标对比':'精灵对比'
  if(opening)$('header').insertAdjacentHTML('afterbegin',`<a id="compare" href="${gallery}">← ${label}</a>`)
  else $('footer').insertAdjacentHTML('afterbegin',`<a href="${gallery}">${label}</a>　·　`)
 }
@@ -81,21 +57,33 @@ if(demo)night=demo==='star'
 let paused=matchMedia('(prefers-reduced-motion:reduce)').matches
 let renderer
 const button=$(opening?'.arrival .spirit':'.speech .spirit')
-const draw=(robot?mountBot:mountSpirit)(button.querySelector('canvas'),spirit)
+const pip=spirit==='pip'
+const draw=(pip?mountPip:robot?mountBot:mountSpirit)(button.querySelector('canvas'),spirit)
 button.title=(robot?bots:cast)[spirit][0]+' · 点一下'
 button.setAttribute('aria-label',button.title)
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 let reacting=false,spiritTimers=[],lastTouch=-Infinity
+let previous='',cancelReply
 function resetSpirit(){
+ cancelReply?.()
+ cancelReply=null
+ delete button.dataset.reply
  spiritTimers.forEach(clearTimeout)
  spiritTimers=[]
  reacting=false
  button.classList.remove('hop')
  draw(0)
 }
-function greet(){
+function greet(touched=false){
  const held=reacting
  resetSpirit()
+ if(pip){
+   reacting=true
+   previous=chooseReply(previous,touched)
+   button.dataset.reply=previous
+   cancelReply=playReply(draw,previous,reduced.matches||paused,resetSpirit)
+   return
+ }
  if(reduced.matches||paused){
    reacting=!held
    draw(reacting?2:0)
@@ -108,7 +96,7 @@ function greet(){
 }
 button.onclick=()=>{
  lastTouch=performance.now()
- greet()
+ greet(true)
 }
 function unavailable(){
  return document.hidden||paused||reduced.matches||$('dialog').open
