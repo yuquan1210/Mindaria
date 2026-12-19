@@ -26,18 +26,28 @@ export function paint(canvas,night,effect="",phase=0,starIndex=0){
   sky.addColorStop(.78,color('#cdedf9','#554a80'))
   sky.addColorStop(1,color('#fff2cc','#b5778d'))
   rect(0,0,w,h,sky)
-  const stars=[]
+  // The two movable stars sit just below a real cloud edge. Keep their
+  // positions identical when idle, during the displacement and on return.
+  const lx=Math.round(w*(narrow ? .085 : .094)),ly=Math.round(h*(narrow ? .157 : .265))
+  const mx=Math.round(w*(narrow ? (opening ? .49 : .56) : .235))
+  const middleY=Math.round(h*(narrow ? (opening ? .072 : .09) : .105))
+  const my=night&&roomTop ? Math.min(middleY,roomTop-15) : middleY
+  const cx=Math.round(w*(narrow ? .83 : .855)),cy=roomTop?roomTop-1:Math.round(h*(narrow ? .157 : .213))
+  const targets=roomTop ? [[mx-4,my+4],[mx+4,my+4]] : [
+    [highSky?Math.max(6,lx-6):lx+12,ly+6],
+    [Math.min(w-8,cx+(narrow?13:17)),cy+7]
+  ]
+  function star(x,y,bright){
+    pin('star',x,y)
+    rect(x,y,1,1,'#fff1b6')
+    if(bright){rect(x-1,y,3,1,'#ffedb477');rect(x,y-1,1,3,'#ffedb477')}
+  }
   if(night){
     for(let j=0;j<w*.62;j++){
       const x=Math.round(rand()*w),y=Math.round(rand()*h*.5)
-      stars.push([x,y])
-      pin('star',x,y)
-    }
-    for(const [j,point] of stars.entries()){
-      const [x,y]=point
-      rect(x,y,1,1,'#fff1b6')
-      if(j%9===0){rect(x-1,y,3,1,'#ffedb477');rect(x,y-1,1,3,'#ffedb477')}
-      if(j%7===0&&y<h*.36)wind.lights.push(point)
+      if(targets.some(([u,v])=>Math.abs(x-u)<=6&&Math.abs(y-v)<=10))continue
+      star(x,y,j%9===0)
+      if(j%7===0&&y<h*.36)wind.lights.push([x,y])
     }
   }
   const oval=(x,y,rx,ry,col)=>{
@@ -58,13 +68,13 @@ export function paint(canvas,night,effect="",phase=0,starIndex=0){
     for(const [dx,dy,width] of streaks)rect(dx,dy,width,1,dy>1?shade:lit)
     c.restore()
   }
-  bank(w*(narrow ? .085:.094),h*(narrow ? .157:.265),
+  bank(lx,ly,
     [[-11,-2,6,5],[-5,-5,8,8],[0,-10,7,7],[5,-5,6,6],[10,-2,7,5],[16,0,5,3]],
     [-17,38],[[-20,1,7],[15,4,5],[-4,5,9]])
-  bank(w*(narrow ? (opening ? .49 : .56):.235),h*(narrow ? (opening ? .072:.09):.105),[[-4,0,4,3],[1,-2,5,4],[6,0,4,3]],[ -8,18],[[10,0,6],[14,3,7]])
-  const cx=Math.round(w*(narrow ? .83:.855)),cy=roomTop?roomTop-1:Math.round(h*(narrow ? .157:.213))
+  bank(mx,my,[[-4,0,4,3],[1,-2,5,4],[6,0,4,3]],[ -8,18],[[10,0,6],[14,3,7]])
   bank(cx,cy,[[-21,0,6,2],[-13,-1,8,4],[-6,-4,7,6],[2,-3,8,5],[12,-1,9,4],[21,0,5,2]],
     [-26,52],[[-34,0,13],[-27,-4,14],[8,-5,6],[18,-4,11],[25,0,11],[-16,4,29],[4,6,14]])
+  if(night)for(const [x,y] of targets)star(x,y,true)
   if(night&&!effect){
     // Keep twinkles on exposed stars only.
     const skyPixels=c.getImageData(0,0,w,h).data
@@ -116,7 +126,7 @@ export function paint(canvas,night,effect="",phase=0,starIndex=0){
     const col=color(i%3?'#609979':'#6da982',i%3?'#253863':'#31416b')
     for(let j=0;j<5;j++)rect(i-j,y+j*2,j*2+1,11,col)
   }
-  if(Object.hasOwn(shifts,effect))displace(c,effect,phase,{stars,birds,trees,highSky,roomTop,opening,starIndex})
+  if(Object.hasOwn(shifts,effect))displace(c,effect,phase,{target:targets[starIndex],sky,birds,trees,highSky,roomTop,opening})
   const rightRadius=Math.min(26,Math.floor(w*.073))
   const grass=color('#acd373','#436570')
   rect(0,ground,w,h,grass)

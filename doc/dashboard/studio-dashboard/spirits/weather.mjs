@@ -85,15 +85,37 @@ export function breeze(canvas){
 // Displace only pixels already on the meadow, including the edge of the
 // surrounding clouds or ridge. Never mix colors or sample the room renderer.
 export const shifts={
- drop:['失重的星星','一颗星直直坠落，拖着几帧重叠的星光。'],
+ drop:['失重的星星','一颗星连着一小块云被往下拖，云边缺了一格。'],
  skip:['飞鸟跳帧','一只鸟突然横移，身后的天空卡在了前几帧。'],
  pine:['不安分的松树','林子里的一棵松树突然横挪了一小段。']
 }
 export const shiftFrames=24
 
-export function displace(c,name,phase,{stars,birds,trees,highSky,roomTop,opening,starIndex}){
+export function displace(c,name,phase,{target,sky,birds,trees,highSky,roomTop,opening}){
   if(phase<2||phase>=22)return
   const {width:w,height:h}=c.canvas
+  // Short holds, a skipped frame and a partial rollback instead of smooth travel.
+  const progress=[0,0,1,2,2,4,4,7,9,9,8,12,14,14,16,16,16,15,16,16,7,2][phase]
+  const jitter=[1,-1,2,0,-2,1][Math.floor(phase/2)%6]
+  if(name==='drop'){
+    const [x,y]=target
+    const span=roomTop?roomTop-y-3:Math.round(h*(highSky ? .145 : .275))
+    const distance=Math.round(span*.5*progress/16)
+    if(!distance)return
+    // Cut one grid-aligned piece out of the actual sky, cloud and star.
+    const width=roomTop?7:11,height=roomTop?9:12
+    const left=x-Math.floor(width/2),top=y-height+3
+    const tile=c.getImageData(left,top,width,height)
+    c.fillStyle=sky
+    c.fillRect(left,top,width,height)
+    const dest=top+distance
+    // A couple of stale scanlines lag behind the block as it moves.
+    if(distance>5)c.putImageData(tile,left,dest-5,0,0,width,1)
+    if(distance>3)c.putImageData(tile,left,dest-3,0,0,width,roomTop?1:2)
+    c.putImageData(tile,left,dest)
+    if(distance>3)c.putImageData(tile,left,dest-2,Math.floor(width/2)-1,height-3,3,1)
+    return
+  }
   const frame=c.getImageData(0,0,w,h)
   const pixels=new Uint32Array(frame.data.buffer)
   const original=pixels.slice()
@@ -107,36 +129,6 @@ export function displace(c,name,phase,{stars,birds,trees,highSky,roomTop,opening
         if(u>=0&&u<w)pixels[v*w+u]=sample(x+i,y+j)
       }
     }
-  }
-  // Short holds, a skipped frame and a partial rollback instead of smooth travel.
-  const progress=[0,0,1,2,2,4,4,7,9,9,8,12,14,14,16,16,16,15,16,16,7,2][phase]
-  const jitter=[1,-1,2,0,-2,1][Math.floor(phase/2)%6]
-  const near=(points,x,y)=>points.reduce((a,b)=>{
-    const score=p=>Math.abs(p[0]-x)+Math.abs(p[1]-y)
-    return score(a)<score(b)?a:b
-  })
-  if(name==='drop'&&stars.length){
-    const guides=roomTop ? [.43,.58] : highSky ? [.31,.63] : [.105,.84]
-    const visible=stars.filter(([x,y])=>x>2&&x<w-3&&y>2&&y<h*.16&&
-      (!roomTop||y<roomTop-10)&&(sample(x,y)&255)>230)
-    if(!visible.length)return
-    const [x,y]=near(visible,w*guides[starIndex],roomTop?roomTop-17:h*(.052+starIndex*.025))
-    const span=roomTop?roomTop-y-3:Math.round(h*(highSky ? .145 : .275))
-    const distance=Math.round(span*.5*progress/16)
-    const head=y+distance
-    // Only two thin streaks beside the trail borrow pixels from the sky.
-    for(const [dx,len,delay] of [[-3,7,4],[3,4,1]]){
-      const offset=Math.max(0,distance-delay+jitter)
-      copy(x+dx,y-2,1,len,0,offset)
-    }
-    copy(x-1,y+2,3,3,0,-3)
-    for(let j=Math.min(distance,13);j>=0;j--){
-      if(j>8&&j%4===1)continue
-      const side=j===0?2:j%3===0?1:0
-      const u=x+(j>9&&j%5<2?jitter:0)
-      for(let k=-side;k<=side;k++)copy(x,y,1,1,u-x+k,head-y-j)
-    }
-    copy(x,y,1,1,0,distance+1)
   }
   if(name==='skip'&&birds.length){
     const [x,y]=birds[highSky?2:1]

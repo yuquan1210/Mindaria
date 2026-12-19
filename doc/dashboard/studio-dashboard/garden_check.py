@@ -122,7 +122,7 @@ with sync_playwright() as p:
                       if(!palette.has(now[i]))extra++
                       if(visible(i))changed++
                    }
-                   if(right-left>6)throw Error('More than one falling star or excess sky noise')
+                   if(right-left>10)throw Error('Displacement escaped the cloud tile')
                  }
                  return {changed,extra,grass:wind.grass.length,leaves:wind.crowns.length}
                 }""",name)
@@ -174,7 +174,17 @@ with sync_playwright() as p:
             const pixels=c=>new Uint32Array(c.getContext('2d').getImageData(0,0,w,h).data.buffer)
             const a=pixels(normal),b=pixels(document.querySelector('#meadow'))
             const xs=new Set()
-            for(let i=0;i<a.length;i++)if(a[i]!==b[i])xs.add(i%w)
+            const cloudColors=new Uint32Array(new Uint8Array([
+              0x79,0x6c,0x9d,255, 0x50,0x4d,0x7c,255
+            ]).buffer)
+            const cloud=rgba=>cloudColors.includes(rgba)
+            let removed=0,dragged=0
+            for(let i=0;i<a.length;i++)if(a[i]!==b[i]){
+              xs.add(i%w)
+              if(cloud(a[i])&&!cloud(b[i]))removed++
+              if(!cloud(a[i])&&cloud(b[i]))dragged++
+            }
+            if(removed<10||dragged<10)throw Error('Cloud edge did not move with star')
             return [...xs]
         }""")
     moving.clock.run_for(1850)
@@ -182,7 +192,7 @@ with sync_playwright() as p:
     moving.clock.run_for(5000)
     second=changed_columns()
     assert first and second and set(first).isdisjoint(second)
-    assert all(max(cols)-min(cols)<=6 for cols in (first,second))
+    assert all(max(cols)-min(cols)==10 for cols in (first,second))
     moving.close()
 
     # Instrument time and random draws without touching scene state.

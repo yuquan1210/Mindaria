@@ -49,7 +49,7 @@
 
 | 地方 | 变化 |
 | --- | --- |
-| [失重的星星](spirits/echoes.html#drop) | [夜空](../../screenshots/studio-dashboard/garden-drop-1400.png)中两处星点轮流出现异常，每次只坠落一颗。启动页和小屋的下坠距离均减至上一版的一半，时长不变。星光重叠，仅带动两条短而细的像素 |
+| [失重的星星](spirits/echoes.html#drop) | [夜空](../../screenshots/studio-dashboard/garden-drop-1400.png)中两处云边的星点轮流出现异常，每次一颗星和一小块云一起垂直下移。云边缺一格，拖动的像素块上沿留下两道短残影，随后归位。[局部慢放](../../screenshots/studio-dashboard/garden-cloud-drag.gif) |
 | [飞鸟跳帧](spirits/echoes.html#skip) | [白天](../../screenshots/studio-dashboard/garden-skip-390.png)的一只鸟保持展翅姿态横移，前几帧翅膀叠在一起，只带动周围三条短像素带 |
 | [不安分的松树](spirits/echoes.html#pine) | [栅栏后](../../screenshots/studio-dashboard/garden-pine-1400.png)从原有树林里取一棵树，沿原来的高度水平平移，留下两道重叠残影。昼夜都可发生 |
 | [树木](../../screenshots/studio-dashboard/garden-tree-1400.png) | 左树的半边树冠和树干露出铜线与芯片，沿原轮廓裁切，触点依次点亮 |
@@ -65,7 +65,7 @@
 
 试播时「尚未加载」落在左下方近景草地，「漏进来的夜晚」落在右上方云层，「分辨率遗失」落在右侧山林和栅栏。自然模式下三类效果各自在对应高度随机换位，进屋后避开中央的小屋和日记。
 
-**独立试播。** [试播页](spirits/echoes.html#slide) 可选择、重播 23 项效果。正常体验中每次只发生一种。默认按[原速](../../screenshots/studio-dashboard/garden-realtime.gif)循环，每次间隔约 2.1 秒。点「慢放」可查看细节，点「原速」恢复。星星自动使用夜景。正常预览仍使用 sun.html。启动 preview.py 后从仓库根目录运行同目录下的 pip_check.py、blooms_check.py、pairs_check.py、garden_check.py、sun_check.py、spirit_check.py 和 logo_check.py。Chrome 159，DPR 1。试播截图为 1400×870 和 390×844 顶部，减少动态效果以固定瞬间。对照原画面检查三种位移的颜色和可见位置，验证单颗坠星、两次位置不同和松树逐行取色。模拟时钟检查随机间隔、未点击时自动出现、昼夜筛选、逐像素复原、避免连选，点击后抑制、阅读状态和减少动态效果。实际节奏仍需用户试用。
+**独立试播。** [试播页](spirits/echoes.html#slide) 可选择、重播 23 项效果。正常体验中每次只发生一种。默认按[原速](../../screenshots/studio-dashboard/garden-realtime.gif)循环，每次间隔约 2.1 秒。点「慢放」可查看细节，点「原速」恢复。星星自动使用夜景。正常预览仍使用 sun.html。启动 preview.py 后从仓库根目录运行同目录下的 pip_check.py、blooms_check.py、pairs_check.py、garden_check.py、sun_check.py、spirit_check.py 和 logo_check.py。Chrome 159，DPR 1。试播截图为 1400×870 和 390×844 顶部，减少动态效果以固定瞬间。对照原画面检查三种位移的颜色和可见位置，验证单颗坠星、云像素随星点移走、两次位置不同和松树逐行取色。模拟时钟检查随机间隔、未点击时自动出现、昼夜筛选、逐像素复原、避免连选，点击后抑制、阅读状态和减少动态效果。实际节奏仍需用户试用。
 
 ## 第二轮 · 草地上的小机器（历史选向稿）
 
