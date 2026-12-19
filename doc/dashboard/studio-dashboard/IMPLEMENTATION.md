@@ -1,12 +1,14 @@
 # Mindoria · 工作室第 5 阶段实施交接
 
-2026-12-19 · 第 5 阶段交互原型终审。沿用 `codex/studio-dashboard`，原型基准 `7503afd`，本次核对远端 `main` 为 `5a1b543`（PR #39）。当前在[工作流第 6 步](../WORKFLOW.md)，尚未修改生产页面。用户已选定 D、Mindoria、原版芽点和字标 A「余晖」。首发范围与首次进入策略见下文。用户在新会话明确确认本版原型和范围后，即可继续第 7、8 步，无需重新选向。
+2026-12-19 · 第 5 阶段交互原型终审。沿用 `codex/studio-dashboard`，初次终审版本 `7503afd`，本次核对远端 `main` 为 `5a1b543`（PR #39）。当前在[工作流第 6 步](../WORKFLOW.md)，尚未修改生产页面。用户已选定 D、Mindoria、原版芽点和字标 A「余晖」。首发范围与首次进入策略见下文。用户在新会话明确确认本版原型和范围后，即可继续第 7、8 步，无需重新选向。
+
+**终审后的调整**　以当前分支最新原型为准。已移除小屋左上太阳，降低星星、花朵密度与落叶、草浪频率。保留 [24 种环境异常](SPIRITS.md)及其原有节奏。窗口开合与遮罩同步，面板内容变动时平滑调整高度。原「记忆匣」改为[四版候选](SUN.md#记忆入口与窗口动效)，预览暂用 A「成长档案」。待用户选定名称与图标后再带入正式版，保留三个内容页。
 
 ## 新会话从这里开始
 
-1. 在仓库根目录核对 `git status -sb`、`git log -1 --oneline` 和 `git merge-base --is-ancestor 7503afd HEAD`。保留原分支上的原型与交接提交。先读[当前停点](../../pixel-world/HANDOFF.md#当前停点)、[首发计划](../../Mindraft.md#studio-release)和[工作流](../WORKFLOW.md)。
+1. 在仓库根目录核对 `git status -sb`、`git log -1 --oneline` 和 `git merge-base --is-ancestor aa7e124 HEAD`。保留原分支上的原型与交接提交。先读[当前停点](../../pixel-world/HANDOFF.md#当前停点)、[首发计划](../../Mindraft.md#studio-release)和[工作流](../WORKFLOW.md)。
 2. 启动 `python doc/dashboard/studio-dashboard/preview.py`，打开 `sun.html?welcome` 进屋，分别核对[启动页](../../screenshots/studio-dashboard/sun-welcome-1440.png)、[小屋](../../screenshots/studio-dashboard/sun-day-390.png)、[夜间阅读](../../screenshots/studio-dashboard/review-reading-night-390.png)和[问号闪现](../../screenshots/studio-dashboard/garden-question.gif)。该服务启动时复制文件，已有服务先核对版本。独立试播和造型对比仅供验收。
-3. 另用 `python run.py --dashboard` 启动旧版，记录真实已有产物的阅读路径、主题偏好、同一房间画面与行为。先留存脱敏基线，再接入新界面。优先走通「进屋 → 观察 → 笔记段落 → 相关段落 → 返回」，然后查记忆匣、全库关系图与下表各项。
+3. 另用 `python run.py --dashboard` 启动旧版，记录真实已有产物的阅读路径、主题偏好、同一房间画面与行为。先留存脱敏基线，再接入新界面。优先走通「进屋 → 观察 → 笔记段落 → 相关段落 → 返回」，然后查记忆入口、全库关系图与下表各项。
 
 ## 评审结论
 
@@ -33,7 +35,7 @@
 | 路径 | 现有依据和落地要求 |
 | --- | --- |
 | 小屋与观察 | 对照 [app.js](../../../dashboard/app.js) 和 [world/dashboard.mjs](../../../dashboard/world/dashboard.mjs)。保留真实更新时间、标题、暂停、场景来源及说明。沿用 4:3 渲染、已验收的行为与素材。区分真实房间、离线示例、关闭和静态回退。首页与房间独立加载。无资料时给第一步指引，缺一项不阻断其余入口。 |
-| 翻页与记忆匣 | 用现有每日一句、周快照和可读的既有笔记。按实际日期标记，缺失跳过。保留时间轴、周快照与压缩记录、累计篇数、归档时间、最近笔记、五域、活跃标签与侧写。不要为了翻页调用模型。 |
+| 翻页与记忆入口 | 用现有每日一句、周快照和可读的既有笔记。按实际日期标记，缺失跳过。保留时间轴、周快照与压缩记录、累计篇数、归档时间、最近笔记、五域、活跃标签与侧写。不要为了翻页调用模型。 |
 | 笔记本与段落 | 对照 [note-browser.mjs](../../../dashboard/note-browser.mjs)、[serve.py](../../../scripts/serve.py) 及 [recent_notes.py](../../../scripts/recent_notes.py)。保留领域、子类、日期、每页 50 条、按需展开、双布局、同篇其他段落、相关理由与目标段落、生成 Markdown 和查看关系图。允许调整现有阅读页的展示模板及静态资源，保持路由、读取权限、业务行为与数据契约。 |
 | 网页摘要与原文 | 原型的网页生成和「模拟摘录」只说明交互意图。现有 [命令行生成](../../../scripts/url_summaries.py) 将摘要写入对应的生成文件，段落正文未必包含它。保留查看生成文件和已有摘要的路径。有可靠来源时显示来源名称。不能将 AI 段落标为原文。首发不加原始笔记读取接口、网页生成接口、空按钮或模拟重试。 |
 | 全库关系图 | 复用 [note-graph.mjs](../../../dashboard/note-graph.mjs) 和 [graph-canvas.mjs](../../../dashboard/graph-canvas.mjs)。保留节点和关系详情、孤立节点、图例、选取定位、拖动、缩放和适应画布。打开段落再返回时恢复选择和视野。三节点样例只供看视觉层级。 |

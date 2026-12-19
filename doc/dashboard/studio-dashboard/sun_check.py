@@ -24,6 +24,7 @@ with sync_playwright() as p:
         click('.arrival a')
         page.wait_for_selector('.world-stage canvas')
         expect(page.locator('.brand h1')).to_have_text('Mindoria')
+        assert not page.locator('.brand svg').count()
         expect(page.locator('html')).to_have_class('night')
         click('#theme')
         page.wait_for_timeout(2200)
@@ -36,9 +37,27 @@ with sync_playwright() as p:
         click('#turn')
         click('#read')
         shot('memory')
-        click('[data-pick="1"]')
-        click('[data-pick="2"]')
+        # Sample the actual rendered frame at both ends and in the middle.
+        for tab in [1,2,0]:
+            heights=page.evaluate('''async tab=>{
+                const panel=document.querySelector('dialog')
+                const height=()=>panel.getBoundingClientRect().height
+                const start=height()
+                document.querySelectorAll('.filters button')[tab].click()
+                await new Promise(r=>requestAnimationFrame(r))
+                const motion=panel.getAnimations().find(a=>a.effect.getKeyframes().some(f=>f.height))
+                if(!motion)throw Error('Missing resize motion')
+                motion.pause()
+                motion.currentTime=motion.effect.getTiming().duration/2
+                const middle=height()
+                motion.finish()
+                return [start,middle,height()]
+            }''',tab)
+            start,middle,end=heights
+            assert min(start,end)<middle<max(start,end),heights
         click('#close')
+        expect(page.locator('dialog')).to_be_hidden()
+        expect(page.locator('#read')).to_be_focused()
         click('[data-open="list"]')
         page.select_option('#domain',label='生活')
         click('[data-open="n0"]')
@@ -79,3 +98,45 @@ with sync_playwright() as p:
     page.keyboard.press('Enter')
     page.keyboard.press('Escape')
     expect(page.locator('#read')).to_be_focused()
+    assert not page.locator('dialog').evaluate('d=>d.open || d.getAnimations().length')
+    page.close()
+
+    for w,h in [(1280,820),(390,844)]:
+        page=browser.new_page(viewport=dict(width=w,height=h),color_scheme='light',has_touch=w<600)
+        page.set_default_timeout(6000)
+        click=page.tap if w<600 else page.click
+        page.goto('http://127.0.0.1:8745/sun.html?memories')
+        page.wait_for_selector('#designs article')
+        for theme in ['day','night']:
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            page.screenshot(path=out/f'memory-options-{theme}-{w}.png')
+            click('#theme')
+        for key,label in zip(['file','tree','self','scope'],['成长档案','时光树','自画像','观测台']):
+            choice=f'[data-choice="{key}"]'
+            click(choice)
+            expect(page.locator('#heading')).to_have_text(label)
+            expect(page.locator('#heading svg')).to_be_visible()
+            page.wait_for_timeout(260)
+            page.evaluate('''()=>{
+                const pick=i=>document.querySelectorAll('.filters button')[i].click()
+                pick(1);pick(2);pick(0);pick(1)
+            }''')
+            expect(page.locator('.tab-page')).to_contain_text('活跃标签')
+            page.wait_for_timeout(320)
+            assert page.evaluate('''()=>{
+                const d=document.querySelector('dialog')
+                return !d.getAnimations().length && d.scrollWidth<=d.clientWidth
+            }''')
+            page.keyboard.press('Escape')
+            expect(page.locator('dialog')).to_be_hidden()
+            expect(page.locator(choice)).to_be_focused()
+        click('article:nth-child(2) a')
+        page.wait_for_selector('.world-stage canvas')
+        expect(page.locator('nav [data-open="memory"]')).to_have_text('时光树')
+        click('#turn')
+        expect(page.locator('#read')).to_contain_text('时光树')
+        click('#read')
+        expect(page.locator('#heading')).to_have_text('时光树')
+        click('#back')
+        expect(page.locator('dialog')).to_be_hidden()
+        page.close()

@@ -38,15 +38,26 @@ nav button:active,.controls button:active,.gold:active{transform:translateY(2px)
 footer{display:flex;justify-content:center;align-items:center;width:fit-content;margin:14px auto 8px;padding:2px 10px;border-radius:12px;color:#25472c;background:#f4ffe1ba;font-size:12px}
 footer a{color:inherit}
 dialog{padding:0;width:min(710px,94vw);max-height:88svh;overflow:hidden}
-dialog[open]{display:flex;flex-direction:column;animation:enter .18s ease-out}
+dialog[open]{display:flex;flex-direction:column}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open],dialog[open]::backdrop{transition:opacity .20s ease-out,transform .20s ease-out}
+ dialog.closing,dialog.closing::backdrop{opacity:0;transition-timing-function:ease-in}
+ dialog.closing{transform:translateY(14px);pointer-events:none}
+ @starting-style{
+  dialog[open],dialog[open]::backdrop{opacity:0}
+  dialog[open]{transform:translateY(14px)}
+ }
+}
 dialog::backdrop{background:#13263882;backdrop-filter:blur(3px)}
-@keyframes enter{from{opacity:.3;transform:translateY(14px)}}
+
 .bar{padding:14px 24px;justify-content:space-between;border-bottom:2px solid var(--line);flex:none}
 .bar button{min-width:68px;height:44px;color:var(--accent)}
 #back{text-align:left}
 #close{font-size:30px;line-height:1;text-align:right}
-#heading{font-size:21px;outline:none}
-#content{overflow:auto;padding:24px 34px 32px;overscroll-behavior:contain;overflow-wrap:anywhere}
+#heading{font-size:21px;outline:none;display:flex;align-items:center;gap:8px}
+#content{overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;overflow-anchor:none}
+#sheet{display:flow-root;padding:24px 34px 32px}
+#heading svg{width:28px;height:28px}
 #content p{line-height:1.95;margin:12px 0 18px}
 #content h3{font-size:22px;margin:9px 0}
 #content small,.line small{font-size:14px;color:var(--muted);font-weight:500}
@@ -70,7 +81,8 @@ blockquote{margin:12px 0;padding:12px 18px;background:var(--chip);border-left:4p
 }
 @media(max-width:650px){
  header{padding:16px}
- .brand{display:grid;grid-template-columns:40px auto;gap:0 8px}
+ .brand{display:grid;gap:0 8px}
+ .brand:has(img){grid-template-columns:40px auto}
  .brand span{grid-row:span 2}
  h1{font-size:22px;line-height:1.2}
  time{font-size:12px;border:none;padding:0}
@@ -92,7 +104,9 @@ blockquote{margin:12px 0;padding:12px 18px;background:var(--chip);border-left:4p
  .bar{padding:10px 16px}
  .bar button{min-width:58px}
  #heading{font-size:18px}
- #content{padding:16px 19px 22px}
+ #sheet{padding:16px 19px 22px}
+ #heading{gap:5px}
+ #heading svg{width:23px;height:23px}
  .line{gap:8px;font-size:15px}
  .network button{font-size:14px}
  .filters{gap:6px}
@@ -186,3 +200,35 @@ body[data-still] *::after{animation:none!important}
 .opening .fragment:has(.slice){z-index:1}
 .fragment canvas{position:absolute;width:100vw;height:100vh;image-rendering:pixelated}
 .slice{position:absolute;overflow:hidden}
+
+/* Entrance studies use the same dialog as the cabin. */
+.comparing :is(main,footer,#play,.brand time){display:none}
+.comparing header{position:relative}
+#gallery{width:min(1020px,92%);margin:clamp(18px,10vh,120px) auto 56px;text-align:center}
+#gallery h1{font-size:clamp(23px,3.1vw,36px);letter-spacing:.05em}
+#gallery p{margin:6px 0 36px;font-weight:600}
+#designs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+#designs article{position:relative;display:flex;flex-direction:column;align-items:center;padding:8px 14px 24px}
+#designs button{width:100%;padding:28px 0 22px;display:grid;justify-items:center;gap:12px}
+#designs svg{width:88px;height:88px;transition:transform .2s ease-out}
+#designs button:hover svg{transform:translateY(-5px)}
+#designs strong{font-size:23px;letter-spacing:.05em}
+#designs span:last-child{max-width:11em;font-size:15px;font-weight:500;text-wrap:balance;color:var(--muted)}
+#designs a{margin-top:auto;border-top:1px dashed var(--line);padding-top:14px;color:var(--accent);font-size:15px;font-weight:bold;text-decoration:none}
+#designs a:hover{text-decoration:underline}
+.letter{position:absolute;top:14px;left:15px;color:var(--accent);font:bold 18px Georgia,serif}
+@media(max-width:880px){
+ #gallery{max-width:510px;margin:14px auto 32px}
+ #gallery p{font-size:14px;margin:6px 0 18px;text-wrap:balance}
+ #designs{grid-template-columns:repeat(2,1fr);gap:16px 10px}
+ #designs article{padding:8px 10px 15px}
+ #designs button{padding:10px 0 12px;gap:6px}
+ #designs svg{width:60px;height:60px}
+ #designs strong{font-size:19px}
+ #designs span:last-child,#designs a{font-size:13px}
+ #designs a{padding-top:9px}
+ .letter{font-size:14px;top:10px;left:12px}
+}
+@media(max-width:650px) and (min-height:720px){
+ #gallery{margin-top:clamp(36px,9vh,90px)}
+}

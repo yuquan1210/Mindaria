@@ -14,9 +14,9 @@ export function breeze(canvas){
     // A gust crosses the grass from one side, with a small delay by depth.
     for(const [x,y] of wind.grass){
       const delay=x/w*3.6+(h-y)/h*1.9
-      const angle=(t-delay)*1.3
+      const angle=(t-delay)*1.08
       const gust=Math.max(0,Math.sin(angle*.53))
-      const bend=Math.round(gust*(1.25+1.15*Math.sin(angle*2.4))+.38*Math.sin(t*2+x))
+      const bend=Math.round(gust*(1.25+1.15*Math.sin(angle*2.4))+.38*Math.sin(t*1.65+x))
       const stem=night?'#294f59':'#639b49',edge=night?'#699484':'#e4eb82'
       dot(x,y-1,1,stem)
       dot(x+Math.round(bend/2),y-2,1,stem)
@@ -27,21 +27,21 @@ export function breeze(canvas){
       dot(x+2+bend,y-2,1,edge)
     }
     // Let the leaf rock around its stem, then settle directly below it.
-    for(const [i,[x,y,reach,dir]] of wind.crowns.entries()){
-      for(const [j,delay] of [1.2,3.1].entries()){
-        const local=t-delay-i*6.5
-        if(local<0)continue
-        const cycle=Math.floor(local/14)
-        const age=local%14
-        const u=age/(3.1+j*.5)
-        if(u>1.55)continue
-        const p=Math.min(1,u),swing=p*8+cycle*1.5+j*2
+    // One leaf at a time, alternating trees on wide screens.
+    const local=t-10
+    if(local>=0&&wind.crowns.length){
+      const cycle=Math.floor(local/21)
+      const [x,y,reach,dir]=wind.crowns[cycle%wind.crowns.length]
+      const green=cycle%2===1
+      const u=(local%21)/(green?3.6:3.1)
+      if(u<=1.55){
+        const p=Math.min(1,u),swing=p*8+cycle*1.5
         const sway=Math.sin(swing)*2.3*Math.sin(Math.PI*p)
-        const lx=x+dir*(sway-j*3)
+        const lx=x+dir*sway
         const ly=y+Math.round(p*reach)
         const face=Math.cos(swing*1.6),sign=face>0?1:-1
-        const body=night?'#79ba91':j?'#91bc3b':'#f2b542'
-        const shade=night?'#254f60':j?'#357145':'#98522b'
+        const body=night?'#79ba91':green?'#91bc3b':'#f2b542'
+        const shade=night?'#254f60':green?'#357145':'#98522b'
         c.globalAlpha=Math.min(1,(1.55-u)*4)
         if(p>.78)dot(lx-2,y+reach+1,4,night?'#315461':'#8ab25c')
         dot(lx-2,ly,4,shade)

@@ -10,7 +10,7 @@ export function paint(canvas,night,effect="",phase=0,starIndex=0){
   const opening=document.body.classList.contains('opening')
   const compact=w<210
   const narrow=innerWidth<900
-  const house=!opening&&narrow&&document.querySelector('.house')?.getBoundingClientRect()
+  const house=!opening&&narrow&&document.querySelector('.house')?.getClientRects()[0]
   const roomTop=house?Math.round((house.top+scrollY)/unit):0
   const highSky=opening&&innerWidth<1320
   const pin=(name,x,y)=>anchors[name].push({x:(x+.5)*innerWidth/w,y:(y+.5)*innerHeight/h})
@@ -57,6 +57,8 @@ export function paint(canvas,night,effect="",phase=0,starIndex=0){
   if(night){
     for(let j=0;j<w*.62;j++){
       const x=Math.round(rand()*w),y=Math.round(rand()*h*.5)
+      // Thin the sky without shifting the cloud, tree and flower samples.
+      if(j%2===1)continue
       if(targets.some(([u,v])=>Math.abs(x-u)<=6&&Math.abs(y-v)<=10))continue
       star(x,y,j%9===0)
       if(j%7===0&&y<h*.36)wind.lights.push([x,y])
@@ -276,7 +278,7 @@ export function paint(canvas,night,effect="",phase=0,starIndex=0){
     const x=rand()*w,y=ground+13+rand()*(h-ground-12)
     rect(x,y,3,1,color('#78ad59','#335461'));rect(x+1,y-1,1,1,color('#85b957','#385b63'))
     if(i%7===1&&i%4!==0&&y<h-1)wind.grass.push([Math.round(x)+1,Math.round(y)])
-    if(i%4===0){
+    if(i%4===0&&i%16!==12){
       rect(x+1,y-3,1,3,color('#508e52','#244d56'))
       pin('flower',Math.round(x)+1,Math.round(y)-3)
       const petal=night?'#c7a6c2':['#fffbe0','#ffc04f','#ff9180'][i%3]

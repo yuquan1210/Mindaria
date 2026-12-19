@@ -300,6 +300,8 @@ with sync_playwright() as p:
             page.clock.fast_forward(60000)
             assert page.get_attribute('body','data-echo') is None
             page.click('#close')
+            # CSS fades finish on the browser's timeline, outside the mock JS clock.
+            expect(page.locator('dialog')).to_be_hidden()
             page.clock.run_for(250)
             assert wind_visible()
             page.click('#play')

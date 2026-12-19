@@ -5,6 +5,11 @@ import tempfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+# Leave room for parallel module requests when switching preview frames.
+class PreviewServer(ThreadingHTTPServer):
+    request_queue_size = 64
+
+
 root = Path(__file__).resolve().parent
 screens = root.parents[1] / "screenshots" / root.name
 with tempfile.TemporaryDirectory() as folder:
@@ -23,5 +28,5 @@ with tempfile.TemporaryDirectory() as folder:
     for key in "abcdef":
         if (screens / f"{key}.png").exists():
             shutil.copy(screens / f"{key}.png", folder)
-    ThreadingHTTPServer(("127.0.0.1", 8745), functools.partial(
+    PreviewServer(("127.0.0.1", 8745), functools.partial(
         SimpleHTTPRequestHandler, directory=folder)).serve_forever()

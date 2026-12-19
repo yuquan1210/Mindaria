@@ -1,3 +1,4 @@
+import {memories} from './spirits/memories.mjs'
 import {breeze} from './spirits/weather.mjs'
 import {accents,selectedAccent,wordmark} from './logos/accents.mjs'
 import {mountPip,chooseReply,playReply} from './spirits/replies.mjs'
@@ -9,22 +10,45 @@ import {paint} from './meadow.mjs'
 import {readJson,mountScene} from './world/sample.mjs'
 
 const $=selector=>document.querySelector(selector)
-const colors={x:'#463528',y:'#ffcc49',o:'#dd8539',w:'#fff6cd',g:'#76c554',d:'#348467',r:'#db6952',b:'#73b7d9',t:'#ac6941',p:'#f9b38e'}
+const colors={x:'#463528',y:'#ffcc49',o:'#dd8539',w:'#fff6cd',g:'#76c554',d:'#348467',r:'#db6952',b:'#73b7d9',t:'#ac6941',p:'#f9b38e',l:'#bbdf69',m:'#42638b'}
 const icons={
  sun:['......y......','..y.......y..','....xxxxx....','...xyyyyyx...','..xywwyyyyx..','..xywyyyyyx..','y.xyyyyyyyx.y','..xyyyyyyox..','..xyyyyyoox..','...xoooox...','....xxxxx....','..y.......y..','......y......'],
  moon:['....xxx.....','...xyyx.....','..xyyox...y.','.xyyox...yyy','.xyyox....y.','.xyyox......','.xyyyox....x','.xyyyyxxxxxw','..xyyyyyyyx.','...xoyyyyx..','....xxxxx...'],
  pause:['............','..xxx..xxx..','..xyx..xyx..','..xyx..xyx..','..xyx..xyx..','..xyx..xyx..','..xyx..xyx..','..xyx..xyx..','..xxx..xxx..'],
  play:['..x.........','..xxx.......','..xyyxx.....','..xyyxx.....','..xyyyyxx...','..xyyyyyyxx.','..xyyyyxx...','..xyyxx.....','..xxx.......','..x.........'],
  book:['..xxxxxxxxxx.','.xdggggggggx.','.xdgwwwwwggx.','.xdggggggggx.','.xdgggyggggx.','.xdggyyygggx.','.xdgggyggggx.','.xdggggggggx.','.xxxxxxxxxxx.','.xwwwwwwwwwx.','.xwwwrrwwwwx.','..xxxrrxxxxx.','.....r.......'],
- chest:['..............','..xxxxxxxxxx..','.xtoyooooyotx.','xttoyooooyottx','xttoyooooyottx','xxxxxxxxxxxxxx','xyyyyxxxyyyyyx','xtttxyyyxttttx','xtttxyxyxttttx','xtttxxxxxttttx','xttttttttttttx','.xxxxxxxxxxxx.'],
  map:['.........xxx..','....xxx.xwwx..','..xxwwwxwwwxx.','.xwwggwwwwwbx.','.xwgggwwwrwbx.','.xwwwwwwrwwbx.','.xwwrrwrwwbbx.','.xwrwwrwwbbwx.','.xwwwwwwbwwwx.','.xwwggwwwwxxx.','.xxxxwwxxx....','.....xx.......']
 }
 function icon(name){
  const rows=icons[name]
  return `<svg aria-hidden="true" viewBox="0 0 ${Math.max(...rows.map(row=>row.length))} ${rows.length}" shape-rendering="crispEdges">${rows.map((row,y)=>[...row].map((v,x)=>colors[v]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${colors[v]}"/>`:'').join('')).join('')}</svg>`
 }
-document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
 const query=new URLSearchParams(location.search)
+const comparing=query.has('memories')
+const memoryKey=Object.hasOwn(memories,query.get('memory'))?query.get('memory'):'file'
+const memoryChoice=memories[memoryKey]
+icons.memory=memoryChoice.art
+$('#memory-name').textContent=memoryChoice.name
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
+if(comparing){
+ document.body.classList.add('comparing')
+ document.title='Mindoria · 小屋入口对比'
+ $('#close').setAttribute('aria-label','回到四版对比')
+ $('#gallery').hidden=false
+ $('#designs').innerHTML=Object.entries(memories).map(([key,entry],i)=>{
+   icons[key]=entry.art
+   return `<article class="paper">
+    <button data-open="memory" data-choice="${key}">
+     <span class="letter">${'ABCD'[i]}</span>${icon(key)}
+     <strong>${entry.name}</strong><span>${entry.line.replace('，','，<br>')}</span>
+    </button>
+    <a href="sun.html?memory=${key}">在小屋里看　▸</a>
+   </article>`
+ }).join('')
+}else if(query.has('memory')){
+ $('footer a').href='?memories'
+ $('footer a').textContent='四版对比'
+}
 const accent=Object.hasOwn(accents,query.get('accent'))?query.get('accent'):''
 const variant=/^[a-g]$/.test(query.get('logo')||'')?query.get('logo'):''
 const choice=query.get('spirit')
@@ -35,9 +59,10 @@ const robot=Object.hasOwn(bots,spirit)
 const opening=document.body.classList.contains('opening')
 if(variant){
  $('#titlemark').innerHTML=`<img src="logos/${variant}.svg" alt="Mindoria">`
- $('.brand span').innerHTML=`<img src="logos/${variant}-icon.svg" alt="">`
+ $('.brand').insertAdjacentHTML('afterbegin',`<span><img src="logos/${variant}-icon.svg" alt=""></span>`)
 }else if(opening)$('#titlemark').innerHTML=wordmark(accent||selectedAccent)
 const selection=new URLSearchParams()
+if(query.has('memory'))selection.set('memory',memoryKey)
 if(bloom)selection.set('bloom',bloom)
 else if(pair)selection.set('pair',pair)
 else if(!robot)selection.set('spirit',spirit)
@@ -129,7 +154,7 @@ const events=worldEvents({
    return anchors
  },
  night:()=>night,opening,demo,slow,
- blocked:()=>unavailable()||reacting||performance.now()-lastTouch<5000
+ blocked:()=>comparing||unavailable()||reacting||performance.now()-lastTouch<5000
 })
 function suspend(){
  resetSpirit()
@@ -177,7 +202,7 @@ const notes=[
 ]
 const pages=[
  ['今日观察 · AI','你最近几次理清思路，都发生在离开书桌之后。','读「绕远路回家」 ▸','n0'],
- ['上周的记忆','你开始在工作间隙出门走走。有时带着播客，有时只听街上的声音。','打开记忆匣 ▸','memory'],
+ ['上周的记忆','你开始在工作间隙出门走走。有时带着播客，有时只听街上的声音。',`打开${memoryChoice.name} ▸`,'memory'],
  ['翻到一篇旧笔记','“走到河边才发现耳机没电了。听了一路自行车铃，昨天没写完的那段话，慢慢有了下文。”','读「不戴耳机的散步」 ▸','n2']
 ]
 let turn=0
@@ -191,7 +216,7 @@ function flip(){
 $('#turn').onclick=()=>{turn=(turn+1)%pages.length;flip()}
 flip()
 
-const dialog=$('dialog'),content=$('#content')
+const dialog=$('dialog'),content=$('#content'),sheet=$('#sheet')
 const stack=[]
 const option=(t,v)=>`<option ${t===v?'selected':''}>${t}</option>`
 function row(j){
@@ -209,7 +234,7 @@ function memory(s){
  `<small>12 月 11 日　·　周快照</small><p>${pages[1][1]}</p><small>12 月 4 日　·　周快照</small><p>忙起来时，你总想把每一分钟填满。河边安静的那段路，让你想给自己多留一点空白。</p><h3>最近的笔记</h3>${notes.map((_,j)=>row(j)).join('')}`,
  `<small>活跃标签　#散步　#评审　#表达</small>${['工作 · 开场从讲过程变成讲一个人的故事。','生活 · 回家的路上，你开始愿意绕远。','成长 · 你在试着用更少的页数讲清一件事。','身心 · 散步时偶尔也愿意摘下耳机。','自我 · 你开始在意自己是怎样找到答案的。'].map(t=>`<p>${t}</p>`).join('')}`,
  '<small>AI 侧写 · 基于近期记忆</small><p>你会认真留意别人听懂的瞬间，也会记住自己想通的过程。比起同事的夸奖，那十分钟的路反倒更让你在意。</p>']
- return `<div class="filters">${tabs.map((t,j)=>`<button data-pick="${j}" aria-pressed="${j===s.pick}">${t}</button>`).join('')}</div>${views[s.pick]}`
+ return `<div class="filters">${tabs.map((t,j)=>`<button data-pick="${j}" aria-pressed="${j===s.pick}">${t}</button>`).join('')}</div><div class="tab-page">${views[s.pick]}</div>`
 }
 function graph(s){
  const n=notes[s.pick]
@@ -226,38 +251,76 @@ function detail(s){
  ${j===0?`<details id="url" ${s.url?'open':''}><summary>网页摘要 · 模拟</summary><p>收藏的文章《怎样讲好开场》</p><div id="summary" role="status"><button class="soft" id="fetch">生成摘要</button></div></details>`:''}
  <h3>相关段落</h3>${(j?[0]:[1,2]).map(i=>row(i)+`<p>${notes[i][4]}</p>`).join('')}`
 }
-const views={list:['笔记本',list],memory:['记忆匣',memory],map:['关系图',graph],about:['关于 Mindoria',()=>'<p><i lang="en">A little world made of you.</i><br>一个由你构成的小世界。</p><p>这是交互原型。笔记、原文、记忆和日期都是虚构示例。房间播放离线剧本，暂不支持点击家具。</p><p>翻页可以看到观察、快照和旧笔记。近期笔记供你自行对照，不代表 AI 观察的逐句来源。</p><p>网页摘要演示首次失败和重试成功，不访问网络。关系图只演示三个节点。</p>']}
+const views={list:['笔记本',list],memory:[memoryChoice.name,memory],map:['关系图',graph],about:['关于 Mindoria',()=>'<p><i lang="en">A little world made of you.</i><br>一个由你构成的小世界。</p><p>这是交互原型。笔记、原文、记忆和日期都是虚构示例。房间播放离线剧本，暂不支持点击家具。</p><p>翻页可以看到观察、快照和旧笔记。近期笔记供你自行对照，不代表 AI 观察的逐句来源。</p><p>网页摘要演示首次失败和重试成功，不访问网络。关系图只演示三个节点。</p>']}
+// Keep the sheet at its natural size. Only interpolate the outside frame,
+// so text stays sharp even when switching from the longest to the shortest tab.
+let panelHeight=0,resizeMotion,pageMotion
+function resizePanel(){
+ if(!dialog.open||dialog.classList.contains('closing'))return
+ const from=resizeMotion?.playState==='running'?dialog.getBoundingClientRect().height:panelHeight
+ resizeMotion?.cancel()
+ panelHeight=dialog.getBoundingClientRect().height
+ if(!from||Math.abs(from-panelHeight)<1||reduced.matches)return
+ resizeMotion=dialog.animate({height:[from+'px',panelHeight+'px']},
+   {duration:260,easing:'cubic-bezier(.22,.75,.24,1)'})
+}
+// Also track expanded excerpts and delayed summary results.
+new ResizeObserver(resizePanel).observe(sheet)
 function render(focus){
+ const switching=dialog.open
  const s=stack.at(-1)
  const [title,template]=views[s.id]||['笔记段落',detail]
- $('#heading').textContent=title
- $('#back').textContent=stack.length>1?'← 返回':'← 小屋'
- content.innerHTML=template(s)
+ const heading=$('#heading')
+ heading.textContent=s.choice?memories[s.choice].name:title
+ if(s.id==='memory')heading.insertAdjacentHTML('afterbegin',icon(s.choice||'memory'))
+ $('#back').textContent=stack.length>1||comparing?'← 返回':'← 小屋'
+ sheet.innerHTML=template(s)
  if(!dialog.open)dialog.showModal()
  if(s.done)$('#summary').textContent='先让听众认识一个具体的人，再讲他遇到的困难和做出的选择。'
+ resizePanel()
+ pageMotion?.cancel()
+ if(switching&&!reduced.matches){
+   const page=focus&&s.id==='memory'?$('.tab-page'):sheet
+   pageMotion=page.animate({opacity:[.2,1],transform:['translateY(5px)','translateY(0)']},
+     {duration:190,easing:'ease-out'})
+ }
  if(focus)$(focus)?.focus({preventScroll:true})
  else $('#heading').focus({preventScroll:true})
  content.scrollTop=s.scroll||0
 }
+async function closePanel(){
+ if(!dialog.open||dialog.classList.contains('closing'))return
+ dialog.classList.add('closing')
+ const fade=dialog.getAnimations().find(a=>a.transitionProperty==='opacity')
+ if(fade)await fade.finished.catch(()=>{})
+ stack.length=0
+ resizeMotion?.cancel()
+ pageMotion?.cancel()
+ panelHeight=0
+ dialog.close()
+ dialog.classList.remove('closing')
+}
 function goBack(){
+ if(dialog.classList.contains('closing'))return
+ if(stack.length===1)return closePanel()
  stack.pop()
- if(!stack.length){dialog.close();return}
  const s=stack.at(-1)
  render(s.focus)
 }
-$('#close').onclick=()=>{stack.length=0;dialog.close()}
+$('#close').onclick=closePanel
 $('#back').onclick=goBack
 dialog.oncancel=e=>{e.preventDefault();goBack()}
 document.addEventListener('click',e=>{
  const button=e.target.closest('button')
- if(!button)return
+ if(!button||dialog.classList.contains('closing'))return
  const s=stack.at(-1)
  if(button.dataset.open){
    if(!s)suspend()
    if(s)Object.assign(s,{scroll:content.scrollTop,focus:`#content [data-open="${button.dataset.open}"]`,source:$('#source')?.open,url:$('#url')?.open})
-   stack.push({id:button.dataset.open,pick:0})
+   stack.push({id:button.dataset.open,pick:0,choice:button.dataset.choice})
    render()
  }else if(button.dataset.pick){
+   if(s.pick===Number(button.dataset.pick))return
    s.pick=Number(button.dataset.pick)
    s.scroll=0
    render(`[data-pick="${s.pick}"]`)
@@ -283,7 +346,7 @@ content.onchange=e=>{
  s.scroll=0
  render('#'+e.target.id)
 }
-if(!document.body.classList.contains('opening'))try{
+if(!opening&&!comparing)try{
  const [scene,manifest]=await Promise.all([readJson('fixtures/studio-furnished-v1.json'),readJson('assets/assets_manifest.json')])
  ;({renderer}=await mountScene($('.world-stage'),scene,manifest))
  $('#play').disabled=false
