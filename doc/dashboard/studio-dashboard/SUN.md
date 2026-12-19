@@ -6,7 +6,7 @@
 
 2026-12-18 · D 品牌版，基于 1e13d20。用户选定 D 的生活游戏方向，希望这里像属于自己的虚拟精神世界。用户确认品牌名 Mindoria 和双语标语，取代暂名「晴间」。2026-12-19 已完成[设计评审与实施交接](IMPLEMENTATION.md)，待用户确认范围后实施。
 
-已选 [A 芽点](SPIRITS.md)，点击只回应自己的动作。加入[连眨、风吹草动和落叶](../../screenshots/studio-dashboard/garden-breeze.gif)。环境异常独立随机出现，新增[坠星、飞鸟和松树位移](../../screenshots/studio-dashboard/garden-shifts.gif)，从当前画面取像素叠出残影。启动页与小屋均保留自然动作和异常，空闲时平均每 15 秒一次。字标选定微光方案 A「余晖」。
+已选 [A 芽点](SPIRITS.md)，点击只回应自己的动作。加入[连眨、风吹草动和树下落叶](../../screenshots/studio-dashboard/garden-breeze.gif)。环境异常独立随机出现，新增[单颗坠星、飞鸟和松树平移](../../screenshots/studio-dashboard/garden-realtime.gif)，从当前画面取像素叠出残影，约半秒后恢复。启动页与小屋均保留自然动作和异常，空闲时平均每 15 秒一次。字标选定微光方案 A「余晖」。
 
 ## 启动画面
 

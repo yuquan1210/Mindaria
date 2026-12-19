@@ -136,12 +136,13 @@ blockquote{margin:12px 0;padding:12px 18px;background:var(--chip);border-left:4p
 @media(max-width:650px){.speech .spirit{width:50px}.arrival .spirit{width:88px}}
 
 /* A thin diagnostic seam, never a replacement for a label or a hit target. */
+body[data-slow]{--decode:.72s;--contacts:1.4s}
 #titlemark,.brand h1,.arrival .gold,#read{position:relative}
 [data-echo=title] :is(#titlemark,.brand h1)::after{
  content:"world.seed(0x18)";white-space:nowrap;position:absolute;right:5%;bottom:1%;
  font:600 clamp(12px,1.45vw,20px)/1.5 monospace;letter-spacing:.02em;
  background:#152f38;color:#89ffdd;padding:1px 8px;box-shadow:-4px 0 #ebad64;
- text-shadow:none;pointer-events:none;animation:decode .48s steps(12,end) both
+ text-shadow:none;pointer-events:none;animation:decode var(--decode,.18s) steps(12,end) both
 }
 [data-echo=title] .brand h1::after{content:"<world/>";right:0;top:100%;bottom:auto;font-size:12px}
 [data-echo=title] #titlemark svg{filter:drop-shadow(3px 0 #69efdc)}
@@ -149,7 +150,7 @@ blockquote{margin:12px 0;padding:12px 18px;background:var(--chip);border-left:4p
  content:"";position:absolute;top:calc(100% + 3px);left:14%;width:72%;height:12px;
  background:repeating-linear-gradient(90deg,#ffcf61 0 4px,#2e3a36 4px 10px) bottom/100% 6px no-repeat,
  linear-gradient(90deg,#184542 0 33%,#61ffdb 33% 45%,#184542 45% 100%) top/210% 7px no-repeat;
- border-inline:3px solid #47362f;pointer-events:none;animation:contacts .95s steps(7,end) both
+ border-inline:3px solid #47362f;pointer-events:none;animation:contacts var(--contacts,.35s) steps(7,end) both
 }
 [data-echo=button] :is(.arrival .gold,#read){box-shadow:inset 0 -4px #6de9ce,0 3px var(--shade)}
 .spirit.hop canvas{animation:float 1.2s steps(6,end)}
@@ -166,7 +167,7 @@ body[data-still] *::after{animation:none!important}
 .leak{position:fixed;z-index:2;pointer-events:none;--mint:#8affd5;--gold:#ffd472}
 .leak code{display:block;white-space:nowrap;background:#142d35f5;color:var(--mint);
  font:600 clamp(12px,1vw,15px)/1.55 Menlo,monospace;letter-spacing:0;
- padding:2px 8px;border-left:3px solid var(--gold);box-shadow:3px 3px #193b4440;animation:decode .44s steps(12,end) both}
+ padding:2px 8px;border-left:3px solid var(--gold);box-shadow:3px 3px #193b4440;animation:decode var(--decode,.18s) steps(12,end) both}
 .leak code:after{content:'_';color:var(--gold)}
 .leak:before,.leak:after{content:"";position:absolute;left:var(--pin);transform:translateX(-50%);top:100%}
 .leak:before{width:2px;height:16px;background:#245459;border-left:1px solid var(--mint)}

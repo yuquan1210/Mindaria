@@ -99,8 +99,16 @@ function place(name,anchors,demo){
   return false
 }
 
-export function worldEvents({paintScene,night,opening,blocked,demo}){
+export function worldEvents({paintScene,night,opening,blocked,demo,slow=false}){
   let anchors,running='',last='',timers=[],removeFragment
+  let nextStar=0
+  function finishAfter(duration){
+    timers.push(setTimeout(()=>{
+      const replay=running
+      clear()
+      if(demo)timers.push(setTimeout(()=>show(replay),slow?1400:2100))
+    },duration))
+  }
   function clear(){
     removeFragment?.()
     removeFragment=null
@@ -113,37 +121,39 @@ export function worldEvents({paintScene,night,opening,blocked,demo}){
   }
   function show(name){
     if(snippets[name]&&!place(name,anchors,demo))return false
-    if(Object.hasOwn(fragments,name))removeFragment=fragment(name,demo,night(),anchors.ground)
+    const still=matchMedia('(prefers-reduced-motion:reduce)').matches
+    const sliced=Object.hasOwn(fragments,name)
+    if(sliced)removeFragment=fragment(name,demo,night(),anchors.ground,slow)
     running=last=name
     document.body.dataset.echo=name
-    if(terrain.includes(name)){
-      const staticFrame=matchMedia('(prefers-reduced-motion:reduce)').matches
-      if(Object.hasOwn(shifts,name)){
-        if(staticFrame)paintScene(name,12)
-        else{
-          const interval=demo?150:75
-          paintScene(name,0)
-          for(let i=1;i<shiftFrames;i++){
-            timers.push(setTimeout(()=>paintScene(name,i),i*interval))
-          }
-          timers.push(setTimeout(()=>{
-            clear()
-            if(demo)timers.push(setTimeout(()=>show(name),1400))
-          },shiftFrames*interval))
-        }
-        return true
+    if(Object.hasOwn(shifts,name)){
+      // Choose once for the whole sequence, including every overlapping frame.
+      const star=nextStar
+      if(name==='drop')nextStar=1-nextStar
+      const draw=phase=>paintScene(name,phase,star)
+      draw(still?12:0)
+      if(!still){
+        const interval=slow?150:24
+        for(let i=1;i<shiftFrames;i++)timers.push(setTimeout(()=>draw(i),i*interval))
+        finishAfter(shiftFrames*interval)
       }
-      paintScene(name,staticFrame?1:0)
-      if(!staticFrame){
-        const count=name==='cloud'?3:demo?15:7
+      return true
+    }
+    const cloud=name==='cloud'
+    if(terrain.includes(name)){
+      paintScene(name,still?1:0)
+      if(!still){
+        const count=cloud?3:7
+        const step=cloud?85:80
         for(let i=1;i<=count;i++){
-          timers.push(setTimeout(()=>paintScene(name,i),i*(name==='cloud'?145:200)))
+          timers.push(setTimeout(()=>paintScene(name,i),i*step*(slow?4:1)))
         }
       }
     }
-    if(removeFragment&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-      timers.push(setTimeout(clear,demo?3100:1100))
-    }else if(!demo)timers.push(setTimeout(clear,name==='cloud'?1100:2250))
+    if(!still){
+      const duration=cloud?440:sliced?480:terrain.includes(name)?660:840
+      finishAfter(duration*(slow?4:1))
+    }
     return true
   }
   function randomEvent(){

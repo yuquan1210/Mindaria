@@ -1,6 +1,6 @@
 import {displace,shifts} from './spirits/weather.mjs'
 // Draw the landscape outside the existing 4:3 room on a low-resolution grid.
-export function paint(canvas,night,effect="",phase=0){
+export function paint(canvas,night,effect="",phase=0,starIndex=0){
   const unit=innerWidth<650?3:4
   const w=canvas.width=Math.ceil(innerWidth/unit)
   const h=canvas.height=Math.ceil(innerHeight/unit)
@@ -116,7 +116,7 @@ export function paint(canvas,night,effect="",phase=0){
     const col=color(i%3?'#609979':'#6da982',i%3?'#253863':'#31416b')
     for(let j=0;j<5;j++)rect(i-j,y+j*2,j*2+1,11,col)
   }
-  if(Object.hasOwn(shifts,effect))displace(c,effect,phase,{stars,birds,trees,highSky,roomTop,opening})
+  if(Object.hasOwn(shifts,effect))displace(c,effect,phase,{stars,birds,trees,highSky,roomTop,opening,starIndex})
   const rightRadius=Math.min(26,Math.floor(w*.073))
   const grass=color('#acd373','#436570')
   rect(0,ground,w,h,grass)
@@ -170,9 +170,9 @@ export function paint(canvas,night,effect="",phase=0){
     const dir=x<w/2?1:-1
     if(roomTop&&compact){
       // The phone's message hides the base of the tree. A leaf can still
-      // travel across the small strip of forest at the right of the label.
-      wind.crowns.push([Math.round(w*.59),ground-8,8,dir])
-    }else wind.crowns.push([Math.round(x+dir*k*.78),Math.round(y-15-k),k+24,dir])
+      // fall from the forest visible to the right of the label.
+      wind.crowns.push([Math.round(w*.59),ground-8,7,dir])
+    }else wind.crowns.push([Math.round(x+dir*k*.78),Math.round(y-10-k),k+12,dir])
     oval(x,y+1,k+3,3,color('#80b05e','#284859'))
     const base=c
     if(opened){

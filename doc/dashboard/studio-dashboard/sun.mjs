@@ -54,6 +54,8 @@ if(gallery){
 const preview=query.get('demo')
 const demo=Object.hasOwn(exhibits,preview)?preview:''
 let night=sessionStorage.getItem('mindoria-theme')===null ? matchMedia('(prefers-color-scheme:dark)').matches : sessionStorage.getItem('mindoria-theme')==='night'
+const slow=!!demo&&query.has('slow')
+document.body.toggleAttribute('data-slow',slow)
 if(demo)night=demo==='star'||demo==='drop'
 let paused=matchMedia('(prefers-reduced-motion:reduce)').matches
 let renderer
@@ -120,13 +122,13 @@ setTimeout(quietMoment,2400)
 const air=breeze($('#air'))
 const updateAir=()=>air.active(!demo&&!unavailable())
 const events=worldEvents({
- paintScene:(effect,phase)=>{
+ paintScene:(effect,phase,starIndex)=>{
    const source=$('#meadow')
-   const anchors=paint(source,night,effect,phase)
+   const anchors=paint(source,night,effect,phase,starIndex)
    if(!effect)air.update(source,anchors.wind,night)
    return anchors
  },
- night:()=>night,opening,demo,
+ night:()=>night,opening,demo,slow,
  blocked:()=>unavailable()||reacting||performance.now()-lastTouch<5000
 })
 function suspend(){

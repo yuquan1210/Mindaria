@@ -14,10 +14,11 @@ iframe{position:absolute;inset:0;transform-origin:top left;border:0;width:100%;h
 button,select{background:#fffdf6;color:inherit;border:1px solid #8e9b85;border-radius:9px;cursor:pointer;font:inherit;padding:8px 13px}
 select{background:#205446;color:white;font-weight:bold}
 #caption{margin:0}
-@media(max-width:580px){header span{display:none}}
+@media(max-width:700px){header span{display:none}}
+@media(max-width:410px){header b{display:none}}
 @media(max-width:760px){header,footer,nav{gap:7px}b{font-size:18px}body{font-size:13px}header{padding:9px 3vw}footer{flex-direction:column-reverse;padding:9px 2vw}nav{justify-content:center}button,select{padding:8px}#caption{text-align:center}}
 </style>
-<header><b>Mindoria</b><button id="scene" hidden>切到小屋</button><span>异常试播 · 延长展示</span><a href="../sun.html?welcome">回到自然模式 ↗</a></header>
+<header><b>Mindoria</b><button id="scene" hidden>切到小屋</button><button id="speed" aria-pressed="false">慢放</button><span>异常试播 · 原速</span><a href="../sun.html?welcome">回到自然模式 ↗</a></header>
 <section><iframe title="场景预览"></iframe></section>
 <footer><p id="caption"></p><nav><button id="prev" aria-label="上一个">←</button><select aria-label="选择试播效果"></select><button id="next" aria-label="下一个">→</button><button id="replay">重播</button></nav></footer>
 <script type="module">
@@ -36,7 +37,15 @@ function fit(){
 }
 new ResizeObserver(fit).observe(stage)
 fit()
-let room=false
+let room=false,slow=false
+const speed=document.querySelector('#speed')
+speed.onclick=()=>{
+ slow=!slow
+ speed.setAttribute('aria-pressed',String(slow))
+ speed.textContent=slow?'原速':'慢放'
+ document.querySelector('header span').textContent=slow?'异常试播 · 慢放':'异常试播 · 原速'
+ show()
+}
 const scene=document.querySelector('#scene')
 scene.onclick=()=>{room=!room;show()}
 function show(){
@@ -46,7 +55,7 @@ function show(){
  scene.hidden=!['drop','skip','pine'].includes(key)
  scene.textContent=room?'切到启动页':'切到小屋'
  const inside=exhibits[key][2]||(!scene.hidden&&room)
- screen.src='../sun.html?'+(inside?'':'welcome&')+'demo='+key
+ screen.src='../sun.html?'+(slow?'slow&':'')+(inside?'':'welcome&')+'demo='+key
 }
 menu.onchange=()=>location.hash=menu.value
 document.querySelector('#prev').onclick=()=>location.hash=keys[(menu.selectedIndex+keys.length-1)%keys.length]

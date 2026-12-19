@@ -9,7 +9,7 @@ export const fragments={
  coarse:['分辨率遗失','局部像素突然变大，像是世界忘了这一带的细节。'],
  tear:['错行的名字','字标中间的扫描行比其余字母慢了半拍。']
 }
-export function fragment(name,demo,night,ground){
+export function fragment(name,demo,night,ground,slow){
   const source=document.querySelector('#meadow')
   const W=innerWidth,H=innerHeight,unit=W/source.width
   const opening=document.body.classList.contains('opening')
@@ -32,7 +32,7 @@ export function fragment(name,demo,night,ground){
   const layer=surface(source)
   const ctx=layer.getContext('2d')
   ctx.imageSmoothingEnabled=false
-  const delayed=demo?2.2:1
+  const delayed=slow?1.72:.43
   const timers=[]
   const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
   const later=(ms,fn)=>{if(!reduced)timers.push(setTimeout(fn,ms*delayed))}

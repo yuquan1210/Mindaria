@@ -109,10 +109,20 @@ with sync_playwright() as p:
                  for(const frame of [7,12,15]){
                    paint(test,dark,name,frame)
                    const now=pixels(test)
+                   let left=w,right=-1
                    for(let i=0;i<now.length;i++)if(original[i]!==now[i]){
+                      if(name==='drop'){
+                        left=Math.min(left,i%w)
+                        right=Math.max(right,i%w)
+                      }
+                      if(name==='pine'){
+                        const row=i-i%w
+                        if(!original.subarray(row,row+w).includes(now[i]))throw Error('Vertical shift')
+                      }
                       if(!palette.has(now[i]))extra++
                       if(visible(i))changed++
                    }
+                   if(right-left>6)throw Error('More than one falling star or excess sky noise')
                  }
                  return {changed,extra,grass:wind.grass.length,leaves:wind.crowns.length}
                 }""",name)
@@ -130,7 +140,7 @@ with sync_playwright() as p:
         moving.goto(url+'sun.html?welcome&demo='+name)
         moving.wait_for_selector('.fragment')
         moving.locator('.arrival a').click(trial=True)
-        moving.clock.fast_forward(3300)
+        moving.clock.fast_forward(700)
         assert moving.locator('.fragment').count()==0
         assert moving.get_attribute('body','data-echo') is None
     for name in shifts:
@@ -138,9 +148,9 @@ with sync_playwright() as p:
         moving.wait_for_selector('body[data-echo]')
         def terrain():
             return moving.locator('#meadow').evaluate('c=>c.toDataURL()')
-        moving.clock.run_for(1500)
+        moving.clock.run_for(250)
         displaced=terrain()
-        moving.clock.run_for(2300)
+        moving.clock.run_for(420)
         assert moving.get_attribute('body','data-echo') is None
         assert terrain()!=displaced
         assert moving.evaluate("""async()=>{
@@ -149,8 +159,30 @@ with sync_playwright() as p:
             paint(normal,document.documentElement.classList.contains('night'))
             return normal.toDataURL()===document.querySelector('#meadow').toDataURL()
         }""")
-        moving.clock.run_for(1300)
+        moving.clock.run_for(2150)
         assert moving.get_attribute('body','data-echo')==name
+    # Successive loops must move a different single star. Slow playback
+    # should still be visible when the real-time one has already cleared.
+    moving.goto(url+'sun.html?welcome&slow&demo=drop')
+    moving.wait_for_selector('body[data-echo]')
+    def changed_columns():
+        return moving.evaluate("""async()=>{
+            const {paint}=await import('./meadow.mjs')
+            const normal=document.createElement('canvas')
+            paint(normal,true)
+            const {width:w,height:h}=normal
+            const pixels=c=>new Uint32Array(c.getContext('2d').getImageData(0,0,w,h).data.buffer)
+            const a=pixels(normal),b=pixels(document.querySelector('#meadow'))
+            const xs=new Set()
+            for(let i=0;i<a.length;i++)if(a[i]!==b[i])xs.add(i%w)
+            return [...xs]
+        }""")
+    moving.clock.run_for(1850)
+    first=changed_columns()
+    moving.clock.run_for(5000)
+    second=changed_columns()
+    assert first and second and set(first).isdisjoint(second)
+    assert all(max(cols)-min(cols)<=6 for cols in (first,second))
     moving.close()
 
     # Instrument time and random draws without touching scene state.
@@ -207,7 +239,7 @@ with sync_playwright() as p:
     auto.clock.run_for(8000)
     assert auto.get_attribute('body','data-echo') is None
     # .1499 maps to a 10,798 ms interval.
-    auto.clock.run_for(1100)
+    auto.clock.run_for(1000)
     for i,name in enumerate(('cloud','skip','cloud','drop')):
         if i==2:
             auto.click('#theme')
