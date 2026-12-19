@@ -26,16 +26,28 @@ export function paint(canvas,night,effect="",phase=0,starIndex=0){
   sky.addColorStop(.78,color('#cdedf9','#554a80'))
   sky.addColorStop(1,color('#fff2cc','#b5778d'))
   rect(0,0,w,h,sky)
-  // The two movable stars sit just below a real cloud edge. Keep their
-  // positions identical when idle, during the displacement and on return.
+  // Keep both stars fixed relative to the clouds at every viewport size.
   const lx=Math.round(w*(narrow ? .085 : .094)),ly=Math.round(h*(narrow ? .157 : .265))
   const mx=Math.round(w*(narrow ? (opening ? .49 : .56) : .235))
   const middleY=Math.round(h*(narrow ? (opening ? .072 : .09) : .105))
-  const my=night&&roomTop ? Math.min(middleY,roomTop-15) : middleY
-  const cx=Math.round(w*(narrow ? .83 : .855)),cy=roomTop?roomTop-1:Math.round(h*(narrow ? .157 : .213))
-  const targets=roomTop ? [[mx-4,my+4],[mx+4,my+4]] : [
-    [highSky?Math.max(6,lx-6):lx+12,ly+6],
-    [Math.min(w-8,cx+(narrow?13:17)),cy+7]
+  // Reserve a short free fall above the cloud even on tablets with a low roof.
+  const my=night&&roomTop ? Math.max(11,Math.min(middleY,roomTop-15)) : middleY
+  const cx=Math.round(w*(narrow ? .83 : .855))
+  // Leave space above the wordmark for the displaced edge on short tablets.
+  const cloudY=night&&narrow&&w>h ? .14 : narrow ? .157 : .213
+  const cy=roomTop?roomTop-1:Math.round(h*cloudY)
+  // The right star aims at the top of one of the lobes drawn below.
+  const [rightX,rim]=roomTop ? [mx+7,my-3]
+    : narrow ? [cx-24,cy-4]
+    : highSky ? [cx+21,cy-3]
+    : [cx+12,cy-6]
+  const fallSpan=Math.round(h*(highSky ? .145 : .275))
+  const gap=roomTop ? Math.round((roomTop-rim)*.3) : Math.round(fallSpan*.27)
+  // Leave the middle cloud's thin wisp undisturbed on short phones.
+  const minY=narrow&&opening&&rightX<mx+23 ? my+6 : 2
+  const targets=[
+    roomTop ? [mx-4,my+4] : [highSky?Math.max(6,lx-6):lx+12,ly+6],
+    [rightX,Math.max(minY,rim-gap-1),rim]
   ]
   function star(x,y,bright){
     pin('star',x,y)
@@ -126,7 +138,7 @@ export function paint(canvas,night,effect="",phase=0,starIndex=0){
     const col=color(i%3?'#609979':'#6da982',i%3?'#253863':'#31416b')
     for(let j=0;j<5;j++)rect(i-j,y+j*2,j*2+1,11,col)
   }
-  if(Object.hasOwn(shifts,effect))displace(c,effect,phase,{target:targets[starIndex],sky,birds,trees,highSky,roomTop,opening})
+  if(Object.hasOwn(shifts,effect))displace(c,effect,phase,{target:targets[starIndex],fallSpan,sky,birds,trees,highSky,roomTop,opening})
   const rightRadius=Math.min(26,Math.floor(w*.073))
   const grass=color('#acd373','#436570')
   rect(0,ground,w,h,grass)

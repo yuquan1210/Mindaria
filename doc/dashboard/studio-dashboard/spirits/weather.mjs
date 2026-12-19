@@ -85,33 +85,47 @@ export function breeze(canvas){
 // Displace only pixels already on the meadow, including the edge of the
 // surrounding clouds or ridge. Never mix colors or sample the room renderer.
 export const shifts={
- drop:['失重的星星','一颗星连着一小块云被往下拖，云边缺了一格。'],
+ drop:['失重的星星','左边的星带着云边下坠，右边的星碰到云顶才拖走几格像素。'],
  skip:['飞鸟跳帧','一只鸟突然横移，身后的天空卡在了前几帧。'],
  pine:['不安分的松树','林子里的一棵松树突然横挪了一小段。']
 }
 export const shiftFrames=24
 
-export function displace(c,name,phase,{target,sky,birds,trees,highSky,roomTop,opening}){
+export function displace(c,name,phase,{target,fallSpan,sky,birds,trees,highSky,roomTop,opening}){
   if(phase<2||phase>=22)return
   const {width:w,height:h}=c.canvas
   // Short holds, a skipped frame and a partial rollback instead of smooth travel.
   const progress=[0,0,1,2,2,4,4,7,9,9,8,12,14,14,16,16,16,15,16,16,7,2][phase]
   const jitter=[1,-1,2,0,-2,1][Math.floor(phase/2)%6]
   if(name==='drop'){
-    const [x,y]=target
-    const span=roomTop?roomTop-y-3:Math.round(h*(highSky ? .145 : .275))
+    const [x,y,rim]=target
+    const span=roomTop?roomTop-y-3:fallSpan
     const distance=Math.round(span*.5*progress/16)
     if(!distance)return
-    // Cut one grid-aligned piece out of the actual sky, cloud and star.
-    const width=roomTop?7:11,height=roomTop?9:12
+    c.fillStyle=sky
+    if(rim!==undefined){
+      // The lower tip of the moving star must touch the rim before
+      // any cloud pixels are lifted. Each frame starts from the intact sky.
+      const star=c.getImageData(x-1,y-1,3,3)
+      c.fillRect(x-1,y-1,3,3)
+      const head=y+distance
+      const pull=head+1-rim
+      if(pull>0){
+        const edge=c.getImageData(x-2,rim,5,3)
+        c.fillRect(x-2,rim,5,3)
+        c.putImageData(edge,x-2,rim+pull)
+      }
+      if(distance>3)c.putImageData(star,x-1,head-3,0,1,3,1)
+      c.putImageData(star,x-1,head-1)
+      return
+    }
+    // The left star already hangs below the cloud. Both parts move together.
+    const width=roomTop?5:7,height=roomTop?8:10
     const left=x-Math.floor(width/2),top=y-height+3
     const tile=c.getImageData(left,top,width,height)
-    c.fillStyle=sky
     c.fillRect(left,top,width,height)
     const dest=top+distance
-    // A couple of stale scanlines lag behind the block as it moves.
-    if(distance>5)c.putImageData(tile,left,dest-5,0,0,width,1)
-    if(distance>3)c.putImageData(tile,left,dest-3,0,0,width,roomTop?1:2)
+    if(distance>3)c.putImageData(tile,left,dest-3,0,0,width,1)
     c.putImageData(tile,left,dest)
     if(distance>3)c.putImageData(tile,left,dest-2,Math.floor(width/2)-1,height-3,3,1)
     return

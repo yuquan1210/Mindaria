@@ -122,7 +122,7 @@ with sync_playwright() as p:
                       if(!palette.has(now[i]))extra++
                       if(visible(i))changed++
                    }
-                   if(right-left>10)throw Error('Displacement escaped the cloud tile')
+                   if(right-left>6)throw Error('Displacement escaped the cloud tile')
                  }
                  return {changed,extra,grass:wind.grass.length,leaves:wind.crowns.length}
                 }""",name)
@@ -165,8 +165,8 @@ with sync_playwright() as p:
     # should still be visible when the real-time one has already cleared.
     moving.goto(url+'sun.html?welcome&slow&demo=drop')
     moving.wait_for_selector('body[data-echo]')
-    def changed_columns():
-        return moving.evaluate("""async()=>{
+    def changed_columns(expect_cloud):
+        return moving.evaluate("""async expectCloud=>{
             const {paint}=await import('./meadow.mjs')
             const normal=document.createElement('canvas')
             paint(normal,true)
@@ -184,15 +184,20 @@ with sync_playwright() as p:
               if(cloud(a[i])&&!cloud(b[i]))removed++
               if(!cloud(a[i])&&cloud(b[i]))dragged++
             }
-            if(removed<10||dragged<10)throw Error('Cloud edge did not move with star')
+            if(expectCloud){
+              if(!removed||!dragged)throw Error('Cloud edge did not move with star')
+            }else if(removed||dragged)throw Error('Cloud moved before contact')
             return [...xs]
-        }""")
+        }""",expect_cloud)
     moving.clock.run_for(1850)
-    first=changed_columns()
-    moving.clock.run_for(5000)
-    second=changed_columns()
-    assert first and second and set(first).isdisjoint(second)
-    assert all(max(cols)-min(cols)==10 for cols in (first,second))
+    first=changed_columns(True)
+    moving.clock.run_for(3900)
+    approach=changed_columns(False)
+    moving.clock.run_for(1100)
+    second=changed_columns(True)
+    assert first and second and max(first)<min(second)
+    assert len(approach)==3 and set(approach)<=set(second)
+    assert max(first)-min(first)==6 and max(second)-min(second)==4
     moving.close()
 
     # Instrument time and random draws without touching scene state.
