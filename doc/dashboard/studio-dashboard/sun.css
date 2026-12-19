@@ -2,7 +2,7 @@
 :root{--ink:#34372e;--edge:#533f32;--cream:#fff8e3;--trim:#ecd5a4;--accent:#246452;--line:#d6bf93;--muted:#735d40;--gold:#ffda76;--chip:#ffefc6;--shade:#805338}
 :root.night{--ink:#fff1dc;--edge:#231c30;--cream:#383249;--trim:#695473;--line:#75627c;--accent:#9ae2cd;--muted:#e1c8ae;--chip:#4e415e;--shade:#271d37;color-scheme:dark}
 body{margin:0;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#9bcff2;min-height:100svh}
-#meadow{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
+#meadow,#air{pointer-events:none;position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
 button,select{font:inherit;color:inherit;cursor:pointer}
 button{padding:0;border:0;background:none;font-weight:600}
 button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #248af2;outline-offset:3px}

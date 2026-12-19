@@ -1,3 +1,4 @@
+import {breeze} from './spirits/weather.mjs'
 import {accents,selectedAccent,wordmark} from './logos/accents.mjs'
 import {mountPip,chooseReply,playReply} from './spirits/replies.mjs'
 import {worldEvents,exhibits} from './spirits/echo.mjs'
@@ -53,7 +54,7 @@ if(gallery){
 const preview=query.get('demo')
 const demo=Object.hasOwn(exhibits,preview)?preview:''
 let night=sessionStorage.getItem('mindoria-theme')===null ? matchMedia('(prefers-color-scheme:dark)').matches : sessionStorage.getItem('mindoria-theme')==='night'
-if(demo)night=demo==='star'
+if(demo)night=demo==='star'||demo==='drop'
 let paused=matchMedia('(prefers-reduced-motion:reduce)').matches
 let renderer
 const button=$(opening?'.arrival .spirit':'.speech .spirit')
@@ -106,23 +107,40 @@ function quietMoment(){
    if(Math.random()<.1)greet()
    else{
      draw(1)
-     spiritTimers.push(setTimeout(resetSpirit,robot?180:360))
+     const twice=pip&&Math.random()<.18
+     if(twice){
+       spiritTimers.push(setTimeout(()=>draw(0),150),setTimeout(()=>draw(1),300))
+     }
+     spiritTimers.push(setTimeout(resetSpirit,twice?460:robot?180:360))
    }
  }
  setTimeout(quietMoment,3400+Math.random()*2900)
 }
 setTimeout(quietMoment,2400)
+const air=breeze($('#air'))
+const updateAir=()=>air.active(!demo&&!unavailable())
 const events=worldEvents({
- paintScene:(effect,phase)=>paint($('#meadow'),night,effect,phase),
+ paintScene:(effect,phase)=>{
+   const source=$('#meadow')
+   const anchors=paint(source,night,effect,phase)
+   if(!effect)air.update(source,anchors.wind,night)
+   return anchors
+ },
  night:()=>night,opening,demo,
  blocked:()=>unavailable()||reacting||performance.now()-lastTouch<5000
 })
 function suspend(){
  resetSpirit()
  events.clear()
+ air.active(false)
 }
-reduced.addEventListener('change',suspend)
-document.addEventListener('visibilitychange',suspend)
+reduced.addEventListener('change',()=>{suspend();updateAir()})
+document.addEventListener('visibilitychange',()=>{
+ suspend()
+ if(demo&&!document.hidden)events.refresh()
+ updateAir()
+})
+$('dialog').addEventListener('close',updateAir)
 window.addEventListener('scroll',()=>{if(!demo)events.clear()},{passive:true})
 function control(id,label,name){
  const button=$(id)
@@ -135,6 +153,7 @@ function light(){
  document.documentElement.classList.toggle('night',night)
  control('#theme',night?'切到白天':'切到夜晚',night?'sun':'moon')
  events.refresh()
+ updateAir()
 }
 function playback(){
  document.body.toggleAttribute('data-still',paused)
@@ -142,8 +161,9 @@ function playback(){
  if(paused)renderer?.pause()
  else renderer?.resume()
 }
+if(['drop','skip','bird','star'].includes(demo))$('#theme').disabled=true
 $('#theme').onclick=()=>{night=!night;if(!demo)sessionStorage.setItem('mindoria-theme',night?'night':'day');light()}
-$('#play').onclick=()=>{paused=!paused;suspend();playback()}
+$('#play').onclick=()=>{paused=!paused;suspend();playback();updateAir()}
 window.addEventListener('resize',light)
 light()
 playback()

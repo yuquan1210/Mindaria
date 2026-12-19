@@ -1,10 +1,16 @@
+import {selectStars,fallingStars,bird,fir} from './spirits/weather.mjs'
 // Draw the landscape outside the existing 4:3 room on a low-resolution grid.
 export function paint(canvas,night,effect="",phase=0){
   const unit=innerWidth<650?3:4
   const w=canvas.width=Math.ceil(innerWidth/unit)
   const h=canvas.height=Math.ceil(innerHeight/unit)
-  let c=canvas.getContext('2d')
-  const anchors={star:[],flower:[],bird:[],peak:[]}
+  let c=canvas.getContext('2d',{willReadFrequently:true})
+  const wind={grass:[],crowns:[],lights:[]}
+  const anchors={star:[],flower:[],bird:[],peak:[],wind}
+  const opening=document.body.classList.contains('opening')
+  const compact=w<210
+  const narrow=innerWidth<900
+  const highSky=opening&&innerWidth<1320
   const pin=(name,x,y)=>anchors[name].push({x:(x+.5)*innerWidth/w,y:(y+.5)*innerHeight/h})
   let seed=47
   const rand=()=>((seed=seed*16807%2147483647)/2147483647)
@@ -18,11 +24,22 @@ export function paint(canvas,night,effect="",phase=0){
   sky.addColorStop(.78,color('#cdedf9','#554a80'))
   sky.addColorStop(1,color('#fff2cc','#b5778d'))
   rect(0,0,w,h,sky)
-  if(night)for(let j=0;j<w*.62;j++){
-    const x=rand()*w,y=rand()*h*.5
-    pin('star',Math.round(x),Math.round(y))
-    rect(x,y,1,1,'#fff1b6')
-    if(j%9===0){rect(x-1,y,3,1,'#ffedb477');rect(x,y-1,1,3,'#ffedb477')}
+  let falling
+  const stars=[]
+  if(night){
+    for(let j=0;j<w*.62;j++){
+      const x=Math.round(rand()*w),y=Math.round(rand()*h*.5)
+      stars.push([x,y])
+      pin('star',x,y)
+    }
+    if(effect==='drop')falling=selectStars(stars,w,h,phase,highSky)
+    for(const [j,point] of stars.entries()){
+      if(falling?.has(point))continue
+      const [x,y]=point
+      rect(x,y,1,1,'#fff1b6')
+      if(j%9===0){rect(x-1,y,3,1,'#ffedb477');rect(x,y-1,1,3,'#ffedb477')}
+      if(j%7===0&&y<h*.36)wind.lights.push(point)
+    }
   }
   const oval=(x,y,rx,ry,col)=>{
     for(let j=-ry;j<=ry;j++){
@@ -31,9 +48,6 @@ export function paint(canvas,night,effect="",phase=0){
     }
   }
   // Three different profiles: cumulus, wind-swept bank, and two small drifting wisps.
-  const opening=document.body.classList.contains('opening')
-  const compact=w<210
-  const narrow=innerWidth<900
   const lit=color('#fffdf1','#796c9d'),shade=color('#d8edf5','#504d7c')
   function bank(x,y,lobes,plinth,streaks){
     c.save()
@@ -52,6 +66,12 @@ export function paint(canvas,night,effect="",phase=0){
   const cx=Math.round(w*(narrow ? .83:.855)),cy=Math.round(h*(narrow ? .157:.213))
   bank(cx,cy,[[-21,0,6,2],[-13,-1,8,4],[-6,-4,7,6],[2,-3,8,5],[12,-1,9,4],[21,0,5,2]],
     [-26,52],[[-34,0,13],[-27,-4,14],[8,-5,6],[18,-4,11],[25,0,11],[-16,4,29],[4,6,14]])
+  if(falling)fallingStars(rect,falling)
+  if(night&&!effect){
+    // Keep twinkles on exposed stars only.
+    const skyPixels=c.getImageData(0,0,w,h).data
+    wind.lights=wind.lights.filter(([x,y])=>skyPixels[(y*w+x)*4]===255)
+  }
   if(effect==='cloud'){
     // Independent slices of the original cloud, with chromatic edges at each tear.
     const shift=[-3,3,0,2][phase%4]
@@ -69,10 +89,11 @@ export function paint(canvas,night,effect="",phase=0){
     rect(cx-34,cy+4,5,1,'#6bfff9')
     rect(cx+30,cy-4,2,2,lit)
   }
-  const birds=narrow?[[.33,.137],[.38,.16],[.435,.125]]:[[.08,.34],[.12,.317],[.88,.29]]
-  if(!night)for(const [x,y] of birds){
+  const birds=narrow||highSky?[[.33,.137],[.38,.16],[.435,.125]]:[[.08,.34],[.12,.317],[.88,.29]]
+  if(!night)for(const [index,[x,y]] of birds.entries()){
     pin('bird',x*w+2,y*h)
-    rect(x*w,y*h,2,1,'#568396');rect(x*w+2,y*h+1,1,1,'#568396');rect(x*w+3,y*h,2,1,'#568396')
+    const moving=effect==='skip'&&index===(highSky?2:1)
+    bird(rect,x*w,y*h,moving?Math.round(w*(highSky ? .34 : .097)):0,phase)
   }
   const ground=Math.floor(h*.6)
   const layers=night?['#6e6086','#514e78','#3a4669']:['#aad4cd','#88c4b2','#63a797']
@@ -88,6 +109,10 @@ export function paint(canvas,night,effect="",phase=0){
     const col=color(i%3?'#609979':'#6da982',i%3?'#253863':'#31416b')
     for(let j=0;j<5;j++)rect(i-j,y+j*2,j*2+1,11,col)
   }
+  // A taller pine stands out from the distant tree line, behind the fence.
+  const rightRadius=Math.min(26,Math.floor(w*.073))
+  const pineX=compact ? Math.round(w*.68) : Math.min(Math.round(w*.78),Math.floor(w*.968-34-1.25*rightRadius))
+  fir(rect,pineX,ground,20,night,effect==='pine'?phase:0)
   const grass=color('#acd373','#436570')
   rect(0,ground,w,h,grass)
   for(let j=0;j<95;j++){
@@ -136,6 +161,8 @@ export function paint(canvas,night,effect="",phase=0){
     trace('#ffde74',x+width+1,y+5,2,2)
   }
   function tree(x,y,k,opened=false){
+    const dir=x<w/2?1:-1
+    wind.crowns.push([Math.round(x+dir*k*.78),Math.round(y-15-k),k+24,dir])
     oval(x,y+1,k+3,3,color('#80b05e','#284859'))
     const base=c
     if(opened){
@@ -174,7 +201,7 @@ export function paint(canvas,night,effect="",phase=0){
   const tx=compact?4:Math.round(w*.04),ty=ground+(compact?8:24)
   if(!compact||document.body.classList.contains('opening')){
     tree(tx,ty,radius,effect==='tree')
-    if(!compact)tree(w*.968,ground+18,Math.min(26,Math.floor(w*.073)))
+    if(!compact)tree(w*.968,ground+18,rightRadius)
   }
   function circuits(x,y,k){
     const r=Math.floor(k*.54)
@@ -224,6 +251,7 @@ export function paint(canvas,night,effect="",phase=0){
   for(let i=0;i<w*h/165;i++){
     const x=rand()*w,y=ground+13+rand()*(h-ground-12)
     rect(x,y,3,1,color('#78ad59','#335461'));rect(x+1,y-1,1,1,color('#85b957','#385b63'))
+    if(i%7===1&&i%4!==0&&y<h-1)wind.grass.push([Math.round(x)+1,Math.round(y)])
     if(i%4===0){
       rect(x+1,y-3,1,3,color('#508e52','#244d56'))
       pin('flower',Math.round(x)+1,Math.round(y)-3)

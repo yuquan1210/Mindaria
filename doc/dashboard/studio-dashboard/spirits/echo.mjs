@@ -1,9 +1,11 @@
+import {shifts,shiftFrames} from './weather.mjs'
 import {fragment,fragments} from './fragments.mjs'
 // All strings are fictional scenery. Never inspect a note to create an effect.
 export const exhibits={
   tree:['树的另一半','树冠内侧翻出铜线，信号沿着树干向上走。'],
   ...fragments,
   cloud:['被剪开的云','风把同一朵云吹向了两个方向。'],
+  ...shifts,
   flower:['一朵花的记忆','花瓣知道自己是哪一次春天。'],
   star:['迟到的星光','夜空里的一颗星还没收到昨天的光。'],
   title:['世界种子','字标下露出最初的种子编号。'],
@@ -30,7 +32,9 @@ const snippets={
 }
 const controls={season:'#theme',time:'time',memory:'[data-open="memory"]',graph:'[data-open="map"]',book:'[data-open="list"]'}
 const pick=items=>items[Math.floor(Math.random()*items.length)]
-const terrain=['tree','cloud','fence']
+const terrain=['tree','cloud','fence',...Object.keys(shifts)]
+const checkInterval=6000
+const chance=.15
 
 // A label must fit beside a real scene point or control. Skip obscured points.
 function place(name,anchors,demo){
@@ -115,6 +119,21 @@ export function worldEvents({paintScene,night,opening,blocked,demo}){
     document.body.dataset.echo=name
     if(terrain.includes(name)){
       const staticFrame=matchMedia('(prefers-reduced-motion:reduce)').matches
+      if(Object.hasOwn(shifts,name)){
+        if(staticFrame)paintScene(name,12)
+        else{
+          const interval=demo?150:75
+          paintScene(name,0)
+          for(let i=1;i<shiftFrames;i++){
+            timers.push(setTimeout(()=>paintScene(name,i),i*interval))
+          }
+          timers.push(setTimeout(()=>{
+            clear()
+            if(demo)timers.push(setTimeout(()=>show(name),1400))
+          },shiftFrames*interval))
+        }
+        return true
+      }
       paintScene(name,staticFrame?1:0)
       if(!staticFrame){
         const count=name==='cloud'?3:demo?15:7
@@ -129,14 +148,15 @@ export function worldEvents({paintScene,night,opening,blocked,demo}){
     return true
   }
   function randomEvent(){
-    if(!blocked()&&!running){
+    if(!blocked()&&!running&&Math.random()<chance){
       // Strong distortions share one slot, so adding variants doesn't increase their frequency.
       const strong=Object.keys(fragments).filter(key=>key!==last&&(opening||key!=='tear')&&(opening||innerWidth>=900))
       const pool=Object.keys(exhibits).filter(key=>{
         if(Object.hasOwn(fragments,key))return false
         if(key===last||opening&&exhibits[key][2]==='room')return false
         if(!opening&&innerWidth<900&&terrain.includes(key))return false
-        if(key==='star'&&!night()||key==='bird'&&night())return false
+        if(!night()&&(key==='star'||key==='drop'))return false
+        if(night()&&(key==='bird'||key==='skip'))return false
         return true
       })
       if(strong.length)pool.push(pick(strong))
@@ -145,13 +165,14 @@ export function worldEvents({paintScene,night,opening,blocked,demo}){
         if(show(choice))break
       }
     }
-    setTimeout(randomEvent,75000+Math.random()*90000)
+    // After a hit, skip two checks so the meadow can settle.
+    setTimeout(randomEvent,running?3*checkInterval:checkInterval)
   }
   function refresh(){
     clear()
     anchors=paintScene()
     if(demo)show(demo)
   }
-  if(!demo)setTimeout(randomEvent,45000+Math.random()*55000)
+  if(!demo)setTimeout(randomEvent,checkInterval)
   return {clear,refresh}
 }
