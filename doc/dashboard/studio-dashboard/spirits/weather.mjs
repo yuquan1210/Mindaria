@@ -121,8 +121,8 @@ export function displace(c,name,phase,{stars,birds,trees,highSky,roomTop,opening
       (!roomTop||y<roomTop-10)&&(sample(x,y)&255)>230)
     if(!visible.length)return
     const [x,y]=near(visible,w*guides[starIndex],roomTop?roomTop-17:h*(.052+starIndex*.025))
-    const max=roomTop?roomTop-y-3:Math.round(h*(highSky ? .145 : .275))
-    const distance=Math.round(max*progress/16)
+    const span=roomTop?roomTop-y-3:Math.round(h*(highSky ? .145 : .275))
+    const distance=Math.round(span*.5*progress/16)
     const head=y+distance
     // Only two thin streaks beside the trail borrow pixels from the sky.
     for(const [dx,len,delay] of [[-3,7,4],[3,4,1]]){

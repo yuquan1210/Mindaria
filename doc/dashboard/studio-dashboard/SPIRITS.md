@@ -49,7 +49,7 @@
 
 | 地方 | 变化 |
 | --- | --- |
-| [失重的星星](spirits/echoes.html#drop) | [夜空](../../screenshots/studio-dashboard/garden-drop-1400.png)中两处星点轮流出现异常，每次只坠落一颗。星光重叠，仅带动两条短而细的像素 |
+| [失重的星星](spirits/echoes.html#drop) | [夜空](../../screenshots/studio-dashboard/garden-drop-1400.png)中两处星点轮流出现异常，每次只坠落一颗。启动页和小屋的下坠距离均减至上一版的一半，时长不变。星光重叠，仅带动两条短而细的像素 |
 | [飞鸟跳帧](spirits/echoes.html#skip) | [白天](../../screenshots/studio-dashboard/garden-skip-390.png)的一只鸟保持展翅姿态横移，前几帧翅膀叠在一起，只带动周围三条短像素带 |
 | [不安分的松树](spirits/echoes.html#pine) | [栅栏后](../../screenshots/studio-dashboard/garden-pine-1400.png)从原有树林里取一棵树，沿原来的高度水平平移，留下两道重叠残影。昼夜都可发生 |
 | [树木](../../screenshots/studio-dashboard/garden-tree-1400.png) | 左树的半边树冠和树干露出铜线与芯片，沿原轮廓裁切，触点依次点亮 |
