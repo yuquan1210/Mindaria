@@ -1,3 +1,4 @@
+import {hardware} from './hardware.mjs'
 import {mountBot} from './bots.mjs'
 
 export const replies={
@@ -7,8 +8,8 @@ export const replies={
  tune:['哼小调','哼着歌，音符慢慢飘远。'],
  nap:['打个盹','脑袋一点，鼻涕泡越吹越大。'],
  stars:['星星眼','收到好消息，眼睛里亮起两颗星。'],
- board:['背面的秘密','翻过身，信号沿铜线流进芯片。'],
- gears:['检修中','外壳向两边滑开，露出转动的齿轮。']
+ board:['背面的秘密','翻过身，叶脉里的信号流向芯片。'],
+ gears:['检修中','两扇小门打开，齿轮带动活塞。']
 }
 export const hidden=['board','gears']
 const common=Object.keys(replies).filter(key=>!hidden.includes(key))
@@ -43,65 +44,25 @@ export function mountPip(canvas){
     box(x-2,y-2,5,5,color)
     box(x-1,y-1,3,3,cream)
   }
-  function chip(phase){
-    box(9,31,42,20,ink)
-    box(11,32,38,18,'#104b49')
-    for(const side of [0,1]){
-      c.save()
-      if(side){c.translate(60,0);c.scale(-1,1)}
-      for(let i=0;i<4;i++){
-        const y=34+i*4
-        const end=37+i*3
-        box(12,y-1,3,3,'#ecaf58')
-        line(15,y,17+i%2*3,y,'#ce8a42')
-        line(17+i%2*3,y,21,end,'#ffca6e')
-        line(21,end,24,end,'#ffca6e')
-        const x=14+(phase*3+i*2+side*4)%10
-        box(x,Math.round(y+(end-y)*(x-14)/10)-1,2,2,mint)
-      }
-      box(19,32,6,2,'#102c37')
-      box(20,32,2,2,phase%2?pink:cream)
-      c.restore()
-    }
-    for(let i=25;i<=34;i+=3){
-      box(i,33,2,16,cream)
-    }
-    box(23,35,14,13,'#071f2b')
-    box(25,36,10,10,'#39626a')
-    box(26,37,8,8,'#142d3b')
-    box(28,39,4,4,phase%2?mint:'#27aa96')
-    for(let i=0;i<4;i++)box(19+i*6,51,4,3,i===phase%4?mint:gold)
-  }
-  function gear(cx,cy,r,angle,color){
-    for(let y=-r-2;y<=r+2;y++)for(let x=-r-2;x<=r+2;x++){
-      const tooth=Math.cos(8*(Math.atan2(y,x)-angle))>0
-      const d=Math.hypot(x,y)
-      if(d>r+(tooth?2:0))continue
-      box(cx+x,cy+y,1,1,d<2?mint:d<r*.56?screen:y>1?'#b86e40':color)
-    }
-    box(cx+Math.round((r-1)*Math.cos(angle)),cy+Math.round((r-1)*Math.sin(angle)),2,2,cream)
-  }
-  function machinery(phase){
-    const gap=[4,11,16,16,16,16,16,16,11,4][phase]
-    c.save()
-    c.beginPath()
-    c.rect(30-gap,28,2*gap,25)
-    c.clip()
-    box(13,27,34,27,'#151e30')
-    box(14,29,32,2,'#4d7882')
-    box(14,50,32,2,'#4d7882')
-    for(let j=0;j<5;j++)box(16+3*j,32,2,2,j===phase%5?mint:'#32635c')
-    gear(24,43,7,phase*.26,gold)
-    gear(38,36,5,-phase*.35,cream)
-    box(34,45,10,3,'#8ea8ac')
-    box(34+phase%4,44,4,5,pink)
-    c.restore()
-    for(const x of [28-gap,30+gap]){
-      box(x,29,2,23,ink);box(x,32,1,15,'#ffa558')
-    }
-  }
+  const {board,service}=hardware(c)
   function draw(name=0,phase=0){
-    c.clearRect(0,0,60,60)
+    // Leave space for the doors without changing the layout or click target.
+    const wide=name==='gears'
+    const width=wide?90:60
+    if(canvas.width!==width){
+      canvas.width=width
+      canvas.toggleAttribute('data-wide',wide)
+      c.imageSmoothingEnabled=false
+    }
+    c.clearRect(0,0,width,60)
+    if(wide){
+      sprite()
+      c.save()
+      c.translate(15,0)
+      service(base,phase)
+      c.restore()
+      return
+    }
     if(typeof name==='number'){
       sprite(name)
       c.drawImage(base,0,0,60,60)
@@ -109,7 +70,7 @@ export function mountPip(canvas){
     }
     const beat=phase%2
     const rise=[0,2,4,5,4,3,2,1,0,0][phase]
-    const turn=name==='board'?[46,16,39,60,60,60,60,60,31,12][phase]:60
+    const turn=name==='board'?[56,42,20,8,27,49,60,60,60,60,60,60,60,60,49,27,8,20,42,56][phase]:60
     sprite(name==='heart'?(phase>1&&phase<7?3:2):0)
     c.save()
     if(name==='nap')c.translate(0,Math.min(2,rise))
@@ -122,7 +83,7 @@ export function mountPip(canvas){
     if(name==='board'){
       c.translate((60-turn)/2,0)
       c.scale(turn/60,1)
-      if(phase>=2&&phase<9){c.translate(60,0);c.scale(-1,1)}
+      if(phase>=4&&phase<16){c.translate(60,0);c.scale(-1,1)}
     }
     c.drawImage(base,0,0,60,60)
     if(name==='heart'&&(phase===1||phase===5)){
@@ -130,9 +91,7 @@ export function mountPip(canvas){
       c.drawImage(base,6,10,9,6,16,29,31,20)
     }
     if(name==='board'){
-      if(phase>=2&&phase<9)chip(phase)
-    }else if(name==='gears'){
-      machinery(phase)
+      if(phase>=4&&phase<16)board(phase)
     }else if(name!=='heart'){
       box(15,37,30,10,screen)
       if(name==='smile'){
@@ -183,15 +142,16 @@ export function mountPip(canvas){
 // One timeline for the actual companion and the slow-motion gallery.
 export function playReply(draw,name,still,done,speed=1){
   let phase=0,timer
-  const step=(hidden.includes(name)?168:115)*speed
+  const frames=hidden.includes(name)?20:10
+  const step=(frames===20?84:115)*speed
   function next(){
-    if(phase===10){done();return}
+    if(phase===frames){done();return}
     draw(name,phase++)
     timer=setTimeout(next,step)
   }
   if(still){
-    draw(name,4)
-    timer=setTimeout(done,step*10)
+    draw(name,hidden.includes(name)?8:4)
+    timer=setTimeout(done,step*frames)
   }else next()
   return ()=>clearTimeout(timer)
 }

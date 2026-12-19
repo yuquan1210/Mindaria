@@ -129,8 +129,10 @@ blockquote{margin:12px 0;padding:12px 18px;background:var(--chip);border-left:4p
 #compare{margin-right:auto;font-size:14px;background:var(--cream);padding:6px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}
 .spirit{flex:none;position:relative;line-height:0;border-radius:10px}
 .spirit canvas{width:100%;height:auto;image-rendering:pixelated}
+.spirit canvas[data-wide]{aspect-ratio:1;transform:scaleX(1.5);pointer-events:none}
 .arrival .spirit{width:clamp(78px,12vh,118px);filter:drop-shadow(0 5px 0 #28594333)}
 .speech .spirit{width:72px}
+.speech .spirit canvas[data-wide]{transform:translateX(-3px) scale(1.32,.88)}
 @media(max-width:650px){.speech .spirit{width:50px}.arrival .spirit{width:88px}}
 
 /* A thin diagnostic seam, never a replacement for a label or a hit target. */

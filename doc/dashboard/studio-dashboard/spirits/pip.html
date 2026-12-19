@@ -23,6 +23,7 @@ h1,h2{font-size:25px;margin:0}
 .sky:after{left:auto;right:9%;transform:scaleX(-1) translateY(-6px)}
 .rare .sky{background:linear-gradient(#202c53,#675b88 74%,#496c79 74%,#355863)}
 .rare .sky:before,.rare .sky:after{top:19%;background:#fffed4;box-shadow:24px -12px #ffebad,0 39px #aaa9c7,-16px 19px #fdf0bf,6px 90px #fcf0bd,37px 82px #9ccfcb}
+canvas[data-wide]{transform:scaleX(1.5)}
 canvas{width:120px;height:120px;image-rendering:pixelated;filter:drop-shadow(0 6px 0 #22213e28)}
 .info{padding:13px 16px 16px;width:100%}
 .name{font-weight:700;font-size:18px;margin-bottom:3px}
@@ -47,25 +48,44 @@ p{font-size:14px;margin:16px 0;color:#516b5c}
  .sky{height:132px}canvas{width:100px;height:100px}.sky:before{left:7%}.sky:after{right:6%}
  #marks{grid-template-columns:1fr}
 }
+.zoom #replies{grid-template-columns:repeat(2,minmax(0,1fr))}
+.zoom .sky{height:clamp(220px,30vw,400px)}
+.zoom canvas{width:clamp(132px,20vw,300px);height:auto;aspect-ratio:1}
+.zoom .info{padding:18px 22px}
+.zoom #logos{display:none}
+@media(max-width:650px){
+ .zoom #replies{grid-template-columns:1fr}
+ .zoom .sky{height:clamp(172px,49vw,230px)}
+ .zoom canvas{width:clamp(144px,42vw,192px)}
+ .zoom .info{padding:9px 14px}
+}
 </style>
-<header><strong>Mindoria</strong><nav><a href="#logos">对比字标</a><a href="../sun.html?welcome">进入草地 ↗</a></nav></header>
+<header><strong>Mindoria</strong><nav><a id="switch" href="?rare">放大稀有动作</a><a href="../sun.html?welcome">进入草地 ↗</a></nav></header>
 <div class="heading"><h1>芽点的八种回应</h1><button id="all">全部慢放　▷</button></div>
 <div class="grid" id="replies"></div>
-<p><span id="hint">点击卡片慢放。</span>在草地和小屋里，点击芽点会随机收到一个回应，偶尔能撞见夜色卡片里的秘密。</p>
+<p><span id="hint">点击卡片慢放。</span>在草地和小屋里，点击芽点会随机收到一个回应，偶尔能撞见这两个秘密。</p>
 <section id="logos">
-<div class="heading"><h2>同一个名字，四种微光</h2><button id="theme">查看夜景</button></div>
+<div class="heading"><h2>字标存档 · 已选 A 余晖</h2><button id="theme">查看夜景</button></div>
 <div class="grid" id="marks"></div>
-<p>点击任意字标，在草地上试用。<a href="#replies">回到芽点 ↑</a></p>
+<p>当前使用 A 余晖。点击字标可回看备选方案。<a href="#replies">回到芽点 ↑</a></p>
 </section>
 <script type="module">
 import {mountPip,replies,hidden,playReply} from './replies.mjs'
-import {accents,wordmark} from '../logos/accents.mjs'
+import {accents,selectedAccent,wordmark} from '../logos/accents.mjs'
 const $=s=>document.querySelector(s)
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 const cards=[]
+const zoom=new URLSearchParams(location.search).has('rare')
+if(zoom){
+ document.body.classList.add('zoom')
+ $('h1').textContent='芽点的两个秘密'
+ $('#switch').href='pip.html'
+ $('#switch').textContent='全部回应'
+}
 for(const [key,[name,copy]] of Object.entries(replies)){
  const card=document.createElement('button')
  const rare=hidden.includes(key)
+ if(zoom&&!rare)continue
  card.className='card'+(rare?' rare':'')
  card.id=key
  card.innerHTML=`<span class="sky"><canvas></canvas></span>
@@ -73,7 +93,7 @@ for(const [key,[name,copy]] of Object.entries(replies)){
  <span class="copy">${copy}</span></span>`
  $('#replies').append(card)
  const draw=mountPip(card.querySelector('canvas'))
- const still=()=>draw(key,4)
+ const still=()=>draw(key,rare?8:4)
  let cancel,resting=false
  still()
  card.onclick=()=>{
@@ -90,12 +110,13 @@ function label(){
 label()
 reduced.onchange=label
 $('#all').onclick=()=>cards.forEach(card=>card.click())
+if(zoom&&!reduced.matches)$('#all').click()
 for(const [i,[key,[name,copy]]] of Object.entries(accents).entries()){
  const card=document.createElement('a')
  card.className='card'
  card.href='../sun.html?welcome&accent='+key
  card.innerHTML=`<span class="sign">${wordmark(key)}</span>
- <span class="info"><span class="name">${'ABCD'[i]}　${name}<small>放进草地 ↗</small></span>
+ <span class="info"><span class="name">${'ABCD'[i]}　${name}<small>${key===selectedAccent?'已采用':'回看'} ↗</small></span>
  <span class="copy">${copy}</span></span>`
  $('#marks').append(card)
 }

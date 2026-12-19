@@ -1326,3 +1326,5 @@ PR #35 已合并（88fe88b），main 同步后建立 codex/studio-entertainment�
 2026-12-19 · 基于 6eee00b，在原版 M 的凹口加入落日微光，原版芽点保留「水晶」的眼屏爱心。上轮三款造型归档。[芽点图鉴](dashboard/studio-dashboard/SPIRITS.md)提供日葵、铃音、旋翼、浮灯四种植物与机械结合的造型、回应动作和小屋试用。「尚未加载」「漏进来的夜晚」「分辨率遗失」分别在近景草地、云层、远处树篱选点。Chrome 159 运行 blooms_check.py、garden_check.py、sun_check.py、pairs_check.py、logo_check.py、spirit_check.py 通过，检查桌面和手机的异常像素位置、爱心形状、动作复原、昼夜切换与进屋往返。另查 320–1440 像素十种宽度的图鉴无横向溢出。仅第 5 阶段隔离原型。
 
 2026-12-19 · 基于 9217886，用户确认原版芽点。[八种回应与四版微光](dashboard/studio-dashboard/SPIRITS.md)已在第 5 阶段隔离原型试用。草地和小屋点击随机回应，六种日常动作外增加翻身露出芯片与开壳检修，稀有动作只在点击时抽取，避免同动作连播及连续稀有。移除 M 凹口星光，默认保留轮廓微光。Chrome 159 运行 pip_check.py、garden_check.py、blooms_check.py、sun_check.py、pairs_check.py、logo_check.py、spirit_check.py 通过，覆盖动作帧变化、快速连点与自动复原、昼夜与进屋返回、环境独立性和减少动态效果。另模拟 100,000 次连续抽选，八种动作均出现，稀有 4,672 次，无重复连播或连续稀有。未改变生产界面、笔记或后端。
+
+2026-12-19 · 基于 0d96870，用户选定微光字标 A「余晖」。重画原版芽点的[两个稀有动作](dashboard/studio-dashboard/SPIRITS.md)，翻身时铜线沿叶脉、茎和整片背板连接芯片，检修时正面沿中线分开，双门绕外侧铰链转动，露出内衬、齿轮和活塞。提供放大试播和慢放动图，触发概率、持续时间及环境计时保持不变。Chrome 159 运行 pip_check.py、garden_check.py、sun_check.py 通过，核对背面轮廓、开合对称、连点复原和字标。另查 320–1440 像素八种宽度，门板与对话文字留有间距，放大页无横向溢出。仅第 5 阶段隔离原型。

@@ -1,4 +1,4 @@
-import {accents,wordmark} from './logos/accents.mjs'
+import {accents,selectedAccent,wordmark} from './logos/accents.mjs'
 import {mountPip,chooseReply,playReply} from './spirits/replies.mjs'
 import {worldEvents,exhibits} from './spirits/echo.mjs'
 import {blooms} from './spirits/blooms.mjs'
@@ -35,7 +35,7 @@ const opening=document.body.classList.contains('opening')
 if(variant){
  $('#titlemark').innerHTML=`<img src="logos/${variant}.svg" alt="Mindoria">`
  $('.brand span').innerHTML=`<img src="logos/${variant}-icon.svg" alt="">`
-}else if(opening)$('#titlemark').innerHTML=wordmark(accent||'plain')
+}else if(opening)$('#titlemark').innerHTML=wordmark(accent||selectedAccent)
 const selection=new URLSearchParams()
 if(bloom)selection.set('bloom',bloom)
 else if(pair)selection.set('pair',pair)

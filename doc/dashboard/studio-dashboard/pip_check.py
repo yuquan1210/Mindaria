@@ -27,6 +27,7 @@ with sync_playwright() as p:
         assert len(set(cards.evaluate_all('items=>items.map(c=>c.toDataURL())'))) == 1
         page.click('#all')
         assert cards.evaluate_all('items=>items.map(c=>c.toDataURL())') == poses
+        expect(page.locator('#marks a').first).to_contain_text('已采用')
         page.locator('#marks').screenshot(path=out/f'pip-marks-{width}.png')
         page.click('#theme')
         page.locator('#marks').screenshot(path=out/f'pip-marks-night-{width}.png')
@@ -44,8 +45,48 @@ with sync_playwright() as p:
             expect(page.locator(f'#letters-{key}')).to_have_count(1)
             page.click('#compare')
             expect(page.locator('#marks')).to_be_in_viewport()
+        page.click('#switch')
+        expect(page.locator('#replies canvas')).to_have_count(2)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.locator('#replies').screenshot(path=out/f'pip-rare-{width}.png')
         assert not errors, errors
         page.close()
+
+    # The PCB follows the mirrored silhouette, including the stem and both
+    # leaves. The doors swing beyond the chassis and then close symmetrically.
+    page = browser.new_page()
+    page.goto(url+'spirits/pip.html?rare')
+    page.wait_for_selector('#gears canvas')
+    assert page.evaluate('''async()=>{
+        const {mountPip}=await import('./replies.mjs')
+        const canvas=document.createElement('canvas')
+        const draw=mountPip(canvas)
+        const pixels=()=>canvas.getContext('2d').getImageData(0,0,canvas.width,60).data
+        const idle=pixels()
+        draw('board',8)
+        const back=pixels()
+        let copper=[0,0,0,0]
+        for(let y=0;y<60;y++)for(let x=0;x<60;x++){
+            const i=(y*60+x)*4
+            if(back[i+3]!==idle[(y*60+59-x)*4+3])return false
+            if(back[i]===255&&back[i+1]===187)copper[y>=24?3:y>=21?2:x<30?0:1]++
+        }
+        if(copper.some(count=>!count))return false
+        const spans=[]
+        for(let i=0;i<20;i++){
+            draw('gears',i)
+            const data=pixels()
+            let first=90,last=0
+            for(let x=0;x<90;x++)if(data[4*(40*90+x)+3]){
+                first=Math.min(first,x)
+                last=Math.max(last,x)
+            }
+            if(first+last!==89)return false
+            spans.push(last-first)
+        }
+        return spans[8]>spans[0]+24&&spans[8]>spans[5]&&spans[19]===spans[0]
+    }''')
+    page.close()
 
     # Drive both stages through the actual click handler, including a rapid
     # second click halfway through the flip. Keep random draws local to a click.
@@ -54,11 +95,14 @@ with sync_playwright() as p:
                                 color_scheme='light',reduced_motion='no-preference')
         page.clock.install()
         page.goto(url+'sun.html'+('?welcome' if opening else ''))
+        if opening:
+            expect(page.locator('#letters-plain')).to_have_count(1)
         if not opening:
             page.wait_for_selector('.world-stage canvas')
         button = page.locator('.spirit:visible')
         pixels = 'el=>el.querySelector("canvas").toDataURL()'
         idle = button.evaluate(pixels)
+        bounds = button.bounding_box()
         sky = page.locator('#meadow').evaluate('el=>el.toDataURL()')
 
         def click(probability, choice):
@@ -79,8 +123,13 @@ with sync_playwright() as p:
         assert click(.049, .9) == 'gears'
         page.clock.run_for(710)
         assert button.evaluate(pixels) == poses[7]
-        if not opening:
-            page.locator('.speech').screenshot(path=out/'pip-gears-speech.png')
+        assert button.bounding_box() == bounds
+        doors = button.locator('canvas').bounding_box()
+        if opening:
+            assert doors['width'] == bounds['width']*1.5
+        else:
+            assert doors['x'] + doors['width'] + 4 <= page.locator('#line').bounding_box()['x']
+            page.locator('.message').screenshot(path=out/'pip-gears-speech.png')
         page.clock.run_for(1030)
         assert button.evaluate(pixels) == idle
         assert page.get_attribute('body','data-echo') is None

@@ -1,11 +1,12 @@
 // The title uses a dedicated pixel alphabet. Keep the full name accessible.
+export const selectedAccent='plain'
 export const accents={
  plain:['余晖','只留暖色渐变和轮廓微光。'],
  glint:['一闪','让一颗小星星在第二个 i 上闪烁。'],
  orbit:['小行星','在末尾的 a 上方，藏一颗带光环的星球。'],
  stray:['散落像素','几块发光像素从最后一个字母悄悄飘走。']
 }
-export function wordmark(accent='plain'){
+export function wordmark(accent=selectedAccent){
  const glyphs={
    M:['xx.....xx','xxx...xxx','xxxx.xxxx','xx.xxx.xx','xx..x..xx','xx.....xx','xx.....xx','xx.....xx','xx.....xx'],
    i:['xx','xx','..','xx','xx','xx','xx','xx','xx'],
