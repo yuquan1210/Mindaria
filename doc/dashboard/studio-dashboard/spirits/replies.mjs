@@ -14,7 +14,7 @@ export const replies={
 export const hidden=['board','gears']
 const common=Object.keys(replies).filter(key=>!hidden.includes(key))
 export function chooseReply(previous,touched){
-  const rare=touched&&!hidden.includes(previous)&&Math.random()<.05
+  const rare=touched&&!hidden.includes(previous)&&Math.random()<.10
   const pool=rare?hidden:common.filter(key=>key!==previous)
   return pool[Math.floor(Math.random()*pool.length)]
 }

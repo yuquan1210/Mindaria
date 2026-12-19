@@ -113,14 +113,14 @@ with sync_playwright() as p:
                 return button.dataset.reply
             }""", [probability, choice])
 
-        assert click(.01, .1) == 'board'
+        assert click(.05, .1) == 'board'
         page.clock.run_for(730)
         assert button.evaluate(pixels) == poses[6]
         if opening:
             page.screenshot(path=out/'pip-board-phone.png')
         assert click(.001, .1) == 'smile'
-        assert click(.05, 0) == 'heart'
-        assert click(.049, .9) == 'gears'
+        assert click(.10, 0) == 'heart'
+        assert click(.099, .9) == 'gears'
         page.clock.run_for(710)
         assert button.evaluate(pixels) == poses[7]
         assert button.bounding_box() == bounds
