@@ -1,6 +1,6 @@
 # 工作室开发交接 · 第 5 阶段
 
-**2026-12-18 · 首发尚未完成。** [七阶段路线图](PLAN.md#roadmap)第 1–3 阶段已完成。多件放置见 [PR #25](batches/studio-multi-item/README.md)，原有 37 件见[六批验收](CATALOG.md#美术复核进度)，四向行走和交互朝向见 [PR #32](resident/README.md)（合并提交 5320b37）。
+**2026-12-19 · 首发尚未完成。** [七阶段路线图](PLAN.md#roadmap)第 1–3 阶段已完成。多件放置见 [PR #25](batches/studio-multi-item/README.md)，原有 37 件见[六批验收](CATALOG.md#美术复核进度)，四向行走和交互朝向见 [PR #32](resident/README.md)（合并提交 5320b37）。
 
 ## 当前停点
 
@@ -8,7 +8,7 @@
 
 1. PR #35 已合并（88fe88b）。PR #36（视觉版 5ebbb85）新增[电视矮柜和主机游戏柜](batches/studio-entertainment/README.md)，两件已通过用户验收，累计 44 件。[C 批宠物](batches/studio-pets/README.md)已验收（PR #37），累计 46 件。以缩小版 5051119 为准。PR #37 已合并（3c63e89）。[D–F 剩余六件](batches/studio-finale/README.md)在 codex/studio-finale（PR #38）统一复验。用户已确认取消学习台和瑜伽套装，分别复用书桌和拉伸垫。用户已验收视觉版 f3fb8d4，采用去掉叉子的居中沙拉碗。第 4 阶段完成，累计 52 件。
 2. [十二组实测](batches/studio-entertainment/replay.md)已补测 S2 的追剧、电影与追剧并存、短视频变体。[D–F 回放](batches/studio-finale/replay.md)已复测 S9、S12，第二轮 S9 自动重试成功。见 [C 批回放](batches/studio-pets/replay.md)。
-3. 第 5 阶段[Dashboard 全站重新设计](../dashboard/WORKFLOW.md)已从 PR #39 合并版启动。见 codex/studio-dashboard 分支[设计简报和概念对比](../dashboard/studio-dashboard/README.md)。用户已选定 D 的生活游戏方向。[Mindoria 精炼版](../dashboard/studio-dashboard/SUN.md)已完成隔离原型，待用户试用并确认实施范围。保持像素世界和后端逻辑不变。发布检查后首发，第 6–7 阶段后置。
+3. 第 5 阶段[Dashboard 全站重新设计](../dashboard/WORKFLOW.md)已从 PR #39 合并版启动。见 codex/studio-dashboard 分支[设计简报和概念对比](../dashboard/studio-dashboard/README.md)。用户已选定 D 的生活游戏方向。[Mindoria 精炼版](../dashboard/studio-dashboard/SUN.md)已完成隔离原型。2026-12-19 用户定稿原版芽点和 A「余晖」字标。进入实施前读[设计评审与交接](../dashboard/studio-dashboard/IMPLEMENTATION.md)。待用户确认原型及范围，继续同分支按工作流第 7、8 步实施与复验。保持像素世界和后端逻辑不变。发布检查后首发，第 6–7 阶段后置。
 
 ## 历史记录
 
