@@ -45,13 +45,13 @@
 
 **日常动作。** 2026-12-19 · [草地实录](../../screenshots/studio-dashboard/garden-breeze.gif)。芽点在空闲时眨眼，偶尔连眨两下。风从一侧掠过，草叶前后错开弯腰。树冠边缘的叶子翻面飘落，落地时出现小影子。夜晚有少数星星轻轻闪烁。场景动作单独绘制，阅读、暂停、隐藏或减少动态效果时停用。
 
-**偶然撞见。** 本轮试用每 6 秒判定一次，在允许触发时有 15% 概率出现异常。命中后跳过两轮，最快相隔 18 秒，持续空闲且每次都可判定时平均相隔约 52 秒。每次只选一种，避开上一次和不适合当前主题、视口的效果。坠星、飞鸟跳帧、松树位移持续 1.8 秒。云层错位和六种画面分块异常持续 1.1 秒，其余 2.25 秒。六种分块异常合用一次抽选机会，只有启动页可以看到字标错行。打开阅读面板、暂停、隐藏或启用减少动态效果时，停止并跳过自动异常。素材仍来自本地。代码文字均为虚构，不读笔记或运行时代码。
+**偶然撞见。** 启动页与小屋共用 9–21 秒的随机间隔，空闲时平均每 15 秒一次。遇到正在回应、点击后保护期或阅读等情况跳过本轮，不补播。每次只选一种，避开上一次和不适合当前主题、视口的效果。坠星、飞鸟跳帧、松树位移持续 1.8 秒。云层错位和六种画面分块异常持续 1.1 秒，其余 2.25 秒。六种分块异常合用一次抽选机会，只有启动页可以看到字标错行。打开阅读面板、暂停、隐藏或启用减少动态效果时，停止并跳过自动异常。素材仍来自本地。代码文字均为虚构，不读笔记或运行时代码。
 
 | 地方 | 变化 |
 | --- | --- |
-| [失重的星星](spirits/echoes.html#drop) | [夜空](../../screenshots/studio-dashboard/garden-drop-1400.png)中两三颗星先后沿同一列像素加速下坠，残影从金色变成粉紫和青色，随后归位 |
-| [飞鸟跳帧](spirits/echoes.html#skip) | [白天](../../screenshots/studio-dashboard/garden-skip-390.png)的一只鸟保持展翅姿态横移，五道彩色轮廓沿同一高度追上它 |
-| [不安分的松树](spirits/echoes.html#pine) | [栅栏后](../../screenshots/studio-dashboard/garden-pine-1400.png)的一棵松树整体挪开，短暂留下两道空心轮廓，又回到原位。昼夜都可发生 |
+| [失重的星星](spirits/echoes.html#drop) | [夜空](../../screenshots/studio-dashboard/garden-drop-1400.png)中的星星沿竖直方向突然下坠，数帧星光重叠，沿途的云和夜空一起被拉成错位的窄条 |
+| [飞鸟跳帧](spirits/echoes.html#skip) | [白天](../../screenshots/studio-dashboard/garden-skip-390.png)的一只鸟保持展翅姿态横移，前几帧翅膀叠在一起，周围几行天空也被拖走 |
+| [不安分的松树](spirits/echoes.html#pine) | [栅栏后](../../screenshots/studio-dashboard/garden-pine-1400.png)从原有树林里取一棵树，树梢错开并重叠，带动后方山坡的像素。昼夜都可发生 |
 | [树木](../../screenshots/studio-dashboard/garden-tree-1400.png) | 左树的半边树冠和树干露出铜线与芯片，沿原轮廓裁切，触点依次点亮 |
 | [云](../../screenshots/studio-dashboard/garden-cloud-1400.png) | 高积云、薄雾状碎云和横向长云各有独立轮廓。长云分成四条横切片，出现青红色边缘 |
 | [花](../../screenshots/studio-dashboard/garden-flower-390.png)、[星星](../../screenshots/studio-dashboard/garden-star-390.png)、山和鸟 | 从画布的实际位置取点，以短线指向一朵花、一颗露出的星、山脊或日间飞鸟 |
@@ -61,9 +61,11 @@
 | [尚未加载](../../screenshots/studio-dashboard/garden-missing-390.png)、[漏进来的夜晚](../../screenshots/studio-dashboard/garden-dusk-1400.png) | 黑块逐格补全，或几个格子提前切换昼夜 |
 | [地平线脱轨](../../screenshots/studio-dashboard/garden-zipper-1400.png)、[分辨率遗失](../../screenshots/studio-dashboard/garden-coarse-1400.png) | 山脊上下分层错开，或树木和草地变成粗像素后分级复原 |
 
+[三种位移慢放](../../screenshots/studio-dashboard/garden-shifts.gif)直接复制当帧背景像素，不加彩色描边或新树。试播这三项时点「切到小屋」对照[坠星](../../screenshots/studio-dashboard/garden-room-drop-390.png)、[飞鸟](../../screenshots/studio-dashboard/garden-room-skip-390.png)和[松树](../../screenshots/studio-dashboard/garden-room-pine-1400.png)。启动页与小屋都保留草木、落叶、夜星和异常。手机端把鸟群放到屋顶上方，房间和对话框之间露出林带。房间内的角色、陈设和文字保持原样。
+
 试播时「尚未加载」落在左下方近景草地，「漏进来的夜晚」落在右上方云层，「分辨率遗失」落在右侧山林和栅栏。自然模式下三类效果各自在对应高度随机换位，进屋后避开中央的小屋和日记。
 
-**独立试播。** [试播页](spirits/echoes.html#slide) 可选择、重播 23 项效果。[三种位移慢放](../../screenshots/studio-dashboard/garden-shifts.gif)并排展示局部，正常体验中每次只发生一种。试播会延长显示，星星自动使用夜景。正常预览仍使用 sun.html。启动 preview.py 后从仓库根目录运行同目录下的 pip_check.py、blooms_check.py、pairs_check.py、garden_check.py、sun_check.py、spirit_check.py 和 logo_check.py。Chrome 159，DPR 1。试播截图为 1400×870 和 390×844 顶部，减少动态效果以固定瞬间。模拟时钟检查 15% 边界、两轮冷却、未点击时自动出现、昼夜筛选、逐像素复原、避免连选，点击后抑制、阅读状态和减少动态效果。实际节奏仍需用户试用。
+**独立试播。** [试播页](spirits/echoes.html#slide) 可选择、重播 23 项效果。正常体验中每次只发生一种。试播会延长显示，星星自动使用夜景。正常预览仍使用 sun.html。启动 preview.py 后从仓库根目录运行同目录下的 pip_check.py、blooms_check.py、pairs_check.py、garden_check.py、sun_check.py、spirit_check.py 和 logo_check.py。Chrome 159，DPR 1。试播截图为 1400×870 和 390×844 顶部，减少动态效果以固定瞬间。对照原画面检查三种位移的颜色和可见位置。模拟时钟检查随机间隔、未点击时自动出现、昼夜筛选、逐像素复原、避免连选，点击后抑制、阅读状态和减少动态效果。实际节奏仍需用户试用。
 
 ## 第二轮 · 草地上的小机器（历史选向稿）
 

@@ -1,4 +1,4 @@
-import {selectStars,fallingStars,bird,fir} from './spirits/weather.mjs'
+import {displace,shifts} from './spirits/weather.mjs'
 // Draw the landscape outside the existing 4:3 room on a low-resolution grid.
 export function paint(canvas,night,effect="",phase=0){
   const unit=innerWidth<650?3:4
@@ -10,6 +10,8 @@ export function paint(canvas,night,effect="",phase=0){
   const opening=document.body.classList.contains('opening')
   const compact=w<210
   const narrow=innerWidth<900
+  const house=!opening&&narrow&&document.querySelector('.house')?.getBoundingClientRect()
+  const roomTop=house?Math.round((house.top+scrollY)/unit):0
   const highSky=opening&&innerWidth<1320
   const pin=(name,x,y)=>anchors[name].push({x:(x+.5)*innerWidth/w,y:(y+.5)*innerHeight/h})
   let seed=47
@@ -24,7 +26,6 @@ export function paint(canvas,night,effect="",phase=0){
   sky.addColorStop(.78,color('#cdedf9','#554a80'))
   sky.addColorStop(1,color('#fff2cc','#b5778d'))
   rect(0,0,w,h,sky)
-  let falling
   const stars=[]
   if(night){
     for(let j=0;j<w*.62;j++){
@@ -32,9 +33,7 @@ export function paint(canvas,night,effect="",phase=0){
       stars.push([x,y])
       pin('star',x,y)
     }
-    if(effect==='drop')falling=selectStars(stars,w,h,phase,highSky)
     for(const [j,point] of stars.entries()){
-      if(falling?.has(point))continue
       const [x,y]=point
       rect(x,y,1,1,'#fff1b6')
       if(j%9===0){rect(x-1,y,3,1,'#ffedb477');rect(x,y-1,1,3,'#ffedb477')}
@@ -63,10 +62,9 @@ export function paint(canvas,night,effect="",phase=0){
     [[-11,-2,6,5],[-5,-5,8,8],[0,-10,7,7],[5,-5,6,6],[10,-2,7,5],[16,0,5,3]],
     [-17,38],[[-20,1,7],[15,4,5],[-4,5,9]])
   bank(w*(narrow ? (opening ? .49 : .56):.235),h*(narrow ? (opening ? .072:.09):.105),[[-4,0,4,3],[1,-2,5,4],[6,0,4,3]],[ -8,18],[[10,0,6],[14,3,7]])
-  const cx=Math.round(w*(narrow ? .83:.855)),cy=Math.round(h*(narrow ? .157:.213))
+  const cx=Math.round(w*(narrow ? .83:.855)),cy=roomTop?roomTop-1:Math.round(h*(narrow ? .157:.213))
   bank(cx,cy,[[-21,0,6,2],[-13,-1,8,4],[-6,-4,7,6],[2,-3,8,5],[12,-1,9,4],[21,0,5,2]],
     [-26,52],[[-34,0,13],[-27,-4,14],[8,-5,6],[18,-4,11],[25,0,11],[-16,4,29],[4,6,14]])
-  if(falling)fallingStars(rect,falling)
   if(night&&!effect){
     // Keep twinkles on exposed stars only.
     const skyPixels=c.getImageData(0,0,w,h).data
@@ -89,30 +87,37 @@ export function paint(canvas,night,effect="",phase=0){
     rect(cx-34,cy+4,5,1,'#6bfff9')
     rect(cx+30,cy-4,2,2,lit)
   }
-  const birds=narrow||highSky?[[.33,.137],[.38,.16],[.435,.125]]:[[.08,.34],[.12,.317],[.88,.29]]
-  if(!night)for(const [index,[x,y]] of birds.entries()){
-    pin('bird',x*w+2,y*h)
-    const moving=effect==='skip'&&index===(highSky?2:1)
-    bird(rect,x*w,y*h,moving?Math.round(w*(highSky ? .34 : .097)):0,phase)
+  // On phones the sky above the roof and the gap below the floor are
+  // the only unobstructed strips. Keep the landscape behind all controls.
+  const birds=[]
+  const flock=roomTop ? [[.21,roomTop-6],[.28,roomTop-5],[.8,roomTop-4]] :
+    highSky ? [[.33,h*.137],[.38,h*.16],[.435,h*.125]] :
+    [[.08,h*.34],[.12,h*.317],[.88,h*.29]]
+  if(!night)for(const [fraction,height] of flock){
+    const x=Math.round(fraction*w),y=Math.round(height)
+    birds.push([x,y])
+    pin('bird',x+2,y)
+    rect(x,y,2,1,'#568396');rect(x+2,y+1,1,1,'#568396');rect(x+3,y,2,1,'#568396')
   }
-  const ground=Math.floor(h*.6)
+  const ground=house?Math.min(Math.floor(h*.76),Math.round((house.bottom+scrollY+37)/unit)):Math.floor(h*.6)
+  anchors.ground=ground
   const layers=night?['#6e6086','#514e78','#3a4669']:['#aad4cd','#88c4b2','#63a797']
   layers.forEach((col,i)=>{
     for(let x=0;x<w;x++){
-      const y=h*(.44+i*.055)+Math.sin(x/17+i*3)*5+Math.sin(x/8+i)*2
+      const y=(house?ground-h*.6:0)+h*(.44+i*.055)+Math.sin(x/17+i*3)*5+Math.sin(x/8+i)*2
       if(i===0&&x%5===0)pin('peak',x,y)
       rect(x,y,1,h,col)
     }
   })
+  const trees=[]
   for(let i=0;i<w;i+=4){
     const y=ground-5-rand()*6
+    trees.push([i,Math.round(y)])
     const col=color(i%3?'#609979':'#6da982',i%3?'#253863':'#31416b')
     for(let j=0;j<5;j++)rect(i-j,y+j*2,j*2+1,11,col)
   }
-  // A taller pine stands out from the distant tree line, behind the fence.
+  if(Object.hasOwn(shifts,effect))displace(c,effect,phase,{stars,birds,trees,highSky,roomTop,opening})
   const rightRadius=Math.min(26,Math.floor(w*.073))
-  const pineX=compact ? Math.round(w*.68) : Math.min(Math.round(w*.78),Math.floor(w*.968-34-1.25*rightRadius))
-  fir(rect,pineX,ground,20,night,effect==='pine'?phase:0)
   const grass=color('#acd373','#436570')
   rect(0,ground,w,h,grass)
   for(let j=0;j<95;j++){
@@ -135,9 +140,10 @@ export function paint(canvas,night,effect="",phase=0){
   const trace=(col,x,y,a=1,b=1)=>rect(x,y,a,b,col)
   // The wood opens up for a moment. The contacts still follow the fence posts.
   if(effect==='fence'){
-    const x=w>195?Math.floor(w*.12/12)*12:Math.floor((w-10)/12)*12,y=ground+3
-    const width=w>195?36:12
-    if(w<=195){
+    const small=w<=195||roomTop
+    const x=small?Math.floor((w-10)/12)*12:Math.floor(w*.12/12)*12,y=ground+3
+    const width=small?12:36
+    if(small){
       // Keep the circuit visible above the narrow welcome card.
       trace('#183e43',x-22,y-10,25,3)
       trace('#183e43',x,y-9,3,11)
@@ -162,7 +168,11 @@ export function paint(canvas,night,effect="",phase=0){
   }
   function tree(x,y,k,opened=false){
     const dir=x<w/2?1:-1
-    wind.crowns.push([Math.round(x+dir*k*.78),Math.round(y-15-k),k+24,dir])
+    if(roomTop&&compact){
+      // The phone's message hides the base of the tree. A leaf can still
+      // travel across the small strip of forest at the right of the label.
+      wind.crowns.push([Math.round(w*.59),ground-8,8,dir])
+    }else wind.crowns.push([Math.round(x+dir*k*.78),Math.round(y-15-k),k+24,dir])
     oval(x,y+1,k+3,3,color('#80b05e','#284859'))
     const base=c
     if(opened){
@@ -199,10 +209,8 @@ export function paint(canvas,night,effect="",phase=0){
   // Only the inward-facing half changes, cut along a stepped seam.
   const radius=compact?13:Math.min(22,Math.floor(w*.065))
   const tx=compact?4:Math.round(w*.04),ty=ground+(compact?8:24)
-  if(!compact||document.body.classList.contains('opening')){
-    tree(tx,ty,radius,effect==='tree')
-    if(!compact)tree(w*.968,ground+18,rightRadius)
-  }
+  tree(tx,ty,radius,effect==='tree')
+  if(!compact)tree(w*.968,ground+18,rightRadius)
   function circuits(x,y,k){
     const r=Math.floor(k*.54)
     const hub=Math.round(y-12-k)

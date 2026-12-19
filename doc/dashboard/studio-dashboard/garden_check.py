@@ -78,6 +78,51 @@ with sync_playwright() as p:
         assert not errors,errors
         page.close()
 
+    # Both views must use the original palette, with visible motion outside
+    # the house and text. Switch views through the actual gallery control.
+    for w,h in [(1400,870),(390,844)]:
+        page=browser.new_page(viewport=dict(width=w,height=h),reduced_motion='reduce')
+        page.set_default_timeout(6000)
+        page.goto(url+'spirits/echoes.html#drop')
+        for name in shifts:
+            page.select_option('select',name)
+            for room in [False,True]:
+                frame=page.frames[-1]
+                frame.wait_for_url('**/sun.html?'+('' if room else 'welcome&')+'demo='+name)
+                frame.wait_for_selector(f'body[data-echo="{name}"]')
+                if room:
+                    frame.wait_for_selector('.world-stage canvas')
+                info=frame.evaluate("""async name=>{
+                 const {paint}=await import('./meadow.mjs')
+                 const base=document.createElement('canvas'),test=document.createElement('canvas')
+                 const pixels=c=>new Uint32Array(c.getContext('2d').getImageData(0,0,c.width,c.height).data.buffer)
+                 const dark=name==='drop'
+                 const {wind}=paint(base,dark)
+                 const original=pixels(base),palette=new Set(original)
+                 const {width:w,height:h}=base
+                 const masks=[...document.querySelectorAll('.house,.message,nav,.controls,.brand,#titlemark,.arrival')].map(e=>e.getBoundingClientRect())
+                 function visible(i){
+                    const x=(i%w+.5)*innerWidth/w,y=(Math.floor(i/w)+.5)*innerHeight/h
+                    return !masks.some(r=>x>r.left&&x<r.right&&y>r.top&&y<r.bottom)
+                 }
+                 let changed=0,extra=0
+                 for(const frame of [7,12,15]){
+                   paint(test,dark,name,frame)
+                   const now=pixels(test)
+                   for(let i=0;i<now.length;i++)if(original[i]!==now[i]){
+                      if(!palette.has(now[i]))extra++
+                      if(visible(i))changed++
+                   }
+                 }
+                 return {changed,extra,grass:wind.grass.length,leaves:wind.crowns.length}
+                }""",name)
+                assert info['changed']>50 and info['extra']==0,(name,w,room,info)
+                assert info['grass'] and info['leaves']
+                if room:
+                    page.screenshot(path=out/f'garden-room-{name}-{w}.png')
+                page.click('#scene')
+        page.close()
+
     # Moving slices must restore the scene and leave the entry link clickable.
     moving=browser.new_page(reduced_motion='no-preference')
     moving.clock.install()
@@ -147,10 +192,10 @@ with sync_playwright() as p:
             assert not wind_visible()
         page.close()
 
-    # Exactly .15 misses, .1499 hits. Skip the next two checks after a hit.
+    # Inject constant draws to observe the real scheduler and theme filters.
     auto=browser.new_page(reduced_motion='no-preference',color_scheme='light')
     auto.clock.install()
-    auto.add_init_script("Math.random=()=>.15")
+    auto.add_init_script("Math.random=()=>.1499")
     auto.goto(url+'sun.html?welcome')
     auto.wait_for_selector('.arrival .spirit')
     def snapshot(selector):
@@ -159,29 +204,19 @@ with sync_playwright() as p:
     air=snapshot('#air')
     auto.clock.run_for(2000)
     assert air!=snapshot('#air') and initial==snapshot('#meadow')
-    auto.clock.run_for(4300)
+    auto.clock.run_for(8000)
     assert auto.get_attribute('body','data-echo') is None
-    auto.evaluate('Math.random=()=>.1499')
-    auto.clock.run_for(6000)
-    assert auto.get_attribute('body','data-echo')=='cloud'
-    auto.clock.run_for(2400)
-    assert snapshot('#meadow')==initial
-    for gap in (3600,6000):
-        auto.clock.run_for(gap)
-        assert auto.get_attribute('body','data-echo') is None
-    auto.clock.run_for(6000)
-    assert auto.get_attribute('body','data-echo')=='skip'
-    auto.clock.run_for(2400)
-    assert snapshot('#meadow')==initial
-    auto.click('#theme')
-    night=snapshot('#meadow')
-    assert night!=initial
-    auto.clock.run_for(15600)
-    assert auto.get_attribute('body','data-echo')=='cloud'
-    auto.clock.run_for(18000)
-    assert auto.get_attribute('body','data-echo')=='drop'
-    auto.clock.run_for(2400)
-    assert snapshot('#meadow')==night
+    # .1499 maps to a 10,798 ms interval.
+    auto.clock.run_for(1100)
+    for i,name in enumerate(('cloud','skip','cloud','drop')):
+        if i==2:
+            auto.click('#theme')
+            initial=snapshot('#meadow')
+        if i:
+            auto.clock.run_for(8398)
+        assert auto.get_attribute('body','data-echo')==name
+        auto.clock.run_for(2400)
+        assert snapshot('#meadow')==initial
     auto.close()
 
     # Disallow environment events when the user has disabled motion, and during a greeting.
@@ -191,7 +226,7 @@ with sync_playwright() as p:
         page.add_init_script("Math.random=()=>.14")
         page.goto(url+'sun.html?welcome')
         page.wait_for_selector('.arrival .spirit')
-        page.clock.run_for(4500)
+        page.clock.run_for(9400)
         if mode=='no-preference':
             page.click('.arrival .spirit')
         page.clock.run_for(1900)

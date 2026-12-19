@@ -81,93 +81,114 @@ export function breeze(canvas){
   return {active,update}
 }
 
-// These abrupt displacements are separate from the ordinary wind animation.
+// Displace only pixels already on the meadow, including the edge of the
+// surrounding clouds or ridge. Never mix colors or sample the room renderer.
 export const shifts={
- drop:['失重的星星','几颗星星突然垂直坠落，光还留在原来的轨道上。'],
- skip:['飞鸟跳帧','一只鸟没拍翅膀，沿着同一行像素滑了出去。'],
- pine:['不安分的松树','远处的松树连根挪了几步，身后还留着轮廓。']
+ drop:['失重的星星','星星直直掉下去，沿途的一小条夜空也被往下拽。'],
+ skip:['飞鸟跳帧','一只鸟突然横移，身后的天空卡在了前几帧。'],
+ pine:['不安分的松树','树梢挪了位置，背后的山坡也跟着错了一截。']
 }
 export const shiftFrames=24
 
-export function selectStars(stars,w,h,phase,narrow){
-  const guides=narrow?[.32,.62]:[.105,.84,.17]
-  const chosen=new Map()
-  for(const [i,x] of guides.entries()){
-    const targetY=[.04,.07,.095][i]
-    let best,score=Infinity
-    for(const point of stars){
-      if(chosen.has(point)||point[1]<3||point[1]>h*.14)continue
-      const d=Math.abs(point[0]/w-x)+Math.abs(point[1]/h-targetY)
-      if(d<score){score=d;best=point}
-    }
-    const age=phase-[2,0,5][i]
-    const distance=Math.max(12,Math.round(h*(narrow ? .146 : .29)*(1-.12*i)))
-    if(best&&age>=0&&age<=17)chosen.set(best,{age,distance})
-  }
-  return chosen
-}
-
-export function fallingStars(rect,chosen){
-  for(const [[x,y],{age,distance}] of chosen){
-    const at=frame=>Math.round(distance*Math.min(1,Math.max(0,frame/13))**1.65)
-    const tail=['#fffcb4','#ffcd69','#ff9c77','#ee82ae','#a693dc','#72dddd']
-    for(let j=tail.length;j>0;j--){
-      if(age<=j)continue
-      const dy=at(age-j)
-      if(dy===at(age))continue
-      rect(x,y+dy,1,j<4?3:1,tail[j-1])
-      if(j===2||j===4)rect(x-1,y+dy,3,1,tail[j-1])
-    }
-    const head=y+at(age)
-    rect(x-2,head,5,1,'#ffdd7d')
-    rect(x,head-2,1,5,'#ffdd7d')
-    rect(x-1,head,3,1,'#fffceb')
-    rect(x,head-1,1,3,'#fffceb')
-  }
-}
-
-export function bird(rect,x,y,offset=0,phase=0){
-  function wings(u,col){
-    rect(u,y,2,1,col);rect(u+2,y+1,1,1,col);rect(u+3,y,2,1,col)
-  }
-  const jump=frame=>Math.round(offset*Math.max(0,Math.min(1,(frame-2)/12)))
-  if(!offset||phase>=22){wings(x,'#568396');return}
-  const trail=['#ff749d','#29b9ba','#6f91b9','#a39dd1','#92c9d6']
-  for(let j=5;j>0;j--){
-    const echo=jump(phase-2*j)
-    if(phase>2*j&&echo!==jump(phase))wings(x+echo,trail[j-1])
-  }
-  const dest=x+jump(phase)
-  if(phase>4&&phase<18){
-    rect(dest-6,y,4,1,'#eaffff')
-    rect(dest-11,y+2,6,1,'#4ac9ce')
-  }
-  wings(dest,'#29445b')
-}
-
-export function fir(rect,x,base,k,night,phase){
-  const draw=(u,shadow,leaf,outline=false)=>{
-    rect(u-1,base-6,3,6,shadow)
-    for(let j=0;j<3;j++){
-      const top=base-k+4*j
-      for(let row=0;row<6;row++){
-        const d=Math.floor(row*.75)+j
-        if(outline){
-          rect(u-d,top+row,1,1,leaf)
-          rect(u+d,top+row,1,1,leaf)
-        }else{
-          rect(u-d,top+row,2*d+1,1,shadow)
-          rect(u-d,top+row,d+1,1,leaf)
-        }
+export function displace(c,name,phase,{stars,birds,trees,highSky,roomTop,opening}){
+  if(phase<2||phase>=22)return
+  const {width:w,height:h}=c.canvas
+  const frame=c.getImageData(0,0,w,h)
+  const pixels=new Uint32Array(frame.data.buffer)
+  const original=pixels.slice()
+  const sample=(x,y)=>original[Math.min(h-1,Math.max(0,y))*w+Math.min(w-1,Math.max(0,x))]
+  function copy(x,y,width,height,dx,dy){
+    for(let j=0;j<height;j++){
+      const v=y+j+dy
+      if(v<0||v>=h)continue
+      for(let i=0;i<width;i++){
+        const u=x+i+dx
+        if(u>=0&&u<w)pixels[v*w+u]=sample(x+i,y+j)
       }
     }
   }
-  const step=[0,0,0,0,1,2,5,9,15,21,24,24,24,24,24,24,24,24,22,19,12,5,0,0,0][phase]
-  if(step){
-    draw(x,'#386269','#8debd3',true)
-    if(step>12)draw(x+Math.floor(step*.55),'#597f77','#e3bd84',true)
-    if(step>2)rect(x+1,base-k+9,step-2,1,'#87f8d9')
-    rect(x+5,base-k+4,step*.45,1,'#ff98a4')
+  // Short holds, a skipped frame and a partial rollback instead of smooth travel.
+  const progress=[0,0,1,2,2,4,4,7,9,9,8,12,14,14,16,16,16,15,16,16,7,2][phase]
+  const jitter=[1,-1,2,0,-2,1][Math.floor(phase/2)%6]
+  const near=(points,x,y)=>points.reduce((a,b)=>{
+    const score=p=>Math.abs(p[0]-x)+Math.abs(p[1]-y)
+    return score(a)<score(b)?a:b
+  })
+  if(name==='drop'&&stars.length){
+    const guides=roomTop ? [.48] : highSky ? [.31,.63] : [.105,.84]
+    const visible=stars.filter(([x,y])=>x>2&&x<w-3&&y>2&&y<h*.16&&
+      (!roomTop||y<roomTop-10)&&(sample(x,y)&255)>230)
+    for(const [i,guide] of guides.entries()){
+      if(!visible.length)continue
+      const [x,y]=near(visible,w*guide,roomTop?roomTop-17:h*(.052+i*.025))
+      const max=roomTop?roomTop-y-3:Math.round(h*(highSky ? .145 : .275))
+      const distance=Math.round(max*progress/16*(1-.16*i))
+      const head=y+distance
+      // Columns of the same cloud and stars freeze at different offsets.
+      for(const [dx,width,delay] of [[-8,2,8],[-5,1,4],[-3,3,2],[1,2,5],[4,1,1],[6,3,9]]){
+        const dy=Math.max(0,distance-delay+jitter)
+        copy(x+dx,y-3,width,Math.min(distance+6,14),0,dy)
+        if(dy>3)copy(x+dx,head-9,width,7,jitter,4)
+      }
+      copy(x-1,y+2,3,3,0,-3)
+      // Repeated one-pixel steps share the previous star's arms.
+      const tail=Math.min(distance,18)
+      for(let j=tail;j>=0;j--){
+        if(j>8&&j%4===1)continue
+        const side=j===0?2:j%3===0?1:0
+        const u=x+(j>9&&j%5<2?jitter:0)
+        for(let k=-side;k<=side;k++)copy(x,y,1,1,u-x+k,head-y-j)
+        if(j===0)copy(x,y,1,1,0,distance+1)
+        if(j===5||j===10)copy(x-1,y,3,1,jitter*2,distance-j)
+      }
+    }
   }
-  draw(x+step,night?'#142741':'#306e61',night?'#366276':'#50966b')
+  if(name==='skip'&&birds.length){
+    const [x,y]=birds[highSky?2:1]
+    const distance=Math.round(w*(roomTop ? .31 : highSky ? .34 : opening ? .097 : .11)*progress/16)
+    const end=x+distance
+    // Pull strips of the sky above and below the bird out of sync.
+    for(const [dy,len,offset] of [[-6,9,-3],[-4,16,4],[-3,12,2],[-1,19,-4],[2,8,-2],[4,15,5],[5,6,-5]]){
+      const left=end-len+jitter*(dy%3)
+      copy(left-distance, y+dy+offset, len, 1, distance+3,-offset)
+    }
+    copy(x,y+2,5,2,0,-2)
+    for(let j=Math.min(18,distance);j>0;j-=3){
+      const lag=j>10?jitter:j%6===0?1:0
+      copy(x,y,2,1,distance-j,lag)
+      copy(x+2,y+1,1,1,distance-j,lag)
+      copy(x+3,y,2,1,distance-j,lag)
+      if(j%4===0)copy(x,y,4,1,distance-j-2,lag-2)
+    }
+    copy(x,y,5,2,distance,0)
+  }
+  if(name==='pine'){
+    // Pick a real treetop from the existing forest, favoring a taller one.
+    const target=roomTop ? .66 : opening&&w<210 ? .64 : .765
+    const grove=trees.filter(([u])=>Math.abs(u-w*target)<w*.045)
+    const [x,y]=grove.reduce((a,b)=>a[1]<b[1]?a:b)
+    const distance=Math.round(progress*(w<180 ? .9 : 1.25))
+    const lift=roomTop?1:Math.round(progress*.78)
+    // Erase the source with torn strips from its neighbors. The skyline
+    // above and the dark pixels between the trunks shift with the tree.
+    for(const [dy,width,dx,sy] of [[-6,8,4,3],[-4,15,0,-3],[-2,17,6,3],[4,21,-3,-3],[7,14,4,2]]){
+      copy(x-6,y+dy,width,2,distance+dx+jitter,sy)
+    }
+    for(let j=0;j<10;j++){
+      const half=Math.floor(j/2)
+      copy(x-half-9,y+j,half*2+1,1,9,0)
+    }
+    for(let lag=Math.min(12,distance-distance%4);lag>=0;lag-=4){
+      const rise=lift-Math.floor(lag*.5)
+      for(let j=0;j<10;j++){
+        const half=Math.floor(j/2)
+        const slip=(j===4||j===7)?jitter:0
+        copy(x-half,y+j,2*half+1,1,distance-lag+slip,-rise)
+      }
+      for(let j=9;j<rise+9;j+=2){
+        copy(x-1,y+6,3,2,distance-lag,j-rise-6)
+      }
+    }
+  }
+  c.putImageData(frame,0,0)
 }

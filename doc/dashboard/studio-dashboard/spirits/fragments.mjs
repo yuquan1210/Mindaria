@@ -9,7 +9,7 @@ export const fragments={
  coarse:['分辨率遗失','局部像素突然变大，像是世界忘了这一带的细节。'],
  tear:['错行的名字','字标中间的扫描行比其余字母慢了半拍。']
 }
-export function fragment(name,demo,night){
+export function fragment(name,demo,night,ground){
   const source=document.querySelector('#meadow')
   const W=innerWidth,H=innerHeight,unit=W/source.width
   const opening=document.body.classList.contains('opening')
@@ -42,7 +42,8 @@ export function fragment(name,demo,night){
   }
   const side=!!demo||Math.random()<.5
   const left=side?0:source.width
-  const low=Math.floor(source.height*.6)
+  const tight=!opening&&W<900
+  const low=ground
   const bank=side?1:-1
   const tile=Math.max(3,Math.min(Math.floor(source.height/6),Math.round(step/unit*1.65)))
   // Reproducible first choices for the player. In the meadow, vary the
@@ -55,7 +56,9 @@ export function fragment(name,demo,night){
     }[name]
     // In the room the middle of the sky and lawn are behind the house and journal.
     const visible=opening ? zones : zones.filter(([x])=>x<.22||x>.78)
-    const [x,y]=demo ? zones[0] : pick(visible)
+    // The narrow room leaves a strip of sky and the treetops exposed.
+    const compact={missing:[.92,.94],dusk:[.65,.07],coarse:[.76,low/source.height]}
+    const [x,y]=tight ? compact[name] : demo ? zones[0] : pick(visible)
     const start=(length,center,size)=>Math.max(0,Math.min(length-size,Math.round(length*center-size/2)))
     return [start(source.width,x,width),start(source.height,y,height)]
   }
@@ -69,7 +72,7 @@ export function fragment(name,demo,night){
     const offset=torn ? .03 : demo ? .35 : Math.random()*.58
     const edge=snap(W*Math.random()*.15)
     const x=across ? Math.round(bounds.left+bounds.width*offset) : side ? edge : W-w-edge
-    const y=across ? Math.round(bounds.top+bounds.height*(torn ? .49 : .06)) : snap(H*pick([.12,.35,.48,.55,.7]))
+    const y=across ? Math.round(bounds.top+bounds.height*(torn ? .49 : .06)) : tight ? 0 : snap(H*pick([.12,.35,.48,.55,.7]))
     const slice=document.createElement('div')
     slice.className='slice'
     slice.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`
