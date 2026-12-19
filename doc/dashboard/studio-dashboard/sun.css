@@ -107,7 +107,10 @@ blockquote{margin:12px 0;padding:12px 18px;background:var(--chip);border-left:4p
 .opening header{position:absolute;justify-content:end}
 .opening .welcome{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 12px;justify-content:center;min-height:100svh;gap:8px}
 #titlemark{width:min(770px,86vw,94vh);font:700 60px Georgia,serif}
-#titlemark svg{width:100%;height:auto}
+#titlemark svg{width:100%;height:auto;filter:drop-shadow(0 0 min(1vw,10px) #fff7be80)}
+.night #titlemark svg{filter:drop-shadow(0 0 min(1.2vw,12px) #ffac555c)}
+.glint{animation:twinkle 6s steps(4,end) infinite}
+@keyframes twinkle{0%,75%,100%{fill:#fff9ae}86%{fill:#fff;filter:drop-shadow(0 0 .65px #fff897)}}
 .welcome>p{font-weight:600;letter-spacing:2px;color:#244241;font-size:clamp(16px,2.1vh,24px)}
 .welcome>p[lang]{font:italic clamp(22px,3.6vh,42px) Georgia,serif;letter-spacing:.01em}
 .night .welcome>p{color:#fff5dc;text-shadow:0 2px 4px #302749}

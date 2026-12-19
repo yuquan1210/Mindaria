@@ -10,7 +10,7 @@
 
 ## 启动画面
 
-2026-12-19 移除启动欢迎语气泡，双语标语下方只留芽点和「进入小屋」。[三套新芽点和字标](SPIRITS.md)可以自由搭配，尚未更改默认版本。点「进入小屋」继续，点左上角品牌可回看。昼夜选择在当前标签页内保留。仍可直接打开小屋，启动画面是否每次显示留待试用。
+2026-12-19 移除启动欢迎语气泡，双语标语下方只留芽点和「进入小屋」。沿用原版像素字形，将「落日存档」的微光嵌入 M 的凹口，保留淡金到暖橙的渐变。默认芽点回应时在眼屏显示爱心。[四款植物芽点](SPIRITS.md)供选向。点「进入小屋」继续，点左上角品牌可回看。昼夜选择在当前标签页内保留。仍可直接打开小屋，启动画面是否每次显示留待试用。
 
 [白天](../../screenshots/studio-dashboard/sun-welcome-1440.png) · [夜晚](../../screenshots/studio-dashboard/sun-welcome-night-1440.png) · [手机白天](../../screenshots/studio-dashboard/sun-welcome-390.png) · [手机夜晚](../../screenshots/studio-dashboard/sun-welcome-night-390.png)
 

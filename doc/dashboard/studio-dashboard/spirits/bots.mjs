@@ -1,11 +1,13 @@
+import {blooms,drawBloom} from './blooms.mjs'
 // Each cell is a single solid pixel. Separate face frames keep the silhouette legible at 48 px.
 const colors={
- x:'#372e32',i:'#23363e',w:'#fff5d6',s:'#ebbd83',p:'#ff9176',g:'#77c65d',
+ t:'#b57139',q:'#ffb3c6',P:'#d9668a',x:'#372e32',i:'#23363e',w:'#fff5d6',s:'#ebbd83',p:'#ff9176',g:'#77c65d',
  G:'#378063',l:'#c6eb79',a:'#78f6dc',b:'#4d94aa',o:'#ef8b3c',y:'#ffd665',
  r:'#d64f40',R:'#873349',h:'#fffdf1',u:'#8cd2dd',v:'#696087'
 }
 export const bots={
- pip:['芽点','两片叶子，一块会笑的屏幕。','它把叶子竖成天线，屏幕上露出笑脸。','tree'],
+ ...Object.fromEntries(Object.entries(blooms).map(([key,[name]])=>[key,['芽点 · '+name]])),
+ pip:['芽点','两片叶子，一块会笑的屏幕。','它把叶子竖成天线，屏幕上亮起一颗心。','tree'],
  honey:['芽点 · 蜜糖','方方的蜂蜜色小外壳。','收到信号时，两边的耳灯一起亮起来。'],
  mist:['芽点 · 水晶','叶芽长在一颗透明水珠里。','屏幕亮起，水珠上浮出一颗心。'],
  courier:['芽点 · 信使','戴着围巾，挎着一封小小的信。','一阵风吹过，它朝你眨眼。'],
@@ -163,7 +165,8 @@ const shapes={
  ]
 }
 export function mountBot(canvas,id){
- canvas.width=canvas.height=20
+ const bloom=Object.hasOwn(blooms,id)
+ canvas.width=canvas.height=bloom?25:20
  canvas.setAttribute('role','img')
  canvas.setAttribute('aria-label',bots[id][0])
  const ctx=canvas.getContext('2d')
@@ -176,9 +179,22 @@ export function mountBot(canvas,id){
      x++
    }
  }
+ function heart(x,y){
+   const rows=['.pp.pp.','ppppppp','.ppppp.','..ppp..','...p...']
+   rows.forEach((row,i)=>stamp(x-3,y-2+i,row.replaceAll('.','i')))
+ }
  function draw(frame=0){
-   ctx.clearRect(0,0,20,20)
+   ctx.clearRect(0,0,canvas.width,canvas.height)
    const active=frame>=2, blink=frame===1
+   if(bloom){
+     drawBloom(id,frame,stamp,(x,y)=>{
+       if(active)return heart(x,y)
+       if(!blink)stamp(x-3,y-1,'aa...aa')
+       stamp(x-3,y,'aa...aa')
+       if(!blink)stamp(x-3,y+1,'aa...aa')
+     })
+     return
+   }
    shapes[id].forEach((row,y)=>{
      if(id==='pip'&&active&&y<6)return
      const up=id==='cap'&&active&&y<10
@@ -192,8 +208,10 @@ export function mountBot(canvas,id){
        stamp(5,4,'xlgx....xlgx')
        stamp(6,5,'xgGx..xgGx')
        stamp(7,6,'xxxxxx')
-       stamp(5,13,'iiaiiiiaii')
-       stamp(5,14,'iaiaiiaiai')
+       stamp(7,10,'iiiiiii')
+       stamp(5,13,'iiiiiiiiii')
+       stamp(5,14,'iiiiiiiiii')
+       heart(10,13)
        if(frame===3){stamp(3,1,'aaa.........aaa');stamp(2,2,'a.a.........a.a')}
      }
    }
@@ -209,8 +227,7 @@ export function mountBot(canvas,id){
    if(id==='mist'){
      if(blink)stamp(7,11,'iiiiiii')
      if(active){
-       stamp(7,10,'ippippi');stamp(7,11,'ppppppp')
-       stamp(7,12,'ipppppi');stamp(7,13,'iipppii');stamp(7,14,'iiipiii')
+       heart(10,12)
        if(frame===3){stamp(1,5,'h');stamp(16,6,'hh');stamp(18,15,'a')}
      }
    }

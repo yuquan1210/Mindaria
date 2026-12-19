@@ -44,7 +44,21 @@ export function fragment(name,demo,night){
   const left=side?0:source.width
   const low=Math.floor(source.height*.6)
   const bank=side?1:-1
-  const tile=Math.max(6,Math.round(step/unit*1.65))
+  const tile=Math.max(3,Math.min(Math.floor(source.height/6),Math.round(step/unit*1.65)))
+  // Reproducible first choices for the player. In the meadow, vary the
+  // location within each band without hiding a coarse patch in blank sky.
+  function patch(width,height){
+    const zones={
+      missing:[[.28,.86],[.69,.88],[.48,.9],[.14,.8],[.85,.82]],
+      dusk:[[.78,.17],[.21,.13],[.51,.09],[.64,.12]],
+      coarse:[[.88,.55],[.12,.52],[.19,.62],[.81,.61]]
+    }[name]
+    // In the room the middle of the sky and lawn are behind the house and journal.
+    const visible=opening ? zones : zones.filter(([x])=>x<.22||x>.78)
+    const [x,y]=demo ? zones[0] : pick(visible)
+    const start=(length,center,size)=>Math.max(0,Math.min(length-size,Math.round(length*center-size/2)))
+    return [start(source.width,x,width),start(source.height,y,height)]
+  }
   if(name==='slide'||name==='tear'){
     // A slice can cross both layers, so the glyph and the landscape travel together.
     const bounds=title?.getBoundingClientRect()
@@ -82,14 +96,14 @@ export function fragment(name,demo,night){
   }else{
     stage.append(layer)
     const right=source.width
-    const base=demo?low:Math.floor(source.height*pick([.29,.45,.58,.72]))
-    const inset=demo ? .08 : .06+Math.random()*.2
-    const col=Math.floor(right*(side ? inset : 1-inset))
     const tiles=[[0,0],[1,0],[0,-1],[1,1],[2,0],[-1,-1],[0,1],[2,2],[3,-1],[2,-1]]
     if(name==='missing'||name==='dusk'){
       const alternate=document.createElement('canvas')
       if(name==='dusk')paint(alternate,!night)
       const cells=name==='missing'?tiles:[...tiles,[1,-1],[1,-2],[2,-2],[2,1],[3,0],[3,1]]
+      const [left,top]=patch(5*tile,(name==='missing'?4:5)*tile)
+      const col=left+(side?1:3)*tile
+      const base=top+(name==='missing'?1:2)*tile
       const draw=count=>{
         ctx.drawImage(source,0,0)
         for(const [i,j] of cells.slice(0,count)){
@@ -120,7 +134,7 @@ export function fragment(name,demo,night){
       later(570,()=>shear(.35))
     }else{
       const cols=Math.floor(Math.min(right*.32,tile*7))
-      const x=side?0:right-cols,y=base-tile*2
+      const [x,y]=patch(cols,tile*5)
       const miniature=document.createElement('canvas')
       function resample(scale){
         miniature.width=Math.ceil(cols/scale)

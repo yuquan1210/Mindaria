@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mindoria · 芽点图鉴</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1540px;padding:3vw 4vw 5vw;color:#233e38;background:#fbf7eb;font:16px/1.65 "PingFang SC",sans-serif}
+header,section,nav,footer,h2{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:14px;border-bottom:1px solid #bbc6b5}
+strong{font:700 32px Georgia}
+h1{font-size:26px;margin:0}
+section{margin:30px 0 18px;flex-wrap:wrap}
+button,a{color:inherit;font:inherit;cursor:pointer;text-underline-offset:4px}
+button{background:none;border:0;padding:0}
+nav button{padding:7px 15px;border-radius:30px;border:1px solid #c3c7ae;background:#fffdf6}
+button[aria-pressed=true]{background:#234c43;color:#fffdf5;border-color:#234c43}
+main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-bottom:4px}
+article{border:1px solid #d5c8a9;border-radius:15px;overflow:hidden;background:#fffdf6;box-shadow:0 3px #ded1b6;display:flex;flex-direction:column}
+.scene{position:relative;display:grid;place-items:center;width:100%;height:clamp(220px,19vw,300px);isolation:isolate}
+.scene:focus-visible{outline-offset:-5px}
+canvas{image-rendering:pixelated;display:block}
+.land{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.bot{width:150px;filter:drop-shadow(0 6px #29203522)}
+.scene:hover .bot{transform:translateY(-3px)}
+.info{padding:16px 18px 18px;display:flex;flex:1;flex-direction:column}
+h2{font-size:21px;margin:0;gap:10px;justify-content:flex-start}
+small{margin-left:auto;font-size:14px;color:#567265;font-weight:500}
+b{font:bold 16px Georgia;background:#e7ebdb;border-radius:6px;display:grid;place-items:center;width:26px;height:26px}
+p{text-wrap:balance;font-size:15px;line-height:1.7;margin:9px 0 16px;flex:1}
+.info a{background:#285647;color:white;border-radius:8px;text-align:center;text-decoration:none;padding:9px;font-weight:600;font-size:15px}
+.info a:hover{background:#1e4235}
+footer{margin-top:18px;font-size:14px;flex-wrap:wrap}
+@media(max-width:1090px){main{grid-template-columns:repeat(2,minmax(0,1fr))}.bot{width:125px}}
+@media(max-width:620px){body{padding:16px 12px}strong{font-size:24px}header,nav,footer{font-size:13px}h1{font-size:21px}section{margin:18px 0 12px}nav{gap:6px}nav button{padding:5px 10px}main{gap:14px 9px}.scene{height:158px}.bot{width:100px}.info{padding:10px}h2{font-size:17px;gap:5px}small{font-size:12px}b{font-size:14px;width:20px;height:20px}p,.info a{font-size:13px}p{margin:6px 0 10px}.info a{padding:7px 0}}
+@media(max-width:360px){.info{padding:8px}h2{font-size:15px}.scene{height:140px}.bot{width:75px}}
+</style>
+<header><strong>Mindoria</strong><a href="../sun.html?welcome">原版芽点与微光字标 ↗</a></header>
+<section><h1>芽点图鉴</h1><nav><button id="heart" aria-pressed="false">一起比心</button><button id="night" aria-pressed="false">查看夜景</button></nav></section>
+<main></main>
+<footer><span>点一下芽点，看看它怎么回应你。</span><a href="echoes.html#dusk">试播草地异常 ↗</a></footer>
+<script type="module">
+import {blooms} from './blooms.mjs'
+import {mountBot} from './bots.mjs'
+const $=s=>document.querySelector(s)
+let night=sessionStorage.getItem('mindoria-theme')==='night'
+const views=[]
+
+// A small landscape per specimen. Keep the horizons aligned across the spread.
+function landscape(canvas,i){
+ const c=canvas.getContext('2d'),lake=i===3
+ const palettes=[
+   ['#90cffa','#e6f6ea','#94c4a2','#70ad76','#b2d973','#d8e884'],
+   ['#89d9d5','#e2f5d6','#83bfa5','#438e78','#89c483','#bfdd8e'],
+   ['#ffba85','#fff0bd','#d2a368','#b06950','#e49d52','#f6bf69'],
+   ['#a49bde','#ffd4ca','#9886b0','#70698c','#719bbd','#a4cfea']
+ ]
+ const [sky,light,hill,tree,ground,tint]=night?
+  ['#192c52','#8074a2','#465682','#334267','#365f6a','#497780']:palettes[i]
+ const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)}
+ let seed=71+i
+ const rand=n=>Math.floor((seed=seed*16807%2147483647)/2147483647*n)
+ const air=c.createLinearGradient(0,0,0,52)
+ air.addColorStop(0,sky);air.addColorStop(1,light);rect(0,0,88,72,air)
+ if(night){
+   for(let k=0;k<46;k++)rect(rand(88),rand(42),1,1,'#ffefbf')
+ }else{
+   for(const x of [4+i*3,67-i*2]){
+     const y=7+rand(12)
+     rect(x-6,y,17,2,'#fffcebba');rect(x-2,y-2,9,2,'#fffcebba')
+     rect(x,y-3,5,1,'#fffcebba');rect(x+13,y+1,4,1,'#fffcebaa')
+   }
+ }
+ for(let x=0;x<88;x++){
+   const y=Math.round(42+Math.sin(x*.09+i)*4+Math.sin(x*.26)*1.5)
+   rect(x,y,1,14,hill)
+ }
+ for(let x=0;x<88;x+=3){
+   const y=46+rand(5)
+   rect(x,y,5,8,tree);rect(x+1,y-1,3,1,tree)
+ }
+ rect(0,53,88,19,ground)
+ for(let k=0;k<40;k++)rect(rand(88),53+rand(19),1+rand(9),1,tint)
+ if(!lake)for(let k=0;k<13;k++){
+   const x=rand(88),y=55+rand(16)
+   rect(x,y,1,2,tree);rect(x+1,y,1,1,tree)
+   if(k%2)rect(x,y-1,1,1,night?'#c1dea3':'#fff6ba')
+ }else for(let j=0;j<5;j++){
+   const x=rand(72),y=55+rand(15)
+   rect(x,y,10,1,tree);rect(x+1,y-1,6,1,night?hill:'#8dbe9c')
+   if(j%2)rect(x+4,y-2,2,1,'#f5b6c2')
+ }
+}
+for(const [i,[id,[name,plant,copy]]] of Object.entries(blooms).entries()){
+ const card=document.createElement('article')
+ card.id=id
+ card.innerHTML=`<button class="scene" aria-label="唤醒${name}"><canvas class="land" width="88" height="72" aria-hidden="true"></canvas><canvas class="bot"></canvas></button>
+ <div class="info"><h2><b>${'ABCD'[i]}</b>${name}<small>${plant}</small></h2>
+ <p>${copy}</p><a href="../sun.html?welcome&bloom=${id}">放进草地　↗</a></div>`
+ $('main').append(card)
+ const draw=mountBot(card.querySelector('.bot'),id)
+ let timers=[],held=false
+ function pose(on){
+   timers.forEach(clearTimeout)
+   held=on
+   draw(on?3:0)
+ }
+ card.querySelector('.scene').onclick=()=>{
+   if(matchMedia('(prefers-reduced-motion:reduce)').matches){pose(!held);return}
+   pose($('#heart').ariaPressed==='true')
+   draw(2)
+   timers=[setTimeout(()=>draw(3),250),setTimeout(()=>draw(held?3:0),1300)]
+ }
+ views.push({pose,paint:()=>landscape(card.querySelector('.land'),i)})
+}
+$('#heart').onclick=e=>{
+ const on=e.target.ariaPressed!=='true'
+ e.target.ariaPressed=String(on)
+ e.target.textContent=on?'收起爱心':'一起比心'
+ views.forEach(view=>view.pose(on))
+}
+function light(){
+ $('#night').ariaPressed=String(night)
+ $('#night').textContent=night?'查看白天':'查看夜景'
+ views.forEach(view=>view.paint())
+}
+$('#night').onclick=()=>{
+ night=!night
+ sessionStorage.setItem('mindoria-theme',night?'night':'day')
+ light()
+}
+light()
+</script>
+</html>

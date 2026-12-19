@@ -1322,3 +1322,5 @@ PR #35 已合并（88fe88b），main 同步后建立 codex/studio-entertainment�
 2026-12-19 · 用户选定 A 芽点。基于 e446854，将点击回应与低频环境事件分离。重绘三种云、切片错位和半树电路，增加花、星、飞鸟、山脊与控件的虚构代码。[独立试播与验证记录](dashboard/studio-dashboard/SPIRITS.md)涵盖 14 项效果。Chrome 的 garden_check.py、sun_check.py、spirit_check.py 和 logo_check.py 均通过。仅隔离原型，正式实施范围待确认。
 
 2026-12-19 · 基于 e563d9c，移除启动欢迎语气泡，保留双语标语。新增[三套芽点与字标](dashboard/studio-dashboard/SPIRITS.md)，原版 A 仍为默认。独立试播扩展到 20 项，新增方块漂移、尚未加载、地平线脱轨、漏进来的夜晚、分辨率遗失、错行的名字。六种变化共享一个低频抽选位置，临时图层只取草地和字标，点击芽点仍只回应自身。启动 preview.py 后，Chrome 159 运行 pairs_check.py、garden_check.py、sun_check.py、logo_check.py、spirit_check.py 通过。另用手机视口验证 16 种搭配来回切换，用模拟时钟验证字标错行自动出现并复原。仅第 5 阶段隔离原型，未接入生产数据。
+
+2026-12-19 · 基于 6eee00b，在原版 M 的凹口加入落日微光，原版芽点保留「水晶」的眼屏爱心。上轮三款造型归档。[芽点图鉴](dashboard/studio-dashboard/SPIRITS.md)提供日葵、铃音、旋翼、浮灯四种植物与机械结合的造型、回应动作和小屋试用。「尚未加载」「漏进来的夜晚」「分辨率遗失」分别在近景草地、云层、远处树篱选点。Chrome 159 运行 blooms_check.py、garden_check.py、sun_check.py、pairs_check.py、logo_check.py、spirit_check.py 通过，检查桌面和手机的异常像素位置、爱心形状、动作复原、昼夜切换与进屋往返。另查 320–1440 像素十种宽度的图鉴无横向溢出。仅第 5 阶段隔离原型。

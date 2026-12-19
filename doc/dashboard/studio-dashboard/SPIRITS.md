@@ -1,6 +1,19 @@
 # 草地上的异常 · AI 精灵选向
 
-## 芽点与字标 · 三套新搭配
+## 芽点图鉴 · 四种植物
+
+2026-12-19 · 保留原版字形，M 上加一颗微光。默认仍用原版芽点，眼屏回应沿用「水晶」的爱心。下列四款尚未选定，点击只改变芽点自己的动作。进入[芽点图鉴](spirits/blooms.html)可逐个试用、一起比心、切换昼夜，或带到启动页和小屋对话框中比较。
+
+[白天](../../screenshots/studio-dashboard/blooms.png) · [夜间比心](../../screenshots/studio-dashboard/blooms-heart.png) · [手机图鉴](../../screenshots/studio-dashboard/blooms-phone.png) · [原版字标与眼屏爱心](../../screenshots/studio-dashboard/bloom-original.png)
+
+| 方案 | 植物与动作 | 手机对话框 |
+| --- | --- | --- |
+| A 日葵 | 向日葵的花瓣收集阳光，花盘周围亮起小灯 | [查看](../../screenshots/studio-dashboard/bloom-sol-speech.png) |
+| B 铃音 | 铃兰的茎是一根接收天线，花钟摇摆，旁边的小铃亮起 | [查看](../../screenshots/studio-dashboard/bloom-chime-speech.png) |
+| C 旋翼 | 枫树翅果像螺旋桨，转动时带种子浮起 | [查看](../../screenshots/studio-dashboard/bloom-maple-speech.png) |
+| D 浮灯 | 睡莲的花瓣展开，充电座下亮起涟漪 | [查看](../../screenshots/studio-dashboard/bloom-pond-speech.png) |
+
+## 芽点与字标 · 上轮搭配存档（未采用）
 
 2026-12-19 · 在 [搭配页](spirits/pairs.html) 点击芽点看回应。可分别替换芽点和字标，包括原版，共 16 种搭配。进屋时字标换成配套图标，返回启动页仍保留选择。默认形象仍是 A。
 
@@ -16,7 +29,7 @@
 
 2026-12-19 · 基于 e446854。用户选定植物机器人 A，继续保留温馨自然、神秘和不确定感的 80／15／5 基调。以下为当前体验，后面的选向稿保留历史背景。未改动生产界面、房间素材和行为。
 
-**点击只回应自己。** 芽点笑起来、竖起叶子、轻轻跳一下。小屋与启动页共用同一形象。精灵和环境分别计时。点击不会启动、停止或切换环境异常，点击后五秒内不开始新异常。正常界面没有手动触发异常的入口。
+**点击只回应自己。** 原版芽点竖起叶子、轻轻跳一下，眼屏显示爱心。小屋与启动页共用同一形象。精灵和环境分别计时。点击不会启动、停止或切换环境异常，点击后五秒内不开始新异常。正常界面没有手动触发异常的入口。
 
 **偶然撞见。** 当前试用参数为首次 45–100 秒，再次间隔 75–165 秒。每次只选一种，避开上一次和不适合当前主题、视口的效果。云层错位和六种新增画面异常持续 1.1 秒，其余 2.25 秒。六种新增异常合用一次抽选机会，只有启动页可以看到字标错行。打开阅读面板、暂停、隐藏或启用减少动态效果时，停止并跳过自动异常。素材仍来自本地。代码文字均为虚构，不读笔记或运行时代码。
 
@@ -31,7 +44,9 @@
 | [尚未加载](../../screenshots/studio-dashboard/garden-missing-390.png)、[漏进来的夜晚](../../screenshots/studio-dashboard/garden-dusk-1400.png) | 黑块逐格补全，或几个格子提前切换昼夜 |
 | [地平线脱轨](../../screenshots/studio-dashboard/garden-zipper-1400.png)、[分辨率遗失](../../screenshots/studio-dashboard/garden-coarse-1400.png) | 山脊上下分层错开，或树木和草地变成粗像素后分级复原 |
 
-**独立试播。** [试播页](spirits/echoes.html#slide) 可选择、重播 20 项效果。试播会延长显示，星星自动使用夜景。正常预览仍使用 sun.html。启动 preview.py 后从仓库根目录运行同目录下的 pairs_check.py、garden_check.py、sun_check.py、spirit_check.py 和 logo_check.py。Chrome 159，DPR 1。试播截图为 1400×870 和 390×844 顶部，减少动态效果以固定瞬间。模拟时钟检查未点击时自动出现、复原、避免连选，点击后抑制、阅读状态和减少动态效果。实际节奏仍需用户试用。
+试播时「尚未加载」落在左下方近景草地，「漏进来的夜晚」落在右上方云层，「分辨率遗失」落在右侧山林和栅栏。自然模式下三类效果各自在对应高度随机换位，进屋后避开中央的小屋和日记。
+
+**独立试播。** [试播页](spirits/echoes.html#slide) 可选择、重播 20 项效果。试播会延长显示，星星自动使用夜景。正常预览仍使用 sun.html。启动 preview.py 后从仓库根目录运行同目录下的 blooms_check.py、pairs_check.py、garden_check.py、sun_check.py、spirit_check.py 和 logo_check.py。Chrome 159，DPR 1。试播截图为 1400×870 和 390×844 顶部，减少动态效果以固定瞬间。模拟时钟检查未点击时自动出现、复原、避免连选，点击后抑制、阅读状态和减少动态效果。实际节奏仍需用户试用。
 
 ## 第二轮 · 草地上的小机器（历史选向稿）
 

@@ -36,8 +36,26 @@ with sync_playwright() as p:
                 if name in ('slide','tear'):
                     expect(frame.locator('.slice svg')).to_be_visible()
                 else:
-                    assert frame.evaluate('''document.querySelector('.fragment canvas').toDataURL()
-                        !==document.querySelector('#meadow').toDataURL()''')
+                    x, y = frame.evaluate('''()=>{
+                        const pixels=c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data
+                        const sky=document.querySelector('#meadow')
+                        const a=pixels(sky),b=pixels(document.querySelector('.fragment canvas'))
+                        let x=0,y=0,n=0
+                        for(let i=0;i<a.length;i+=4){
+                            if(a[i]===b[i]&&a[i+1]===b[i+1]&&a[i+2]===b[i+2])continue
+                            x+=(i/4)%sky.width
+                            y+=Math.floor(i/4/sky.width)
+                            n++
+                        }
+                        if(!n)throw Error('No changed pixels')
+                        return [x/n/sky.width,y/n/sky.height]
+                    }''')
+                    if name=='missing':
+                        assert x<.45 and y>.75
+                    if name=='dusk':
+                        assert x>.65 and y<.3
+                    if name=='coarse':
+                        assert x>.65 and .35<y<.7
             elif name in ('title','button'):
                 target='#titlemark' if name=='title' else '.arrival .gold'
                 assert frame.locator(target).evaluate("""el=>{
