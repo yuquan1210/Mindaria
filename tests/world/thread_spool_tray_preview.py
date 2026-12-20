@@ -43,6 +43,7 @@ def snapshot(page, base_url, scene, output=None):
     now = datetime.now(timezone.utc)
     page.clock.install(time=now)
     page.clock.pause_at(now + timedelta(seconds=1))
+    page.add_init_script("localStorage.setItem('mindoria-entered', '1')")
     page.goto(base_url)
     canvas = page.locator("#world-room canvas")
     expect(canvas).to_have_attribute("aria-label", scene["description"])

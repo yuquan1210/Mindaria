@@ -1041,12 +1041,12 @@ run.py 执行
 
 #### 工作室首发 · 七阶段路线图
 
-**2026-12-19 · 首发尚未完成。** 以[七阶段路线图](pixel-world/PLAN.md#roadmap)为准，执行进度见[当前停点](pixel-world/HANDOFF.md#当前停点)。阶段编号独立于项目 Phase。
+**2026-12-20 · 首发尚未完成。** 以[七阶段路线图](pixel-world/PLAN.md#roadmap)为准，执行进度见[当前停点](pixel-world/HANDOFF.md#当前停点)。阶段编号独立于项目 Phase。
 
 - **第 1–3 阶段已完成。** 多件添置和放置校验（PR #25）、原有 37 件复核（PR #26–31）、[居民四向行走与面向物件交互](pixel-world/resident/README.md)（PR #32）。
 - **第 4 阶段已完成。** [轻量盘点](pixel-world/COVERAGE.md)已完成，新增 15 件均已验收。以个人辨识和不同生活方式的房间差异为目标，[运动批五件](pixel-world/batches/studio-sports/README.md)已验收，[娱乐批两件](pixel-world/batches/studio-entertainment/README.md)已验收，[C 批宠物](pixel-world/batches/studio-pets/README.md)已验收（PR #37），累计 46 件。[D–F 六件合批](pixel-world/batches/studio-finale/README.md)已验收（PR #38），累计 52 件。
-- **第 5 阶段设计已定稿。** 用户已确认整体设计，定稿原型为 `codex/studio-dashboard` 的 `158bb29`。见[实施交接与验收条件](dashboard/studio-dashboard/IMPLEMENTATION.md)。下一会话确认实施范围后沿用原分支开发。
-- **第 5 阶段完成后首发。** 围绕个人反思、记忆积累和发现笔记间的联系，[从零设计 Dashboard](dashboard/WORKFLOW.md)，让用户愿意主动探索并再次打开。原型设计已定稿。按确认的范围完成正式实现、独立复核和复验。保留像素世界画面、行为和后端逻辑。
+- **第 5 阶段成品待用户验收。** 用户已确认整体设计、[首发范围与启动策略](dashboard/studio-dashboard/IMPLEMENTATION.md)。沿用 `codex/studio-dashboard`，在定稿 `158bb29` 和交接 `5a5a7b8` 后完成[实现、独立复核与复验](dashboard/studio-dashboard/VERIFICATION.md)，尚未合并。
+- **第 5 阶段验收后做首发检查。** [Dashboard](dashboard/WORKFLOW.md)以小屋为起点，第一次访问可从启动画面进屋，回访直达小屋。通过笔记本、观察室和关系图回顾积累并发现联系。沿用既有像素世界画面、行为和后端逻辑。发布由用户决定。
 - **首发后**安排第 6 阶段房间整理与布局优化、第 7 阶段收纳、轮换与专属动画。
 
 [ADR-021](mindraft-log.md#adr-021)取代 4C 每轮单件限制。批量与日常导入共用规则。一次导演调用识别独立且持续的习惯，复用已有物件，逐件检查占地、通路、承托与遮挡，保留旧物原位，整批验证后一次保存。某件放不下时继续尝试其他候选。[18 件房间](screenshots/studio-planning/items-18-desktop.png)仅作密度参考，见[容量实测](pixel-world/CAPACITY.md)。

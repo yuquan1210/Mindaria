@@ -3,7 +3,7 @@ import { layoutNoteGraph } from './note-graph-layout.mjs';
 const light = { node: '#526540', isolated: '#807a68', edge: '#8d9a7a', ink: '#3e4833', halo: '#d5dec4' };
 const dark = { node: '#b5c69a', isolated: '#a39e8b', edge: '#7f8d70', ink: '#d9dfcc', halo: '#4a563e' };
 
-export function createGraphCanvas(canvas, { nodes, edges }, { hover, select }) {
+export function createGraphCanvas(canvas, { nodes, edges }, { hover, select, changed }) {
     const ctx = canvas.getContext('2d');
     const { positions, adjacency, width, height } = layoutNoteGraph(nodes, edges);
     const root = document.documentElement;
@@ -12,6 +12,7 @@ export function createGraphCanvas(canvas, { nodes, edges }, { hover, select }) {
     let active;
     let pointer;
     let hovered;
+    let placed = [];
 
     function screen(id) {
         const point = positions.get(id);
@@ -50,7 +51,8 @@ export function createGraphCanvas(canvas, { nodes, edges }, { hover, select }) {
 
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        ctx.font = '11px system-ui, sans-serif';
+        ctx.font = '600 12px system-ui, sans-serif';
+        const labels = [];
         for (const node of nodes) {
             const point = screen(node.id);
             const size = radius(node.id);
@@ -73,11 +75,32 @@ export function createGraphCanvas(canvas, { nodes, edges }, { hover, select }) {
             else ctx.stroke();
 
             if (focused || (hasEdges && nodes.length <= 80 && view.scale >= 0.85)) {
-                ctx.fillStyle = colors.ink;
-                const label = node.date || node.title;
-                const text = label.length > 18 ? `${label.slice(0, 17)}…` : label;
-                ctx.fillText(text, point.x, point.y + size + 5);
+                const chars = Array.from(node.date || node.title);
+                const label = chars.length > 12 ? chars.slice(0, 11).join('') + '…' : chars.join('');
+                const w = Math.min(116, ctx.measureText(label).width + 14);
+                const x = Math.min(view.width - w - 2, Math.max(2, point.x - w / 2));
+                const y = point.y + size + 5;
+                if (point.x >= 0 && point.x <= view.width && y >= 0 && y + 21 <= view.height) {
+                    labels.push({x, y, w, label, focused, related, node});
+                }
             }
+        }
+        // Reserve the selected label first. Omit collisions at crowded zoom levels.
+        placed = [];
+        for (const box of labels.sort((a, b) => b.focused - a.focused || b.related - a.related)) {
+            const {x, y, w, label, focused, related} = box;
+            if (placed.some(p => Math.abs(y - p.y) < 24 && x < p.x + p.w + 3 && x + w + 3 > p.x)) continue;
+            placed.push(box);
+            ctx.globalAlpha = active && !related ? .55 : 1;
+            ctx.beginPath();
+            ctx.roundRect(x, y, w, 21, 6);
+            ctx.fillStyle = focused ? '#ffda76' : colors === dark ? '#4e415e' : '#ffefc6';
+            ctx.fill();
+            ctx.strokeStyle = colors.node;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = focused ? '#432d20' : colors.ink;
+            ctx.fillText(label, x + w / 2, y + 4, w - 10);
         }
         ctx.globalAlpha = 1;
     }
@@ -112,6 +135,7 @@ export function createGraphCanvas(canvas, { nodes, edges }, { hover, select }) {
         view.y = y - (y - view.y) * scale / view.scale;
         view.scale = scale;
         view.adjusted = true;
+        changed();
         draw();
     }
 
@@ -139,6 +163,9 @@ export function createGraphCanvas(canvas, { nodes, edges }, { hover, select }) {
             }
         }
         if (match) return match;
+        const label = placed.find(box => point.x >= box.x && point.x <= box.x + box.w
+            && point.y >= box.y && point.y <= box.y + 21);
+        if (label) return {kind: 'node', value: label.node};
         best = 7;
         for (const edge of edges) {
             const a = screen(edge.source);
@@ -196,6 +223,7 @@ export function createGraphCanvas(canvas, { nodes, edges }, { hover, select }) {
         view.x = pointer.x + dx;
         view.y = pointer.y + dy;
         view.adjusted = true;
+        changed();
         draw();
     });
     canvas.addEventListener('pointerup', event => {
@@ -210,8 +238,29 @@ export function createGraphCanvas(canvas, { nodes, edges }, { hover, select }) {
     });
     canvas.addEventListener('pointerleave', () => showHover(null));
     theme.addEventListener('change', draw);
-    new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-    new ResizeObserver(resize).observe(canvas);
+    const mutation = new MutationObserver(draw);
+    mutation.observe(root, {attributes: true, attributeFilter: ['data-theme']});
+    const size = new ResizeObserver(resize);
+    size.observe(canvas);
     resize();
-    return { adjacency, fit, zoom, locate, setActive(item) { active = item; draw(); } };
+    return {
+        adjacency, zoom, locate,
+        fit() { fit(); changed(); },
+        setActive(item) { active = item; draw(); },
+        snapshot: () => ({...view}),
+        restore(saved) {
+            if (!saved?.adjusted) return fit();
+            view.scale = saved.scale;
+            view.x = saved.x + (view.width - saved.width) / 2;
+            view.y = saved.y + (view.height - saved.height) / 2;
+            view.adjusted = true;
+            draw();
+        },
+        destroy() {
+            theme.removeEventListener('change', draw);
+            mutation.disconnect();
+            size.disconnect();
+            canvas.width = canvas.height = 0;
+        },
+    };
 }

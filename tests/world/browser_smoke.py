@@ -78,6 +78,7 @@ def sample_server(vault=None):
 
 
 def route_sample_data(page, base_url):
+    page.add_init_script("localStorage.setItem('mindoria-entered', '1')")
     origin = urlsplit(base_url).netloc
 
     def local_sample_only(route):
@@ -101,18 +102,24 @@ def check_dashboard(page, base_url, output, width):
     page.clock.pause_at(now + timedelta(seconds=1))
     page.goto(base_url)
     expect(page.locator("#daily-insight-text")).to_have_text(SAMPLE_DATA["/data/summaries.json"]["daily_insight"])
+    # The mock clock freezes frames. Use keyboard activation while the
+    # dialog resizes so pointer coordinates cannot lag behind the controls.
+    page.locator("[data-open=memory]").press("Enter")
     expect(page.locator("#profile-text")).to_have_text(SAMPLE_DATA["/data/profile.json"]["mbti_description"])
-    expect(page.locator("#roadmap-list li")).to_have_count(1)
-    expect(page.locator("#recent-notes-list a")).to_have_text([NOTE["title"], "Productive Friday"])
-    expect(page.get_by_role("link", name="Productive Friday")).to_have_attribute("href", SLUG_NOTE["path"])
+    expect(page.locator("#recent-notes-list b")).to_have_text([NOTE["title"], "Productive Friday"])
+    expect(page.locator("#recent-notes-list a").last).to_have_attribute("href", SLUG_NOTE["path"])
+    page.locator('[data-pick="1"]').press("Enter")
     expect(page.locator("#domain-list dt")).to_have_text(["工作", "生活", "成长", "身心", "自我"])
     expect(page.locator("#active-tags-list li")).to_have_count(1)
     expect(page.locator("#active-tags-list li")).to_contain_text("晚间写作")
     expect(page.locator("#active-tags-list .tag-count")).to_have_text("3 篇")
-    expect(page.locator(".site-header nav a")).to_have_text(["概览", "分类笔记", "关系图"])
-    expect(page.locator(".site-header time")).to_have_count(0)
-    expect(page.get_by_role("heading", name="五域观察")).to_be_visible()
-    expect(page.get_by_role("heading", name="记忆档案")).to_be_visible()
+    page.locator('[data-pick="2"]').press("Enter")
+    expect(page.locator("#roadmap-list li")).to_have_count(1)
+    page.locator("#close").press("Enter")
+    expect(page).to_have_url(base_url + "/")
+    page.clock.run_for(320)
+    expect(page.locator("dialog")).to_be_hidden()
+    expect(page.locator(".entrances button")).to_have_text(["笔记本", "观察室", "关系图"])
     expect(page.get_by_text("离线示例", exact=True)).to_be_visible()
     button = page.get_by_role("button", name="暂停", exact=True)
     expect(button).to_be_visible()
@@ -125,16 +132,19 @@ def check_dashboard(page, base_url, output, width):
     insight = page.locator("#daily-insight-section").bounding_box()
     assert canvas.bounding_box()["width"] >= 560, "The desktop room should have a wide stage"
     assert insight["y"] >= room["y"] + room["height"], "The insight belongs below the room"
-    assert abs(insight["width"] - room["width"]) <= 1, "The insight and room should fill the same column"
-    if width == 1200:
-        assert page.locator("#daily-insight-text").bounding_box()["width"] >= 940, "Use the full reading panel"
+    assert abs(room["width"] / room["height"] - 4 / 3) < 0.01
+    expect(page.locator("#daily-insight-text")).to_be_visible()
     page.clock.run_for(700)
-    playing = canvas.screenshot()
+    # The meadow moves independently behind the rounded corners of the room.
+    # Compare the renderer's pixels without the surrounding composited layers.
+    def pixels():
+        return canvas.evaluate("c => c.toDataURL()")
+    playing = pixels()
 
     button.click(force=True)
     expect(page.locator("#world-status")).to_have_text("示例场景已暂停")
     page.clock.run_for(1200)
-    assert canvas.screenshot() == playing, "The scene moved while paused"
+    assert pixels() == playing, "The scene moved while paused"
     page.screenshot(path=output / f"dashboard-world-paused-{width}.png")
 
     play = page.get_by_role("button", name="播放", exact=True)
@@ -142,14 +152,14 @@ def check_dashboard(page, base_url, output, width):
     expect(play).to_have_text("")
     play.click(force=True)
     page.clock.run_for(500)
-    assert canvas.screenshot() != playing, "The scene did not resume"
+    assert pixels() != playing, "The scene did not resume"
     page.evaluate("""() => {
         Object.defineProperty(document, 'hidden', {configurable: true, value: true});
         document.dispatchEvent(new Event('visibilitychange'));
     }""")
-    backgrounded = canvas.screenshot()
+    backgrounded = pixels()
     page.clock.run_for(1000)
-    assert canvas.screenshot() == backgrounded, "The scene moved in the background"
+    assert pixels() == backgrounded, "The scene moved in the background"
     page.evaluate("""() => {
         delete document.hidden;
         document.dispatchEvent(new Event('visibilitychange'));
@@ -195,11 +205,9 @@ def check_note_browser(browser, base_url, output):
     expect(page.locator("#note-browser")).to_have_count(0)
     assert "/note-catalog.json" not in requests
     requests.clear()
-    page.get_by_role("link", name="分类笔记").click()
+    page.locator("[data-open=list]").click()
     expect(page).to_have_url(f"{base_url.rstrip('/')}/notes.html")
-    expect(page.get_by_role("heading", name="分类笔记", level=1)).to_be_visible()
-    expect(page.get_by_role("link", name="分类笔记")).to_have_attribute("aria-current", "page")
-    expect(page.locator(".site-header nav a")).to_have_text(["概览", "分类笔记", "关系图"])
+    expect(page.get_by_role("dialog", name="笔记本")).to_be_visible()
     listing = page.locator("#note-browser-list")
     expect(listing.locator("li")).to_have_count(50)
     assert not any(path.startswith(("/fixtures/", "/assets/", "/vendor/", "/data/scene.json"))
@@ -239,18 +247,18 @@ def check_note_browser(browser, base_url, output):
         "href", "/ai_notes/life/reading/%E6%99%A8%E8%AF%BB%20caf%C3%A9.md"
     )
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
-    dark_background = page.locator("body").evaluate("body => getComputedStyle(body).backgroundColor")
-    assert dark_background == "rgb(37, 40, 34)"
-    assert listing.locator("details").first.evaluate("row => parseFloat(getComputedStyle(row).borderRadius)") >= 12
+    dark_background = page.locator("dialog").evaluate("body => getComputedStyle(body).backgroundColor")
+    assert dark_background == "rgb(56, 50, 73)"
+    assert listing.locator("details").first.evaluate("row => row.scrollWidth <= row.clientWidth")
     page.screenshot(path=output / "category-browser-synthetic-mobile.png")
     page.emulate_media(color_scheme="light")
-    expect(page.locator("body")).to_have_css("background-color", "rgb(245, 240, 229)")
+    expect(page.locator("dialog")).to_have_css("background-color", "rgb(255, 248, 227)")
     page.emulate_media(color_scheme="dark")
 
     listing.locator("summary").nth(1).click()
     expect(listing.locator(".note-browser-body").nth(1)).to_contain_text("无法读取正文")
     listing.locator("summary").first.click()
-    page.locator("#note-browser").screenshot(path=output / "category-browser-missing-note.png")
+    page.screenshot(path=output / "category-browser-missing-note.png")
     page.get_by_label("领域").select_option("work")
     expect(listing.locator("strong")).to_have_text(["Working Notes"])
     listing.locator("summary").click()
@@ -258,8 +266,9 @@ def check_note_browser(browser, base_url, output):
     expect(listing.locator("script")).to_have_count(0)
     page.get_by_label("领域").select_option("growth")
     expect(page.locator("#note-browser-status")).to_have_text("此分类下没有生成笔记。")
-    page.get_by_role("link", name="概览").click()
-    expect(page.get_by_role("heading", name="今日手记", level=1)).to_be_visible()
+    page.locator("#close").click()
+    expect(page.locator("dialog")).to_be_hidden()
+    expect(page.locator(".entrances")).to_be_visible()
     page.goto(f"{base_url.rstrip('/')}/#note-browser")
     expect(page).to_have_url(f"{base_url.rstrip('/')}/notes.html")
     page.close()
@@ -301,7 +310,7 @@ def check_single_file_note_browser(browser, output):
             expect(listing.get_by_role("link", name="打开分类段落")).to_be_visible()
             expect(listing.get_by_role("link", name="打开生成笔记")).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
-            page.locator("#note-browser").screenshot(path=output / "single-file-mixed-mobile.png")
+            page.screenshot(path=output / "single-file-mixed-mobile.png")
 
             page.get_by_label("领域").select_option("growth")
             page.get_by_label("子类").select_option("coding")
@@ -314,35 +323,36 @@ def check_single_file_note_browser(browser, output):
             expect(listing.locator(".note-browser-body")).to_have_text(coding["rewritten_content"])
             open_section = listing.get_by_role("link", name="打开分类段落")
             expect(open_section).to_have_attribute("data-icon", "forward")
-            expect(open_section).to_have_text("")
+            expect(open_section).to_contain_text("打开分类段落")
             open_section.press("Enter")
-            expect(page.locator("section:target h1")).to_have_text("代码练习")
-            expect(page.locator("section:target pre")).to_have_text(coding["rewritten_content"])
-            expect(page.locator("section script")).to_have_count(0)
-            expect(page.locator("section")).to_have_count(1)
-            expect(page.get_by_role("link", name="查看 Markdown 文件")).to_have_text("")
-            back = page.get_by_role("link", name="返回分类笔记")
-            expect(back).to_have_attribute("data-icon", "back")
-            expect(back).to_have_text("")
+            expect(page.locator(".note-reader-section h1")).to_have_text("代码练习")
+            expect(page.locator(".note-reader-section pre")).to_have_text(coding["rewritten_content"])
+            expect(page.locator("#sheet script")).to_have_count(0)
+            expect(page.locator(".note-reader-section")).to_have_count(1)
+            expect(page.get_by_role("link", name="查看 Markdown 文件")).to_be_visible()
+            back = page.locator("#back")
             expect(back).to_be_in_viewport()
             page.get_by_text("同篇其他段落", exact=True).click()
             page.get_by_role("link", name="窗边阅读").click()
-            expect(page.locator("section:target h1")).to_have_text("窗边阅读")
-            page.get_by_role("button", name="切换到浅色").click()
-            expect(page.locator("body")).to_have_css("background-color", "rgb(245, 240, 229)")
+            expect(page.locator(".note-reader-section h1")).to_have_text("窗边阅读")
+            page.locator("dialog [data-theme-toggle]").click()
+            expect(page.locator("dialog")).to_have_css("background-color", "rgb(255, 248, 227)")
+            back.press("Enter")
+            expect(page.locator(".note-reader-section h1")).to_have_text("代码练习")
+            expect(page.locator(".note-siblings")).to_have_attribute("open", "")
             back.press("Enter")
             expect(page).to_have_url(page_url)
             expect(page.get_by_label("领域")).to_have_value("growth")
             expect(page.get_by_label("子类")).to_have_value("coding")
             expect(pager).to_have_text("第 2 / 2 页")
-            page.get_by_role("button", name="切换到深色").click()
+            page.locator("dialog [data-theme-toggle]").click()
 
-            listing.locator("summary").click()
+            expect(listing.locator("details")).to_have_attribute("open", "")
             page.get_by_label("领域").select_option("life")
             target.unlink()
             listing.locator("summary").first.click()
             expect(listing.locator(".note-browser-body").first).to_contain_text("无法读取正文")
-            page.locator("#note-browser").screenshot(path=output / "single-file-missing-section.png")
+            page.screenshot(path=output / "single-file-missing-section.png")
             page.close()
 
 
@@ -395,6 +405,7 @@ def check_related_note_browser(browser, output):
 
         with sample_server(vault) as base_url:
             page = browser.new_page(viewport={"width": 390, "height": 860}, color_scheme="dark")
+            route_sample_data(page, base_url)
             page.goto(base_url + first)
             related = page.get_by_role("complementary", name="相关笔记")
             expect(related.locator("p")).to_have_text([reasons[("2026-12-01", "2026-12-09")],
@@ -403,11 +414,11 @@ def check_related_note_browser(browser, output):
             page.screenshot(path=output / "related-notes-mobile.png", full_page=True)
             related.get_by_role("link", name="工具交接表试用回顾").press("Enter")
             expect(page).to_have_url(base_url + second)
-            expect(page.locator("section:target h1")).to_have_text("工具交接表试用回顾")
+            expect(page.locator(".note-reader-section h1")).to_have_text("工具交接表试用回顾")
             expect(related.get_by_role("link", name="拟定工具交接表")).to_have_attribute("href", first)
             page.get_by_role("link", name="查看关系图").press("Enter")
-            expect(page.get_by_role("heading", name="笔记关系图")).to_be_visible()
-            expect(page.get_by_role("status")).to_have_text("4 篇笔记 · 3 条已核验关联")
+            expect(page.locator("#heading")).to_have_text("关系图")
+            expect(page.locator("#graph-status")).to_have_text("4 篇笔记 · 3 条已核验关联")
             expect(page.get_by_role("heading", name="2026-12-04")).to_be_visible()
             detail = page.locator("#graph-detail")
             expect(detail).to_contain_text("工具借还登记表")
@@ -418,17 +429,18 @@ def check_related_note_browser(browser, output):
             page.screenshot(path=output / "global-graph-edge-mobile.png", full_page=True)
             detail.get_by_role("link", name="交接表正式启用").press("Enter")
             expect(page).to_have_url(base_url + third)
-            expect(page.locator("section:target h1")).to_have_text("交接表正式启用")
+            expect(page.locator(".note-reader-section h1")).to_have_text("交接表正式启用")
             page.goto(base_url + other)
             expect(related).to_have_count(0)
-            expect(page.get_by_role("link", name="返回分类笔记")).to_have_attribute("href", "/notes.html")
+            expect(page.locator("#back")).to_have_text("← 返回")
             page.screenshot(path=output / "related-notes-empty-mobile.png", full_page=True)
             page.close()
 
             desktop = browser.new_page(viewport={"width": 1200, "height": 840}, color_scheme="light")
+            route_sample_data(desktop, base_url)
             desktop.goto(base_url)
-            desktop.get_by_role("link", name="关系图", exact=True).click()
-            expect(desktop.get_by_role("status")).to_have_text("4 篇笔记 · 3 条已核验关联")
+            desktop.get_by_role("button", name="关系图", exact=True).click()
+            expect(desktop.locator("#graph-status")).to_have_text("4 篇笔记 · 3 条已核验关联")
             canvas = desktop.locator("#graph-canvas")
             second_point = graph_point(desktop, "2026-12-04")
             third_point = graph_point(desktop, "2026-12-09")
@@ -458,16 +470,18 @@ def check_related_note_browser(browser, output):
             desktop.close()
 
             touch = browser.new_page(viewport={"width": 390, "height": 860}, has_touch=True)
+            route_sample_data(touch, base_url)
             touch.goto(f"{base_url}/relationships.html")
-            expect(touch.get_by_role("status")).to_have_text("4 篇笔记 · 3 条已核验关联")
+            expect(touch.locator("#graph-status")).to_have_text("4 篇笔记 · 3 条已核验关联")
             touch.locator("#graph-canvas").tap(position=graph_point(touch, "2026-12-05"))
             expect(touch.locator("#graph-detail").get_by_role("heading", name="2026-12-05")).to_be_visible()
             touch.close()
 
     with sample_server() as base_url:
         empty = browser.new_page(viewport={"width": 390, "height": 760}, color_scheme="dark")
+        route_sample_data(empty, base_url)
         empty.goto(f"{base_url}/relationships.html")
-        expect(empty.get_by_role("status")).to_have_text("暂无可显示的笔记。")
+        expect(empty.locator("#graph-status")).to_have_text("暂无可显示的笔记。")
         expect(empty.locator("#graph-canvas")).to_be_hidden()
         empty.screenshot(path=output / "global-graph-empty-mobile.png", full_page=True)
         empty.close()
@@ -478,29 +492,29 @@ def check_theme_switch(browser, base_url, output):
     overview = context.new_page()
     route_sample_data(overview, base_url)
     overview.goto(base_url)
-    expect(overview.locator("body")).to_have_css("background-color", "rgb(245, 240, 229)")
+    expect(overview.locator(".message")).to_have_css("background-color", "rgb(255, 248, 227)")
     moon = overview.get_by_role("button", name="切换到深色")
     expect(moon).to_have_attribute("data-icon", "moon")
     expect(moon).to_have_text("")
     moon.press("Space")
-    expect(overview.locator("body")).to_have_css("background-color", "rgb(37, 40, 34)")
+    expect(overview.locator(".message")).to_have_css("background-color", "rgb(56, 50, 73)")
     assert overview.evaluate("document.documentElement.scrollWidth === innerWidth")
 
     notes = context.new_page()
     route_sample_data(notes, base_url)
     notes.goto(f"{base_url.rstrip('/')}/notes.html")
     notes.reload()
-    expect(notes.locator("body")).to_have_css("background-color", "rgb(37, 40, 34)")
+    expect(notes.locator("dialog")).to_have_css("background-color", "rgb(56, 50, 73)")
     expect(notes.locator("html")).to_have_css("color-scheme", "dark")
-    sun = notes.get_by_role("button", name="切换到浅色")
+    sun = notes.locator("dialog [data-theme-toggle]")
     expect(sun).to_have_attribute("data-icon", "sun")
     expect(sun).to_have_text("")
     sun.click()
     expect(overview.get_by_role("button", name="切换到深色")).to_be_visible()
-    expect(overview.locator("body")).to_have_css("background-color", "rgb(245, 240, 229)")
+    expect(overview.locator(".message")).to_have_css("background-color", "rgb(255, 248, 227)")
     notes.emulate_media(color_scheme="dark")
-    expect(notes.locator("body")).to_have_css("background-color", "rgb(245, 240, 229)")
-    expect(notes.get_by_role("button", name="切换到深色")).to_be_visible()
+    expect(notes.locator("dialog")).to_have_css("background-color", "rgb(255, 248, 227)")
+    expect(notes.locator("dialog [data-theme-toggle]")).to_be_visible()
     overview.reload()
     expect(overview.get_by_role("button", name="切换到深色")).to_be_visible()
     expect(overview.locator("#daily-insight-section")).to_be_visible()
@@ -521,9 +535,10 @@ def check_dashboard_fallbacks(browser, base_url, output):
     expect(page.locator("#world-room canvas")).to_be_visible()
     expect(page.get_by_role("heading", name="五域观察")).to_be_hidden()
     page.screenshot(path=output / "dashboard-world-no-analysis.png", full_page=True)
-    page.get_by_role("link", name="分类笔记").click()
+    page.locator("[data-open=list]").click()
     expect(page.locator("#note-browser-status")).to_have_text("还没有可浏览的生成笔记。")
-    page.get_by_role("link", name="概览").click()
+    page.locator("#close").click()
+    expect(page.locator("dialog")).to_be_hidden()
     page.unroute("**/data/**", no_analysis)
 
     fixture_routes = {
@@ -551,7 +566,7 @@ def check_dashboard_fallbacks(browser, base_url, output):
         page.reload()
         expect(page.locator("#world-status")).to_contain_text("已保留静态预览")
         expect(page.locator("#world-room img")).to_be_visible()
-        expect(page.locator("#world-playback")).to_be_hidden()
+        expect(page.locator("#world-playback")).to_be_visible()  # ambient motion can still be paused
         expect(page.locator("#daily-insight-section")).to_be_visible()
         if pattern == "**/assets/resident.png":
             page.screenshot(path=output / "dashboard-world-fallback.png")

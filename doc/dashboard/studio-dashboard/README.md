@@ -1,6 +1,6 @@
 # 写完之后，为什么再打开 Mindraft？
 
-2026-12-19 · 用户已确认第 5 阶段整体设计。[Mindoria 定稿](SUN.md)为 `codex/studio-dashboard` 的 `158bb29`，基线 main `5a1b543`（PR #39）。[实施交接](IMPLEMENTATION.md)含最终复核、首发范围、六项复验条件与新会话提示词。[芽点与草地](SPIRITS.md)记录选定动效。下一会话沿用原分支进入正式实现。以下保留早期调研与选向记录。
+2026-12-20 · [正式版对照、命令、独立复核和复验记录](VERIFICATION.md)。分支 `codex/studio-dashboard`，基线 main `5a1b543`（PR #39），[定稿原型](SUN.md) `158bb29`，[范围交接](IMPLEMENTATION.md) `5a5a7b8`。用户已确认设计、首发范围与首次进入策略。工程实施与复验完成，成品待用户验收，尚未合并或发布。[芽点与草地](SPIRITS.md)记录选定动效。以下保留早期调研与选向记录。
 
 ## 一页设计简报
 

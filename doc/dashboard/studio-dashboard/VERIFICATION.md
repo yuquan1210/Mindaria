@@ -1,0 +1,100 @@
+# Mindoria · 工作室第 5 阶段成品验收
+
+**2026-12-20 · 待用户验收，未合并，未发布。** 在 `codex/studio-dashboard` 上保留 main 基线 `5a1b543`、[定稿](SUN.md) `158bb29` 和[交接](IMPLEMENTATION.md) `5a5a7b8`。首发范围和首次进入策略已确认。以下记录[工作流](../WORKFLOW.md)第 7、8 步。
+
+## 建议体验顺序
+
+1. 第一次打开首页，点点双叶芽点再进入小屋。切换昼夜，留意天空和草地。重开首页会直达小屋，点左上角品牌可重看启动画面。
+2. 翻一页观察，分辨生成时间和阅读去向。在观察室读「最近的我」，再看五域和成长时间轴。想一想最近有哪些事能印证、补充或反驳这段侧写。
+3. 在笔记本筛选、展开，打开段落，从标题下的关联入口找到另一段。逐层返回，检查刚才的位置。换到关系图，缩放后读一篇笔记，再返回图谱。× 回小屋。
+
+## 定稿与正式版
+
+左栏为定稿留样，右栏为正式界面加载隔离样例。默认缩放，点击图片看完整视口。两种宽度的日间启动截图均通过逐字节比较。夜星、人物和自然动作的采样时刻不同。房间、观察内容、日期与图谱按各自数据呈现。
+
+| 路径 | 定稿原型 | 正式版 |
+| --- | --- | --- |
+| 启动 · 手机 | ![定稿双语字标](../../screenshots/studio-dashboard/sun-welcome-390.png) | ![正式版双语字标](../../screenshots/studio-dashboard/studio-welcome-390.png) |
+| 白天 · 桌面 | ![定稿小屋](../../screenshots/studio-dashboard/sun-day-1440.png) | ![接入场景与观察](../../screenshots/studio-dashboard/studio-day-1440.png) |
+| 夜间 · 手机 | ![定稿夜景](../../screenshots/studio-dashboard/sun-night-390.png) | ![夜间暂停与入口](../../screenshots/studio-dashboard/studio-night-390.png) |
+| 观察室 · 手机 | ![定稿最近的我](../../screenshots/studio-dashboard/final-room-390.png) | ![侧写和近期笔记](../../screenshots/studio-dashboard/studio-memory-390.png) |
+| 五域 · 手机 | ![定稿五域](../../screenshots/studio-dashboard/final-domains-390.png) | ![五域观察与标签](../../screenshots/studio-dashboard/studio-domains-390.png) |
+| 成长时间轴 · 手机 | ![定稿时间轴](../../screenshots/studio-dashboard/final-timeline-390.png) | ![从周快照进入已有归档](../../screenshots/studio-dashboard/studio-seeded-history-390.png) |
+| 夜间阅读 · 手机 | ![定稿夜间阅读](../../screenshots/studio-dashboard/review-reading-night-390.png) | ![整理段落与关联入口](../../screenshots/studio-dashboard/studio-reading-night-390.png) |
+| 关系图 · 手机 | ![定稿示意图](../../screenshots/studio-dashboard/sun-map-390.png) | ![全库图谱与定位](../../screenshots/studio-dashboard/studio-map-390.png) |
+
+更多桌面画面见[夜间启动](../../screenshots/studio-dashboard/studio-welcome-night-1440.png)、[夜间小屋](../../screenshots/studio-dashboard/studio-night-1440.png)、[笔记本](../../screenshots/studio-dashboard/studio-list-1440.png)、[段落](../../screenshots/studio-dashboard/studio-reading-night-1440.png)、[相关理由](../../screenshots/studio-dashboard/studio-links-1440.png)、[五域](../../screenshots/studio-dashboard/studio-domains-1440.png)和[图谱](../../screenshots/studio-dashboard/studio-map-1440.png)。
+
+**正式接入带来的变化**
+
+- 观察按资料时间标注 AI 来源，近期笔记单独供对照。无逐句证据映射。周快照用实际周次，缺项跳过。窗口内保留主题按钮，阅读时无需退回小屋。
+- 正文沿用服务端转义后的段落和同篇链接，代码块可独立横向滚动。打开生成文件可查看已有网页摘要。直达生成 Markdown 地址仍按原服务返回文件。生成摘要仍使用原命令行。没有引入模拟摘录、试播、选向入口或新接口。
+- 关系图适配全库规模，桌面加宽并排显示详情，窄屏上下布局。保留孤立节点、拖动、缩放、适应、按名称定位和边的具体理由。长标签缩略，详情可读全名。
+- 正式资源在 `dashboard/`，外景和芽点在 `garden/`。室内只调整外围挂载与暂停控制，继续使用原渲染器、室内素材、人物行为和存档。服务端变动限于段落页标题和前端资源引用。
+
+## 旧版功能与真实库基线
+
+先用旧版展示服务记录已有产物，再用相同库和入口顺序复测。Chrome 159.0.8154.108，DPR 1，桌面 1440×900、手机 390×844。浅色进屋稍候暂停，换深色打开分类并展开首条，进入段落、关系图并放大一级。完整视口截图，列表展开后保留浏览器滚动，图谱回到上沿。真实内容仅在本地检查，入库前按字符位置遮盖标题、观察、正文、分类、记忆、选择器与图谱文字，保留空白与排版。
+
+| 路径与回归结果 | 桌面 | 手机 |
+| --- | --- | --- |
+| 概览 → 小屋。相同记忆场景，1024×768 内部画布。展示尺寸分别由 672×504、310×232.5 调为 621×465.75、362×271.5，保持 4:3 | [旧版](../../screenshots/studio-dashboard/before-room-1440.png) → [正式版](../../screenshots/studio-dashboard/after-room-1440.png) | [旧版](../../screenshots/studio-dashboard/before-room-390.png) → [正式版](../../screenshots/studio-dashboard/after-room-390.png) |
+| 分类 → 笔记本。75 个段落，按领域、子类过滤，每页 50 条，按需展开 | [旧版](../../screenshots/studio-dashboard/before-list-1440.png) → [正式版](../../screenshots/studio-dashboard/after-list-1440.png) | [旧版](../../screenshots/studio-dashboard/before-list-390.png) → [正式版](../../screenshots/studio-dashboard/after-list-390.png) |
+| 段落 → 关联 → 返回。刷新后可继续退回已展开项 | [旧版](../../screenshots/studio-dashboard/before-read-1440.png) → [正式版](../../screenshots/studio-dashboard/after-read-1440.png) | [旧版](../../screenshots/studio-dashboard/before-read-390.png) → [正式版](../../screenshots/studio-dashboard/after-read-390.png) |
+| 查看关系图。21 篇、20 条关系，保留选中详情 | [旧版](../../screenshots/studio-dashboard/before-graph-1440.png) → [正式版](../../screenshots/studio-dashboard/after-graph-1440.png) | [旧版](../../screenshots/studio-dashboard/before-graph-390.png) → [正式版](../../screenshots/studio-dashboard/after-graph-390.png) |
+| 原概览中的侧写、五域、近期与档案 → 观察室。10 条近期记录，实际库无时间轴节点，另测合成归档 | [正式版](../../screenshots/studio-dashboard/after-memory-1440.png) | [正式版](../../screenshots/studio-dashboard/after-memory-390.png) |
+
+## 独立复核与整改
+
+独立子 Agent 先看未标注的全屏样例，只收到浏览任务。第一印象是温暖的像素小世界，先看小屋、再看观察，认为黄色按钮会带到近期笔记，左箭头退一步，× 回家。阅读时发现 UI-07、UI-08。主 Agent 在浏览器复现并修正后，由同一复核者在 390×844 触摸和 1440×900 鼠标、键盘条件下重走路径。以下均属已确认范围内的首发前修复，技术复验通过，成品仍待用户判断。
+
+| 编号与证据 | 触发条件和影响 | 处理与复验 |
+| --- | --- | --- |
+| UI-01 · [小屋](../../screenshots/studio-dashboard/studio-day-390.png) | 观察紧挨一篇笔记，容易误认这篇就是证据 | 标注 AI 类型与实际时间，独立写「翻一篇近期笔记」。进入段落可辨认 AI 整理与来源笔记，近期记录仅供对照。 |
+| UI-04 · [关联](../../screenshots/studio-dashboard/studio-links-390.png) | 多层阅读后容易丢失筛选和阅读位置 | 隔离扩充目录至第 2 页，领域及子类筛选 → 展开 → 段落 → 关联 → 两次返回、前进。页码、展开、焦点、滚动恢复。图谱放大两次 → 阅读 → Esc 保留选择与视野。再测刷新、× 与品牌重看。 |
+| UI-05 · [原型受阻](../../screenshots/studio-dashboard/review-storage-390.png) | 存储被拒可能导致整页无法初始化 | 分别拦截存储读取、写入。仍可进屋、换主题、打开笔记、刷新深链和返回。存储失效时不承诺跨页记住偏好。 |
+| UI-07 · [夜间阅读](../../screenshots/studio-dashboard/studio-reading-night-390.png) | 正文上方残留加载提示，长文读者难以发现下方的关联 | 载入后替换等待内容。有相关段落时在标题下显示数量和跳转按钮。两种视口均无残留，可直达第一条关联并恢复焦点。 |
+| UI-08 · [节点详情](../../screenshots/studio-dashboard/studio-map-1440.png) | 笔记本的 5 与图谱的 4 容易混淆，手机从节点查关联理由需反复滚动 | 分别数段落、笔记和边。在段落卡之前显示关联笔记入口，点选显示连接的段落和理由。复核者能解释单位并找到具体关联。 |
+| UI-02 · [手机](../../screenshots/studio-dashboard/studio-long-390.png) / [桌面](../../screenshots/studio-dashboard/studio-long-1440.png) | 夜间 176 字观察挤走入口 | 小屋两行预览，点「读全文」可读全部。390 和 1440 下三个入口完整可见，320×568 允许纵向滚动。 |
+| UI-03 · [320](../../screenshots/studio-dashboard/studio-dense-320.png) / [390](../../screenshots/studio-dashboard/studio-dense-390.png) / [1440](../../screenshots/studio-dashboard/studio-dense-1440.png) | 长标题出界，密集图难以点中 | 500 节点、498 条边，含孤点。按选择器定位 301，详情显示完整长标题，页面与窗口均无横向溢出。 |
+| UI-06 · [极窄屏](../../screenshots/studio-dashboard/studio-long-320.png) | 六次连续 AnUnbrokenTitle 撑宽操作区 | 动作名称独立于标题。换页后核对完整字符串再打开生成文件。500 字符长链接可换行，围栏代码仅在块内滚动，HTML 按文本展示。 |
+
+## 浏览器覆盖和降级
+
+| 样例与条件 | 操作和结果 |
+| --- | --- |
+| 定稿原型 | 启动隔离预览，核对定稿文件，实际走查昼夜、进屋、翻页、窗口、相关返回和图谱。另在临时目录运行 sun_check.py、pip_check.py、garden_check.py，均通过。 |
+| everyday-mixed · 390×844 触摸、1440×900 鼠标和键盘 | 隔离复制样例，用固定响应生成测试投影。浅色进入、切夜、返回浅色、观察室连切、筛选、夜读、关联、已有网页摘要、图谱、历史往返、刷新、暂停、主题回访通过。保留旧 `/#note-browser`、`/notes.html`、`/relationships.html?note=…`、`/note-sections/<id>#<id>` 和 `/ai_notes/…` 路径。 |
+| 其他宽度 · 夜间 | 另查 320×568、650×880、651×900、1101×880、1251×880、1340×880、1341×880、1366×768、1920×1080 的长观察和布局。压力图与代码块重点跑 320、390、1440。 |
+| [empty](../../screenshots/studio-dashboard/studio-empty-390.png) / [seeded-history](../../screenshots/studio-dashboard/studio-seeded-history-390.png) · 390×844，DPR 2 | 无笔记显示第一步和离线示例。有归档时从周快照直达时间轴，核对周次、压缩记录。 |
+| 失败与恢复 · 隔离请求 | 暂扣图谱请求见[等待](../../screenshots/studio-dashboard/studio-loading.png)，返回 503 见[重试](../../screenshots/studio-dashboard/studio-retry.png)，撤销拦截后重读成功。目录首次 503 后重试成功，展开正文中断后收起重开可读。场景异常保留[静态预览](../../screenshots/studio-dashboard/studio-static.png)，[关闭场景](../../screenshots/studio-dashboard/studio-disabled.png)仍可浏览。 |
+| 动效与资源 | 草浪 22 秒，首片叶在活跃第 10 秒，此后每 21 秒。异常间隔 9–21 秒，平均 15 秒，受抑制时跳过。用测试脚本在浏览器逐项核对 24 种异常、昼夜和场景限制、恢复与清理。八种回应中两种稀有回应首次或上次日常时各 5%，稀有后不连播。点击后 5 秒抑制新异常。 |
+| 窗口和播放 | 开合 200 ms、位移 14 px，切页淡入 190 ms。桌面侧写切时间轴，260 ms 高度过渡起点、中点、终点实测约 792、287、249 px。连切后无未完成动画。减少动态时直接切换。连续开关图谱 20 次，每次移除图谱画布、断开尺寸监听，室内保留一个画布。 |
+
+## 复现
+
+从仓库根目录激活项目环境，安装 Playwright，使用本机 Chrome。各次截图输出到临时目录，核对脱敏后再挑选入库。
+
+```sh
+out="$(mktemp -d)"
+python -m pytest -q tests/ --ignore=tests/test_llm_real.py
+node --test tests/world/*.test.mjs
+PYTHONPATH=. python tests/world/browser_smoke.py --channel chrome --output "$out/world"
+python -m tests.world.studio_smoke --output "$out/studio"
+# 单独体验隔离样例，可换为 empty 或 seeded-history
+python -m tests.world.studio_preview --scenario everyday-mixed
+```
+
+离线 pytest 194 项、Node 21 项通过。原有世界回归通过 800、1200 像素宽及脚本内移动场景，覆盖行走与交互、示例和静态回退、更新与重新挂载。工作室专项回归通过。
+
+真实库用 `~/Developer/notes-vault` 已有单文件布局产物，只启动展示服务。在第二个终端将 `DASHBOARD_URL` 设为本机服务首页地址，执行后两行。该检查依赖当前样本含场景、侧写、近期和可读段落。其他库应重新核对遮盖范围。
+
+```sh
+python run.py --dashboard
+python doc/dashboard/studio-dashboard/real_check.py --url "$DASHBOARD_URL" --output "$(mktemp -d)"
+git -C ~/Developer/notes-vault status --short -- raw_notes
+```
+
+两种宽度均通过，原始笔记目录状态无变更。没有执行分析、刷新笔记、重建、重置世界、真实模型调用或写入真实记忆。
+
+**限制与待验收**　手机为 Chrome 模拟视口与触摸。本轮没有跑实体手机、Safari、Firefox 或新的十分钟持续播放测试。覆盖按风险选取，未穷举每个宽度、主题与失败状态的组合。真实库缺少的周快照与压缩使用隔离样例验证。请用户以自己的资料判断观察是否容易理解、阅读返回是否自然、动效节奏和个人辨识度是否合适。验收后再做首发检查。
