@@ -212,76 +212,31 @@ function openingFor(meadow, ground, sky) {
   return best;
 }
 
-// Each column is two scenery pixels wide. Offset the two banks of the tear
-// independently so the exposed edge reads as missing scenery, not a window.
-const skyEdge = [
-  [12, 13], [10, 14], [10, 15], [8, 16], [9, 16], [7, 17], [6, 17], [6, 16], [4, 15],
-  [5, 15], [5, 13], [3, 14], [3, 12], [4, 12], [4, 10], [2, 10], [5, 8], [6, 7],
+// Fixed blocks of missing landscape. Only a few edge rows slip by one
+// scenery pixel. Keep the chips and all connections registered to the grid.
+const skyBlocks = [
+  [5, 6, 22, 9], [18, 4, 13, 9], [2, 9, 6, 4], [28, 6, 6, 5], [8, 15, 8, 2],
 ];
-const turfEdge = [
-  [10, 11], [9, 13], [8, 13], [6, 15], [6, 16], [4, 16], [5, 17], [4, 17], [4, 16],
-  [3, 17], [4, 17], [5, 16], [5, 15], [7, 16], [6, 14], [8, 13], [9, 11], [9, 10],
+const grassBlocks = [
+  [4, 8, 28, 7], [10, 5, 13, 12], [23, 7, 6, 9], [2, 10, 4, 3], [31, 9, 3, 5],
 ];
 
-function breach(c, kit, sky, phase, night) {
-  const { box } = kit;
-  const edge = sky ? skyEdge : turfEdge;
-  const aperture = [0.12, 0.62, 0.92, 1, 1, 1, 0.74, 0.24][phase];
-  const light = sky ? (night ? '#a598cb' : '#fffdf1') : (night ? '#85b957' : '#d9ec84');
-  const shade = sky ? (night ? '#31375b' : '#5186ae') : (night ? '#34475b' : '#59894b');
-  const lip = sky ? (night ? '#504d7c' : '#a5daef') : (night ? '#614353' : '#976042');
+function patch(c, kit, sky, phase, night) {
+  const slip = [0, 1, 0, -1, 0, 0, 1, 0][phase];
   c.clearRect(0, 0, c.canvas.width, c.canvas.height);
   c.save();
   c.beginPath();
-  edge.forEach(([a, b], i) => {
-    const x = i * 6;
-    const cut = 3 * Math.round((b - a - 1) * (1 - aperture) / 2);
-    const top = a * 3 + cut, bottom = Math.max(top + 3, b * 3 - cut);
-    if (i === 0 || i === edge.length - 1) {
-      box(x, top, 6, 2, shade);
-      box(x + (i ? 0 : 3), top + 2, 3, 2, ink);
-      return;
-    }
-    box(x, top - 3, 6, 3, shade);
-    box(x, top, 6, bottom - top, ink);
-    box(x, top, 6, sky ? 2 : 4, lip);
-    box(x, bottom, 6, 3, light);
-    box(x, bottom + 3, 6, 2, shade);
-    if (!sky) {
-      if (i % 3 === 1) {
-        box(x, bottom - 3, 3, 6, light);
-        box(x + 3, bottom - 6, 2, 6, shade);
-      }
-      if (i % 4 === 2) {
-        box(x, top - 6, 3, 4, shade);
-        box(x + 3, top - 5, 3, 3, light);
-      }
-      if (i % 5 === 1) box(x, top + 2, 2, 3, night ? '#856757' : '#cc9153');
-    }
-    const depth = sky ? 4 : 7;
-    if (bottom - top > depth + 2) c.rect(x, top + depth, 6, bottom - top - depth - 2);
-  });
+  for (const [x, y, w, h] of sky ? skyBlocks : grassBlocks) c.rect(x * 3, y * 3, w * 3, h * 3);
+  c.rect(3 + slip * 3, 30, 9, 3);
+  c.rect(96, 27, 9 - slip * 3, 3);
   c.clip();
-  box(0, 0, c.canvas.width, c.canvas.height, sky ? '#123345' : mask);
+  kit.box(0, 0, c.canvas.width, c.canvas.height, sky ? (night ? '#102237' : '#123345') : mask);
   if (sky) ribbon(kit, phase);
   else roots(c, kit, phase);
   c.restore();
-  // Short forks grow out of the sky, leaving the detached blocks between them.
-  if (sky && phase >= 2 && phase <= 5) {
-    const split = night ? '#232948' : '#39668a';
-    kit.trace(split, [29, 25, 24, 20, 19, 20, 19, 15, 12, 8]);
-    kit.trace(split, [19, 20, 9, 20, 6, 23]);
-    kit.trace(split, [77, 36, 77, 42, 83, 48, 91, 48, 95, 52]);
-    kit.trace(split, [83, 48, 83, 55, 87, 59]);
-  }
-  // A few detached blocks lift off and settle back as the seam closes.
-  if (phase > 0 && phase < 7) {
-    const lift = [0, 2, 5, 8, 9, 7, 3, 0][phase];
-    for (const i of [3, 7, 13]) {
-      const y = Math.max(2, edge[i][0] * 3 - lift - 3);
-      box(i * 6 - phase, y, 6, 4, shade);
-      box(i * 6 - phase, y - 2, 6, 3, light);
-    }
+  if (slip) {
+    c.clearRect(sky ? 15 : 12, 24, 3, 3);
+    c.clearRect(sky ? 84 : 87, 36, 6, 3);
   }
 }
 
@@ -330,7 +285,7 @@ function roots(c, { box, chip, trace, via, smd }, phase) {
   }
   for (let i = 0; i < 5; i++) {
     const x = 50 + i * 2;
-    trace(i % 2 ? copper : teal, [x, 14, x, 48], 0, 3);
+    trace(i % 2 ? copper : teal, [x, 15, x, 48], 0, 3);
     box(x, 44, 1, 4, solder);
   }
   chip(54, 34, 6, phase === 3 || phase === 4);
@@ -341,12 +296,12 @@ export function mountCircuit(name, { tree, fence, ground }, night = false) {
   const canvas = document.createElement('canvas');
   canvas.className = 'circuit';
   canvas.setAttribute('aria-hidden', 'true');
-  const torn = name === 'skyBoard' || name === 'grassBoard';
+  const patchBoard = name === 'skyBoard' || name === 'grassBoard';
   const sky = name === 'skyBoard';
   const trunk = name === 'tree';
   const { x, y, k, silhouette } = tree;
   const scale = trunk && k >= 18 ? 2 : 3;
-  const area = torn ? openingFor(meadow, ground, sky) : trunk
+  const area = patchBoard ? openingFor(meadow, ground, sky) : trunk
     ? { left: x - 3, top: y - 12 - 3 * k, width: 2 * k + 3, height: 3 * k + 14 }
     : { left: fence.x - (fence.small ? 24 : 0), top: fence.y - 11, width: fence.small ? 28 : 40, height: 22 };
   if (!area) return null;
@@ -360,11 +315,10 @@ export function mountCircuit(name, { tree, fence, ground }, night = false) {
   meadow.after(canvas);
   const c = canvas.getContext('2d');
   const destroy = () => canvas.remove();
-  if (torn) return {
-    draw: phase => breach(c, parts(c, phase), sky, phase, night),
-    destroy,
-  };
-  c.setTransform(scale, 0, 0, scale, -left * scale, -top * scale);
+  // Sample once per appearance. Keep the first and last frames visible
+  // and leave two lit frames between the two 80 ms interruptions.
+  const twice = Math.random() < 0.5;
+  if (!patchBoard) c.setTransform(scale, 0, 0, scale, -left * scale, -top * scale);
   if (trunk) {
     c.clip(silhouette);
     c.beginPath();
@@ -375,12 +329,12 @@ export function mountCircuit(name, { tree, fence, ground }, night = false) {
     c.clip();
   }
   function draw(phase) {
-    // One 80 ms glimpse of the untouched landscape, then resume the signal.
-    canvas.hidden = phase === 4;
+    canvas.hidden = twice ? phase === 2 || phase === 5 : phase === 4;
+    const kit = parts(c, phase);
+    if (patchBoard) return patch(c, kit, sky, phase, night);
     c.save();
     c.translate(trunk ? x : fence.x, trunk ? y - 12 - k : fence.y);
     c.scale(1 / scale, 1 / scale);
-    const kit = parts(c, phase);
     if (trunk) canopy(kit, scale, k, phase);
     else rails(c, kit, fence.small, phase);
     c.restore();

@@ -59,6 +59,31 @@ async () => {
         const baseline = pixels();
         check(!mountCircuit('grassBoard', {...anchors, ground: canvas.height}, night()), 'no room for turf');
         check(!document.querySelector('.circuit'), 'failed placement left a layer');
+        const circuits = ['tree', 'fence', 'skyBoard', 'grassBoard'];
+        const seeded = Math.random;
+        for (const name of circuits) {
+            for (const sample of [0.2, 0.8]) {
+                Math.random = () => sample;
+                const effect = mountCircuit(name, anchors, night());
+                Math.random = seeded;
+                const layer = document.querySelector('.circuit');
+                let initialArea;
+                for (let phase = 0; phase < 8; phase++) {
+                    effect.draw(phase);
+                    const blink = sample < 0.5 ? [2, 5].includes(phase) : phase === 4;
+                    check((layer.getClientRects().length === 0) === blink, 'wrong blink on ' + name);
+                    if (name.endsWith('Board')) {
+                        // The whole patch appears immediately. Only edge pixels can move.
+                        const data = layer.getContext('2d').getImageData(0, 0, layer.width, layer.height).data;
+                        let area = 0;
+                        for (let i = 3; i < data.length; i += 4) if (data[i]) area++;
+                        initialArea ??= area;
+                        check(initialArea > 0 && Math.abs(area - initialArea) < initialArea * 0.03, name + ' opening');
+                    }
+                }
+                effect.destroy();
+            }
+        }
         air.update(canvas, anchors.wind, night());
         air.active(true);
         check(wind, 'wind stopped');
@@ -84,26 +109,27 @@ async () => {
             last = name;
             const frames = [...timers].filter(([, t]) => t.delay < 15000).sort((a, b) => a[1].delay - b[1].delay);
             const board = document.querySelector('.circuit');
-            const flicker = name === 'tree' || name === 'fence';
-            const circuit = flicker || name === 'skyBoard' || name === 'grassBoard';
+            const circuit = circuits.includes(name);
             check(!!board === circuit, 'wrong circuit layer');
             if (board) {
                 check(board.getAttribute('aria-hidden') === 'true' && getComputedStyle(board).pointerEvents === 'none',
                     'decorative layer intercepts input');
                 check(frames.length === 8 && frames.at(-1)[1].delay === 660, 'changed circuit timing');
+                check(frames.slice(0, 7).every(([, t], i) => t.delay === (i + 1) * 80), 'blink timing');
                 check(board.width <= 160 && board.height <= 200, 'oversized circuit');
             }
-            const states = new Set();
+            const states = new Set(), hidden = [];
             for (const [id] of frames) {
                 if (board) {
-                    const blink = flicker && states.size === 4;
-                    check((board.getClientRects().length === 0) === blink, 'wrong blink on ' + name);
-                    if (blink) check(frames[3][1].delay === 320 && frames[4][1].delay === 400, 'blink timing');
+                    if (!board.getClientRects().length) hidden.push(states.size);
                     states.add(board.toDataURL());
                 }
                 if (timers.has(id)) run(id);
             }
-            if (board) check(states.size === 8, 'signal stopped on ' + name);
+            if (board) {
+                check(states.size === 8, 'signal stopped on ' + name);
+                check(['4', '2,5'].includes(hidden.join()), 'wrong blink sequence on ' + name);
+            }
             check(!document.querySelector('.fragment,.circuit,.leak,[data-echo]'), 'lingering effect ' + name);
             check(timers.size === 1, 'timer leak ' + name);
             if (seen.size === expected.length) break;
