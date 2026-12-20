@@ -36,7 +36,7 @@
 
 从小屋进入[观察室](../../screenshots/studio-dashboard/studio-memory-390.png)，标题居中，无标题图标或窗口内主题按钮。侧写原先拆成首句与后文，现合为一个完整的 AI 侧写区块。小屋展示的每日观察来自另一份摘要，保留独立阅读入口。
 
-笔记本打开后直接从筛选进入列表，滚动到底部核对[桌面分页](../../screenshots/studio-dashboard/after-pagination-1440.png)和[手机分页](../../screenshots/studio-dashboard/after-pagination-390.png)。仅此处显示总段落数，结果不足两页时隐藏翻页控件。已用 101 条合成记录逐页验证翻页后焦点在新页首项，返回保留页码。实际库两种宽度、两个浏览器回归脚本均通过。小屋扩大文字预览仅作体验建议，本次保持两行。
+笔记本打开后直接从筛选进入列表，滚动到底部核对[桌面分页](../../screenshots/studio-dashboard/after-pagination-1440.png)和[手机分页](../../screenshots/studio-dashboard/after-pagination-390.png)。仅此处显示总段落数，结果不足两页时隐藏翻页控件。按第二轮体验反馈，翻页只替换列表行，保留当前按钮焦点与底部距离。到达首尾页时相应按钮保持焦点、禁止继续翻页。用 101 条合成记录验证键盘、点击、末页单条、反向翻页、历史返回。真实 75 段落在 320、390、1440 宽度下逐一往返四次，翻页控件纵向位移均为零。另查刷新与历史返回。对照第 2 页的[手机](../../screenshots/studio-dashboard/after-pagination-next-390.png)与[桌面](../../screenshots/studio-dashboard/after-pagination-next-1440.png)底部。小屋扩大文字预览仅作体验建议，本次保持两行。
 
 ## 旧版功能与真实库基线
 

@@ -90,6 +90,18 @@ def capture(page, url, out, width):
     page.locator('#content').evaluate('e=>e.scrollTop=e.scrollHeight')
     expect(page.locator('#note-browser-status')).to_be_in_viewport()
     shot('pagination')
+    pager = page.locator('#note-page-bottom')
+    if pager.is_visible():
+        for direction in ['next', 'previous']:
+            button = pager.locator(f'[data-icon={direction}]')
+            before = button.bounding_box()['y']
+            button.click()
+            expect(button).to_be_focused()
+            expect(button).to_be_in_viewport()
+            if direction == 'next':
+                shot('pagination-next')
+            assert abs(button.bounding_box()['y'] - before) < 1
+
     page.locator('#content').evaluate('e=>e.scrollTop=0')
     page.click('summary')
     page.wait_for_function('document.querySelector(".note-browser-body")?.innerText.length>10')

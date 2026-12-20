@@ -92,7 +92,7 @@ function makePager(nav) {
     return {nav, previous, next, indicator};
 }
 
-export async function showNoteBrowser(sheet, {cache, signal, navigate, state}) {
+export async function showNoteBrowser(sheet, {cache, signal, navigate, paginate, state}) {
     sheet.innerHTML = `<div id="note-browser" class="page-width journal note-browser">
         <small>AI 整理 · 展开预览，打开段落查看关联。</small>
         <div id="note-filters" class="note-filters filters" hidden>
@@ -130,7 +130,7 @@ export async function showNoteBrowser(sheet, {cache, signal, navigate, state}) {
     let currentPage = 1;
 
     const loading = [];
-    function render(requestedPage, focus) {
+    function render(requestedPage, focus, pagerButton) {
         const matching = notes.filter(note => (!domainSelect.value || domainSelect.value === note.category)
             && (!subSelect.value || subSelect.value === note.subcategory));
         const totalPages = Math.ceil(matching.length / PAGE_SIZE);
@@ -146,17 +146,23 @@ export async function showNoteBrowser(sheet, {cache, signal, navigate, state}) {
             return;
         }
 
-        const start = (currentPage - 1) * PAGE_SIZE;
-        matching.slice(start, start + PAGE_SIZE).forEach((note, i) => {
-            const {row, restore} = makeNoteRow(note, search, signal);
-            list.append(row);
-            if (state.open?.includes(i)) loading.push(restore());
-        });
-        status.textContent = matching.length ? `${matching.length} 个段落` : '此分类下没有生成笔记。';
-        nav.hidden = totalPages < 2;
-        indicator.textContent = `第 ${currentPage} / ${totalPages} 页`;
-        previous.disabled = currentPage <= 1;
-        next.disabled = currentPage >= totalPages;
+        function replaceRows() {
+            list.replaceChildren();
+            const start = (currentPage - 1) * PAGE_SIZE;
+            matching.slice(start, start + PAGE_SIZE).forEach((note, i) => {
+                const {row, restore} = makeNoteRow(note, search, signal);
+                list.append(row);
+                if (!pagerButton && state.open?.includes(i)) loading.push(restore());
+            });
+            status.textContent = matching.length ? `${matching.length} 个段落` : '此分类下没有生成笔记。';
+            nav.hidden = totalPages < 2;
+            indicator.textContent = `第 ${currentPage} / ${totalPages} 页`;
+            // Native disabled would drop focus when reaching the first or last page.
+            previous.setAttribute('aria-disabled', currentPage <= 1);
+            next.setAttribute('aria-disabled', currentPage >= totalPages);
+        }
+        if (pagerButton) paginate('/notes.html' + search, pagerButton, replaceRows);
+        else replaceRows();
     }
 
     function updateSubcategories() {
@@ -177,8 +183,9 @@ export async function showNoteBrowser(sheet, {cache, signal, navigate, state}) {
         render(/^\d+$/.test(page) ? Number(page) : 1);
     }
 
-    function changePage(step) {
-        render(currentPage + step, '#note-browser-list summary');
+    function changePage(button, step) {
+        if (button.getAttribute('aria-disabled') === 'true') return;
+        render(currentPage + step, null, button);
     }
 
     setOptions(domainSelect, '全部领域', domains.map(domain => [domain, domainLabels[domain]]));
@@ -187,8 +194,8 @@ export async function showNoteBrowser(sheet, {cache, signal, navigate, state}) {
         render(1, '#note-domain');
     });
     subSelect.addEventListener('change', () => render(1, '#note-subcategory'));
-    previous.addEventListener('click', () => changePage(-1));
-    next.addEventListener('click', () => changePage(1));
+    previous.addEventListener('click', () => changePage(previous, -1));
+    next.addEventListener('click', () => changePage(next, 1));
     restoreLocation();
     document.getElementById('note-filters').hidden = false;
     await Promise.all(loading);

@@ -70,12 +70,25 @@ export function mountPanel({reduced, loaded, suspend, initialReader, updateTitle
         clearTimeout(timer);
         timer = setTimeout(save, 100);
     }
-    function navigate(href, extra = {}, target) {
+    function push(href, extra, target) {
         if (dialog.classList.contains('closing')) return;
         save(target);
         const {depth = 0, fromHome = !route()} = history.state || {};
         history.pushState({depth: depth + 1, fromHome, inside: true, paused: history.state?.paused, turn: index(), ...extra}, '', href);
-        render();
+        return true;
+    }
+    function navigate(href, extra = {}, target) {
+        if (push(href, extra, target)) render();
+    }
+
+    // Keep the pager mounted, including its keyboard focus. Only swap the rows.
+    function paginate(href, button, replaceRows) {
+        if (!push(href, {}, button)) return;
+        const bottomGap = content.scrollHeight - content.scrollTop - content.clientHeight;
+        replaceRows();
+        content.scrollTop = content.scrollHeight - content.clientHeight - bottomGap;
+        button.focus({preventScroll: true});
+        save(button);
     }
 
     async function close(state) {
@@ -132,7 +145,7 @@ export function mountPanel({reduced, loaded, suspend, initialReader, updateTitle
         const switching = dialog.open;
         controller = new AbortController();
         const {signal} = controller;
-        const context = {cache, signal, navigate, state, save: scheduleSave};
+        const context = {cache, signal, navigate, paginate, state, save: scheduleSave};
         dialog.classList.remove('closing');
         dialog.classList.toggle('map', view === 'map');
         heading.textContent = titles[view];

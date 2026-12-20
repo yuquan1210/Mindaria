@@ -1118,7 +1118,7 @@ select {
   color: var(--accent);
   background: var(--chip);
 }
-.note-pager button:disabled {
+.note-pager button[aria-disabled='true'] {
   opacity: 0.4;
   cursor: default;
 }
