@@ -96,20 +96,12 @@ function portrait(page, data) {
     const {profile, notes} = data;
     const card = text('div', '', 'portrait');
     card.innerHTML = icon('memory');
-    const copy = text('div', '');
-    const description = profile?.mbti_description;
-    const paragraphs = String(description || '积累一些记忆后，这里会呈现你的性格与状态。').split(/\n+/).filter(Boolean);
-    // Keep the portrait compact even for a single long paragraph.
-    const first = paragraphs.shift() || '暂时没有侧写。';
-    const opening = first.length > 75 && first.match(/^.{1,74}?[。！？]/u)?.[0];
-    if (opening) paragraphs.unshift(first.slice(opening.length));
-    const intro = text('p', opening || first);
-    intro.id = 'profile-text';
-    copy.append(text('small', 'AI 侧写 · ' + formatTime(profile?.generated_at)), intro);
-    card.append(copy);
+    const description = profile?.mbti_description?.trim() || '积累一些记忆后，这里会呈现你的性格与状态。';
+    const body = text('p', description);
+    body.id = 'profile-text';
+    card.append(text('small', 'AI 侧写 · ' + formatTime(profile?.generated_at)), body);
     page.append(card);
     if (profile?.fallback) page.append(text('p', '本次侧写生成失败，仅供参考。'));
-    for (const paragraph of paragraphs) page.append(text('p', paragraph));
     page.append(text('h3', '回看最近的笔记'), text('small', 'AI 整理，按处理时间列出，供你自行对照。'));
     const list = text('div', '');
     list.id = 'recent-notes-list';

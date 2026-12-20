@@ -338,9 +338,7 @@ dialog::backdrop {
 #heading {
   font-size: 21px;
   outline: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  text-align: center;
 }
 #content {
   overflow: auto;
@@ -351,10 +349,6 @@ dialog::backdrop {
 #sheet {
   display: flow-root;
   padding: 24px 34px 32px;
-}
-#heading svg {
-  width: 28px;
-  height: 28px;
 }
 #content p {
   line-height: 1.95;
@@ -526,13 +520,6 @@ blockquote {
   }
   #sheet {
     padding: 16px 19px 22px;
-  }
-  #heading {
-    gap: 5px;
-  }
-  #heading svg {
-    width: 23px;
-    height: 23px;
   }
   .line {
     gap: 8px;
@@ -881,38 +868,37 @@ body.opening > header :is(a, button) {
 
 /* Keep the interpretation distinct from the notes below it. */
 .portrait {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 22px;
+  gap: 8px 14px;
   background: var(--chip);
   border-radius: 12px;
   padding: 18px 22px;
 }
 .portrait svg {
-  flex: none;
-  width: 72px;
-  height: 72px;
+  width: 48px;
+  height: 36px;
 }
 #content .portrait small {
   color: var(--accent);
   font-weight: 600;
 }
 #content .portrait p {
-  font-size: 19px;
-  line-height: 1.6;
-  font-weight: 600;
-  margin: 5px 0 0;
+  grid-column: 1 / -1;
+  font-size: 18px;
+  line-height: 1.8;
+  white-space: pre-line;
+  margin: 0;
 }
 @media (max-width: 650px) {
   .portrait {
-    align-items: start;
-    gap: 12px;
-    padding: 14px 12px;
+    padding: 14px;
+    column-gap: 10px;
   }
   .portrait svg {
-    width: 48px;
-    height: 48px;
-    margin-top: 4px;
+    width: 36px;
+    height: 27px;
   }
   #content .portrait p {
     font-size: 16px;
@@ -995,26 +981,6 @@ footer {
 }
 footer button {
   padding: 3px;
-}
-.bar > div {
-  display: flex;
-  align-items: center;
-  justify-content: end;
-}
-.bar > div button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  vertical-align: middle;
-  min-width: 34px;
-}
-.bar svg {
-  width: 21px;
-  height: 21px;
-}
-.bar #heading {
-  flex: 1;
-  justify-content: center;
 }
 #sheet a,
 .note-document a {
@@ -1105,11 +1071,8 @@ footer button {
   margin: 5px 0;
   white-space: pre-wrap;
 }
-.portrait > div {
-  min-width: 0;
-}
 .note-filters {
-  margin: 14px 0 0;
+  margin: 14px 0;
 }
 .note-filters label {
   display: flex;
@@ -1136,6 +1099,11 @@ select {
 }
 .note-list-toolbar {
   justify-content: space-between;
+  border-top: 1px dashed var(--line);
+  padding-top: 14px;
+}
+#content #note-browser-status {
+  margin: 0;
 }
 .note-pager {
   justify-content: center;
@@ -1368,9 +1336,6 @@ dialog.map {
   }
   .line small:first-child {
     font-size: 12px;
-  }
-  .bar > div button {
-    min-width: 30px;
   }
   .note-filters {
     justify-content: space-between;

@@ -52,7 +52,7 @@ export function mountShell() {
         <div class="bar">
             <button id="back">← 返回</button>
             <h2 id="heading" tabindex="-1"></h2>
-            <div><button data-theme-toggle></button><button id="close" aria-label="回到小屋">×</button></div>
+            <button id="close" aria-label="回到小屋">×</button>
         </div>
         <section id="content"><div id="sheet"></div></section>
     </dialog>`;

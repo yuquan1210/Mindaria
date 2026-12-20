@@ -1,5 +1,4 @@
 import {$, text} from './shared.mjs';
-import {icon} from './icons.mjs';
 import {memory} from './observations.mjs';
 import {showReader} from './reader.mjs';
 import {showNoteBrowser} from './note-browser.mjs';
@@ -137,7 +136,6 @@ export function mountPanel({reduced, loaded, suspend, initialReader, updateTitle
         dialog.classList.remove('closing');
         dialog.classList.toggle('map', view === 'map');
         heading.textContent = titles[view];
-        if (view === 'memory') heading.insertAdjacentHTML('afterbegin', icon('memory'));
         $('#back').textContent = state.depth > 1 || (!state.fromHome && state.depth) || view === 'reader' ? '← 返回' : '← 小屋';
         const loading = text('p', '正在读取…', 'note-meta');
         loading.setAttribute('role', 'status');

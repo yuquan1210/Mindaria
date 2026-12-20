@@ -87,7 +87,7 @@ function makePager(nav) {
     });
     const indicator = document.createElement('span');
     indicator.className = 'note-page-indicator';
-    if (nav.id === 'note-page-top') indicator.setAttribute('aria-live', 'polite');
+    indicator.setAttribute('aria-live', 'polite');
     nav.append(previous, indicator, next);
     return {nav, previous, next, indicator};
 }
@@ -99,12 +99,11 @@ export async function showNoteBrowser(sheet, {cache, signal, navigate, state}) {
             <label>领域 <select id="note-domain"></select></label>
             <label>子类 <select id="note-subcategory"></select></label>
         </div>
+        <ol id="note-browser-list" class="note-browser-list"></ol>
         <div class="note-list-toolbar">
             <p id="note-browser-status" class="note-meta" role="status">正在加载分类笔记…</p>
-            <nav id="note-page-top" class="note-pager" aria-label="分类笔记分页" hidden></nav>
+            <nav id="note-page-bottom" class="note-pager" aria-label="列表底部分页" hidden></nav>
         </div>
-        <ol id="note-browser-list" class="note-browser-list"></ol>
-        <nav id="note-page-bottom" class="note-pager" aria-label="列表底部分页" hidden></nav>
     </div>`;
     const status = document.getElementById('note-browser-status');
     const data = cache.catalog ?? await fetchJson('/note-catalog.json', {signal});
@@ -127,8 +126,7 @@ export async function showNoteBrowser(sheet, {cache, signal, navigate, state}) {
     const domainSelect = document.getElementById('note-domain');
     const subSelect = document.getElementById('note-subcategory');
     const list = document.getElementById('note-browser-list');
-    const topPager = makePager(document.getElementById('note-page-top'));
-    const bottomPager = makePager(document.getElementById('note-page-bottom'));
+    const {nav, previous, next, indicator} = makePager(document.getElementById('note-page-bottom'));
     let currentPage = 1;
 
     const loading = [];
@@ -155,13 +153,10 @@ export async function showNoteBrowser(sheet, {cache, signal, navigate, state}) {
             if (state.open?.includes(i)) loading.push(restore());
         });
         status.textContent = matching.length ? `${matching.length} 个段落` : '此分类下没有生成笔记。';
-        for (const {nav, previous, next, indicator} of [topPager, bottomPager]) {
-            indicator.textContent = `第 ${currentPage} / ${totalPages} 页`;
-            previous.hidden = next.hidden = totalPages < 2;
-            previous.disabled = currentPage <= 1;
-            next.disabled = currentPage >= totalPages;
-            nav.hidden = totalPages < (nav === topPager.nav ? 1 : 2);
-        }
+        nav.hidden = totalPages < 2;
+        indicator.textContent = `第 ${currentPage} / ${totalPages} 页`;
+        previous.disabled = currentPage <= 1;
+        next.disabled = currentPage >= totalPages;
     }
 
     function updateSubcategories() {
@@ -183,7 +178,7 @@ export async function showNoteBrowser(sheet, {cache, signal, navigate, state}) {
     }
 
     function changePage(step) {
-        render(currentPage + step, '#note-page-top button:not(:disabled)');
+        render(currentPage + step, '#note-browser-list summary');
     }
 
     setOptions(domainSelect, '全部领域', domains.map(domain => [domain, domainLabels[domain]]));
@@ -192,10 +187,8 @@ export async function showNoteBrowser(sheet, {cache, signal, navigate, state}) {
         render(1, '#note-domain');
     });
     subSelect.addEventListener('change', () => render(1, '#note-subcategory'));
-    for (const {previous, next} of [topPager, bottomPager]) {
-        previous.addEventListener('click', () => changePage(-1));
-        next.addEventListener('click', () => changePage(1));
-    }
+    previous.addEventListener('click', () => changePage(-1));
+    next.addEventListener('click', () => changePage(1));
     restoreLocation();
     document.getElementById('note-filters').hidden = false;
     await Promise.all(loading);
