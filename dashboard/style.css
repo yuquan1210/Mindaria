@@ -131,9 +131,11 @@ h1 {
   flex: none;
 }
 svg {
+  display: block;
+}
+.entrances svg {
   width: 40px;
   height: 40px;
-  display: block;
 }
 .controls {
   gap: 12px;
@@ -231,9 +233,20 @@ main {
   gap: 12px;
   margin-top: 8px;
 }
-#turn {
+#turn,
+#recent,
+.bar button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 10px;
   color: var(--accent);
-  padding: 8px 0;
+}
+#turn:hover,
+#recent:hover,
+.bar button:hover {
+  background: var(--chip);
 }
 .gold {
   background: var(--gold);
@@ -324,18 +337,9 @@ dialog::backdrop {
   border-bottom: 2px solid var(--line);
   flex: none;
 }
-.bar button {
-  min-width: 68px;
-  height: 44px;
-  color: var(--accent);
-}
-#back {
-  text-align: left;
-}
 #close {
   font-size: 30px;
   line-height: 1;
-  text-align: right;
 }
 #heading {
   font-size: 21px;
@@ -378,8 +382,6 @@ dialog::backdrop {
   flex: 1;
 }
 .line:hover,
-#turn:hover,
-.bar button:hover,
 summary:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -512,9 +514,6 @@ blockquote {
   }
   .bar {
     padding: 10px 16px;
-  }
-  .bar button {
-    min-width: 60px;
   }
   #heading {
     font-size: 18px;
@@ -688,6 +687,7 @@ body.opening > header {
 #titlemark,
 .brand h1,
 .arrival .gold,
+#turn,
 #read {
   position: relative;
 }
@@ -713,7 +713,7 @@ body.opening > header {
   bottom: auto;
   font-size: 12px;
 }
-[data-echo='button'] :is(.arrival .gold, #read)::after {
+[data-echo='button'] :is(.arrival .gold, #read, #turn:has(~ #read[hidden]))::after {
   content: '';
   position: absolute;
   top: calc(100% + 3px);
@@ -957,11 +957,17 @@ body:has(dialog[open]) {
   overflow-wrap: anywhere;
   min-width: 0;
 }
+#turn:has(span:not([hidden])) {
+  flex-basis: auto;
+  grid-auto-flow: column;
+  gap: 4px;
+  padding-inline: 6px;
+}
 #turn[aria-busy] {
   opacity: .65;
 }
 #more {
-  margin-left: 10px;
+  margin-left: auto;
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -1283,6 +1289,11 @@ dialog.map {
   height: 40px;
   font-size: 16px;
 }
+.graph-tools [data-zoom="fit"] {
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
 .graph-tools button:hover,
 .graph-related button:hover {
   background: var(--gold);
@@ -1369,9 +1380,6 @@ dialog.map {
   .choices {
     font-size: 13px;
   }
-  #more {
-    margin-left: 2px;
-  }
   #read {
     padding-inline: 6px;
   }
@@ -1409,24 +1417,6 @@ dialog.map {
   margin-top: 12px;
 }
 
-/* Keep the return tab clear of the turn, full-text and reading actions. */
-#recent {
-  position: absolute;
-  top: -17px;
-  right: 24px;
-  padding: 4px 13px;
-  background: var(--cream);
-  color: var(--accent);
-  border: 3px solid var(--edge);
-  border-radius: 10px;
-  font-size: 14px;
-}
-#recent:hover {
-  text-decoration: underline;
-}
-.message:has(#recent:not([hidden])) #speaker {
-  max-width: calc(100% - 160px);
-}
 dt.from-house {
   width: fit-content;
 }
@@ -1434,30 +1424,4 @@ dt.from-house {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
-}
-@media (max-width: 650px) {
-  #recent {
-    right: 12px;
-    font-size: 13px;
-    padding: 3px 9px;
-  }
-  .message:has(#recent:not([hidden])) #speaker {
-    max-width: calc(100% - 130px);
-    padding-inline: 9px;
-    letter-spacing: 0;
-  }
-}
-@media (max-width: 364px) {
-  #recent {
-    right: 8px;
-    padding-inline: 6px;
-  }
-  #recent span {
-    display: none;
-  }
-  .message:has(#recent:not([hidden])) #speaker {
-    max-width: calc(100% - 96px);
-    font-size: 12px;
-    padding-inline: 5px;
-  }
 }

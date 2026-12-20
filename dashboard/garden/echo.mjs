@@ -40,7 +40,7 @@ const controls = {
 };
 const pick = (items) => items[Math.floor(Math.random() * items.length)];
 const terrain = ['tree', 'cloud', 'fence', ...Object.keys(shifts)];
-export const nextDelay = () => 9000 + Math.floor(Math.random() * 12001);
+export const nextDelay = () => 15000 + Math.floor(Math.random() * 10001);
 
 // A label must fit beside a real scene point or control. Skip obscured points.
 function place(name, anchors) {

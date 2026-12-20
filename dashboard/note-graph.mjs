@@ -1,3 +1,4 @@
+import { symbol } from './icons.mjs';
 import { createGraphCanvas } from './graph-canvas.mjs';
 import { domainLabels, fetchJson, formatNoteTitle, text } from './shared.mjs';
 
@@ -14,7 +15,7 @@ export async function showGraph(sheet, {cache, signal, state, save}) {
                 <div class="graph-tools" aria-label="图形缩放" role="group">
                     <button type="button" data-zoom="out" aria-label="缩小" title="缩小">−</button>
                     <button type="button" data-zoom="in" aria-label="放大" title="放大">+</button>
-                    <button type="button" data-zoom="fit">适应画布</button>
+                    <button type="button" data-zoom="fit" aria-label="适应画布" title="适应画布">${symbol('fit')}</button>
                 </div>
                 <canvas id="graph-canvas" aria-hidden="true"></canvas>
             </div>

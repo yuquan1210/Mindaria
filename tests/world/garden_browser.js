@@ -70,7 +70,7 @@ async () => {
         for (let i = 0; i < 650; i++) {
             blocked = i % 19 === 0;
             const delay = run([...timers.keys()][0]);
-            check(delay >= 9000 && delay <= 21000, 'bad idle delay');
+            check(delay >= 15000 && delay <= 25000, 'bad idle delay');
             const name = document.body.dataset.echo;
             if (blocked) {
                 check(!name, 'played during pause');
@@ -79,7 +79,7 @@ async () => {
             check(name && name !== last && expected.includes(name), 'unexpected ' + name);
             seen.add(name);
             last = name;
-            const frames = [...timers].filter(([, t]) => t.delay < 9000).sort((a, b) => a[1].delay - b[1].delay);
+            const frames = [...timers].filter(([, t]) => t.delay < 15000).sort((a, b) => a[1].delay - b[1].delay);
             for (const [id] of frames) if (timers.has(id)) run(id);
             check(!document.querySelector('.fragment,.leak,[data-echo]'), 'lingering effect ' + name);
             check(timers.size === 1, 'timer leak ' + name);

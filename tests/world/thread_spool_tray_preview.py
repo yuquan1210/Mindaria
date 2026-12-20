@@ -49,7 +49,7 @@ def snapshot(page, base_url, scene, output=None):
     expect(canvas).to_have_attribute("aria-label", scene["description"])
     expect(canvas).to_have_attribute("width", "1024")
     expect(canvas).to_have_attribute("height", "768")
-    expect(page.locator("#world-playback")).to_be_visible()
+    expect(page.locator("#world-status")).to_contain_text("循环播放中")
     at_entrance = canvas.screenshot()
     page.clock.run_for(POSE_SECONDS * 1000)
     at_desk = canvas.screenshot()

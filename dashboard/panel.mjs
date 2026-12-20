@@ -1,3 +1,4 @@
+import {symbol} from './icons.mjs';
 import {$, text} from './shared.mjs';
 import {memory, showObservation} from './observations.mjs';
 import {showReader} from './reader.mjs';
@@ -74,7 +75,7 @@ export function mountPanel({reduced, loaded, suspend, initialReader, updateTitle
         if (dialog.classList.contains('closing')) return;
         save(target);
         const {depth = 0, fromHome = !route()} = history.state || {};
-        history.pushState({depth: depth + 1, fromHome, inside: true, paused: history.state?.paused, turn: index(), ...extra}, '', href);
+        history.pushState({depth: depth + 1, fromHome, inside: true, turn: index(), ...extra}, '', href);
         return true;
     }
     function navigate(href, extra = {}, target) {
@@ -122,7 +123,7 @@ export function mountPanel({reduced, loaded, suspend, initialReader, updateTitle
             return;
         }
         const href = !all && route() === 'reader' ? '/notes.html' + location.search : '/';
-        history.replaceState({turn: index(), inside: true, paused: history.state?.paused}, '', href);
+        history.replaceState({turn: index(), inside: true}, '', href);
         render();
     }
 
@@ -149,7 +150,11 @@ export function mountPanel({reduced, loaded, suspend, initialReader, updateTitle
         dialog.classList.remove('closing');
         dialog.classList.toggle('map', view === 'map');
         heading.textContent = titles[view];
-        $('#back').textContent = state.depth > 1 || (!state.fromHome && state.depth) || view === 'reader' ? '← 返回' : '← 小屋';
+        const previous = state.depth > 1 || (!state.fromHome && state.depth) || (view === 'reader' && !state.depth);
+        const button = $('#back');
+        button.title = previous ? '返回' : '返回小屋';
+        button.setAttribute('aria-label', button.title);
+        button.innerHTML = symbol(previous ? 'back' : 'home');
         const loading = text('p', '正在读取…', 'note-meta');
         loading.setAttribute('role', 'status');
         sheet.replaceChildren(loading);

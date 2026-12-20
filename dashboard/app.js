@@ -7,7 +7,6 @@ import {mountPanel} from './panel.mjs';
 
 const entered = 'mindoria-entered';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let paused = reduced.matches || Boolean(history.state?.paused);
 let scene, observations, outside, opening, disposed = false;
 let initialReader = $('.note-document');
 
@@ -36,11 +35,8 @@ function theme() {
 
 function playback() {
     outside?.update();
-    const button = $('#world-playback');
-    button.hidden = opening;
-    control(button, paused ? '播放' : '暂停', paused ? 'play' : 'pause');
     if (!scene) return;
-    const stop = paused || $('dialog').open || document.hidden || opening;
+    const stop = reduced.matches || $('dialog').open || document.hidden || opening;
     if (stop) scene.renderer.pause();
     else scene.renderer.resume();
     $('#world-status').textContent = (scene.generated ? '记忆场景' : '示例场景') + (stop ? '已暂停' : '循环播放中');
@@ -75,7 +71,7 @@ function enter() {
     document.body.classList.remove('opening');
     history.replaceState({...history.state, inside: true}, '');
     outside?.destroy();
-    outside = garden(false, reduced, () => paused);
+    outside = garden(false, reduced);
     playback();
     let runtimeTitle;
     function title(value) {
@@ -96,22 +92,17 @@ function enter() {
     });
     const index = () => observations?.index() ?? history.state?.turn ?? 0;
     function remember() {
-        history.replaceState({...history.state, paused, turn: index()}, '');
+        history.replaceState({...history.state, turn: index()}, '');
     }
     const navigate = mountPanel({
         reduced, loaded, suspend: playback, initialReader, updateTitle, index, card: key => observations.current(key),
         info(sheet) {
             sheet.append(text('small', $('#world-source').textContent + $('#last-updated').textContent),
                 text('p', scene?.description || $('#world-status').textContent || $('#world-source').textContent),
-                text('p', '观察和侧写由 AI 根据记忆生成。近期笔记供你自行对照。'));
+                text('p', '观察和侧写由 AI 根据记忆生成。小屋里的笔记摘述与关联理由来自 AI 整理的内容，可打开对应段落核对。'));
         },
     });
     initialReader = null;
-    $('#world-playback').onclick = () => {
-        paused = !paused;
-        remember();
-        playback();
-    };
     $('#dashboard-title').onclick = event => {
         event.preventDefault();
         remember();
@@ -132,7 +123,7 @@ if (!legacyLink()) {
     opening = firstVisit();
     if (opening) {
         document.body.classList.add('opening');
-        outside = garden(true, reduced, () => paused);
+        outside = garden(true, reduced);
         $('.arrival a').onclick = event => {
             event.preventDefault();
             try { localStorage.setItem(entered, '1'); } catch { /* This visit still works. */ }
@@ -145,10 +136,7 @@ if (!legacyLink()) {
     document.addEventListener('themechange', theme);
     window.addEventListener('hashchange', legacyLink);
     document.addEventListener('visibilitychange', playback);
-    reduced.addEventListener('change', () => {
-        if (reduced.matches) paused = true;
-        playback();
-    });
+    reduced.addEventListener('change', playback);
     window.addEventListener('resize', () => outside.refresh());
     window.addEventListener('scroll', () => outside.clear(), {passive: true});
     const roomSize = new ResizeObserver(() => outside.refresh());

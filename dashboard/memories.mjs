@@ -18,17 +18,14 @@ function lastWeek(now) {
 
 export function homePages(data, now = new Date()) {
     const {summaries, notes, nodes} = data;
-    const recent = notes.find(note => note.href);
     const empty = !data.stats?.total_notes && !data.profile && !nodes.length && !summaries && !notes.length;
-    const first = {key: 'home', label: '小屋', empty, action: '打开观察室', href: '/#memory'};
+    const first = {key: 'home', label: '小屋', empty};
     if (summaries?.daily_insight || summaries?.fallback) {
-        first.label = withDate('最近的你 · AI', summaries.generated_at);
+        first.label = withDate('最近的你', summaries.generated_at);
         first.body = summaries.fallback ? '这次未能生成观察，可以先看看最近的笔记。' : summaries.daily_insight;
-        if (recent) {
-            first.action = '翻一篇近期笔记';
-            first.href = recent.href;
-        }
     } else {
+        first.action = '打开观察室';
+        first.href = '/#memory';
         first.body = data.failed.length ? '部分资料暂时无法读取，可以先浏览笔记本。' : empty
             ? '写下第一篇笔记后，运行 python run.py --analyze，让小屋认识你。'
             : '还没有每日观察，先去观察室看看吧。';
@@ -38,15 +35,15 @@ export function homePages(data, now = new Date()) {
         .sort((a, b) => (b.iso_week || '').localeCompare(a.iso_week || ''))
         .map(n => ({
             key: 'week-' + (n.iso_week || n.archived_at),
-            label: n.iso_week === previous ? '上周的记忆 · AI' : '那周的记忆 · AI · ' + (n.iso_week || '未知周'),
-            body: n.description, action: '打开成长时间轴', href: '/#timeline',
+            label: n.iso_week === previous ? '上周的记忆' : '那周的记忆 · ' + (n.iso_week || '未知周'),
+            body: n.description, action: '成长时间轴', href: '/#timeline',
         }));
     const angles = [];
     if (!summaries?.fallback) {
         domains.forEach(domain => {
             const body = summaries?.domain_summaries?.[domain]?.trim();
             if (body) angles.push({
-                key: 'domain-' + domain, label: '换个角度看你 · ' + domainLabels[domain] + ' · AI',
+                key: 'domain-' + domain, label: '换个角度看你 · ' + domainLabels[domain],
                 body, action: '看五域观察', href: '/#memory', tab: 1, highlight: 'domain-' + domain,
             });
         });
@@ -134,7 +131,7 @@ export function graphPages({nodes, edges}, now = new Date()) {
             pairs.push({
                 key: 'pair-' + (links.every(s => s.href.includes('#'))
                     ? links.map(s => s.href.split('#')[1]).join('+') : pairs.length),
-                label: '连起来了！ · AI', body,
+                label: '连起来了！', body,
                 action: '看这两段', href: '/#observation', links, edge: [edge.source, edge.target],
             });
         }

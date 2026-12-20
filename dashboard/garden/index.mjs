@@ -4,13 +4,13 @@ import { worldEvents } from './echo.mjs';
 import { mountPip, chooseReply, playReply } from './replies.mjs';
 
 // One instance per visible scene. Leave the renderer's internal clock alone.
-export function garden(opening, reduced, isPaused) {
+export function garden(opening, reduced) {
   const air = breeze(document.querySelector('#air'));
   const meadow = document.querySelector('#meadow');
   const button = document.querySelector(opening ? '.arrival .spirit' : '.speech .spirit');
   const draw = mountPip(button.querySelector('canvas'));
   const night = () => document.documentElement.classList.contains('night');
-  const quiet = () => document.hidden || reduced.matches || isPaused() || document.querySelector('dialog').open;
+  const quiet = () => document.hidden || reduced.matches || document.querySelector('dialog').open;
   let reacting = false,
     lastTouch = -Infinity,
     previous = '',

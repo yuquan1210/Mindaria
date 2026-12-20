@@ -76,9 +76,8 @@ export function createObservations(data, initial, navigate, save, react, reduced
         line.firstChild.id = card.empty ? 'empty-state' : 'daily-insight-text';
         recent.hidden = card === local.first;
         turn.hidden = deck ? !deck.multiple : card.empty;
-        read.hidden = false;
-        read.textContent = card.action + ' ▸';
-        read.onclick = () => navigate(card.href, card.highlight ? {tab: card.tab, highlight: card.highlight} : {});
+        read.hidden = !card.action;
+        read.textContent = card.action ? card.action + ' ▸' : '';
         measure();
         if (!animate || reduced.matches) return;
         const to = speech.getBoundingClientRect().height;
@@ -87,6 +86,15 @@ export function createObservations(data, initial, navigate, save, react, reduced
                 {duration: 260, easing: 'cubic-bezier(.22,.75,.24,1)'});
         }
         textMotion = line.animate({opacity: [.15, 1]}, {duration: 190});
+    }
+
+    read.onclick = () => navigate(current.href, current.highlight ? {tab: current.tab, highlight: current.highlight} : {});
+
+    function showRetry(failed) {
+        const label = failed ? '加载失败，重试换页' : '换一页';
+        turn.querySelector('span').hidden = !failed;
+        turn.title = label;
+        turn.setAttribute('aria-label', label);
     }
 
     async function prepare(key) {
@@ -99,7 +107,7 @@ export function createObservations(data, initial, navigate, save, react, reduced
                     if (signal.aborted) return;
                     if (local.weeks.length || local.angles.length || local.discoveries.length) {
                         deck = makeDeck(local, {notes: [], pairs: []}, key);
-                    } else turn.textContent = '重试 ↻';
+                    } else showRetry(true);
                 })
                 .finally(() => {
                     loading = null;
@@ -113,7 +121,7 @@ export function createObservations(data, initial, navigate, save, react, reduced
         react();
         if (!deck) await prepare(current.key);
         if (!deck || signal.aborted || $('dialog').open) return;
-        turn.textContent = '换一页　↻';
+        showRetry(false);
         show(deck.next(), true);
         save();
     };
@@ -166,7 +174,7 @@ function portrait(page, data) {
     const description = profile?.mbti_description?.trim() || '积累一些记忆后，这里会呈现你的性格与状态。';
     const body = text('p', description);
     body.id = 'profile-text';
-    card.append(text('small', 'AI 侧写 · ' + formatTime(profile?.generated_at)), body);
+    card.append(text('small', '生成于 ' + formatTime(profile?.generated_at)), body);
     page.append(card);
     if (profile?.fallback) page.append(text('p', '本次侧写生成失败，仅供参考。'));
     page.append(text('h3', '回看最近的笔记'), text('small', 'AI 整理，按处理时间列出，供你自行对照。'));
@@ -185,7 +193,7 @@ function portrait(page, data) {
 }
 
 function domainsPage(page, {summaries}) {
-    page.append(text('small', `AI 观察 · ${formatTime(summaries?.generated_at)}`));
+    page.append(text('small', `生成于 ${formatTime(summaries?.generated_at)}`));
     if (summaries?.fallback) page.append(text('p', '本次观察生成失败，仅供参考。'));
     const tags = text('ul', '');
     tags.id = 'active-tags-list';
@@ -212,7 +220,7 @@ function timeline(page, {nodes}) {
     for (const node of nodes) {
         const item = text('li', '');
         const type = node.trigger === 'weekly' ? '周快照' : '记忆压缩';
-        item.append(text('small', `${node.iso_week || ''} · AI ${type}`),
+        item.append(text('small', `${node.iso_week || ''} · ${type}`),
             text('p', node.description), text('small', `${formatTime(node.archived_at)} 归档 · 累计 ${node.note_count_at_time ?? '–'} 篇`));
         if (Array.isArray(node.tags) && node.tags.length) item.append(text('div', node.tags.join(' · '), 'note-meta'));
         list.append(item);

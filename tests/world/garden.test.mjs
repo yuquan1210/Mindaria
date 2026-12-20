@@ -24,11 +24,11 @@ test('eight reactions, two 5% rare choices only after ordinary reactions or at f
     }
 });
 
-test('24 anomalies, six fragments, next idle event in 9–21s', t => {
+test('24 anomalies, six fragments, next idle event in 15–25s', t => {
     assert.equal(Object.keys(exhibits).length, 24);
     assert.equal(Object.keys(fragments).length, 6);
     for (const name of Object.keys(fragments)) assert.ok(name in exhibits);
     const samples = [0, .5, .9999999];
     t.mock.method(Math, 'random', () => samples.shift());
-    assert.deepEqual([nextDelay(), nextDelay(), nextDelay()], [9000, 15000, 21000]);
+    assert.deepEqual([nextDelay(), nextDelay(), nextDelay()], [15000, 20000, 25000]);
 });

@@ -19,11 +19,14 @@ test('last week uses the local ISO week, including the year boundary', () => {
     const {first, weeks} = homePages({...data, nodes: [
         snapshot('2025-W40'), snapshot('2026-W01'), {trigger: 'compression', description: 'archive'},
     ]}, new Date(2026, 0, 5));
-    assert.equal(first.label, '最近的你 · AI · 2026/01/06');
+    assert.equal(first.label, '最近的你 · 2026/01/06');
     assert.equal(weeks.length, 2);
-    assert.equal(weeks[0].label, '上周的记忆 · AI');
+    const recent = homePages({...data, notes: [{href: href(1)}]}).first;
+    assert.equal(recent.action, undefined);
+    assert.equal(recent.href, undefined);
+    assert.equal(weeks[0].label, '上周的记忆');
     assert.equal(weeks[0].href, '/#timeline');
-    assert.match(weeks[1].label, /那周的记忆 · AI · 2025-W40/);
+    assert.match(weeks[1].label, /那周的记忆 · 2025-W40/);
 });
 
 test('each round includes all summaries and verified reasons exactly once', () => {

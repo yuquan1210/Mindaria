@@ -2,6 +2,8 @@
 
 **2026-12-20 · 首发范围和首次进入策略已获用户确认。** 定稿原型为 `codex/studio-dashboard` 的 `158bb29`，基线 main 为 `5a1b543`（PR #39）。交接 `5a5a7b8` 后已执行[工作流第 7、8 步](../WORKFLOW.md)的实施与复验。见[成品对照及 UI-01 至 UI-08 结果](VERIFICATION.md)。目前待用户验收，尚未合并或发布。下文保留 2026-12-19 的实施依据与原型证据。
 
+**验收期间调整**　按用户反馈，正式版移除标题的 AI 标记、固定打开首篇近期笔记的按钮和右上角暂停控件。来源说明留在小屋说明与阅读区，窗口和翻页使用图标。空闲异常改为每 15–25 秒尝试一次。下方原型与手动暂停记录保留供对照，最新行为以[验收复验](VERIFICATION.md)为准。
+
 ## 实施起点（已执行）
 
 1. 在仓库根目录核对 `git status -sb`、`git log -1 --oneline` 和 `git merge-base --is-ancestor 158bb29 HEAD`。沿用该分支当前 HEAD，保留定稿后的交接提交。先读[当前停点](../../pixel-world/HANDOFF.md#当前停点)、[首发计划](../../Mindraft.md#studio-release)和[工作流](../WORKFLOW.md)。

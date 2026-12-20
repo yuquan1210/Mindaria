@@ -1,4 +1,4 @@
-import {icon, wordmark} from './icons.mjs';
+import {icon, symbol, wordmark} from './icons.mjs';
 
 // Shared by all entry URLs. Only static artwork goes into this template.
 export function mountShell() {
@@ -18,7 +18,6 @@ export function mountShell() {
     <header class="site-header">
         <div class="brand"><h1><a id="dashboard-title" href="/#welcome" title="重看启动画面">Mindoria</a></h1><time></time></div>
         <div class="controls">
-            <button id="world-playback" aria-controls="world-room" hidden></button>
             <button id="theme" data-theme-toggle></button>
         </div>
     </header>
@@ -28,13 +27,13 @@ export function mountShell() {
         </section>
         <section class="message paper" id="daily-insight-section">
             <div class="tag" id="speaker">小屋</div>
-            <button id="recent" aria-label="回到最近的你" hidden><span aria-hidden="true">↩ </span>最近的你</button>
             <div class="speech">
                 <button class="spirit" aria-label="点一下芽点"><canvas></canvas></button>
                 <p id="line" aria-live="polite">正在翻阅记忆…</p>
             </div>
             <div class="choices">
-                <button id="turn" hidden>换一页　↻</button>
+                <button id="turn" aria-label="换一页" title="换一页" hidden>${symbol('turn')}<span hidden>重试</span></button>
+                <button id="recent" aria-label="回到最近的你" title="回到最近的你" hidden>${symbol('recent')}</button>
                 <button id="more" hidden>读全文</button>
                 <button id="read" class="gold" hidden></button>
             </div>
@@ -51,9 +50,9 @@ export function mountShell() {
     </footer>
     <dialog aria-labelledby="heading" class="paper">
         <div class="bar">
-            <button id="back">← 返回</button>
+            <button id="back"></button>
             <h2 id="heading" tabindex="-1"></h2>
-            <button id="close" aria-label="回到小屋">×</button>
+            <button id="close" aria-label="关闭窗口并回到小屋" title="关闭窗口并回到小屋">×</button>
         </div>
         <section id="content"><div id="sheet"></div></section>
     </dialog>`;

@@ -121,10 +121,7 @@ def check_dashboard(page, base_url, output, width):
     expect(page.locator("dialog")).to_be_hidden()
     expect(page.locator(".entrances button")).to_have_text(["笔记本", "观察室", "关系图"])
     expect(page.get_by_text("离线示例", exact=True)).to_be_visible()
-    button = page.get_by_role("button", name="暂停", exact=True)
-    expect(button).to_be_visible()
-    expect(button).to_have_attribute("data-icon", "pause")
-    expect(button).to_have_text("")
+    expect(page.locator("#world-playback")).to_have_count(0)
     canvas = page.locator("#world-room canvas")
     expect(canvas).to_have_attribute("width", "1024")
     expect(canvas).to_have_attribute("height", "768")
@@ -141,16 +138,14 @@ def check_dashboard(page, base_url, output, width):
         return canvas.evaluate("c => c.toDataURL()")
     playing = pixels()
 
-    button.click(force=True)
+    page.emulate_media(reduced_motion="reduce")
     expect(page.locator("#world-status")).to_have_text("示例场景已暂停")
     page.clock.run_for(1200)
     assert pixels() == playing, "The scene moved while paused"
     page.screenshot(path=output / f"dashboard-world-paused-{width}.png")
 
-    play = page.get_by_role("button", name="播放", exact=True)
-    expect(play).to_have_attribute("data-icon", "play")
-    expect(play).to_have_text("")
-    play.click(force=True)
+    page.emulate_media(reduced_motion="no-preference")
+    expect(page.locator("#world-status")).to_have_text("示例场景循环播放中")
     page.clock.run_for(500)
     assert pixels() != playing, "The scene did not resume"
     page.evaluate("""() => {
@@ -450,7 +445,7 @@ def check_related_note_browser(browser, output):
             expect(page.locator(".note-reader-section h1")).to_have_text("交接表正式启用")
             page.goto(base_url + other)
             expect(related).to_have_count(0)
-            expect(page.locator("#back")).to_have_text("← 返回")
+            expect(page.locator("#back")).to_have_accessible_name("返回")
             page.screenshot(path=output / "related-notes-empty-mobile.png", full_page=True)
             page.close()
 
@@ -584,7 +579,7 @@ def check_dashboard_fallbacks(browser, base_url, output):
         page.reload()
         expect(page.locator("#world-status")).to_contain_text("已保留静态预览")
         expect(page.locator("#world-room img")).to_be_visible()
-        expect(page.locator("#world-playback")).to_be_visible()  # ambient motion can still be paused
+        expect(page.locator("#world-playback")).to_have_count(0)
         expect(page.locator("#daily-insight-section")).to_be_visible()
         if pattern == "**/assets/resident.png":
             page.screenshot(path=output / "dashboard-world-fallback.png")
@@ -624,7 +619,7 @@ def check_dashboard_fallbacks(browser, base_url, output):
     page = browser.new_page(reduced_motion="reduce")
     route_sample_data(page, base_url)
     page.goto(base_url)
-    expect(page.get_by_role("button", name="播放", exact=True)).to_be_visible()
+    expect(page.locator("#world-playback")).to_have_count(0)
     expect(page.locator("#world-status")).to_have_text("示例场景已暂停")
     page.close()
 

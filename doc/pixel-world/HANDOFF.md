@@ -9,7 +9,7 @@
 1. PR #35 已合并（88fe88b）。PR #36（视觉版 5ebbb85）新增[电视矮柜和主机游戏柜](batches/studio-entertainment/README.md)，两件已通过用户验收，累计 44 件。[C 批宠物](batches/studio-pets/README.md)已验收（PR #37），累计 46 件。以缩小版 5051119 为准。PR #37 已合并（3c63e89）。[D–F 剩余六件](batches/studio-finale/README.md)在 codex/studio-finale（PR #38）统一复验。用户已确认取消学习台和瑜伽套装，分别复用书桌和拉伸垫。用户已验收视觉版 f3fb8d4，采用去掉叉子的居中沙拉碗。第 4 阶段完成，累计 52 件。
 2. [十二组实测](batches/studio-entertainment/replay.md)已补测 S2 的追剧、电影与追剧并存、短视频变体。[D–F 回放](batches/studio-finale/replay.md)已复测 S9、S12，第二轮 S9 自动重试成功。见 [C 批回放](batches/studio-pets/replay.md)。
 3. **第 5 阶段已实现，待用户验收。** 用户于 2026-12-19 确认 [Mindoria 整体设计](../dashboard/studio-dashboard/SUN.md)，随后确认[首发范围和启动策略](../dashboard/studio-dashboard/IMPLEMENTATION.md)。沿用 `codex/studio-dashboard`，保留定稿 `158bb29` 与交接 `5a5a7b8`，基线 main 为 `5a1b543`（PR #39）。已完成[工作流第 7、8 步](../dashboard/WORKFLOW.md)的工程实现、独立复核、整改和复验。
-4. **下一步**按[前后对照与验收路径](../dashboard/studio-dashboard/VERIFICATION.md)体验真实库，重点核对个人辨识度、阅读返回、动效节奏和手机操作。分支未合并，验收反馈继续在原分支处理。未改变室内画面、行为、场景生成、存档或后端业务。第 5 阶段成品验收后再做首发检查，第 6–7 阶段留到首发后。
+4. **下一步**按[前后对照与验收路径](../dashboard/studio-dashboard/VERIFICATION.md)体验真实库，重点核对个人辨识度、阅读返回、动效节奏和手机操作。验收反馈已更新至草稿 PR #40，翻页与返回采用图标，撤下手动暂停，环境异常空闲时平均每 20 秒尝试一次。分支未合并，验收反馈继续在原分支处理。未改变室内画面、行为、场景生成、存档或后端业务。第 5 阶段成品验收后再做首发检查，第 6–7 阶段留到首发后。
 
 ## 历史记录
 

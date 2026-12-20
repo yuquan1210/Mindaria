@@ -42,7 +42,7 @@ export async function showReader(sheet, signal, initial) {
         showBody(content, markdown.replace(summary?.[0] || '', '').trim());
         if (summary) {
             const excerpt = summary[1].trim().replace(/^> ?/gm, '');
-            content.prepend(text('h3', '网页摘要 · AI'), text('blockquote', excerpt, 'prose'));
+            content.prepend(text('h3', '网页摘要'), text('blockquote', excerpt, 'prose'));
         }
         sheet.replaceChildren(text('small', 'AI 生成文件'), text('h3', decodeURIComponent(location.pathname.split('/').at(-1))), file, content);
         return;
