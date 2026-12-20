@@ -1,5 +1,6 @@
 """Check the Mindoria shell in Chrome against isolated, deterministic vaults."""
 import argparse
+import re
 from contextlib import contextmanager
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -182,6 +183,51 @@ def check_turn(page, url, output, width):
     print('summary, reply, pair, return, reload, rapid flips', width, flush=True)
 
 
+def check_rediscovery(page, url, output, width):
+    click = page.tap if width < 600 else page.click
+    page.goto(url)
+    click('.arrival a')
+    expect(page.locator('#recent')).to_be_hidden()
+    click('#turn')
+    expect(page.locator('#speaker')).to_have_text(re.compile(r'^翻到一篇旧笔记 · [0-9/]+$'))
+    click('#recent')
+    expect(page.locator('#speaker')).to_contain_text('最近的你')
+    expect(page.locator('#turn')).to_be_focused()
+    expect(page.locator('#recent')).to_be_hidden()
+    click('#turn')
+    expect(page.locator('#speaker')).to_contain_text('连起来了！')
+    for kind, label in [('angle', '换个角度看你'), ('quiet', '好久不见'), ('tag', '一个小发现')]:
+        click('#turn')
+        expect(page.locator('#speaker')).to_contain_text(label)
+        page.wait_for_timeout(360)
+        fits(page)
+        assert page.evaluate("""()=>{
+            const tag = document.querySelector('#speaker');
+            return tag.scrollWidth === tag.clientWidth &&
+                tag.getBoundingClientRect().right < document.querySelector('#recent').getBoundingClientRect().left;
+        }""")
+        if kind == 'tag':
+            expect(page.locator('#line')).to_contain_text('3 篇和 #散步')
+        page.screenshot(path=output / f'studio-{kind}-{width}.png')
+        click('#read')
+        if kind == 'quiet':
+            expect(page.locator('.note-reader-section h1')).to_have_text('花圃里的一小时')
+        else:
+            expect(page.locator('[data-pick="1"]')).to_have_attribute('aria-pressed', 'true')
+            expect(page.locator('.from-house')).to_be_in_viewport()
+            if kind == 'angle':
+                expect(page.locator('.from-house + dd')).to_have_text(page.locator('#line').inner_text())
+            else:
+                expect(page.locator('.from-house')).to_contain_text('#散步')
+        click('#close')
+        page.wait_for_selector('dialog', state='hidden')
+        expect(page.locator('#speaker')).to_contain_text(label)
+    click('#recent')
+    page.reload()
+    expect(page.locator('#speaker')).to_contain_text('最近的你')
+    print('rediscovery, domains, active tags, return', width, flush=True)
+
+
 def check_boundaries(browser, url, output):
     long_title = 'AnUnbrokenTitle' * 6
     for mode in ('read', 'write'):
@@ -209,6 +255,7 @@ def check_boundaries(browser, url, output):
     print('blocked storage and reduced motion', flush=True)
 
     page = browser.new_page(viewport=dict(width=390, height=844), reduced_motion='reduce')
+    page.route('**/data/summaries.json*', lambda route: route.fulfill(json={'daily_insight': '观察'}))
     page.route('**/note-graph.json*', lambda route: route.fulfill(status=503))
     page.route('**/note-catalog.json*', lambda route: route.fulfill(status=503), times=1)
     page.goto(url)
@@ -403,6 +450,13 @@ def main():
             check_boundaries(browser, url, args.output)
             check_recovery(browser, url, args.output)
             check_garden(browser, url)
+        with preview('rediscovery') as url:
+            for w, h in [(320, 568), (390, 844), (1440, 900)]:
+                page = browser.new_page(viewport=dict(width=w, height=h), has_touch=w < 600, color_scheme='light')
+                page.on('pageerror', record_error)
+                page.set_default_timeout(6000)
+                check_rediscovery(page, url, args.output, w)
+                page.close()
         for scenario in ['empty', 'seeded-history']:
             with preview(scenario) as url:
                 page = browser.new_page(viewport=dict(width=390, height=844), device_scale_factor=2)

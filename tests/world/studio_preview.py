@@ -21,7 +21,8 @@ VAULTS = ROOT / 'tests/fixtures/vaults'
 def prepare(root, scenario):
     dashboard, vault = root / 'dashboard', root / 'vault'
     shutil.copytree(ROOT / 'dashboard', dashboard, ignore=shutil.ignore_patterns('data'))
-    shutil.copytree(VAULTS / scenario, vault)
+    fixture = 'everyday-mixed' if scenario == 'rediscovery' else scenario
+    shutil.copytree(VAULTS / fixture, vault)
     data = dashboard / 'data'
     data.mkdir()
     if scenario == 'empty':
@@ -70,6 +71,14 @@ def prepare(root, scenario):
         insight = '你开始先问一句，别人到底在哪一步犹豫了。'
         tags = {'散步': {'count': 3, 'status': 'active'}, '报名表': {'count': 1, 'status': 'pending'}}
         shutil.copy(dashboard / 'fixtures/studio-furnished-v1.json', data / 'scene.json')
+    if scenario == 'rediscovery':
+        # Complete a six-note timeline in generated output only.
+        for day, title, words in [('07', '沿河走', '傍晚沿河走到旧桥。'), ('08', '走过小巷', '散步时发现了一家旧书店。')]:
+            name = f'2025-03-{day}.md'
+            date = f'2025-03-{day}T20:12:00'
+            write_section_note(vault, name, [dict(title=title, category='wellbeing/散步',
+                               summary=words, rewritten_content=words)], previous={'processed_at': date})
+            memory['meta']['processed_notes'].append(name)
     recent = build_recent_notes(memory, vault / 'ai_notes', vault / '.mindraft/ai_note_index.json', dry_run=True)
     for name, item in {
         'config': {'dashboard_title': 'Mindraft'},
@@ -91,7 +100,7 @@ def prepare(root, scenario):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--scenario', default='everyday-mixed', choices=['everyday-mixed', 'seeded-history', 'empty'])
+    parser.add_argument('--scenario', default='everyday-mixed', choices=['everyday-mixed', 'seeded-history', 'empty', 'rediscovery'])
     parser.add_argument('--port', type=int, default=0)
     args = parser.parse_args()
     with TemporaryDirectory() as folder:

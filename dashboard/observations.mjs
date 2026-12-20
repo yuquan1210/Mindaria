@@ -1,4 +1,4 @@
-import {homePages, graphPages, makeDeck} from './memories.mjs';
+import {homePages, graphPages, makeDeck, activeTags} from './memories.mjs';
 import {$, text, domains, domainLabels, fetchJson, formatNoteTitle, formatTime, noteHref} from './shared.mjs';
 import {icon} from './icons.mjs';
 
@@ -32,6 +32,8 @@ async function loadPages(signal) {
         // Legacy catalogs can still provide summaries while the graph is unavailable.
         signal.throwIfAborted();
         const {notes} = await fetchJson('/note-catalog.json', {signal});
+        // Catalog rows represent sections, not distinct dated notes. Don't
+        // infer dormant topics from a partial projection.
         return graphPages({nodes: notes.map(n => ({
             date: n.journal_date,
             sections: [{summary: n.summary, href: n.section_id
@@ -42,6 +44,7 @@ async function loadPages(signal) {
 
 export function createObservations(data, initial, navigate, save, react, reduced) {
     const local = homePages(data);
+    const recent = $('#recent');
     const line = $('#line'), turn = $('#turn'), more = $('#more'), read = $('#read');
     const speech = $('.speech'), message = $('.message'), house = $('.house');
     const main = $('main'), entrances = $('.entrances');
@@ -71,10 +74,11 @@ export function createObservations(data, initial, navigate, save, react, reduced
         $('#speaker').textContent = card.label;
         line.replaceChildren(text('span', card.body));
         line.firstChild.id = card.empty ? 'empty-state' : 'daily-insight-text';
+        recent.hidden = card === local.first;
         turn.hidden = deck ? !deck.multiple : card.empty;
         read.hidden = false;
         read.textContent = card.action + ' ▸';
-        read.onclick = () => navigate(card.href);
+        read.onclick = () => navigate(card.href, card.highlight ? {tab: card.tab, highlight: card.highlight} : {});
         measure();
         if (!animate || reduced.matches) return;
         const to = speech.getBoundingClientRect().height;
@@ -93,8 +97,9 @@ export function createObservations(data, initial, navigate, save, react, reduced
                 .then(items => { deck = makeDeck(local, items, key); })
                 .catch(() => {
                     if (signal.aborted) return;
-                    if (local.weeks.length) deck = makeDeck(local, {notes: [], pairs: []}, key);
-                    else turn.textContent = '重试 ↻';
+                    if (local.weeks.length || local.angles.length || local.discoveries.length) {
+                        deck = makeDeck(local, {notes: [], pairs: []}, key);
+                    } else turn.textContent = '重试 ↻';
                 })
                 .finally(() => {
                     loading = null;
@@ -110,6 +115,11 @@ export function createObservations(data, initial, navigate, save, react, reduced
         if (!deck || signal.aborted || $('dialog').open) return;
         turn.textContent = '换一页　↻';
         show(deck.next(), true);
+        save();
+    };
+    recent.onclick = () => {
+        show(deck.home(), true);
+        turn.focus({preventScroll: true});
         save();
     };
     more.onclick = () => navigate('/#observation');
@@ -179,9 +189,9 @@ function domainsPage(page, {summaries}) {
     if (summaries?.fallback) page.append(text('p', '本次观察生成失败，仅供参考。'));
     const tags = text('ul', '');
     tags.id = 'active-tags-list';
-    for (const [tag, info] of Object.entries(summaries?.tag_candidates || {})) {
-        if (info?.status !== 'active') continue;
+    for (const [tag, info] of activeTags(summaries)) {
         const item = text('li', '#' + tag + ' ');
+        item.dataset.highlight = 'tag-' + tags.childElementCount;
         item.append(text('span', info.count + ' 篇', 'tag-count'));
         tags.append(item);
     }
@@ -189,7 +199,9 @@ function domainsPage(page, {summaries}) {
     const list = text('dl', '');
     list.id = 'domain-list';
     for (const domain of domains) {
-        list.append(text('dt', domainLabels[domain]), text('dd', summaries?.domain_summaries?.[domain] || '暂时没有观察。'));
+        const term = text('dt', domainLabels[domain]);
+        term.dataset.highlight = 'domain-' + domain;
+        list.append(term, text('dd', summaries?.domain_summaries?.[domain] || '暂时没有观察。'));
     }
     page.append(list);
 }

@@ -1,8 +1,10 @@
+import {domains, domainLabels} from './shared.mjs';
+
 // The only dates used here are the reported generation date, journal date and
 // archived ISO week. In particular an old snapshot is not necessarily last week.
 function withDate(label, value) {
     const date = typeof value === 'string' && value.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
-    return label + ' · AI' + (date ? ' · ' + date.replaceAll('-', '/') : '');
+    return label + (date ? ' · ' + date.replaceAll('-', '/') : '');
 }
 
 function lastWeek(now) {
@@ -20,7 +22,7 @@ export function homePages(data, now = new Date()) {
     const empty = !data.stats?.total_notes && !data.profile && !nodes.length && !summaries && !notes.length;
     const first = {key: 'home', label: '小屋', empty, action: '打开观察室', href: '/#memory'};
     if (summaries?.daily_insight || summaries?.fallback) {
-        first.label = withDate('最近的你', summaries.generated_at);
+        first.label = withDate('最近的你 · AI', summaries.generated_at);
         first.body = summaries.fallback ? '这次未能生成观察，可以先看看最近的笔记。' : summaries.daily_insight;
         if (recent) {
             first.action = '翻一篇近期笔记';
@@ -39,7 +41,62 @@ export function homePages(data, now = new Date()) {
             label: n.iso_week === previous ? '上周的记忆 · AI' : '那周的记忆 · AI · ' + (n.iso_week || '未知周'),
             body: n.description, action: '打开成长时间轴', href: '/#timeline',
         }));
-    return {first, weeks};
+    const angles = [];
+    if (!summaries?.fallback) {
+        domains.forEach(domain => {
+            const body = summaries?.domain_summaries?.[domain]?.trim();
+            if (body) angles.push({
+                key: 'domain-' + domain, label: '换个角度看你 · ' + domainLabels[domain] + ' · AI',
+                body, action: '看五域观察', href: '/#memory', tab: 1, highlight: 'domain-' + domain,
+            });
+        });
+    }
+    const discoveries = activeTags(summaries).map(([tag, info], index) => ({
+        key: 'tag-' + index, label: '一个小发现',
+        body: `你的笔记里，已经有 ${info.count} 篇和 #${tag} 有关。`,
+        action: '看活跃标签', href: '/#memory', tab: 1, highlight: 'tag-' + index,
+    }));
+    return {first, weeks, angles, discoveries};
+}
+
+export function activeTags(summaries) {
+    return Object.entries(summaries?.tag_candidates || {}).filter(([tag, info]) =>
+        tag.trim() && info?.status === 'active' && Number.isInteger(info.count) && info.count > 0);
+}
+
+// A quiet vault alone is not evidence that a particular interest faded.
+// Index subcategories across domains, including entries without a usable link.
+function dormantTopics(nodes, now) {
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const latest = new Map(), uncertain = new Set(), dates = [];
+    for (const {date, sections} of nodes) {
+        const day = /^\d{4}-\d{2}-\d{2}$/.test(date) ? Date.parse(date) : NaN;
+        const dated = day <= today && new Date(day).toISOString().slice(0, 10) === date;
+        if (dated && sections?.length) dates.push(day);
+        for (const section of sections || []) {
+            const topic = section.subcategory?.trim();
+            if (!topic) continue;
+            if (!dated) uncertain.add(topic);
+            else if (!latest.has(topic) || latest.get(topic).day < day) {
+                latest.set(topic, {day, date, href: safeHref(section.href)});
+            }
+        }
+    }
+    const recentNotes = 5;
+    const minimumAge = 90;
+    if (dates.length <= recentNotes) return [];
+    const cutoff = dates.sort((a, b) => b - a)[recentNotes - 1];
+    const cards = [];
+    for (const [topic, {day, date, href}] of latest) {
+        const age = (today - day) / 86400000;
+        if (!href || uncertain.has(topic) || age < minimumAge || day >= cutoff) continue;
+        cards.push({
+            key: 'quiet-' + cards.length, label: withDate('好久不见', date),
+            body: `还记得「${topic}」吗？这一类里最近的一篇笔记，写在 ${age} 天前。`,
+            action: '重读那一段', href,
+        });
+    }
+    return cards;
 }
 
 function safeHref(href) {
@@ -53,7 +110,7 @@ function safeHref(href) {
     }
 }
 
-export function graphPages({nodes, edges}) {
+export function graphPages({nodes, edges}, now = new Date()) {
     const notes = [], pairs = [];
     const seen = new Set();
     for (const node of nodes) {
@@ -82,7 +139,7 @@ export function graphPages({nodes, edges}) {
             });
         }
     }
-    return {notes, pairs};
+    return {notes, pairs, quiet: dormantTopics(nodes, now)};
 }
 
 function shuffle(items) {
@@ -95,8 +152,9 @@ function shuffle(items) {
 
 // Draw without replacement. Lead with a section and a connection, then mix
 // the remaining sections, connections and snapshots. No content in storage.
-export function makeDeck({first, weeks}, {notes, pairs}, start) {
-    const all = new Map([first, ...weeks, ...notes, ...pairs].map(card => [card.key, card]));
+export function makeDeck({first, weeks, angles, discoveries}, {notes, pairs, quiet = []}, start) {
+    const all = new Map([first, ...weeks, ...notes, ...pairs, ...angles, ...quiet, ...discoveries]
+        .map(card => [card.key, card]));
     let current = all.get(start) || first;
     let queue = [];
     function refill() {
@@ -104,14 +162,21 @@ export function makeDeck({first, weeks}, {notes, pairs}, start) {
         const sections = shuffle(notes.filter(other));
         const connections = shuffle(pairs.filter(other));
         const snapshots = weeks.filter(other);
-        const lead = [current === first && snapshots.shift(), sections.pop(), connections.pop()].filter(Boolean);
-        queue = lead.concat(shuffle([...sections, ...connections, ...snapshots]));
+        const extras = [angles, quiet, discoveries].map(group => shuffle(group.filter(other)));
+        const lead = [current === first && snapshots.shift(), sections.pop(), connections.pop(),
+            ...extras.map(group => group.pop())].filter(Boolean);
+        queue = lead.concat(shuffle([...sections, ...connections, ...snapshots, ...extras.flat()]));
         if (current !== first || queue.length) queue.push(first);
     }
     return {
         current: () => current,
         lookup: key => all.get(key),
         multiple: all.size > 1,
+        home() {
+            current = first;
+            if (queue[0] === first) queue.shift();
+            return first;
+        },
         next() {
             if (!queue.length) refill();
             current = queue.shift() || first;

@@ -127,7 +127,7 @@ export function mountPanel({reduced, loaded, suspend, initialReader, updateTitle
     }
 
     function changeTab(tab) {
-        history.replaceState({...history.state, tab, scroll: 0, focus: tab}, '', tab === 2 ? '/#timeline' : '/#memory');
+        history.replaceState({...history.state, tab, scroll: 0, focus: tab, highlight: null}, '', tab === 2 ? '/#timeline' : '/#memory');
         render(true);
     }
 
@@ -191,6 +191,14 @@ export function mountPanel({reduced, loaded, suspend, initialReader, updateTitle
         const focus = typeof state.focus === 'string' ? sheet.querySelector(state.focus) : controls()[state.focus];
         focus?.focus({preventScroll: true});
         content.scrollTop = state.scroll || 0;
+        if (view === 'memory' && state.highlight) {
+            const match = [...sheet.querySelectorAll('[data-highlight]')]
+                .find(item => item.dataset.highlight === state.highlight);
+            if (match) {
+                match.classList.add('from-house');
+                if (state.scroll == null) match.scrollIntoView({block: 'center'});
+            }
+        }
         updateTitle();
         restoring = false;
     }

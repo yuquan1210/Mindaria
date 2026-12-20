@@ -28,6 +28,7 @@ export function mountShell() {
         </section>
         <section class="message paper" id="daily-insight-section">
             <div class="tag" id="speaker">小屋</div>
+            <button id="recent" aria-label="回到最近的你" hidden><span aria-hidden="true">↩ </span>最近的你</button>
             <div class="speech">
                 <button class="spirit" aria-label="点一下芽点"><canvas></canvas></button>
                 <p id="line" aria-live="polite">正在翻阅记忆…</p>

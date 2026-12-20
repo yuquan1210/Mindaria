@@ -151,12 +151,29 @@ def capture(page, url, out, width):
     page.wait_for_selector('dialog', state='hidden')
     page.click('#turn')
     expect(page.locator('#speaker')).to_contain_text('翻到一篇旧笔记')
+    expect(page.locator('#speaker')).not_to_contain_text('AI')
     shot('old')
+    page.click('#recent')
+    expect(page.locator('#speaker')).to_contain_text('最近的你')
+    expect(page.locator('#turn')).to_be_focused()
     page.click('#turn')
     expect(page.locator('#speaker')).to_contain_text('连起来了！')
     shot('pair')
     page.click('#read')
     expect(page.locator('#sheet a.line')).to_have_count(2)
+    page.click('#close')
+    page.wait_for_selector('dialog', state='hidden')
+    for kind, label in [('angle', '换个角度看你'), ('quiet', '好久不见'), ('tag', '一个小发现')]:
+        page.click('#turn')
+        expect(page.locator('#speaker')).to_contain_text(label)
+        shot(kind)
+        page.click('#read')
+        if kind == 'quiet':
+            page.wait_for_selector('.note-reader-section')
+        else:
+            expect(page.locator('.from-house')).to_be_in_viewport()
+        page.click('#close')
+        page.wait_for_selector('dialog', state='hidden')
     assert not errors
     print(f'Existing output passed at {width}px')
 

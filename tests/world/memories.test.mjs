@@ -54,3 +54,44 @@ test('empty summaries, duplicate text and unusable destinations never become car
     assert.equal(deck.current().body, 'legacy');
     assert.equal(deck.next().key, 'home');
 });
+
+test('old notes keep the date, return to the first card preserves the remaining draws', () => {
+    const deck = makeDeck(homePages(data), graphPages(graph));
+    const note = deck.next();
+    assert.equal(note.label, '翻到一篇旧笔记 · 2020/03/01');
+    assert.equal(deck.home().key, 'home');
+    assert.match(deck.next().body, /^reason /);
+    for (let i = 0; i < 96; i++) assert.notEqual(deck.next().key, note.key);
+    deck.home();
+    assert.notEqual(deck.next().key, 'home');
+});
+
+test('draw the available domains and only active tag counts, skipping placeholder summaries', () => {
+    const summaries = {domain_summaries: {life: '生活中的一刻', work: '  ', extra: 'ignore'},
+        tag_candidates: {garden: {status: 'active', count: 4}, plan: {status: 'pending', count: 2}}};
+    const local = homePages({...data, summaries});
+    assert.equal(local.angles.length, 1);
+    assert.equal(local.angles[0].highlight, 'domain-life');
+    assert.equal(local.discoveries.length, 1);
+    assert.match(local.discoveries[0].body, /4 篇.*#garden/);
+    const fallback = homePages({...data, summaries: {...summaries, fallback: true}});
+    assert.equal(fallback.angles.length, 0);
+    assert.equal(fallback.discoveries.length, 1);
+});
+
+test('a long absence requires 90 calendar days and five later notes, not five fragments', () => {
+    const now = new Date(2026, 3, 1);
+    const dated = (date, subcategory, i) => ({date, sections: [{subcategory, href: href(i)}]});
+    const last = dated('2026-01-01', '旧书', 1);
+    const newer = Array.from({length: 5}, (_, i) => dated('2026-03-0' + (i + 1), '散步', i + 2));
+    const draw = nodes => graphPages({nodes, edges: []}, now).quiet;
+    const result = draw([last, ...newer]);
+    assert.equal(result.length, 1);
+    assert.equal(result[0].href, href(1));
+    assert.match(result[0].body, /旧书.*90 天/);
+    assert.deepEqual(draw([last, ...newer.slice(0, 4)]), []);
+    assert.deepEqual(draw([last, {date: '2026-03-06', sections: newer.flatMap(n => n.sections)}]), []);
+    for (const date of [null, 'invalid', '2026-01-02', '2026-03-01', '2026-05-01']) {
+        assert.deepEqual(draw([last, ...newer, dated(date, '旧书', 10)]), []);
+    }
+});

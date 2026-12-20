@@ -44,16 +44,26 @@
 
 | 翻到的内容 | 数据和操作 | 复验画面 |
 | --- | --- | --- |
-| 最近的你 | 保留既有每日洞察，与观察室长期性格侧写分开。翻页标签标注 AI 和可用日期，省略时分 | [真实库手机](../../screenshots/studio-dashboard/after-room-390.png) · [真实库桌面](../../screenshots/studio-dashboard/after-room-1440.png) |
+| 最近的你 | 保留既有每日洞察，与观察室长期性格侧写分开。近期观察标注 AI 和可用日期，省略时分 | [真实库手机](../../screenshots/studio-dashboard/after-room-390.png) · [真实库桌面](../../screenshots/studio-dashboard/after-room-1440.png) |
 | 上周的记忆 | 取实际周快照，按本地 ISO 周判定上周，更早记录显示「那周的记忆」与周次。无周快照跳过。点按钮直达成长时间轴 | [模拟上周](../../screenshots/studio-dashboard/studio-previous-week-390.png) · [历史快照](../../screenshots/studio-dashboard/studio-seeded-history-390.png) |
-| 翻到一篇旧笔记 | 从全库随机取可读段落的已有摘要，进入该段落。空摘要及无效链接跳过 | [手机样例](../../screenshots/studio-dashboard/studio-old-390.png) · [桌面样例](../../screenshots/studio-dashboard/studio-old-1440.png) · [真实库脱敏](../../screenshots/studio-dashboard/after-old-390.png) |
+| 翻到一篇旧笔记 | 标签显示名称和日期。正文使用随机段落的已有摘要，进入该段落可核对 AI 整理与来源。空摘要及无效链接跳过 | [手机样例](../../screenshots/studio-dashboard/studio-old-390.png) · [桌面样例](../../screenshots/studio-dashboard/studio-old-1440.png) · [真实库脱敏](../../screenshots/studio-dashboard/after-old-390.png) |
 | 连起来了！ | 从已核验关联中抽取一条理由。点「看这两段」打开两个目标链接及图谱入口，进入图谱后选中对应的边 | [关联理由](../../screenshots/studio-dashboard/studio-pair-390.png) · [两段入口](../../screenshots/studio-dashboard/studio-pair-links-390.png) · [真实库脱敏](../../screenshots/studio-dashboard/after-pair-1440.png) |
 
-首次换页按需读取已有图谱投影，图谱失败时可退到分类目录。先展示可用周记忆、随机段落和随机关联，再打乱剩余内容。一轮结束回到「最近的你」。换页触发芽点原有回应并抑制新的环境异常 5 秒，暂停或减少动态时用静态表情。未增加模型调用、接口或记忆写入。缓存仅在当前页面内，刷新可重排。
+首次换页按需读取已有图谱投影，图谱失败时可退到分类目录。先展示可用周记忆、随机段落和随机关联，再从三种新内容中各选一项，余下内容打乱。缺项跳过。一轮结束回到「最近的你」。点右上角「最近的你」随时回到首张，保留本轮进度。换页触发芽点原有回应并抑制新的环境异常 5 秒，暂停或减少动态时用静态表情。未增加模型调用、接口或记忆写入。缓存仅在当前页面内，刷新可重排。
 
 独立复核者在两种尺寸验证旧笔记、两个关联目标、图谱返回与周快照。UI-09（首发前调整）记录手机两行与三行切换时按钮约 20px 位移。高度至少 740px 的手机为短内容预留三行。390×844 触屏复验固定位置连续翻页 14 次，换页按钮和入口位移均为 0px，未漏点。更长内容仍按实际高度过渡。
 
-真实库在 390 宽度连续翻页一轮，共 75 个不重复的摘要、23 条不重复的关联理由，图谱请求一次。98 次均有芽点回应。另以合成数据复验两轮不重复、连续点击 30 次、跨年周、缺失数据、双重请求失败后重试、点入目标再返回及刷新。模拟上周截图使用 everyday-mixed 的隔离副本，在临时 roadmap 投影中放入一条上个 ISO 周的 weekly 记录。真实库无周记录。
+#### 三种新增翻页 · 2026-12-20
+
+| 内容 | 选择依据与阅读去向 | 画面 |
+| --- | --- | --- |
+| 换个角度看你 | 从已有五域摘要中随机抽取一域，跳过空值及降级占位。进入观察室直接定位该域 | [手机](../../screenshots/studio-dashboard/studio-angle-390.png) · [桌面](../../screenshots/studio-dashboard/studio-angle-1440.png) · [脱敏](../../screenshots/studio-dashboard/after-angle-390.png) |
+| 好久不见 | 用已有子类表示主题，跨领域合并同名子类。距最近一次有日期的记录至少 90 天，另有至少 5 篇有日期的笔记写在它之后。日期缺失、未来日期或最新段落不可读则跳过该子类。可重读最后一次出现的段落 | [手机](../../screenshots/studio-dashboard/studio-quiet-390.png) · [桌面](../../screenshots/studio-dashboard/studio-quiet-1440.png) · [脱敏](../../screenshots/studio-dashboard/after-quiet-390.png) |
+| 一个小发现 | 沿用已生成的活跃标签和按原笔记去重的篇数。跳过候选标签，点按钮直达观察室的对应标签 | [手机](../../screenshots/studio-dashboard/studio-tag-390.png) · [桌面](../../screenshots/studio-dashboard/studio-tag-1440.png) · [脱敏](../../screenshots/studio-dashboard/after-tag-390.png) |
+
+90 天和 5 篇为本轮工程取值，可随体验调整。没有逐篇标签时间线，因此「好久不见」只判断笔记分类中的出现情况。目录降级时缺少完整的按篇分组，暂停提供此类翻页。
+
+真实库在 390 宽度连续翻页一轮，75 个段落摘要、23 条关联理由、5 个领域、7 个久未出现的子类和 9 个活跃标签，共 119 页，正文无重复，图谱请求一次。119 次均有芽点回应。独立复核者在 390×844 触摸样例中途回到首张再继续，逐项打开阅读目标，关闭后回到原卡。320 宽度缩短返回按钮，复测日期显示完整。另以合成数据复验两轮不重复、连续点击 30 次、跨年周、缺失数据、双重请求失败后重试、点入目标再返回及刷新。模拟上周截图使用 rediscovery 的隔离副本，在临时 roadmap 投影中放入一条上个 ISO 周的 weekly 记录。真实库无周记录。
 
 ## 旧版功能与真实库基线
 
@@ -104,13 +114,13 @@ python -m pytest -q tests/ --ignore=tests/test_llm_real.py
 node --test tests/world/*.test.mjs
 PYTHONPATH=. python tests/world/browser_smoke.py --channel chrome --output "$out/world"
 python -m tests.world.studio_smoke --output "$out/studio"
-# 单独体验隔离样例，可换为 empty 或 seeded-history
+# 单独体验隔离样例，可换为 empty、seeded-history 或 rediscovery
 python -m tests.world.studio_preview --scenario everyday-mixed
 ```
 
-离线 pytest 194 项、Node 24 项通过。原有世界回归通过 800、1200 像素宽及脚本内移动场景，覆盖行走与交互、示例和静态回退、更新与重新挂载。工作室专项回归通过。
+离线 pytest 194 项、Node 27 项通过。原有世界回归通过 800、1200 像素宽及脚本内移动场景，覆盖行走与交互、示例和静态回退、更新与重新挂载。工作室专项回归通过。
 
-真实库用 `~/Developer/notes-vault` 已有单文件布局产物，只启动展示服务。在第二个终端将 `DASHBOARD_URL` 设为本机服务首页地址，执行后两行。该检查依赖当前样本含场景、侧写、近期、已核验关联和可读段落。其他库应重新核对遮盖范围。
+真实库用 `~/Developer/notes-vault` 已有单文件布局产物，只启动展示服务。在第二个终端将 `DASHBOARD_URL` 设为本机服务首页地址，执行后两行。该检查依赖当前样本含场景、侧写、近期、已核验关联、可读段落、五域、久未出现的分类和活跃标签。其他库应重新核对遮盖范围。
 
 ```sh
 python run.py --dashboard

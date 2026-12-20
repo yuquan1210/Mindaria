@@ -1408,3 +1408,56 @@ dialog.map {
 #graph-detail h2 {
   margin-top: 12px;
 }
+
+/* Keep the return tab clear of the turn, full-text and reading actions. */
+#recent {
+  position: absolute;
+  top: -17px;
+  right: 24px;
+  padding: 4px 13px;
+  background: var(--cream);
+  color: var(--accent);
+  border: 3px solid var(--edge);
+  border-radius: 10px;
+  font-size: 14px;
+}
+#recent:hover {
+  text-decoration: underline;
+}
+.message:has(#recent:not([hidden])) #speaker {
+  max-width: calc(100% - 160px);
+}
+dt.from-house {
+  width: fit-content;
+}
+.from-house {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+@media (max-width: 650px) {
+  #recent {
+    right: 12px;
+    font-size: 13px;
+    padding: 3px 9px;
+  }
+  .message:has(#recent:not([hidden])) #speaker {
+    max-width: calc(100% - 130px);
+    padding-inline: 9px;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 364px) {
+  #recent {
+    right: 8px;
+    padding-inline: 6px;
+  }
+  #recent span {
+    display: none;
+  }
+  .message:has(#recent:not([hidden])) #speaker {
+    max-width: calc(100% - 96px);
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+}
