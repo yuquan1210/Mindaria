@@ -52,8 +52,15 @@ def check_reading(page, url, output, width):
             const {paint} = await import('/garden/meadow.mjs');
             const {mountCircuit} = await import('/garden/circuits.mjs');
             const anchors = paint(document.querySelector('#meadow'), false);
-            const board = mountCircuit(name, anchors);
-            board.draw(3);
+            // Use two reproducible layouts in the desktop and phone references.
+            const random = Math.random;
+            let seed = innerWidth < 600 ? 31 : 978;
+            try {
+                if (name === 'skyBoard') Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+                mountCircuit(name, anchors).draw(3);
+            } finally {
+                Math.random = random;
+            }
         }''', name)
         board = page.locator('.circuit')
         if name != 'tree':

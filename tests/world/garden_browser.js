@@ -78,6 +78,7 @@ async () => {
         check(!mountCircuit('grassBoard', {...anchors, ground: canvas.height}, night()), 'no room for turf');
         check(!document.querySelector('.circuit'), 'failed placement left a layer');
         const circuits = ['tree', 'fence', 'skyBoard', 'grassBoard'];
+        const layouts = new Set();
         for (const name of circuits) {
             for (const sample of [0.2, 0.8]) {
                 Math.random = () => sample;
@@ -98,9 +99,19 @@ async () => {
                         check(initialArea > 0 && Math.abs(area - initialArea) < initialArea * 0.03, name + ' opening');
                     }
                 }
+                if (name === 'skyBoard') {
+                    check(layer.width * 2 < layer.height, 'sky cutout too wide');
+                    effect.draw(3);
+                    const frame = layer.toDataURL();
+                    layouts.add(frame);
+                    effect.draw(5);
+                    effect.draw(3);
+                    check(layer.toDataURL() === frame, 'sky wiring changed mid-effect');
+                }
                 effect.destroy();
             }
         }
+        check(layouts.size === 2, 'sky wiring did not vary between appearances');
         air.update(canvas, anchors.wind, night());
         air.active(true);
         check(wind, 'wind stopped');

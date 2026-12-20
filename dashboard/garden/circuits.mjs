@@ -188,14 +188,14 @@ function rails(c, {box, trace, via, smd, chip}, small, phase) {
 // Board artwork uses three trace pixels per landscape pixel. Keep the
 // horizontal traces at their native pitch even when a narrow sky crops them.
 const skyBoard = {
-  width: 32, height: 46,
+  width: 22, height: 46,
   blocks: [
-    [15, 1, 8, 5], [10, 4, 11, 6], [19, 6, 9, 8], [8, 9, 15, 9],
-    [4, 12, 9, 4], [13, 15, 12, 14], [24, 17, 6, 5], [5, 19, 17, 10],
-    [1, 22, 5, 4], [21, 24, 7, 10], [26, 28, 5, 3], [9, 27, 11, 11],
-    [4, 32, 9, 4], [17, 31, 7, 10], [12, 37, 7, 8], [22, 37, 5, 2],
+    [10, 1, 6, 5], [7, 4, 7, 6], [13, 6, 6, 8], [6, 9, 10, 9],
+    [3, 12, 6, 4], [9, 15, 8, 14], [16, 17, 5, 5], [4, 19, 11, 10],
+    [1, 22, 4, 4], [14, 24, 5, 10], [18, 28, 3, 3], [6, 27, 8, 11],
+    [3, 32, 6, 4], [12, 31, 5, 10], [8, 37, 5, 8], [15, 37, 4, 2],
   ],
-  edges: [[4, 13], [30, 20], [1, 24], [28, 32], [12, 42]],
+  edges: [[3, 13], [21, 20], [1, 24], [19, 32], [8, 42]],
 };
 const grassBoard = {
   width: 64, height: 18,
@@ -242,7 +242,7 @@ function openingFor(meadow, ground, cloud, board) {
   return best;
 }
 
-function patch(c, kit, board, phase, night) {
+function patch(c, kit, board, phase, night, wiring) {
   const sky = board === skyBoard;
   const slip = [0, 1, 0, -1, 0, 0, 1, 0][phase];
   c.clearRect(0, 0, c.canvas.width, c.canvas.height);
@@ -261,46 +261,71 @@ function patch(c, kit, board, phase, night) {
   c.clip();
   c.translate(-3 * Math.floor((board.width - w) / 2), -3 * Math.floor((board.height - h) / 2));
   kit.box(0, 0, board.width * 3, board.height * 3, sky ? (night ? '#102237' : '#123345') : mask);
-  if (sky) ribbon(kit, phase);
+  if (sky) wiring(kit, phase);
   else roots(c, kit, phase);
   c.restore();
 }
 
-function ribbon({ chip, trace, via, smd }, phase) {
-  // Five offset buses cross the cloud horizontally. Fan out around the
-  // controllers instead of turning the traces with the outline.
-  for (const [row, bend, rise] of [[28, 41, 6], [44, 47, -8], [73, 38, -9], [101, 56, 7], [119, 43, -6]]) {
-    for (let i = -2; i <= 2; i++) {
-      const x = bend + i * Math.sign(rise) * 2, y = row + i * 3;
-      trace(i % 2 ? teal : copper, [1, y, x, y, x + Math.abs(rise), y + rise, 95, y + rise], 0, 7);
+// Lay out a rectangular PCB once per appearance. Its buses and components
+// continue through the mask, so a cut edge can cross a chip or an entire bus.
+function skyWiring() {
+  const w = skyBoard.width * 3, h = skyBoard.height * 3;
+  const rand = n => Math.floor(Math.random() * n);
+  const traces = [], chips = [], pads = [];
+  const metals = [teal, copper, plane, '#389d98', '#c68948', '#287875'];
+  // Route groups of parallel tracks between independent left and right
+  // endpoints. Stagger the turns to keep the tracks separated.
+  for (let y = -5; y < h + 5;) {
+    const count = 2 + rand(4), pitch = 2 + rand(2);
+    const bend = rand(w - 9), rise = rand(9) - 4;
+    const metal = metals[rand(metals.length)];
+    const live = rand(count);
+    for (let i = 0; i < count; i++) {
+      const x = bend - i * Math.sign(rise);
+      const path = [-8, y, x, y, x + Math.abs(rise), y + rise, w + 8, y + rise];
+      const color = rand(3) ? metal : metals[rand(metals.length)];
+      traces.push({ color, path, live: i === live, start: -rand(10) });
+      y += pitch;
+    }
+    y += rand(2);
+  }
+  // Keep a short live track in view even in the smallest crop. Leave room
+  // for its signal to run beside a package instead of across its face.
+  const tapX = w / 2 - 5 + rand(4), tapY = h / 2 - 8 + rand(16);
+  for (let y = rand(12); y < h + 8; y += 15 + rand(13)) {
+    const pins = 2 + rand(5), clearance = pins + 4;
+    let x = 7 + rand(w - 14);
+    if (Math.abs(y - tapY) < clearance && x > tapX - clearance && x < tapX + 7 + clearance) {
+      x = x < tapX + 4 ? tapX - clearance : tapX + 7 + clearance;
+    }
+    chips.push({ x, y, pins, lit: rand(8) });
+  }
+  for (let y = rand(4); y < h; y += 5 + rand(4)) {
+    for (let x = rand(19); x < w; x += 15 + rand(14)) {
+      pads.push({ x, y, kind: rand(4) });
     }
   }
-  for (const [x, y] of [[46, 13], [65, 46], [25, 84], [60, 110]]) {
-    for (let i = 0; i < 3; i++) {
-      trace(plane, [x + i * 4, y - 7, x + i * 4, y]);
-      via(x + i * 4, y, i === 1 ? teal : solder);
+  return ({ trace, smd, via, chip, box }, phase) => {
+    for (const { color, path, live, start } of traces) {
+      if (live) trace(color, path, start, start + 16);
+      else trace(color, path);
     }
-  }
-  for (let i = 0; i < 3; i++) {
-    const y = 77 + 3 * i;
-    trace(i === 1 ? copper : teal, [30, y + 3, 37, y + 3, 40, y, 59, y, 63, y - 4, 94, y - 4]);
-  }
-  trace(solder, [39, 87, 45, 87, 48, 84, 57, 84], 0, 7);
-  for (let i = 0; i < 3; i++) {
-    const x = 45 + 3 * i;
-    trace(i === 1 ? copper : teal, [x, 11, x, 17, x + 3, 20, 72, 20]);
-  }
-  trace(teal, [29, 79, 29, 87, 35, 93, 51, 93, 58, 86, 83, 86]);
-  trace(copper, [43, 50, 51, 58, 74, 58, 80, 52, 93, 52]);
-  trace(teal, [39, 130, 46, 130, 51, 125, 51, 110]);
-  for (const [x, y] of [[35, 15], [54, 22], [63, 26], [19, 39], [41, 56], [79, 68],
-                          [40, 83], [69, 81], [22, 97], [52, 105], [49, 115]]) smd(x, y);
-  chip(58, 34, 4, phase === 4);
-  chip(35, 44, 3, phase === 2);
-  chip(27, 73, 4, phase === 2 || phase === 3);
-  chip(65, 64, 6, phase === 4 || phase === 5);
-  chip(48, 101, 5, phase === 3 || phase === 4);
-  chip(42, 120, 2, phase === 3);
+    for (const { x, y, kind } of pads) {
+      if (kind < 2) {
+        box(x - 2, y - 2, 5, 5, ink);
+        via(x, y, kind ? copper : teal);
+        if (kind) via(x + 4, y);
+        else {
+          trace(plane, [x, y + 2, x, y + 5, x + 3, y + 8]);
+          via(x + 3, y + 8, solder);
+        }
+      } else {
+        smd(x, y, kind === 3);
+      }
+    }
+    trace(copper, [tapX, tapY, tapX + 7, tapY], 0, 7);
+    for (const { x, y, pins, lit } of chips) chip(x, y, pins, phase === lit);
+  };
 }
 
 function roots(c, { box, chip, trace, via, smd }, phase) {
@@ -361,6 +386,7 @@ export function mountCircuit(name, { tree, fence, ground, rightCloud }, night = 
   // Sample once per appearance. Keep the first and last frames visible
   // and leave two lit frames between the two 80 ms interruptions.
   const twice = Math.random() < 0.5;
+  const wiring = board === skyBoard ? skyWiring() : null;
   if (!board) c.setTransform(scale, 0, 0, scale, -left * scale, -top * scale);
   if (trunk) {
     c.clip(silhouette);
@@ -374,7 +400,7 @@ export function mountCircuit(name, { tree, fence, ground, rightCloud }, night = 
   function draw(phase) {
     canvas.hidden = twice ? phase === 2 || phase === 5 : phase === 4;
     const kit = parts(c, phase);
-    if (board) return patch(c, kit, board, phase, night);
+    if (board) return patch(c, kit, board, phase, night, wiring);
     c.save();
     c.translate(trunk ? x : fence.x, trunk ? y - 12 - k : fence.y);
     c.scale(1 / scale, 1 / scale);
