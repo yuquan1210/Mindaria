@@ -61,14 +61,39 @@ def check_reading(page, url, output, width):
         if name in ('skyBoard', 'grassBoard'):
             assert board.evaluate("""el => {
                 const r = el.getBoundingClientRect();
+                if (el.height > el.width) {
+                    // Count the cloud pixels covered by actual circuitry, not just its bounds.
+                    const m = document.querySelector('#meadow');
+                    const sky = m.getContext('2d').getImageData(0, 0, m.width, m.height).data;
+                    const ink = el.getContext('2d').getImageData(0, 0, el.width, el.height).data;
+                    const left = Math.round(r.x * m.width / innerWidth);
+                    const top = Math.round(r.y * m.height / innerHeight);
+                    let overlap = 0;
+                    for (let y = 0; y < el.height; y += 3) for (let x = 0; x < el.width; x += 3) {
+                        const i = ((top + y / 3) * m.width + left + x / 3) * 4;
+                        if (ink[(y * el.width + x) * 4 + 3] && sky[i] === 255 && sky[i+1] === 253) overlap++;
+                    }
+                    if (overlap < 30) return false;
+                }
                 return r.x + r.width / 2 >= innerWidth / 2 &&
                     [...document.querySelectorAll('.controls,#titlemark,.welcome>p,.arrival>*')].every(btn => {
                         const b = btn.getBoundingClientRect();
                         return b.bottom < r.top || b.top > r.bottom || b.left > r.right || b.right < r.left;
                     });
             }""")
+            width_px, height_px = board.evaluate('el => [el.width, el.height]')
+            assert height_px > width_px if name == 'skyBoard' else width_px >= 3 * height_px
         shot(name)
         board.evaluate('el => el.remove()')
+    page.evaluate('''() => {
+        document.body.dataset.echo = 'question';
+        const period = document.querySelector('.period');
+        const animation = period.getAnimations({subtree: true})[0];
+        animation.pause();
+        animation.currentTime = 110;
+    }''')
+    shot('question')
+    page.evaluate('delete document.body.dataset.echo')
     click('#theme')
     shot('welcome-night')
     click('#theme')

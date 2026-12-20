@@ -185,123 +185,166 @@ function rails(c, {box, trace, via, smd, chip}, small, phase) {
   }
 }
 
-// Search the right half on the native grid. The reading panels and the
-// sprout take precedence, particularly when the mobile card fills the grass.
-function openingFor(meadow, ground, sky) {
+// Board artwork uses three trace pixels per landscape pixel. Keep the
+// horizontal traces at their native pitch even when a narrow sky crops them.
+const skyBoard = {
+  width: 32, height: 46,
+  blocks: [
+    [15, 1, 8, 5], [10, 4, 11, 6], [19, 6, 9, 8], [8, 9, 15, 9],
+    [4, 12, 9, 4], [13, 15, 12, 14], [24, 17, 6, 5], [5, 19, 17, 10],
+    [1, 22, 5, 4], [21, 24, 7, 10], [26, 28, 5, 3], [9, 27, 11, 11],
+    [4, 32, 9, 4], [17, 31, 7, 10], [12, 37, 7, 8], [22, 37, 5, 2],
+  ],
+  edges: [[4, 13], [30, 20], [1, 24], [28, 32], [12, 42]],
+};
+const grassBoard = {
+  width: 64, height: 18,
+  blocks: [
+    [1, 9, 10, 3], [6, 7, 12, 6], [12, 5, 6, 4], [16, 8, 12, 7],
+    [21, 12, 4, 5], [23, 6, 15, 8], [28, 2, 7, 13], [32, 4, 13, 8],
+    [37, 11, 5, 3], [42, 6, 12, 5], [47, 3, 6, 4], [51, 7, 9, 6],
+    [56, 6, 7, 3], [54, 12, 3, 3],
+  ],
+  edges: [[1, 10], [12, 6], [25, 15], [35, 3], [57, 14], [63, 7]],
+};
+
+function openingFor(meadow, ground, cloud, board) {
   const w = meadow.width, h = meadow.height;
   const sx = innerWidth / w, sy = innerHeight / h;
   const obstacles = [...document.querySelectorAll(
     '.brand,.controls,#titlemark,.welcome>p,.arrival>*,.house,.message,.entrances,footer',
   )].map(el => el.getBoundingClientRect()).filter(r => r.width && r.height);
-  const width = 36, height = 21;
+  const sky = board === skyBoard;
   const minY = sky ? 2 : ground + 16;
-  const maxY = (sky ? Math.floor(h * 0.34) : h - 3) - height;
-  const targetY = Math.round(h * (sky ? 0.12 : 0.84) - height / 2);
-  const targetX = Math.round(w * (sky ? 0.86 : 0.83) - width / 2);
+  const bottom = sky ? Math.floor(h * 0.35) : h - 3;
+  // Aim through one lobe of the actual right cloud, including in the cabin.
+  const targetX = sky ? cloud.x - 5 : w * 0.83;
+  const targetY = sky ? cloud.y - 4 : h * 0.84;
   let best, score = Infinity;
-  for (let x = w - width - 3; x >= (w - width) / 2; x -= 2) {
-    for (let y = minY; y <= maxY; y += 2) {
-      const cost = Math.abs(x - targetX) + Math.abs(y - targetY);
-      if (cost >= score) continue;
-      if (obstacles.some(r => x * sx < r.right + 4 && (x + width) * sx > r.left - 4 &&
-          y * sy < r.bottom + 4 && (y + height) * sy > r.top - 4)) continue;
-      best = { left: x, top: y, width, height };
-      score = cost;
+  for (const size of sky ? [1, 0.8, 0.6, 0.48, 0.36] : [1, 0.75, 0.6]) {
+    const width = Math.round(board.width * size), height = Math.round(board.height * size);
+    const crop = sky ? board.height - height : board.width - width;
+    if (crop >= score) break;
+    for (let x = w - width - 3; x >= (w - width) / 2; x -= 2) {
+      for (let y = minY; y <= bottom - height; y += 2) {
+        const distance = Math.abs(x + width / 2 - targetX) + Math.abs(y + height / 2 - targetY);
+        const missesCloud = sky && (y > cloud.y || y + height < cloud.y - 2 ||
+          x > cloud.x + 19 || x + width < cloud.x - 19);
+        const cost = crop + distance + (missesCloud ? board.height : 0);
+        if (cost >= score) continue;
+        if (obstacles.some(r => x * sx < r.right + 4 && (x + width) * sx > r.left - 4 &&
+            y * sy < r.bottom + 4 && (y + height) * sy > r.top - 4)) continue;
+        best = { left: x, top: y, width, height };
+        score = cost;
+      }
     }
   }
   return best;
 }
 
-// Fixed blocks of missing landscape. Only a few edge rows slip by one
-// scenery pixel. Keep the chips and all connections registered to the grid.
-const skyBlocks = [
-  [5, 6, 22, 9], [18, 4, 13, 9], [2, 9, 6, 4], [28, 6, 6, 5], [8, 15, 8, 2],
-];
-const grassBlocks = [
-  [4, 8, 28, 7], [10, 5, 13, 12], [23, 7, 6, 9], [2, 10, 4, 3], [31, 9, 3, 5],
-];
-
-function patch(c, kit, sky, phase, night) {
+function patch(c, kit, board, phase, night) {
+  const sky = board === skyBoard;
   const slip = [0, 1, 0, -1, 0, 0, 1, 0][phase];
   c.clearRect(0, 0, c.canvas.width, c.canvas.height);
   c.save();
+  // Scale the stepped outline on small screens, cropping only the wiring.
+  const w = c.canvas.width / 3, h = c.canvas.height / 3;
+  const px = x => Math.round(x * w / board.width) * 3;
+  const py = y => Math.round(y * h / board.height) * 3;
   c.beginPath();
-  for (const [x, y, w, h] of sky ? skyBlocks : grassBlocks) c.rect(x * 3, y * 3, w * 3, h * 3);
-  c.rect(3 + slip * 3, 30, 9, 3);
-  c.rect(96, 27, 9 - slip * 3, 3);
+  for (const [x, y, width, height] of board.blocks) {
+    c.rect(px(x), py(y), px(x + width) - px(x), py(y + height) - py(y));
+  }
+  if (slip) {
+    for (const [x, y] of board.edges) c.rect(px(x) + (slip - 1) * 3, py(y), 6, 3);
+  }
   c.clip();
-  kit.box(0, 0, c.canvas.width, c.canvas.height, sky ? (night ? '#102237' : '#123345') : mask);
+  c.translate(-3 * Math.floor((board.width - w) / 2), -3 * Math.floor((board.height - h) / 2));
+  kit.box(0, 0, board.width * 3, board.height * 3, sky ? (night ? '#102237' : '#123345') : mask);
   if (sky) ribbon(kit, phase);
   else roots(c, kit, phase);
   c.restore();
-  if (slip) {
-    c.clearRect(sky ? 15 : 12, 24, 3, 3);
-    c.clearRect(sky ? 84 : 87, 36, 6, 3);
-  }
 }
 
 function ribbon({ chip, trace, via, smd }, phase) {
-  // A staggered ribbon, with a pair of controllers set into the cloud line.
-  for (let i = 0; i < 5; i++) {
-    const y = 29 + i * 3, x = 43 + i * 2;
-    trace(i % 2 ? copper : teal, [2, y, x, y, x + 10, y - 10, 106, y - 10], 0, 7);
+  // Five offset buses cross the cloud horizontally. Fan out around the
+  // controllers instead of turning the traces with the outline.
+  for (const [row, bend, rise] of [[28, 41, 6], [44, 47, -8], [73, 38, -9], [101, 56, 7], [119, 43, -6]]) {
+    for (let i = -2; i <= 2; i++) {
+      const x = bend + i * Math.sign(rise) * 2, y = row + i * 3;
+      trace(i % 2 ? teal : copper, [1, y, x, y, x + Math.abs(rise), y + rise, 95, y + rise], 0, 7);
+    }
   }
-  for (const x of [22, 26, 30, 34]) {
-    trace(solder, [x, 38, x, 44, x + 4, 48]);
-    via(x, 44);
+  for (const [x, y] of [[46, 13], [65, 46], [25, 84], [60, 110]]) {
+    for (let i = 0; i < 3; i++) {
+      trace(plane, [x + i * 4, y - 7, x + i * 4, y]);
+      via(x + i * 4, y, i === 1 ? teal : solder);
+    }
   }
-  trace(teal, [45, 16, 45, 23, 48, 26, 56, 18, 80, 18]);
-  trace(copper, [62, 44, 62, 38, 65, 35, 85, 35, 90, 30]);
-  for (const x of [50, 54, 58]) via(x, 41, teal);
-  for (const x of [83, 87, 91]) via(x, 16, copper);
-  smd(17, 33, true);
-  smd(39, 26, false, copper);
-  smd(64, 33);
-  smd(86, 26, true, copper);
-  chip(32, 35, 4, phase === 2 || phase === 3);
-  chip(74, 25, 4, phase === 4 || phase === 5);
+  for (let i = 0; i < 3; i++) {
+    const y = 77 + 3 * i;
+    trace(i === 1 ? copper : teal, [30, y + 3, 37, y + 3, 40, y, 59, y, 63, y - 4, 94, y - 4]);
+  }
+  trace(solder, [39, 87, 45, 87, 48, 84, 57, 84], 0, 7);
+  for (let i = 0; i < 3; i++) {
+    const x = 45 + 3 * i;
+    trace(i === 1 ? copper : teal, [x, 11, x, 17, x + 3, 20, 72, 20]);
+  }
+  trace(teal, [29, 79, 29, 87, 35, 93, 51, 93, 58, 86, 83, 86]);
+  trace(copper, [43, 50, 51, 58, 74, 58, 80, 52, 93, 52]);
+  trace(teal, [39, 130, 46, 130, 51, 125, 51, 110]);
+  for (const [x, y] of [[35, 15], [54, 22], [63, 26], [19, 39], [41, 56], [79, 68],
+                          [40, 83], [69, 81], [22, 97], [52, 105], [49, 115]]) smd(x, y);
+  chip(58, 34, 4, phase === 4);
+  chip(35, 44, 3, phase === 2);
+  chip(27, 73, 4, phase === 2 || phase === 3);
+  chip(65, 64, 6, phase === 4 || phase === 5);
+  chip(48, 101, 5, phase === 3 || phase === 4);
+  chip(42, 120, 2, phase === 3);
 }
 
 function roots(c, { box, chip, trace, via, smd }, phase) {
-  // The ground has a single buried die. Its copper branches mimic roots.
-  box(38, 24, 28, 19, plane);
+  box(82, 17, 28, 19, plane);
   for (const side of [1, -1]) {
     c.save();
     if (side < 0) {
-      c.translate(c.canvas.width, 0);
+      c.translate(grassBoard.width * 3, 0);
       c.scale(-1, 1);
     }
     for (let i = -2; i <= 2; i++) {
-      const y = 34 + 2 * i, x = 36 + 2 * Math.abs(i), d = Math.abs(i) * 3;
-      trace(i % 2 ? teal : copper, [47, y, x, y, x - d, y + 3 * i, 5, y + 3 * i], 2, 7);
-      via(21, y + 3 * i, i % 2 ? copper : teal);
+      const y = 27 + 2 * i, x = 81 + 2 * Math.abs(i), d = Math.abs(i) * 3;
+      const y2 = y + 3 * i, y3 = y2 + side * 6;
+      trace(i % 2 ? teal : copper, [89, y, x, y, x - d, y2, 56, y2, 50, y3, 2, y3], 1, 7);
+      via(63, y2, i % 2 ? copper : teal);
     }
-    smd(29, 27);
-    smd(31, 40, false, copper);
-    trace(teal, [48, 28, 43, 23, 36, 23, 32, 19]);
-    via(42, 23);
-    chip(25, 34, 2, phase === 5);
+    smd(71, 19);
+    smd(73, 34, false, copper);
+    trace(teal, [90, 21, 85, 16, 78, 16, 74, 12]);
+    via(84, 16);
+    chip(68, 27, 2, phase === 3);
+    chip(39, 27 + side * 6, 3, phase === 5);
+    for (const x of [16, 20, 24]) via(x, 26 + side * 6);
     c.restore();
   }
   for (let i = 0; i < 5; i++) {
-    const x = 50 + i * 2;
-    trace(i % 2 ? copper : teal, [x, 15, x, 48], 0, 3);
-    box(x, 44, 1, 4, solder);
+    const x = 92 + i * 2;
+    trace(i % 2 ? copper : teal, [x, 7, x, 43], 0, 3);
+    box(x, 37, 1, 4, solder);
   }
-  chip(54, 34, 6, phase === 3 || phase === 4);
+  trace(solder, [77, 26, 84, 26], 0, 7);
+  chip(96, 27, 6, phase === 3 || phase === 4);
 }
 
-export function mountCircuit(name, { tree, fence, ground }, night = false) {
+export function mountCircuit(name, { tree, fence, ground, rightCloud }, night = false) {
   const meadow = document.querySelector('#meadow');
   const canvas = document.createElement('canvas');
   canvas.className = 'circuit';
   canvas.setAttribute('aria-hidden', 'true');
-  const patchBoard = name === 'skyBoard' || name === 'grassBoard';
-  const sky = name === 'skyBoard';
+  const board = name === 'skyBoard' ? skyBoard : name === 'grassBoard' ? grassBoard : null;
   const trunk = name === 'tree';
   const { x, y, k, silhouette } = tree;
   const scale = trunk && k >= 18 ? 2 : 3;
-  const area = patchBoard ? openingFor(meadow, ground, sky) : trunk
+  const area = board ? openingFor(meadow, ground, rightCloud, board) : trunk
     ? { left: x - 3, top: y - 12 - 3 * k, width: 2 * k + 3, height: 3 * k + 14 }
     : { left: fence.x - (fence.small ? 24 : 0), top: fence.y - 11, width: fence.small ? 28 : 40, height: 22 };
   if (!area) return null;
@@ -318,7 +361,7 @@ export function mountCircuit(name, { tree, fence, ground }, night = false) {
   // Sample once per appearance. Keep the first and last frames visible
   // and leave two lit frames between the two 80 ms interruptions.
   const twice = Math.random() < 0.5;
-  if (!patchBoard) c.setTransform(scale, 0, 0, scale, -left * scale, -top * scale);
+  if (!board) c.setTransform(scale, 0, 0, scale, -left * scale, -top * scale);
   if (trunk) {
     c.clip(silhouette);
     c.beginPath();
@@ -331,7 +374,7 @@ export function mountCircuit(name, { tree, fence, ground }, night = false) {
   function draw(phase) {
     canvas.hidden = twice ? phase === 2 || phase === 5 : phase === 4;
     const kit = parts(c, phase);
-    if (patchBoard) return patch(c, kit, sky, phase, night);
+    if (board) return patch(c, kit, board, phase, night);
     c.save();
     c.translate(trunk ? x : fence.x, trunk ? y - 12 - k : fence.y);
     c.scale(1 / scale, 1 / scale);

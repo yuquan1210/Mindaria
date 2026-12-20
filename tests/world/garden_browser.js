@@ -49,10 +49,28 @@ async () => {
 
         const air = breeze(document.createElement('canvas'));
         let blocked = false;
-        const events = worldEvents({
+        const createEvents = () => worldEvents({
             night, opening, blocked: () => blocked,
             paintScene: (...args) => paint(canvas, night(), ...args),
         });
+        const seeded = Math.random;
+        if (opening) {
+            // Sample the centre of each first-draw slot. Failed placements
+            // cannot bias this check on the full desktop welcome screen.
+            let questions = 0;
+            for (let slot = 0; slot < 18; slot++) {
+                Math.random = () => (slot + 0.5) / 18;
+                const trial = createEvents();
+                trial.refresh();
+                run([...timers.keys()][0]);
+                if (document.body.dataset.echo === 'question') questions++;
+                trial.destroy();
+                check(!timers.size, 'first-draw timer leak');
+            }
+            check(questions === 4, 'unexpected question weight ' + questions);
+            Math.random = seeded;
+        }
+        const events = createEvents();
         events.refresh();
         const pixels = () => canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
         const anchors = paint(canvas, night());
@@ -60,7 +78,6 @@ async () => {
         check(!mountCircuit('grassBoard', {...anchors, ground: canvas.height}, night()), 'no room for turf');
         check(!document.querySelector('.circuit'), 'failed placement left a layer');
         const circuits = ['tree', 'fence', 'skyBoard', 'grassBoard'];
-        const seeded = Math.random;
         for (const name of circuits) {
             for (const sample of [0.2, 0.8]) {
                 Math.random = () => sample;
@@ -90,6 +107,9 @@ async () => {
         air.active(false);
         check(!wind, 'wind not released');
 
+        const tagline = () => [...document.querySelectorAll('.welcome > p, .period')]
+            .map(el => JSON.stringify(el.getBoundingClientRect())).join();
+        const normal = tagline();
         let last;
         const expected = Object.keys(exhibits).filter(name =>
             !(opening && exhibits[name][2] === 'room') &&
@@ -108,6 +128,12 @@ async () => {
             seen.add(name);
             last = name;
             const frames = [...timers].filter(([, t]) => t.delay < 15000).sort((a, b) => a[1].delay - b[1].delay);
+            if (name === 'question') {
+                const period = document.querySelector('.period');
+                check(opening && normal === tagline(), 'question shifted the tagline');
+                check(frames.length === 1 && frames[0][1].delay === 360, 'question duration');
+                check(getComputedStyle(period, '::before').animationName === 'question-pixels', 'missing ink');
+            }
             const board = document.querySelector('.circuit');
             const circuit = circuits.includes(name);
             check(!!board === circuit, 'wrong circuit layer');
@@ -116,7 +142,7 @@ async () => {
                     'decorative layer intercepts input');
                 check(frames.length === 8 && frames.at(-1)[1].delay === 660, 'changed circuit timing');
                 check(frames.slice(0, 7).every(([, t], i) => t.delay === (i + 1) * 80), 'blink timing');
-                check(board.width <= 160 && board.height <= 200, 'oversized circuit');
+                check(board.width <= 192 && board.height <= 200, 'oversized circuit');
             }
             const states = new Set(), hidden = [];
             for (const [id] of frames) {

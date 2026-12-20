@@ -40,6 +40,7 @@ export function paint(canvas, night, effect = '', phase = 0, starIndex = 0) {
   // Leave space above the wordmark for the displaced edge on short tablets.
   const cloudY = night && narrow && w > h ? 0.14 : narrow ? 0.157 : 0.213;
   const cy = roomTop ? roomTop - 1 : Math.round(h * cloudY);
+  anchors.rightCloud = { x: cx, y: cy };
   // The right star aims at the top of one of the lobes drawn below.
   const [rightX, rim] = roomTop
     ? [mx + 7, my - 3]

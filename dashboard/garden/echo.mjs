@@ -4,7 +4,7 @@ import { fragment, fragments } from './fragments.mjs';
 // All strings are fictional scenery. Never inspect a note to create an effect.
 export const exhibits = {
   tree: ['树的另一半', '树冠内侧翻出铜线，信号沿着树干向上走。'],
-  skyBoard: ['天空的接缝', '右侧天空突然闪出两枚相连的芯片。'],
+  skyBoard: ['天空的接缝', '云层里闪出一列横向走线。'],
   grassBoard: ['草地下的回路', '草地里突然闪出像树根一样分叉的铜线。'],
   ...fragments,
   cloud: ['被剪开的云', '风把同一朵云吹向了两个方向。'],
@@ -21,7 +21,7 @@ export const exhibits = {
   memory: ['记忆的底层', '有些记忆的保存期限是永远。', 'room'],
   graph: ['看不见的线', '关系图还在寻找下一处相遇。', 'room'],
   book: ['书页的背面', '未写的下一页已经占好了位置。', 'room'],
-  question: ['一瞬的疑问', '英文标语末尾的句号，好像变成了问号。'],
+  question: ['一瞬的疑问', '英文标语末尾跳动了几个像素，句号好像变成了问号。'],
 };
 const snippets = {
   flower: ['petal[4].unfold()', 'bloom(spring % 7)', 'daisy.sleep(false)'],
@@ -215,6 +215,8 @@ export function worldEvents({ paintScene, night, opening, blocked }) {
         return true;
       });
       if (strong.length) pool.push(pick(strong));
+      // Four slots when eligible. No extra timer or consecutive questions.
+      if (pool.includes('question')) pool.push('question', 'question', 'question');
       while (pool.length) {
         const [choice] = pool.splice(Math.floor(Math.random() * pool.length), 1);
         if (show(choice)) break;
