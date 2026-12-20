@@ -56,7 +56,7 @@ def check_reading(page, url, output, width):
             const random = Math.random;
             let seed = innerWidth < 600 ? 31 : 978;
             try {
-                if (name === 'skyBoard') Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+                Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
                 mountCircuit(name, anchors).draw(3);
             } finally {
                 Math.random = random;

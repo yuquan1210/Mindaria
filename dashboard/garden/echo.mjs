@@ -3,16 +3,16 @@ import { shifts, shiftFrames } from './weather.mjs';
 import { fragment, fragments } from './fragments.mjs';
 // All strings are fictional scenery. Never inspect a note to create an effect.
 export const exhibits = {
-  tree: ['树的另一半', '树冠内侧翻出铜线，信号沿着树干向上走。'],
-  skyBoard: ['天空的接缝', '云层里闪出一列横向走线。'],
-  grassBoard: ['草地下的回路', '草地里突然闪出像树根一样分叉的铜线。'],
+  tree: ['树的另一半', '半棵树短暂露出密布的铜线和芯片。'],
+  skyBoard: ['天空的接缝', '右云上闪过一条窄窄的电路。'],
+  grassBoard: ['草地下的回路', '草地里突然闪出一长条电路。'],
   ...fragments,
   cloud: ['被剪开的云', '风把同一朵云吹向了两个方向。'],
   ...shifts,
   flower: ['一朵花的记忆', '花瓣知道自己是哪一次春天。'],
   star: ['迟到的星光', '夜空里的一颗星还没收到昨天的光。'],
   title: ['世界种子', '字标下露出最初的种子编号。'],
-  fence: ['栅栏通电', '信号沿木质横梁依次传下去。'],
+  fence: ['栅栏通电', '横梁与立柱上的电路突然通电。'],
   bird: ['雁群导航', '有一只鸟在确认回家的坐标。'],
   peak: ['山的远近', '地平线背后藏着另一层山。'],
   button: ['金手指', '进入小屋的按钮下方露出一排接点。'],

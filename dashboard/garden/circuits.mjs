@@ -56,146 +56,31 @@ function parts(c, phase) {
   return { box, trace, via, smd, chip };
 }
 
-// Local origin at the trunk centre, level with the processor.
-function canopy({box, trace, via, smd, chip}, scale, k, phase) {
-  const radius = k * scale, bottom = (k + 12) * scale;
-  const tip = -Math.floor(radius * 1.22);
-  box(-6, tip - 10, radius * 2, bottom - tip + 14, mask);
-  box(1, tip, 8, bottom - tip, plane);
-  box(10, -12, 17, 24, plane);
-  // Trunk feed and return. The pulse reaches the die before the leaves.
-  for (let i = 0; i < 4; i++) {
-    const x = 2 + 2 * i, y = 25 - 2 * i;
-    trace(i % 2 ? teal : copper, [x, bottom, x, y, x + 9, y - 9, x + 9, 7], 0, 3);
-    box(x, bottom - 5, 1, 5, solder);
-    if (i % 2 === 0) smd(x, bottom - 14, true);
-  }
-  trace(teal, [1, 18, 1, 11, 7, 5, 7, -1]);
-  via(3, 3);
-  via(3, 14, teal);
-  // Stagger the fan-out to keep daylight between adjacent runs.
-  for (let i = 0; i < 5; i++) {
-    const x = 11 + 2 * i, y = -16 - 2 * i, pad = 6 + 3 * i;
-    const top = tip + 3 * i;
-    trace(i % 2 ? teal : copper, [x, -7, x, y, pad, y - (x - pad), pad, top], 3, 7);
-    via(pad, top, phase === 7 ? pulse : copper);
-  }
-  trace(teal, [3, -4, 3, -20, 1, -22, 1, tip + 7]);
-  via(3, -5, teal);
-  smd(6, -16, true);
-  smd(6, -10, true, copper);
-  trace(teal, [22, -19, 22, -33, 19, -36, 19, tip - 1]);
-  trace(copper, [24, -19, 24, -33, 21, -36, 21, tip + 5]);
-  smd(25, -31);
-  smd(25, -28, false, copper);
-  trace(teal, [21, -7, 21, -11, 24, -14]);
-  trace(copper, [25, -15, 29, -15, 33, -19, 33, -24]);
-  via(33, -24);
-  via(26, -22, teal);
-  chip(23, -16, 2, phase === 5);
-  // Pairs of traces skirt the lower driver, with test pads at the edge.
-  const edge = Math.floor(radius * 1.05);
-  for (let i = -2; i <= 2; i++) {
-    const x = 30 - Math.abs(i) * 2, y = 5 * i;
-    trace(i % 2 ? teal : copper, [22, 2 * i, x, 2 * i, x + Math.abs(3 * i), y, edge, y], 3, 7);
-    via(edge, y, phase === 7 ? pulse : teal);
-  }
-  trace(teal, [29, -10, 35, -16, edge - 3, -16]);
-  via(29, -10);
-  via(edge - 3, -16, teal);
-  smd(35, -14);
-  smd(34, 12, false, copper);
-  trace(copper, [32, 10, 32, 15, 26, 21, 26, 27], 3, 6);
-  via(26, 27);
-  trace(teal, [25, 23, 29, 23, 35, 17, edge - 1, 17]);
-  via(edge - 1, 17);
-  trace(copper, [21, 34, 28, 34, 40, 22, edge - 3, 22]);
-  via(edge - 3, 22, teal);
-  trace(teal, [24, 30, 29, 30, 37, 22]);
-  smd(30, 24, true);
-  smd(36, 19);
-  smd(34, 30, false, copper);
-  for (let x = 13; x <= 21; x += 4) {
-    trace(plane, [x, 25, x, 34]);
-    via(x, 34, solder);
-  }
-  trace(teal, [25, 10, 25, 13, 23, 15, 23, 24, 19, 28, 14, 28]);
-  via(14, 28, teal);
-  chip(15, 0, 5, phase === 3 || phase === 4);
-  chip(18, 19, 3, phase === 5);
-  smd(9, 23, true);
-  smd(11, 30);
-}
-
-// Three fine pixels per landscape pixel. The compact return bends up from
-// the post so its contacts stay visible above the welcome card.
-function rails(c, {box, trace, via, smd, chip}, small, phase) {
-  const bays = small ? 1 : 3;
-
+// The rail and posts are one continuous cutout. On phones the last
+// complete post has a short return above it, clear of the welcome card.
+function clipFence(c, small) {
+  const left = small ? 36 : 0, bays = small ? 1 : 3;
+  c.beginPath();
+  c.rect(left, 33, bays * 36 + 12, 21);
+  for (let i = 0; i <= bays; i++) c.rect(left + i * 36, 27, 12, 39);
   if (small) {
-    box(-66, -30, 75, 9, mask);
-    box(0, -24, 9, 27, mask);
-    for (let i = 0; i < 3; i++) {
-      const y = -28 + 3 * i, x = 7 - 3 * i;
-      trace(i === 1 ? teal : copper, [-66, y, x - 4, y, x, y + 4, x, 0], 0, 5);
-    }
-    for (let i = 0; i < 3; i++) {
-      const tap = -66 + i * 24;
-      box(tap - 6, -33, 15, 15, mask);
-      chip(tap + 1, -26, 3, phase === i + 1);
-      box(tap - 1, -28, 5, 5, phase === i + 1 ? pulse : teal);
-      box(tap, -27, 3, 3, phase === i + 1 ? copper : plane);
-      smd(tap + 10, -27, true, copper);
-    }
-    // Turn back down the rail instead of cutting off a chip at the screen edge.
-    c.translate(12, 0);
-    c.scale(-1, 1);
+    c.rect(6, 3, 75, 9);
+    c.rect(72, 9, 9, 27);
+    for (let i = 0; i < 3; i++) c.rect(i * 24, 0, 15, 15);
   }
-  box(0, 0, bays * 36 + 12, 21, mask);
-  for (let i = 0; i < bays; i++) {
-    const x = 36 * i;
-    const start = small ? 4 : i * 2;
-    trace(copper, [x + 6, 4, x + 15, 4, x + 17, 2, x + 30, 2, x + 32, 4, x + 42, 4], start, start + 3);
-    trace(teal, [x + 6, 16, x + 16, 16, x + 18, 18, x + 30, 18, x + 32, 16, x + 42, 16]);
-    trace(teal, [x + 10, 7, x + 14, 7, x + 17, 10, x + 31, 10, x + 34, 7, x + 38, 7]);
-    via(x + 14, 12);
-    via(x + 33, 11, teal);
-    smd(x + 16, 5);
-    smd(x + 28, 13, false, copper);
-    smd(x + 29, 5, false, ink);
-    chip(x + 24, 10, 3, phase === start + 2);
-    if (i === 1) box(x + 22, 12, 5, 1, copper);
-  }
-  for (let i = 0; i <= bays; i++) {
-    const x = i * 36, active = phase === (small ? 4 + i * 3 : i * 2 + 1);
-    box(x, -6, 12, 39, ink);
-    box(x + 1, -5, 10, 36, plane);
-    box(x, 4, 12, 1, copper);
-    box(x, 16, 12, 1, teal);
-    trace(copper, [x + 4, 0, x + 4, 7, x + 7, 10, x + 7, 25]);
-    trace(teal, [x + 2, 7, x + 2, 21, x + 5, 24, x + 5, 30]);
-    box(x + 2, -4, 8, 6, active ? pulse : teal);
-    box(x + 3, -3, 6, 4, active ? copper : ink);
-    box(x + 4, -2, 4, 2, active ? pulse : teal);
-    via(x + 7, 25);
-    smd(x + 4, 19);
-    box(x + 4, 9, 6, 6, ink);
-    box(x + 5, 10, 4, 4, active ? pulse : i === bays ? copper : teal);
-    for (let pin = 2; pin < 11; pin += 3) box(x + pin, 28, 2, 3, copper);
-  }
+  c.clip();
 }
 
-// Board artwork uses three trace pixels per landscape pixel. Keep the
-// horizontal traces at their native pitch even when a narrow sky crops them.
+// All outlines use landscape pixels. The board underneath keeps its fine
+// pixel pitch when the available space changes.
 const skyBoard = {
-  width: 22, height: 46,
+  width: 14, height: 34,
   blocks: [
-    [10, 1, 6, 5], [7, 4, 7, 6], [13, 6, 6, 8], [6, 9, 10, 9],
-    [3, 12, 6, 4], [9, 15, 8, 14], [16, 17, 5, 5], [4, 19, 11, 10],
-    [1, 22, 4, 4], [14, 24, 5, 10], [18, 28, 3, 3], [6, 27, 8, 11],
-    [3, 32, 6, 4], [12, 31, 5, 10], [8, 37, 5, 8], [15, 37, 4, 2],
+    [5, 1, 6, 5], [3, 3, 7, 10], [8, 6, 4, 9], [2, 10, 5, 8],
+    [5, 13, 6, 17], [1, 16, 12, 4], [3, 18, 6, 10], [10, 22, 2, 4],
+    [2, 25, 4, 5], [4, 29, 6, 4],
   ],
-  edges: [[3, 13], [21, 20], [1, 24], [19, 32], [8, 42]],
+  edges: [[3, 6], [12, 11], [1, 18], [11, 27], [4, 31]],
 };
 const grassBoard = {
   width: 64, height: 18,
@@ -242,11 +127,8 @@ function openingFor(meadow, ground, cloud, board) {
   return best;
 }
 
-function patch(c, kit, board, phase, night, wiring) {
-  const sky = board === skyBoard;
+function clipPatch(c, board, phase) {
   const slip = [0, 1, 0, -1, 0, 0, 1, 0][phase];
-  c.clearRect(0, 0, c.canvas.width, c.canvas.height);
-  c.save();
   // Scale the stepped outline on small screens, cropping only the wiring.
   const w = c.canvas.width / 3, h = c.canvas.height / 3;
   const px = x => Math.round(x * w / board.width) * 3;
@@ -259,17 +141,11 @@ function patch(c, kit, board, phase, night, wiring) {
     for (const [x, y] of board.edges) c.rect(px(x) + (slip - 1) * 3, py(y), 6, 3);
   }
   c.clip();
-  c.translate(-3 * Math.floor((board.width - w) / 2), -3 * Math.floor((board.height - h) / 2));
-  kit.box(0, 0, board.width * 3, board.height * 3, sky ? (night ? '#102237' : '#123345') : mask);
-  if (sky) wiring(kit, phase);
-  else roots(c, kit, phase);
-  c.restore();
 }
 
 // Lay out a rectangular PCB once per appearance. Its buses and components
 // continue through the mask, so a cut edge can cross a chip or an entire bus.
-function skyWiring() {
-  const w = skyBoard.width * 3, h = skyBoard.height * 3;
+function makeWiring(w, h, centerX, centerY) {
   const rand = n => Math.floor(Math.random() * n);
   const traces = [], chips = [], pads = [];
   const metals = [teal, copper, plane, '#389d98', '#c68948', '#287875'];
@@ -291,14 +167,21 @@ function skyWiring() {
   }
   // Keep a short live track in view even in the smallest crop. Leave room
   // for its signal to run beside a package instead of across its face.
-  const tapX = w / 2 - 5 + rand(4), tapY = h / 2 - 8 + rand(16);
-  for (let y = rand(12); y < h + 8; y += 15 + rand(13)) {
-    const pins = 2 + rand(5), clearance = pins + 4;
-    let x = 7 + rand(w - 14);
-    if (Math.abs(y - tapY) < clearance && x > tapX - clearance && x < tapX + 7 + clearance) {
-      x = x < tapX + 4 ? tapX - clearance : tapX + 7 + clearance;
+  const tapX = centerX - 4 + (w < 24 ? 0 : rand(3) - 1);
+  const tapY = centerY - 3 + rand(7);
+  // Populate wide boards across their full span, staggering the packages
+  // independently in each column before the landscape clips the artwork.
+  const columns = Math.max(1, Math.round(w / 55));
+  const span = Math.floor(w / columns);
+  for (let col = 0; col < columns; col++) {
+    for (let y = rand(15); y < h + 8; y += 15 + rand(13)) {
+      const pins = 2 + rand(5), clearance = pins + 4;
+      let x = col * span + 7 + rand(span - 14);
+      if (Math.abs(y - tapY) < clearance && x > tapX - clearance && x < tapX + 7 + clearance) {
+        x = x < tapX + 4 ? tapX - clearance : tapX + 7 + clearance;
+      }
+      chips.push({ x, y, pins, lit: rand(8) });
     }
-    chips.push({ x, y, pins, lit: rand(8) });
   }
   for (let y = rand(4); y < h; y += 5 + rand(4)) {
     for (let x = rand(19); x < w; x += 15 + rand(14)) {
@@ -328,38 +211,6 @@ function skyWiring() {
   };
 }
 
-function roots(c, { box, chip, trace, via, smd }, phase) {
-  box(82, 17, 28, 19, plane);
-  for (const side of [1, -1]) {
-    c.save();
-    if (side < 0) {
-      c.translate(grassBoard.width * 3, 0);
-      c.scale(-1, 1);
-    }
-    for (let i = -2; i <= 2; i++) {
-      const y = 27 + 2 * i, x = 81 + 2 * Math.abs(i), d = Math.abs(i) * 3;
-      const y2 = y + 3 * i, y3 = y2 + side * 6;
-      trace(i % 2 ? teal : copper, [89, y, x, y, x - d, y2, 56, y2, 50, y3, 2, y3], 1, 7);
-      via(63, y2, i % 2 ? copper : teal);
-    }
-    smd(71, 19);
-    smd(73, 34, false, copper);
-    trace(teal, [90, 21, 85, 16, 78, 16, 74, 12]);
-    via(84, 16);
-    chip(68, 27, 2, phase === 3);
-    chip(39, 27 + side * 6, 3, phase === 5);
-    for (const x of [16, 20, 24]) via(x, 26 + side * 6);
-    c.restore();
-  }
-  for (let i = 0; i < 5; i++) {
-    const x = 92 + i * 2;
-    trace(i % 2 ? copper : teal, [x, 7, x, 43], 0, 3);
-    box(x, 37, 1, 4, solder);
-  }
-  trace(solder, [77, 26, 84, 26], 0, 7);
-  chip(96, 27, 6, phase === 3 || phase === 4);
-}
-
 export function mountCircuit(name, { tree, fence, ground, rightCloud }, night = false) {
   const meadow = document.querySelector('#meadow');
   const canvas = document.createElement('canvas');
@@ -386,9 +237,14 @@ export function mountCircuit(name, { tree, fence, ground, rightCloud }, night = 
   // Sample once per appearance. Keep the first and last frames visible
   // and leave two lit frames between the two 80 ms interruptions.
   const twice = Math.random() < 0.5;
-  const wiring = board === skyBoard ? skyWiring() : null;
-  if (!board) c.setTransform(scale, 0, 0, scale, -left * scale, -top * scale);
+  const base = board === skyBoard ? (night ? '#102237' : '#123345') : mask;
+  const landscape = () => c.setTransform(scale, 0, 0, scale, -left * scale, -top * scale);
+  // Anchor a live trace on the visible crown, rail or centre of the patch.
+  let cx = Math.floor(canvas.width / 2), cy = Math.floor(canvas.height / 2);
   if (trunk) {
+    cx = Math.round((3 + k * 0.5) * scale);
+    cy = 2 * k * scale;
+    landscape();
     c.clip(silhouette);
     c.beginPath();
     for (let j = 0; j <= 12 + 3 * k; j += 5) {
@@ -396,22 +252,30 @@ export function mountCircuit(name, { tree, fence, ground, rightCloud }, night = 
       c.rect(x + dx, y - j - 4, k * 2, 5);
     }
     c.clip();
+    c.resetTransform();
+  } else if (!board) {
+    clipFence(c, fence.small);
+    cx = fence.small ? 54 : 60;
+    cy = 43;
   }
+  const wiring = makeWiring(canvas.width, canvas.height, cx, cy);
   function draw(phase) {
     canvas.hidden = twice ? phase === 2 || phase === 5 : phase === 4;
     const kit = parts(c, phase);
-    if (board) return patch(c, kit, board, phase, night, wiring);
     c.save();
-    c.translate(trunk ? x : fence.x, trunk ? y - 12 - k : fence.y);
-    c.scale(1 / scale, 1 / scale);
-    if (trunk) canopy(kit, scale, k, phase);
-    else rails(c, kit, fence.small, phase);
-    c.restore();
-    if (!trunk) {
+    if (board) {
+      c.clearRect(0, 0, canvas.width, canvas.height);
+      clipPatch(c, board, phase);
+    }
+    kit.box(0, 0, canvas.width, canvas.height, base);
+    wiring(kit, phase);
+    if (!trunk && !board) {
+      // The foreground tree still occludes the fence.
+      landscape();
       c.globalCompositeOperation = 'destination-out';
       c.fill(silhouette);
-      c.globalCompositeOperation = 'source-over';
     }
+    c.restore();
   }
   return { draw, destroy };
 }
