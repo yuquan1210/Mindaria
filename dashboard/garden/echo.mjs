@@ -1,3 +1,4 @@
+import { mountCircuit } from './circuits.mjs';
 import { shifts, shiftFrames } from './weather.mjs';
 import { fragment, fragments } from './fragments.mjs';
 // All strings are fictional scenery. Never inspect a note to create an effect.
@@ -39,7 +40,7 @@ const controls = {
   book: '[data-open="list"]',
 };
 const pick = (items) => items[Math.floor(Math.random() * items.length)];
-const terrain = ['tree', 'cloud', 'fence', ...Object.keys(shifts)];
+const terrain = ['cloud', ...Object.keys(shifts)];
 export const nextDelay = () => 15000 + Math.floor(Math.random() * 10001);
 
 // A label must fit beside a real scene point or control. Skip obscured points.
@@ -128,7 +129,7 @@ export function worldEvents({ paintScene, night, opening, blocked }) {
     running = '',
     last = '',
     timers = [],
-    removeFragment;
+    removeOverlay;
   let nextStar = 0,
     restoreTerrain;
   function finishAfter(duration) {
@@ -139,8 +140,8 @@ export function worldEvents({ paintScene, night, opening, blocked }) {
     );
   }
   function clear() {
-    removeFragment?.();
-    removeFragment = null;
+    removeOverlay?.();
+    removeOverlay = null;
     timers.forEach(clearTimeout);
     timers = [];
     restoreTerrain?.();
@@ -153,7 +154,7 @@ export function worldEvents({ paintScene, night, opening, blocked }) {
     if (snippets[name] && !place(name, anchors)) return false;
     const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
     const sliced = Object.hasOwn(fragments, name);
-    if (sliced) removeFragment = fragment(name, night(), anchors.ground);
+    if (sliced) removeOverlay = fragment(name, night(), anchors.ground);
     if (terrain.includes(name)) {
       // Chrome can dither gradients differently on a repaint. Restore the
       // original pixels exactly and release the snapshot after this effect.
@@ -164,6 +165,16 @@ export function worldEvents({ paintScene, night, opening, blocked }) {
     }
     running = last = name;
     document.body.dataset.echo = name;
+    if (name === 'tree' || name === 'fence') {
+      const circuit = mountCircuit(name, anchors);
+      removeOverlay = circuit.destroy;
+      circuit.draw(still ? 3 : 0);
+      if (!still) {
+        for (let i = 1; i <= 7; i++) timers.push(setTimeout(() => circuit.draw(i), i * 80));
+        finishAfter(660);
+      }
+      return true;
+    }
     if (Object.hasOwn(shifts, name)) {
       // Choose once for the whole sequence, including every overlapping frame.
       const star = nextStar;
@@ -178,20 +189,13 @@ export function worldEvents({ paintScene, night, opening, blocked }) {
       return true;
     }
     const cloud = name === 'cloud';
-    if (terrain.includes(name)) {
+    if (cloud) {
       paintScene(name, still ? 1 : 0);
       if (!still) {
-        const count = cloud ? 3 : 7;
-        const step = cloud ? 85 : 80;
-        for (let i = 1; i <= count; i++) {
-          timers.push(setTimeout(() => paintScene(name, i), i * step));
-        }
+        for (let i = 1; i <= 3; i++) timers.push(setTimeout(() => paintScene(name, i), i * 85));
       }
     }
-    if (!still) {
-      const duration = name === 'question' ? 360 : cloud ? 440 : sliced ? 480 : terrain.includes(name) ? 660 : 840;
-      finishAfter(duration);
-    }
+    if (!still) finishAfter(name === 'question' ? 360 : cloud ? 440 : sliced ? 480 : 840);
     return true;
   }
   function randomEvent() {

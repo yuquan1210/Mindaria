@@ -4,7 +4,7 @@ export function paint(canvas, night, effect = '', phase = 0, starIndex = 0) {
   const unit = innerWidth < 650 ? 3 : 4;
   const w = (canvas.width = Math.ceil(innerWidth / unit));
   const h = (canvas.height = Math.ceil(innerHeight / unit));
-  let c = canvas.getContext('2d', { willReadFrequently: true });
+  const c = canvas.getContext('2d', { willReadFrequently: true });
   const wind = { grass: [], crowns: [], lights: [] };
   const anchors = { star: [], flower: [], bird: [], peak: [], wind };
   const opening = document.body.classList.contains('opening');
@@ -17,8 +17,10 @@ export function paint(canvas, night, effect = '', phase = 0, starIndex = 0) {
     anchors[name].push({ x: ((x + 0.5) * innerWidth) / w, y: ((y + 0.5) * innerHeight) / h });
   let seed = 47;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let silhouette;
   const rect = (x, y, a, b, col) => {
     c.fillStyle = col;
+    silhouette?.rect(Math.round(x), Math.round(y), Math.round(a), Math.round(b));
     c.fillRect(Math.round(x), Math.round(y), Math.round(a), Math.round(b));
   };
   const color = (a, b) => (night ? b : a);
@@ -254,37 +256,7 @@ export function paint(canvas, night, effect = '', phase = 0, starIndex = 0) {
     rect(x + 1, y - 3, 2, 11, color('#e5ac72', '#997773'));
     rect(x, y - 3, 4, 1, color('#ffe0a7', '#d19c82'));
   }
-  const trace = (col, x, y, a = 1, b = 1) => rect(x, y, a, b, col);
-  // The wood opens up for a moment. The contacts still follow the fence posts.
-  if (effect === 'fence') {
-    const small = w <= 195 || roomTop;
-    const x = small ? Math.floor((w - 10) / 12) * 12 : Math.floor((w * 0.12) / 12) * 12,
-      y = ground + 3;
-    const width = small ? 12 : 36;
-    if (small) {
-      // Keep the circuit visible above the narrow welcome card.
-      trace('#183e43', x - 22, y - 10, 25, 3);
-      trace('#183e43', x, y - 9, 3, 11);
-      trace('#80fce0', x + 1, y - 9, 1, 9);
-      trace('#eec66f', x - 22, y - 9, 22);
-      for (let n = 0; n < 3; n++) {
-        trace('#163940', x - 24 + n * 8, y - 11, 5, 5);
-        trace(n === phase ? '#fef2a3' : '#6adfc7', x - 23 + n * 8, y - 10, 3, 3);
-      }
-    }
-    trace('#253e43', x, y, width + 4, 7);
-    for (let j = 0; j < width; j += 12) {
-      trace('#b59951', x + j, y + 1, 12, 1);
-      trace('#62dacf', x + j, y + 5, 12, 1);
-      trace('#173134', x + j, y - 2, 4, 13);
-      trace('#77fae1', x + j + 1, y - 1, 2, 2);
-      trace('#dfae55', x + j + 1, y + 2, 1, 7);
-      trace('#fff1a6', x + j + 4 + phase * 2, y + 1, 3, 1);
-    }
-    trace('#073c41', x + width, y - 2, 4, 12);
-    trace('#ffde74', x + width + 1, y + 5, 2, 2);
-  }
-  function tree(x, y, k, opened = false) {
+  function tree(x, y, k) {
     const dir = x < w / 2 ? 1 : -1;
     if (roomTop && compact) {
       // The phone's message hides the base of the tree. A leaf can still
@@ -292,13 +264,8 @@ export function paint(canvas, night, effect = '', phase = 0, starIndex = 0) {
       wind.crowns.push([Math.round(w * 0.59), ground - 8, 7, dir]);
     } else wind.crowns.push([Math.round(x + dir * k * 0.78), Math.round(y - 10 - k), k + 12, dir]);
     oval(x, y + 1, k + 3, 3, color('#80b05e', '#284859'));
-    const base = c;
-    if (opened) {
-      const layer = document.createElement('canvas');
-      layer.width = w;
-      layer.height = h;
-      c = layer.getContext('2d');
-    }
+    // Reuse the actual painted pixels for the PCB cutout and fence occlusion.
+    if (dir === 1) silhouette = new Path2D();
     const leaves = night
       ? ['#162e4a', '#20475e', '#346068', '#527772']
       : ['#357560', '#509454', '#80b94c', '#b5d65b'];
@@ -320,75 +287,22 @@ export function paint(canvas, night, effect = '', phase = 0, starIndex = 0) {
       for (let j = 0; j < 15; j++)
         rect(a + (rand() - 0.5) * n * 1.3, b - rand() * n * 0.65, 3, 2, leaves[(j % 2) + 2]);
     }
-    if (opened) {
-      c.globalCompositeOperation = 'source-atop';
-      c.beginPath();
-      for (let j = 0; j <= 12 + 3 * k; j += 5) {
-        const dx = [0, -2, 1, -1, 0, 2][(j / 5) % 6];
-        c.rect(x + dx, y - j - 4, k * 2, 5);
-      }
-      c.clip();
-      rect(x - 4, y - 12 - 3 * k, k * 2, 14 + 3 * k, '#174944');
-      circuits(x, y, k);
-      base.drawImage(c.canvas, 0, 0);
-      c = base;
+    if (silhouette) {
+      anchors.tree = { x, y, k, silhouette };
+      silhouette = null;
     }
   }
-  // Retain the silhouette of the actual tree, including the small mobile version.
-  // Only the inward-facing half changes, cut along a stepped seam.
   const radius = compact ? 13 : Math.min(22, Math.floor(w * 0.065));
   const tx = compact ? 4 : Math.round(w * 0.04),
     ty = ground + (compact ? 8 : 24);
-  tree(tx, ty, radius, effect === 'tree');
+  // Use the last fully visible post on phones, or the first one clear of the crown.
+  const small = compact || !!roomTop;
+  const post = small
+    ? Math.floor((w - 4) / 12)
+    : Math.max(Math.floor(w * 0.12 / 12), Math.ceil((tx + radius - 2) / 12));
+  anchors.fence = { x: post * 12, y: ground + 3, small };
+  tree(tx, ty, radius);
   if (!compact) tree(w * 0.968, ground + 18, rightRadius);
-  function circuits(x, y, k) {
-    const r = Math.floor(k * 0.54);
-    const hub = Math.round(y - 12 - k);
-    const teal = '#59d3c0',
-      amber = '#f4bc65',
-      pulse = '#ffffbe';
-    // A central bus climbs through the trunk. Branches fan out into the canopy.
-    for (let n = 0; n < 4; n++) {
-      const u = x + 1 + n * 3;
-      const top = hub - Math.round(k * 1.4) + n * 3;
-      rect(u, top, 1, hub - top - 3, n % 2 ? amber : teal);
-      rect(u - 1, top, 3, 3, '#183443');
-      rect(u, top + 1, 1, 1, phase % 4 === n ? pulse : amber);
-      rect(u, hub + 3, 1, y - hub - 3, n % 2 ? teal : amber);
-      if (n < 2) rect(u, y - 3 - (phase % 4) * 2, 1, 2, pulse);
-    }
-    for (let j = -3; j <= 3; j++) {
-      const v = hub + 3 * j;
-      const end = x + Math.floor(k * (1.12 - 0.085 * Math.abs(j))) + (j % 2 === 0 ? 1 : 0);
-      const dy = j < 0 ? -1 : 1;
-      const hue = j % 2 === 0 ? teal : amber;
-      rect(x + 3, v, end - x - 5, 1, hue);
-      rect(end - 2, v + dy, 1, 1, hue);
-      rect(end - 1, v + dy * 2, 4, 1, hue);
-      rect(end + 1, v + dy * 2 - 1, 3, 3, '#19303b');
-      rect(end + 2, v + dy * 2, 1, 1, j + 3 === phase % 7 ? pulse : hue);
-      rect(x + 4 + ((phase * 3 + j + 4) % Math.max(1, end - x - 6)), v, 2, 1, pulse);
-    }
-    const left = x + Math.floor(k * 0.19),
-      top = hub - 4;
-    for (let n = 0; n < 4; n++) {
-      rect(left - 2, top + n * 2 + 1, 13, 1, amber);
-      rect(left + 1 + n * 2, top - 2, 1, 13, amber);
-    }
-    rect(left, top, 9, 9, '#09202f');
-    rect(left + 1, top + 1, 7, 7, '#3b8580');
-    rect(left + 2, top + 2, 5, 5, '#132f43');
-    rect(left + 3, top + 3, 3, 3, phase % 3 === 1 ? pulse : teal);
-    rect(left + 7, top + 1, 1, 1, pulse);
-    // Secondary components and a branching trace above the processor.
-    rect(x + r, hub - 14, 1, 7, teal);
-    rect(x + r + 1, hub - 15, 3, 1, teal);
-    rect(x + r + 4, hub - 18, 1, 4, teal);
-    rect(x + r + 3, hub - 19, 3, 3, amber);
-    rect(x + r + 4, hub - 18, 1, 1, '#113440');
-    rect(x + 3, hub + 12, 6, 4, '#0e2932');
-    for (let j = 0; j < 3; j++) rect(x + 4 + j * 2, hub + 13, 1, 2, j === phase % 3 ? pulse : teal);
-  }
   for (let i = 0; i < (w * h) / 165; i++) {
     const x = rand() * w,
       y = ground + 13 + rand() * (h - ground - 12);

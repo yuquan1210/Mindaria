@@ -80,8 +80,22 @@ async () => {
             seen.add(name);
             last = name;
             const frames = [...timers].filter(([, t]) => t.delay < 15000).sort((a, b) => a[1].delay - b[1].delay);
-            for (const [id] of frames) if (timers.has(id)) run(id);
-            check(!document.querySelector('.fragment,.leak,[data-echo]'), 'lingering effect ' + name);
+            const board = document.querySelector('.circuit');
+            const circuit = name === 'tree' || name === 'fence';
+            check(!!board === circuit, 'wrong circuit layer');
+            if (board) {
+                check(board.getAttribute('aria-hidden') === 'true' && getComputedStyle(board).pointerEvents === 'none',
+                    'decorative layer intercepts input');
+                check(frames.length === 8 && frames.at(-1)[1].delay === 660, 'changed circuit timing');
+                check(board.width <= 160 && board.height <= 200, 'oversized circuit');
+            }
+            const states = new Set();
+            for (const [id] of frames) {
+                if (board) states.add(board.toDataURL());
+                if (timers.has(id)) run(id);
+            }
+            if (board) check(states.size === 8, 'signal stopped on ' + name);
+            check(!document.querySelector('.fragment,.circuit,.leak,[data-echo]'), 'lingering effect ' + name);
             check(timers.size === 1, 'timer leak ' + name);
             if (seen.size === expected.length) break;
         }

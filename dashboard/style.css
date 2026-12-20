@@ -58,7 +58,8 @@ body {
   min-height: 100svh;
 }
 #meadow,
-#air {
+#air,
+.circuit {
   pointer-events: none;
   position: fixed;
   inset: 0;

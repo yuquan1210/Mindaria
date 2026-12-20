@@ -46,6 +46,20 @@ def check_reading(page, url, output, width):
 
     page.goto(url)
     shot('welcome')
+    # Freeze only the decorative circuit in the isolated test page.
+    for name in ('tree', 'fence'):
+        page.evaluate('''async name => {
+            const {paint} = await import('/garden/meadow.mjs');
+            const {mountCircuit} = await import('/garden/circuits.mjs');
+            const anchors = paint(document.querySelector('#meadow'), false);
+            const board = mountCircuit(name, anchors);
+            board.draw(3);
+        }''', name)
+        board = page.locator('.circuit')
+        if name == 'fence':
+            expect(board).to_be_in_viewport(ratio=1)
+        shot(name)
+        board.evaluate('el => el.remove()')
     click('#theme')
     shot('welcome-night')
     click('#theme')
