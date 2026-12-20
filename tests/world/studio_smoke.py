@@ -47,7 +47,7 @@ def check_reading(page, url, output, width):
     page.goto(url)
     shot('welcome')
     # Freeze only the decorative circuit in the isolated test page.
-    for name in ('tree', 'fence'):
+    for name in ('tree', 'fence', 'skyBoard', 'grassBoard'):
         page.evaluate('''async name => {
             const {paint} = await import('/garden/meadow.mjs');
             const {mountCircuit} = await import('/garden/circuits.mjs');
@@ -56,8 +56,17 @@ def check_reading(page, url, output, width):
             board.draw(3);
         }''', name)
         board = page.locator('.circuit')
-        if name == 'fence':
+        if name != 'tree':
             expect(board).to_be_in_viewport(ratio=1)
+        if name in ('skyBoard', 'grassBoard'):
+            assert board.evaluate("""el => {
+                const r = el.getBoundingClientRect();
+                return r.x + r.width / 2 >= innerWidth / 2 &&
+                    [...document.querySelectorAll('.controls,#titlemark,.welcome>p,.arrival>*')].every(btn => {
+                        const b = btn.getBoundingClientRect();
+                        return b.bottom < r.top || b.top > r.bottom || b.left > r.right || b.right < r.left;
+                    });
+            }""")
         shot(name)
         board.evaluate('el => el.remove()')
     click('#theme')
@@ -447,9 +456,9 @@ def check_garden(browser, url):
         for _ in range(2):
             seen.update(page.evaluate(exercise))
             page.click('#theme')
-    assert len(seen) == 24, seen
+    assert len(seen) == 26, seen
     page.close()
-    print('8 replies, 24 anomalies, idle scheduling and cleanup', flush=True)
+    print('8 replies, 26 anomalies, idle scheduling and cleanup', flush=True)
 
 
 def main():

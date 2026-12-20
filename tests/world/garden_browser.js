@@ -3,6 +3,7 @@
 async () => {
     const {worldEvents, exhibits} = await import('/garden/echo.mjs');
     const {paint} = await import('/garden/meadow.mjs');
+    const {mountCircuit} = await import('/garden/circuits.mjs');
     const {mountPip, playReply, replies} = await import('/garden/replies.mjs');
     const {breeze} = await import('/garden/weather.mjs');
     const opening = document.body.classList.contains('opening');
@@ -56,6 +57,8 @@ async () => {
         const pixels = () => canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
         const anchors = paint(canvas, night());
         const baseline = pixels();
+        check(!mountCircuit('grassBoard', {...anchors, ground: canvas.height}, night()), 'no room for turf');
+        check(!document.querySelector('.circuit'), 'failed placement left a layer');
         air.update(canvas, anchors.wind, night());
         air.active(true);
         check(wind, 'wind stopped');
@@ -81,7 +84,8 @@ async () => {
             last = name;
             const frames = [...timers].filter(([, t]) => t.delay < 15000).sort((a, b) => a[1].delay - b[1].delay);
             const board = document.querySelector('.circuit');
-            const circuit = name === 'tree' || name === 'fence';
+            const flicker = name === 'tree' || name === 'fence';
+            const circuit = flicker || name === 'skyBoard' || name === 'grassBoard';
             check(!!board === circuit, 'wrong circuit layer');
             if (board) {
                 check(board.getAttribute('aria-hidden') === 'true' && getComputedStyle(board).pointerEvents === 'none',
@@ -91,7 +95,12 @@ async () => {
             }
             const states = new Set();
             for (const [id] of frames) {
-                if (board) states.add(board.toDataURL());
+                if (board) {
+                    const blink = flicker && states.size === 4;
+                    check((board.getClientRects().length === 0) === blink, 'wrong blink on ' + name);
+                    if (blink) check(frames[3][1].delay === 320 && frames[4][1].delay === 400, 'blink timing');
+                    states.add(board.toDataURL());
+                }
                 if (timers.has(id)) run(id);
             }
             if (board) check(states.size === 8, 'signal stopped on ' + name);

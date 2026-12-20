@@ -4,6 +4,8 @@ import { fragment, fragments } from './fragments.mjs';
 // All strings are fictional scenery. Never inspect a note to create an effect.
 export const exhibits = {
   tree: ['树的另一半', '树冠内侧翻出铜线，信号沿着树干向上走。'],
+  skyBoard: ['天空的接缝', '一小块天空裂开，露出云层背后的两枚芯片。'],
+  grassBoard: ['草地下的回路', '草皮松开一角，底下的铜线像树根一样分开。'],
   ...fragments,
   cloud: ['被剪开的云', '风把同一朵云吹向了两个方向。'],
   ...shifts,
@@ -163,10 +165,12 @@ export function worldEvents({ paintScene, night, opening, blocked }) {
       const frame = ctx.getImageData(0, 0, sky.width, sky.height);
       restoreTerrain = () => ctx.putImageData(frame, 0, 0);
     }
+    const wired = ['tree', 'fence', 'skyBoard', 'grassBoard'].includes(name);
+    const circuit = wired && mountCircuit(name, anchors, night());
+    if (wired && !circuit) return false;
     running = last = name;
     document.body.dataset.echo = name;
-    if (name === 'tree' || name === 'fence') {
-      const circuit = mountCircuit(name, anchors);
+    if (circuit) {
       removeOverlay = circuit.destroy;
       circuit.draw(still ? 3 : 0);
       if (!still) {

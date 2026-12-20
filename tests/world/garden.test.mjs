@@ -24,8 +24,8 @@ test('eight reactions, two 5% rare choices only after ordinary reactions or at f
     }
 });
 
-test('24 anomalies, six fragments, next idle event in 15–25s', t => {
-    assert.equal(Object.keys(exhibits).length, 24);
+test('26 anomalies, six fragments, next idle event in 15–25s', t => {
+    assert.equal(Object.keys(exhibits).length, 26);
     assert.equal(Object.keys(fragments).length, 6);
     for (const name of Object.keys(fragments)) assert.ok(name in exhibits);
     const samples = [0, .5, .9999999];
