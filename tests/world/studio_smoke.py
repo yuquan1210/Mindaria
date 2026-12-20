@@ -59,6 +59,7 @@ def check_reading(page, url, output, width):
     click('[data-open=memory]')
     expect(page.locator('#profile-text')).to_be_visible()
     expect(page.locator('#heading')).to_have_text('观察室')
+    expect(page.locator('[data-pick="0"]')).to_have_text('性格侧写')
     expect(page.locator('#heading svg, dialog [data-theme-toggle]')).to_have_count(0)
     expect(page.locator('#profile-text')).to_contain_text('修台灯')
     expect(page.locator('.portrait svg')).to_have_attribute('viewBox', '0 0 20 15')
@@ -134,6 +135,53 @@ def check_reading(page, url, output, width):
     print('round trip', width, flush=True)
 
 
+def check_turn(page, url, output, width):
+    page.goto(url)
+    page.click('.arrival a')
+    page.wait_for_selector('#daily-insight-text')
+    expect(page.locator('#speaker')).to_have_text('最近的你 · AI · 2025/03/06')
+    page.click('#turn')
+    expect(page.locator('.speech .spirit[data-reply]')).to_have_count(1)
+    expect(page.locator('#speaker')).to_contain_text('翻到一篇旧笔记')
+    page.wait_for_timeout(310)
+    summary = page.locator('#line').inner_text()
+    graph = page.request.get(url + '/note-graph.json').json()
+    card, = [s for n in graph['nodes'] for s in n['sections'] if s['summary'] == summary]
+    assert card['title'] != summary
+    page.screenshot(path=output / f'studio-old-{width}.png')
+    page.click('#read')
+    expect(page.locator('.note-reader-section h1')).to_have_text(card['title'])
+    page.keyboard.press('Escape')
+    page.wait_for_selector('dialog', state='hidden')
+    page.click('#turn')
+    expect(page.locator('#speaker')).to_contain_text('连起来了！')
+    expect(page.locator('#line')).to_have_text(graph['edges'][0]['reasons'][0]['reason'])
+    page.wait_for_timeout(350)
+    page.screenshot(path=output / f'studio-pair-{width}.png')
+    page.click('#read')
+    expect(page.locator('#sheet a.line')).to_have_count(2)
+    page.wait_for_timeout(300)
+    page.screenshot(path=output / f'studio-pair-links-{width}.png')
+    page.locator('#sheet a.line').first.click()
+    expect(page.locator('.note-reader-section')).to_be_visible()
+    page.keyboard.press('Escape')
+    expect(page.locator('#sheet a.line').first).to_be_focused()
+    page.click('#sheet button.soft')
+    expect(page.locator('#graph-detail h2')).to_have_text('关联理由')
+    page.keyboard.press('Escape')
+    expect(page.locator('#sheet a.line')).to_have_count(2)
+    page.reload()
+    expect(page.locator('#sheet a.line')).to_have_count(2)
+    page.keyboard.press('Escape')
+    page.wait_for_selector('dialog', state='hidden')
+    expect(page.locator('#speaker')).to_contain_text('连起来了！')
+    page.evaluate("() => {for(let i=0;i<30;i++) document.querySelector('#turn').click()}")
+    page.wait_for_timeout(380)
+    assert page.locator('.speech').evaluate('el=>!el.getAnimations({subtree:true}).length')
+    fits(page)
+    print('summary, reply, pair, return, reload, rapid flips', width, flush=True)
+
+
 def check_boundaries(browser, url, output):
     long_title = 'AnUnbrokenTitle' * 6
     for mode in ('read', 'write'):
@@ -160,15 +208,32 @@ def check_boundaries(browser, url, output):
         page.close()
     print('blocked storage and reduced motion', flush=True)
 
+    page = browser.new_page(viewport=dict(width=390, height=844), reduced_motion='reduce')
+    page.route('**/note-graph.json*', lambda route: route.fulfill(status=503))
+    page.route('**/note-catalog.json*', lambda route: route.fulfill(status=503), times=1)
+    page.goto(url)
+    page.click('.arrival a')
+    page.click('#turn')
+    expect(page.locator('#turn')).to_contain_text('重试')
+    page.click('#turn')
+    expect(page.locator('#speaker')).to_contain_text('翻到一篇旧笔记')
+    assert page.locator('.speech').evaluate('el=>!el.getAnimations({subtree:true}).length')
+    page.click('#read')
+    expect(page.locator('.note-reader-section')).to_be_visible()
+    page.close()
+    print('catalog fallback and retry', flush=True)
+
     page = browser.new_page(color_scheme='dark')
     insight = '有一件值得记下的事。' * 17 + '回头再看看。'
     assert len(insight) == 176
+    insight *= 4
     page.route('**/data/summaries.json*', lambda r: r.fulfill(json={'daily_insight': insight}))
     page.route('**/data/recent_notes.json*', lambda r: r.fulfill(json={'notes': [
         {'title': long_title, 'path': '/ai_notes/sample.md'}]}))
     page.route('**/ai_notes/sample.md', lambda r: r.fulfill(
         body='https://example.org/' + 'x' * 500 + '\n\n```html\n<script>' + 'z' * 500 + '</script>\n```'))
     nodes = [dict(id=str(i), title=long_title + str(i), sections=[]) for i in range(500)]
+    nodes[0]['sections'] = [{'title': long_title, 'summary': '一段摘要。', 'href': '/ai_notes/sample.md'}]
     edges = [dict(source=str(i), target=str(i + 1), reasons=[]) for i in range(498)]
     page.route('**/note-graph.json*', lambda r: r.fulfill(json={'nodes': nodes, 'edges': edges}))
     page.goto(url)
@@ -194,7 +259,7 @@ def check_boundaries(browser, url, output):
         page.keyboard.press('Escape')
         expect(page.locator('dialog')).to_be_hidden()
         page.click('#turn')
-        expect(page.locator('#line')).to_have_text(long_title)
+        expect(page.locator('#line')).to_have_text('一段摘要。')
         fits(page)
         page.click('#read')
         page.wait_for_selector('pre')
@@ -213,7 +278,7 @@ def check_boundaries(browser, url, output):
         page.click('#close')
         expect(page.locator('dialog')).to_be_hidden()
     page.close()
-    print('176 characters, long title, code, 500 nodes, 11 viewports', flush=True)
+    print('704 characters, long title, code, 500 nodes, 11 viewports', flush=True)
 
     page = browser.new_page(viewport=dict(width=390, height=844))
     page.route('**/note-catalog.json*', lambda r: r.fulfill(status=503), times=1)
@@ -329,6 +394,11 @@ def main():
                 page.on('pageerror', record_error)
                 page.set_default_timeout(6000)
                 check_reading(page, url, args.output, w)
+                page.close()
+                page = browser.new_page(viewport=dict(width=w, height=h), has_touch=w < 600, color_scheme='light')
+                page.on('pageerror', record_error)
+                page.set_default_timeout(6000)
+                check_turn(page, url, args.output, w)
                 page.close()
             check_boundaries(browser, url, args.output)
             check_recovery(browser, url, args.output)

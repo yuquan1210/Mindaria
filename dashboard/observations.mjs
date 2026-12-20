@@ -1,3 +1,4 @@
+import {homePages, graphPages, makeDeck} from './memories.mjs';
 import {$, text, domains, domainLabels, fetchJson, formatNoteTitle, formatTime, noteHref} from './shared.mjs';
 import {icon} from './icons.mjs';
 
@@ -24,72 +25,128 @@ export async function loadData() {
     return data;
 }
 
-function pages(data) {
-    const pages = [];
-    const {summaries, notes, nodes} = data;
-    const available = notes.filter(note => note.href);
-    const recent = available[0];
-    if (summaries?.daily_insight || summaries?.fallback) {
-        pages.push({
-            label: `AI 观察 · ${formatTime(summaries.generated_at)}`,
-            body: summaries.fallback ? '这次未能生成观察，可以先看看最近的笔记。' : summaries.daily_insight,
-            action: recent ? '翻一篇近期笔记' : '打开观察室',
-            href: recent?.href || '/#memory',
-        });
+async function loadPages(signal) {
+    try {
+        return graphPages(await fetchJson('/note-graph.json', {signal}));
+    } catch {
+        // Legacy catalogs can still provide summaries while the graph is unavailable.
+        signal.throwIfAborted();
+        const {notes} = await fetchJson('/note-catalog.json', {signal});
+        return graphPages({nodes: notes.map(n => ({
+            date: n.journal_date,
+            sections: [{summary: n.summary, href: n.section_id
+                ? `/note-sections/${n.section_id}#${n.section_id}` : noteHref(n.path)}],
+        })), edges: []});
     }
-    const weekly = nodes.filter(node => node.trigger === 'weekly' && node.description)
-        .sort((a, b) => (Date.parse(b.archived_at) || 0) - (Date.parse(a.archived_at) || 0))[0];
-    if (weekly) pages.push({
-        label: `AI 周快照 · ${weekly.iso_week || formatTime(weekly.archived_at)}`,
-        body: weekly.description, action: '打开成长时间轴', href: '/#timeline',
-    });
-    const older = available.at(-1);
-    if (older) pages.push({
-        label: `AI 整理 · ${formatTime(older.processed_at)}`,
-        body: formatNoteTitle(older), action: '阅读这篇笔记', href: older.href,
-    });
-    if (!pages.length) {
-        const empty = !data.stats?.total_notes && !data.profile && !nodes.length && !data.summaries;
-        pages.push({
-            label: '小屋',
-            body: data.failed.length ? '部分资料暂时无法读取，可以先浏览笔记本。' : empty
-                ? '写下第一篇笔记后，运行 python run.py --analyze，让小屋认识你。'
-                : '还没有每日观察，先去观察室看看吧。',
-            empty, action: '打开观察室', href: '/#memory',
-        });
-    }
-    return pages;
 }
 
-export function createObservations(data, initial, navigate, save) {
-    const cards = pages(data);
-    let index = initial < cards.length ? initial : 0;
-    const line = $('#line');
+export function createObservations(data, initial, navigate, save, react, reduced) {
+    const local = homePages(data);
+    const line = $('#line'), turn = $('#turn'), more = $('#more'), read = $('#read');
+    const speech = $('.speech'), message = $('.message'), house = $('.house');
+    const main = $('main'), entrances = $('.entrances');
+    const controller = new AbortController();
+    const {signal} = controller;
+    let current = local.first, deck, loading, heightMotion, textMotion;
+
+    // Reserve the space actually used by the house, actions and entrances.
+    // A float on narrow screens lets later lines use the space beneath the sprout.
     function measure() {
-        $('#more').hidden = line.scrollHeight <= line.clientHeight + 1;
+        const style = getComputedStyle(main);
+        const reserved = main.offsetTop + parseFloat(style.paddingTop) + entrances.offsetHeight
+            + (house.hidden ? 0 : house.offsetHeight + parseFloat(getComputedStyle(house).marginBottom))
+            + parseFloat(style.rowGap) * (house.hidden ? 1 : 2)
+            + message.offsetHeight - speech.offsetHeight;
+        const lineHeight = parseFloat(getComputedStyle(line).lineHeight);
+        const lines = Math.max(2, Math.floor((innerHeight - reserved - 8) / lineHeight));
+        line.style.maxHeight = Math.ceil(lines * lineHeight) + 'px';
+        more.hidden = line.scrollHeight <= line.clientHeight + 1 || !!current.links;
     }
-    function flip() {
-        const card = cards[index];
+
+    function show(card, animate = false) {
+        const from = speech.getBoundingClientRect().height;
+        heightMotion?.cancel();
+        textMotion?.cancel();
+        current = card;
         $('#speaker').textContent = card.label;
         line.replaceChildren(text('span', card.body));
         line.firstChild.id = card.empty ? 'empty-state' : 'daily-insight-text';
-        $('#turn').hidden = cards.length === 1;
-        $('#read').hidden = false;
-        $('#read').textContent = card.action + ' ▸';
-        $('#read').onclick = () => navigate(card.href);
+        turn.hidden = deck ? !deck.multiple : card.empty;
+        read.hidden = false;
+        read.textContent = card.action + ' ▸';
+        read.onclick = () => navigate(card.href);
         measure();
+        if (!animate || reduced.matches) return;
+        const to = speech.getBoundingClientRect().height;
+        if (Math.abs(from - to) > 1) {
+            heightMotion = speech.animate({height: [from + 'px', to + 'px']},
+                {duration: 260, easing: 'cubic-bezier(.22,.75,.24,1)'});
+        }
+        textMotion = line.animate({opacity: [.15, 1]}, {duration: 190});
     }
-    $('#turn').onclick = () => {
-        index = (index + 1) % cards.length;
-        flip();
+
+    async function prepare(key) {
+        if (deck) return;
+        if (!loading) {
+            turn.setAttribute('aria-busy', 'true');
+            loading = loadPages(AbortSignal.any([signal, AbortSignal.timeout(10000)]))
+                .then(items => { deck = makeDeck(local, items, key); })
+                .catch(() => {
+                    if (signal.aborted) return;
+                    if (local.weeks.length) deck = makeDeck(local, {notes: [], pairs: []}, key);
+                    else turn.textContent = '重试 ↻';
+                })
+                .finally(() => {
+                    loading = null;
+                    turn.removeAttribute('aria-busy');
+                });
+        }
+        await loading;
+    }
+
+    turn.onclick = async () => {
+        react();
+        if (!deck) await prepare(current.key);
+        if (!deck || signal.aborted || $('dialog').open) return;
+        turn.textContent = '换一页　↻';
+        show(deck.next(), true);
         save();
     };
-    $('#more').onclick = () => navigate('/#observation');
+    more.onclick = () => navigate('/#observation');
     $('#last-updated').textContent = data.updated ? ' · 更新于 ' + formatTime(data.updated) : '';
     const observer = new ResizeObserver(measure);
-    observer.observe(line);
-    flip();
-    return {index: () => index, current: () => cards[index], destroy: () => observer.disconnect()};
+    for (const element of [house, entrances, $('.choices'), $('.site-header')]) observer.observe(element);
+    window.addEventListener('resize', measure, {signal});
+    reduced.addEventListener('change', () => {
+        heightMotion?.cancel();
+        textMotion?.cancel();
+    }, {signal});
+    show(current);
+    const ready = initial && initial !== 'home' ? prepare(initial).then(() => {
+        if (deck && !signal.aborted) show(deck.current());
+    }) : Promise.resolve();
+    return {
+        ready, index: () => current.key, current: key => deck?.lookup(key) ?? current,
+        destroy() {
+            controller.abort();
+            heightMotion?.cancel();
+            textMotion?.cancel();
+            observer.disconnect();
+        },
+    };
+}
+
+export function showObservation(sheet, card, navigate) {
+    sheet.append(text('small', card.label), text('p', card.body, 'prose'));
+    if (!card.links) return;
+    for (const section of card.links) {
+        const link = text('a', formatNoteTitle(section) + ' ›', 'line');
+        link.href = section.href;
+        sheet.append(link);
+    }
+    const map = text('button', '在关系图查看', 'soft');
+    map.onclick = () => navigate('/relationships.html', {graph: {edge: card.edge}});
+    sheet.append(map);
 }
 
 function portrait(page, data) {
@@ -154,7 +211,7 @@ function timeline(page, {nodes}) {
 
 export function memory(sheet, data, tab, change) {
     const tabs = text('div', '', 'filters');
-    ['最近的我', '五域观察', '成长时间轴'].forEach((label, i) => {
+    ['性格侧写', '五域观察', '成长时间轴'].forEach((label, i) => {
         const button = text('button', label);
         button.dataset.pick = i;
         button.setAttribute('aria-pressed', tab === i);

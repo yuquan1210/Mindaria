@@ -1,5 +1,5 @@
 import {$, text} from './shared.mjs';
-import {memory} from './observations.mjs';
+import {memory, showObservation} from './observations.mjs';
 import {showReader} from './reader.mjs';
 import {showNoteBrowser} from './note-browser.mjs';
 import {showGraph} from './note-graph.mjs';
@@ -170,7 +170,7 @@ export function mountPanel({reduced, loaded, suspend, initialReader, updateTitle
                 sheet.replaceChildren();
                 if (view === 'memory') memory(sheet, data, state.tab ?? (location.hash === '#timeline' ? 2 : 0), changeTab);
                 if (view === 'about') info(sheet);
-                if (view === 'observation') sheet.append(text('small', card().label), text('p', card().body, 'prose'));
+                if (view === 'observation') showObservation(sheet, card(state.turn), navigate);
             }
         } catch {
             if (signal.aborted) return;

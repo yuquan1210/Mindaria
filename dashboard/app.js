@@ -91,15 +91,15 @@ function enter() {
     });
     const loaded = loadData().then(data => {
         title(runtimeTitle || data.config?.dashboard_title);
-        observations = createObservations(data, history.state?.turn ?? 0, navigate, remember);
-        return data;
+        observations = createObservations(data, history.state?.turn, navigate, remember, outside.touch, reduced);
+        return observations.ready.then(() => data);
     });
     const index = () => observations?.index() ?? history.state?.turn ?? 0;
     function remember() {
         history.replaceState({...history.state, paused, turn: index()}, '');
     }
     const navigate = mountPanel({
-        reduced, loaded, suspend: playback, initialReader, updateTitle, index, card: () => observations.current(),
+        reduced, loaded, suspend: playback, initialReader, updateTitle, index, card: key => observations.current(key),
         info(sheet) {
             sheet.append(text('small', $('#world-source').textContent + $('#last-updated').textContent),
                 text('p', scene?.description || $('#world-status').textContent || $('#world-source').textContent),

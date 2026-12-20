@@ -36,10 +36,11 @@ export function garden(opening, reduced, isPaused) {
     cancelReply = playReply(draw, previous, quiet(), reset);
   }
 
-  button.onclick = () => {
+  function touch() {
     lastTouch = performance.now();
     respond(true);
-  };
+  }
+  button.onclick = touch;
 
   function blink() {
     if (!quiet() && !reacting) {
@@ -89,5 +90,5 @@ export function garden(opening, reduced, isPaused) {
     air.active(false);
   }
   refresh();
-  return { update, refresh, destroy, clear: events.clear };
+  return { update, refresh, destroy, touch, clear: events.clear };
 }
