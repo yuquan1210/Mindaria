@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 574 116" role="img" aria-label="Mindoria">
+<g transform="translate(2 11) scale(1.05)" >
+<circle cx="50" cy="28" r="20" fill="#ffac44"/>
+<path d="M4 33Q29 32 48 49V87Q29 72 4 72ZM96 33Q71 32 52 49V87Q71 72 96 72Z" fill="#144c40" />
+<path d="M12 22Q34 24 48 44V72Q33 57 12 56ZM88 22Q66 24 52 44V72Q67 57 88 56Z" fill="#489875" />
+<path d="M12 35Q35 41 48 59V68Q32 50 12 46ZM88 35Q65 41 52 59V68Q68 50 88 46Z" fill="#fff4d5" />
+<path d="M4 61Q27 60 48 78V82Q25 67 4 68ZM96 61Q73 60 52 78V82Q75 67 96 68Z" fill="#fff4d5" />
+</g>
+<g transform="translate(121 22) scale(1)" color="#144c40">
+<g transform="translate(0 0) scale(1)" >
+<path d="M0 0H24L46 52L67 0H89V3Q81 3 81 11V64Q81 72 90 72V75H55V72Q64 72 64 64V14L39 76H36L10 14V58Q10 72 22 72V75H-1V72Q6 72 6 58V13Q6 4 0 3Z" fill="currentColor" fill-rule="evenodd"/>
+</g>
+<g transform="translate(94 0) scale(1)" >
+<path d="M0 30L22 23V65Q22 72 29 72V75H0V72Q7 72 7 65V39Q7 32 0 33ZM6 9a8 8 0 1 0 16 0a8 8 0 1 0-16 0" fill="currentColor" fill-rule="evenodd"/>
+</g>
+<g transform="translate(127 0) scale(1)" >
+<path d="M0 30L21 23V33Q29 23 40 23Q55 23 55 42V65Q55 72 61 72V75H34V72Q40 72 40 65V43Q40 23 22 37V65Q22 72 28 72V75H0V72Q7 72 7 65V40Q7 33 0 33Z" fill="currentColor" fill-rule="evenodd"/>
+</g>
+<g transform="translate(191 0) scale(1)" >
+<path d="M30 1L53-5V63Q53 71 60 69V72L39 77V69C22 86 1 74 1 51C1 29 19 17 38 26V12Q38 3 30 4ZM38 34C35 21 17 24 17 49C17 69 28 76 38 64Z" fill="currentColor" fill-rule="evenodd"/>
+</g>
+<g transform="translate(254 0) scale(1)" >
+<path d="M27 23C63 23 63 77 27 77C-9 77-9 23 27 23ZM26 27C12 27 13 73 28 73C42 73 41 27 26 27Z" fill="currentColor" fill-rule="evenodd"/>
+</g>
+<g transform="translate(312 0) scale(1)" >
+<path d="M0 30L21 23V36Q30 19 40 24C52 31 41 46 33 36Q28 29 22 42V65Q22 72 32 72V75H0V72Q7 72 7 65V39Q7 33 0 33Z" fill="currentColor" fill-rule="evenodd"/>
+</g>
+<g transform="translate(359 0) scale(1)" >
+<path d="M0 30L22 23V65Q22 72 29 72V75H0V72Q7 72 7 65V39Q7 32 0 33ZM6 9a8 8 0 1 0 16 0a8 8 0 1 0-16 0" fill="currentColor" fill-rule="evenodd"/>
+</g>
+<g transform="translate(391 0) scale(1)" >
+<path d="M33 45C34 17 12 26 18 34C23 47 1 47 5 35C9 20 48 16 48 39V63Q48 73 55 66L57 69C53 78 36 80 34 69C14 88-7 71 5 57Q12 50 33 45ZM33 49C9 56 18 79 33 65Z" fill="currentColor" fill-rule="evenodd"/>
+</g>
+</g>
+
+</svg>

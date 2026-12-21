@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 94" role="img" aria-label="Mindoria">
+<circle cx="50" cy="28" r="20" fill="#ffac44"/>
+<path d="M4 33Q29 32 48 49V87Q29 72 4 72ZM96 33Q71 32 52 49V87Q71 72 96 72Z" fill="#144c40" />
+<path d="M12 22Q34 24 48 44V72Q33 57 12 56ZM88 22Q66 24 52 44V72Q67 57 88 56Z" fill="#489875" />
+<path d="M12 35Q35 41 48 59V68Q32 50 12 46ZM88 35Q65 41 52 59V68Q68 50 88 46Z" fill="#fff4d5" />
+<path d="M4 61Q27 60 48 78V82Q25 67 4 68ZM96 61Q73 60 52 78V82Q75 67 96 68Z" fill="#fff4d5" />
+
+</svg>

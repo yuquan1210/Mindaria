@@ -1,0 +1,97 @@
+/* Preserve the original wordmark, period advance and text baseline. */
+.period { position: relative; }
+.period i { display: inline-block; width: 0; height: 0; }
+.period canvas { position: absolute; pointer-events: none; visibility: visible; }
+.period.show { visibility: hidden; }
+#study { --paper: var(--cream); --inner: var(--trim); }
+.comparing .welcome { visibility: hidden; position: fixed; inset: 0; }
+#compare {
+  position: absolute;
+  top: 48svh;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(93vw, 1080px);
+  text-align: center;
+  color: #244241;
+}
+.night #compare { color: #fff5dc; }
+#compare h2 { font-size: clamp(24px, 3.6vh, 36px); letter-spacing: .08em; }
+#compare p { font-size: 14px; margin: 2px 0 24px; }
+#cards { display: flex; gap: 14px; }
+#cards button, #tools {
+  background: var(--paper);
+  border: 3px solid var(--edge);
+  border-radius: 15px;
+  box-shadow: inset 0 -4px var(--inner), 0 4px var(--shade);
+  color: var(--ink);
+}
+#cards button { min-width: 0; flex: 1; padding: 10px 10px 4px; }
+#cards button:hover { transform: translateY(-2px); }
+#cards canvas {
+  width: 100%;
+  aspect-ratio: 2;
+  display: block;
+  image-rendering: pixelated;
+  border-radius: 7px;
+}
+#cards span { display: block; line-height: 48px; }
+#cards b { font-family: Georgia, serif; color: var(--accent); margin-right: 6px; }
+#tools {
+  position: fixed;
+  z-index: 3;
+  bottom: max(20px, 4svh);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 7px 9px;
+  white-space: nowrap;
+}
+.switches, #tools label:not([hidden]) { display: flex; gap: 3px; align-items: center; }
+.switches i { height: 20px; width: 1px; background: var(--trim); margin: 0 4px; }
+.switches button { min-width: 36px; padding: 5px 10px; border-radius: 8px; font-size: 14px; }
+.switches button[aria-pressed="false"]:hover { background: var(--trim); }
+.switches [aria-pressed="true"] { background: #246452; color: #fff8e3; }
+#tools label { padding: 6px 6px 1px; font-size: 12px; }
+#tools input { min-width: 0; flex: 1; accent-color: var(--accent); cursor: pointer; }
+#tools output { text-align: right; width: 56px; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) and (min-height: 511px), (max-width: 480px) {
+  #compare { width: min(84vw, 340px, 43svh); top: 46svh; }
+  #compare h2 { font-size: 21px; }
+  #compare p { font-size: 12px; margin: 2px -12px 12px; }
+  #cards { flex-direction: column; gap: 9px; }
+  #cards button { padding: 5px 5px 8px; display: flex; align-items: center; }
+  #cards canvas { width: 67%; }
+  #cards span { flex: 1; font-size: 13px; line-height: 1.6; }
+  #cards b { display: block; margin: 0; font-size: 17px; }
+  .switches button { min-width: 26px; font-size: 12px; padding: 6px clamp(4px, 1.6vw, 9px); }
+  #tools { bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 640px) and (min-height: 511px) and (max-height: 700px) {
+  #compare { width: min(80vw, 40svh); top: 48svh; }
+  #compare h2 { font-size: 18px; }
+  #compare p { font-size: 11px; margin-bottom: 7px; }
+  #cards { gap: 6px; }
+}
+@media (max-height: 600px) {
+  body:not(.comparing) #tools { position: absolute; top: 8px; bottom: auto; left: 8px; transform: none; }
+  body:not(.comparing) #tools label:not([hidden]) { position: fixed; bottom: 6px; left: 12px; right: 12px; background: var(--cream); border-radius: 8px; }
+  body:not(.comparing) .switches button { padding: 5px 3px; min-width: 21px; }
+}
+@media (max-height: 510px) and (min-width: 481px) {
+  #compare { top: 39svh; width: min(86vw, 157svh); }
+  #compare h2 { font-size: 18px; }
+  #compare p { margin: 0 0 6px; font-size: 12px; }
+  #cards span { line-height: 32px; }
+  #tools { bottom: 8px; }
+}
+@media (max-height: 359px) and (min-width: 481px) {
+  #compare { top: 36svh; }
+  #compare p { display: none; }
+  #compare h2 { margin-bottom: 8px; }
+  #cards { gap: 7px; }
+  #cards button { padding: 5px 5px 4px; }
+  #cards span { font-size: 14px; }
+}
+@media (max-height: 600px) and (min-width: 481px) {
+  body:not(.comparing) #tools { display: flex; align-items: center; max-width: calc(100vw - 88px); }
+  body:not(.comparing) #tools label:not([hidden]) { position: static; min-width: 0; padding: 0 0 0 8px; }
+}

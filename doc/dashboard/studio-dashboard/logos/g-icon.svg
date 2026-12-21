@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 106" role="img" aria-label="Mindoria">
+<g transform="translate(9 8)">
+<g transform="rotate(-13 45 42)">
+<path d="M5 15H84V70H5Z" fill="#fff2cd" stroke="#462c37" stroke-width="7" stroke-linejoin="round"/>
+<path d="M5 16L44 47L84 16" fill="none" stroke="#462c37" stroke-width="6"/>
+<circle cx="44" cy="46" r="13" fill="#462c37"/>
+<circle cx="44" cy="46" r="9" fill="#f5674c"/>
+<path d="M41 45h5v4h-5Z" fill="#ffdfa1" />
+</g>
+</g>
+
+</svg>

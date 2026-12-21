@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 16" role="img" aria-label="Mindoria">
+<defs><linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#fffbd3"/><stop offset=".55" stop-color="#ffdf80"/><stop offset=".56" stop-color="#ffad5e"/><stop offset="1" stop-color="#ff7955"/></linearGradient></defs>
+<g fill="#47283b" stroke="#47283b" stroke-width="1.6" transform="translate(0 .9)">
+<path d="M0 14V2H1V1H4V2H5V4H6V6H7V4H8V2H9V1H12V2H13V14H9V8H8V10H7V11H6V10H5V8H4V14Z" fill="inherit" transform="translate(1 0)"/>
+</g>
+<g fill="url(#sunset)" stroke="#47283b" stroke-width="1.45" paint-order="stroke">
+<path d="M0 14V2H1V1H4V2H5V4H6V6H7V4H8V2H9V1H12V2H13V14H9V8H8V10H7V11H6V10H5V8H4V14Z" fill="inherit" transform="translate(1 0)"/>
+</g>
+<path d="M6 2H7V1H8V2H9V3H8V4H7V3H6Z" fill="#fff9ae" stroke="#47283b" stroke-width=".5"/>
+
+</svg>

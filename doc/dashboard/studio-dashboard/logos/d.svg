@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556 120" role="img" aria-label="Mindoria">
+<g transform="translate(0 0) scale(1.15)" >
+<circle cx="50" cy="54" r="40" fill="#263050"/><circle cx="50" cy="54" r="34" fill="#7bd5f2"/>
+<path d="M17 58H83Q76 88 50 88Q23 88 17 58" fill="#ffba83"/>
+<path d="M16 59L39 79L51 72L63 78L83 62Q75 88 50 88Q21 88 16 59" fill="#8775b4"/>
+<circle cx="50" cy="76" r="7" fill="#fff2bd"/><path stroke="#fff5dc" stroke-width="5" d="M17 58H92M32 38L42 31"/>
+<path stroke="#263050" stroke-linecap="round" stroke-width="7" d="M39 47v5M61 47v5"/>
+<circle cx="50" cy="6" r="6" fill="#263050"/><circle cx="50" cy="6" r="3" fill="#7bd5f2"/></g>
+<g transform="translate(129 22) scale(1)" >
+<path d="M9 74L14 11L43 55L71 11L77 74 M103 36V74 M129 74V35 M129 51C129 29 166 26 166 49V74 M222 10V74 M222 54C222 26 184 26 184 54C184 82 222 82 222 54 M282 54C282 26 243 26 243 54C243 82 282 82 282 54 M304 35V74 M304 55Q304 34 327 34 M348 36V74 M408 34V74 M408 54C408 26 369 26 369 54C369 82 408 82 408 54" fill="none" stroke="#472937" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="103" cy="11" r="11" fill="#472937"/>
+<circle cx="348" cy="11" r="11" fill="#472937"/>
+</g>
+<g transform="translate(129 18) scale(1)" >
+<path d="M9 74L14 11L43 55L71 11L77 74 M103 36V74 M129 74V35 M129 51C129 29 166 26 166 49V74 M222 10V74 M222 54C222 26 184 26 184 54C184 82 222 82 222 54 M282 54C282 26 243 26 243 54C243 82 282 82 282 54 M304 35V74 M304 55Q304 34 327 34 M348 36V74 M408 34V74 M408 54C408 26 369 26 369 54C369 82 408 82 408 54" fill="none" stroke="#472937" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="103" cy="11" r="11" fill="#472937"/>
+<circle cx="348" cy="11" r="11" fill="#472937"/>
+<path d="M9 74L14 11L43 55L71 11L77 74 M103 36V74 M129 74V35 M129 51C129 29 166 26 166 49V74 M222 10V74 M222 54C222 26 184 26 184 54C184 82 222 82 222 54 M282 54C282 26 243 26 243 54C243 82 282 82 282 54 M304 35V74 M304 55Q304 34 327 34 M348 36V74 M408 34V74 M408 54C408 26 369 26 369 54C369 82 408 82 408 54" fill="none" stroke="#ff916a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="103" cy="11" r="6.5" fill="#ff916a"/>
+<circle cx="348" cy="11" r="6.5" fill="#ff916a"/>
+</g>
+
+</svg>

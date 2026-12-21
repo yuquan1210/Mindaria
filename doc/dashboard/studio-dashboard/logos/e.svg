@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 78 16" role="img" aria-label="Mindoria">
+<defs><linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#fffbd3"/><stop offset=".55" stop-color="#ffdf80"/><stop offset=".56" stop-color="#ffad5e"/><stop offset="1" stop-color="#ff7955"/></linearGradient></defs>
+<g fill="#47283b" stroke="#47283b" stroke-width="1.6" transform="translate(0 .9)">
+<path d="M0 14V2H1V1H4V2H5V4H6V6H7V4H8V2H9V1H12V2H13V14H9V8H8V10H7V11H6V10H5V8H4V14Z" fill="inherit" transform="translate(1 0)" fill-rule="evenodd"/>
+<path d="M0 14V5H4V14ZM0 1H4V4H0Z" fill="inherit" transform="translate(15 0)" fill-rule="evenodd"/>
+<path d="M0 14V5H8V6H9V7H10V14H6V8H4V14Z" fill="inherit" transform="translate(20 0)" fill-rule="evenodd"/>
+<path d="M6 1H10V14H2V13H1V12H0V7H1V6H2V5H6ZM4 8V11H6V8Z" fill="inherit" transform="translate(31 0)" fill-rule="evenodd"/>
+<path d="M2 5H8V6H9V7H10V12H9V13H8V14H2V13H1V12H0V7H1V6H2ZM4 8V11H6V8Z" fill="inherit" transform="translate(42 0)" fill-rule="evenodd"/>
+<path d="M0 14V5H4V6H5V5H8V8H5V9H4V14Z" fill="inherit" transform="translate(53 0)" fill-rule="evenodd"/>
+<path d="M0 14V5H4V14ZM0 1H4V4H0Z" fill="inherit" transform="translate(62 0)" fill-rule="evenodd"/>
+<path d="M2 5H8V6H9V7H10V14H1V13H0V10H1V9H6V8H1V6H2ZM3 11V12H6V11Z" fill="inherit" transform="translate(67 0)" fill-rule="evenodd"/>
+</g>
+<g fill="url(#sunset)" stroke="#47283b" stroke-width="1.45" paint-order="stroke">
+<path d="M0 14V2H1V1H4V2H5V4H6V6H7V4H8V2H9V1H12V2H13V14H9V8H8V10H7V11H6V10H5V8H4V14Z" fill="inherit" transform="translate(1 0)" fill-rule="evenodd"/>
+<path d="M0 14V5H4V14ZM0 1H4V4H0Z" fill="inherit" transform="translate(15 0)" fill-rule="evenodd"/>
+<path d="M0 14V5H8V6H9V7H10V14H6V8H4V14Z" fill="inherit" transform="translate(20 0)" fill-rule="evenodd"/>
+<path d="M6 1H10V14H2V13H1V12H0V7H1V6H2V5H6ZM4 8V11H6V8Z" fill="inherit" transform="translate(31 0)" fill-rule="evenodd"/>
+<path d="M2 5H8V6H9V7H10V12H9V13H8V14H2V13H1V12H0V7H1V6H2ZM4 8V11H6V8Z" fill="inherit" transform="translate(42 0)" fill-rule="evenodd"/>
+<path d="M0 14V5H4V6H5V5H8V8H5V9H4V14Z" fill="inherit" transform="translate(53 0)" fill-rule="evenodd"/>
+<path d="M0 14V5H4V14ZM0 1H4V4H0Z" fill="inherit" transform="translate(62 0)" fill-rule="evenodd"/>
+<path d="M2 5H8V6H9V7H10V14H1V13H0V10H1V9H6V8H1V6H2ZM3 11V12H6V11Z" fill="inherit" transform="translate(67 0)" fill-rule="evenodd"/>
+</g>
+<path d="M6 2H7V1H8V2H9V3H8V4H7V3H6Z" fill="#fff9ae" stroke="#47283b" stroke-width=".5"/>
+
+</svg>

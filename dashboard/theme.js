@@ -1,59 +1,41 @@
 (() => {
     const root = document.documentElement;
-    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-    const storageKey = 'mindraft-theme';
-    let button;
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const key = 'mindraft-theme';
     let preference;
 
-    function applyTheme(value) {
-        preference = value === 'light' || value === 'dark' ? value : null;
-        if (preference) {
-            root.dataset.theme = preference;
-        } else {
-            delete root.dataset.theme;
-        }
-        if (button) {
-            const dark = effectiveTheme() === 'dark';
-            const action = dark ? '切换到浅色' : '切换到深色';
-            button.dataset.icon = dark ? 'sun' : 'moon';
-            button.setAttribute('aria-label', action);
-            button.title = action;
-        }
+    function apply(value) {
+        preference = ['light', 'dark'].includes(value) ? value : null;
+        if (preference) root.dataset.theme = preference;
+        else delete root.dataset.theme;
+        const dark = preference ? preference === 'dark' : system.matches;
+        root.classList.toggle('night', dark);
+        document.dispatchEvent(new Event('themechange'));
     }
 
-    function effectiveTheme() {
-        return preference ?? (systemTheme.matches ? 'dark' : 'light');
-    }
-
-    function restoreTheme() {
+    function restore() {
         try {
-            applyTheme(window.localStorage.getItem(storageKey));
+            apply(localStorage.getItem(key));
         } catch {
-            applyTheme(preference);
+            apply(preference);
         }
     }
 
-    restoreTheme();
+    restore();
+    system.addEventListener('change', () => apply(preference));
     window.addEventListener('pageshow', event => {
-        if (event.persisted) restoreTheme();
+        if (event.persisted) restore();
     });
     window.addEventListener('storage', event => {
-        if (event.key === storageKey || event.key === null) restoreTheme();
+        if (event.key === key || event.key === null) restore();
     });
-    systemTheme.addEventListener('change', () => applyTheme(preference));
-
-    document.addEventListener('DOMContentLoaded', () => {
-        button = document.querySelector('[data-theme-toggle]');
-        if (!button) return;
-        applyTheme(preference);
-        button.hidden = false;
-        button.addEventListener('click', () => {
-            applyTheme(effectiveTheme() === 'dark' ? 'light' : 'dark');
-            try {
-                window.localStorage.setItem(storageKey, preference);
-            } catch {
-                // The current page can still change theme when storage is blocked.
-            }
-        });
+    document.addEventListener('click', event => {
+        if (!event.target.closest('[data-theme-toggle]')) return;
+        apply(root.classList.contains('night') ? 'light' : 'dark');
+        try {
+            localStorage.setItem(key, preference);
+        } catch {
+            // Storage is optional, including in private browsing.
+        }
     });
 })();

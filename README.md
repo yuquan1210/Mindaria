@@ -1,6 +1,10 @@
-# Mindraft
+# Mindoria
 
-Mindraft 是本地运行的个人笔记分析引擎。你在 Obsidian 或其他编辑器中写 Markdown，Mindraft 通过 LLM 将原始笔记按类别拆分、重写，持续积累记忆，并在本地 Dashboard 展示摘要、性格侧写与成长时间轴。
+A little world made of you.
+
+一个由你构成的小世界。
+
+Mindoria（仓库名 mindraft）是本地运行的个人笔记分析引擎。你在 Obsidian 或其他编辑器中写 Markdown，Mindoria 通过 LLM 将原始笔记按类别拆分、重写，持续积累记忆，并在本地 Dashboard 展示摘要、性格侧写与成长时间轴。
 
 ```text
 raw_notes/*.md → 分类重写的 ai_notes/ → 增量记忆与历史归档 → 本地 Dashboard
@@ -16,9 +20,13 @@ raw_notes/*.md → 分类重写的 ai_notes/ → 增量记忆与历史归档 →
 
 ## Dashboard 像素房间
 
-安装下文的 Python 依赖后，从项目根目录运行 `python run.py --dashboard`。顶部导航可在「概览」「分类笔记」和「关系图」之间切换。概览先展示「窗边工作室」，紧接着是每日一句，向下可查看五域观察、性格侧写和记忆档案。界面首次打开时跟随系统外观。点击右上角的太阳或月亮图标切换主题，浏览器会记住设置。窄屏上按阅读顺序纵向排列。
+安装下文的 Python 依赖后，从项目根目录运行 `python run.py --dashboard`。首次从首页进入时点击「进入小屋」，之后可直接回到小屋。点击左上角品牌可重看启动画面。右上角可切换昼夜，默认跟随系统，浏览器会记住选择。
 
-有可播放的分析场景时，工作室标为「记忆驱动」。场景尚未生成或无法播放时，Dashboard 会尝试播放「离线示例」。播放和暂停使用工作室右下角的图标，切到其他标签页时也会暂停，回到 Dashboard 后继续播放。系统开启「减少动态效果」时，场景默认暂停。
+小屋的「最近的你」优先显示完整观察，长文可点「读全文」。点左下角的刷新图标换一页，芽点也会回应。翻到旧笔记可从摘要进入对应段落，翻到「连起来了！」可以对照两段笔记或查看关系图。周记忆可以直达时间轴。也可以从「换个角度看你」「好久不见」「一个小发现」读五域观察、重访久未出现的笔记分类、查看活跃标签和篇数。点刷新旁的回转箭头可回到「最近的你」，继续换页会保留本轮进度。翻页只使用已有分析结果。
+
+笔记本按分类浏览，观察室默认打开「性格侧写」，可以切换到五域观察和成长时间轴。关系图可探索全库笔记。按 Esc 逐层返回，× 回到小屋。
+
+场景来源见小屋下方说明。有可播放的分析场景时标为「记忆驱动」，缺失或无法播放时尝试「离线示例」，资源损坏时保留静态预览。右上角可以切换昼夜。打开阅读窗口、切到其他标签或开启系统「减少动态效果」时自动暂停，恢复后继续播放。
 
 示例素材随仓库提供，展示无需 API key、笔记、分析输出或外网。将 `config.yml` 中的 `pixel_world.enabled` 设为 `false` 可关闭场景生成，重启服务后也会隐藏 Dashboard 上的工作室。离线示例也可通过 [独立预览](http://127.0.0.1:8765/world-preview.html) 查看。如果修改过 `dashboard_port`，请用相应端口。
 
@@ -32,13 +40,13 @@ raw_notes/*.md → 分类重写的 ai_notes/ → 增量记忆与历史归档 →
 
 渲染使用仓库随附的 [KAPLAY 3001.0.19](dashboard/vendor/kaplay-3001.0.19/README.md)。
 
-[今日手记截图（桌面、移动端和降级状态）](doc/screenshots/field-journal/)
+[定稿对照、桌面与移动端截图及降级验证](doc/dashboard/studio-dashboard/VERIFICATION.md)
 
 场景、素材清单及 v1 JSON Schema 位于 `dashboard/fixtures/`、`dashboard/assets/` 和 `dashboard/world/schema/`。素材来源和许可见 [素材说明](dashboard/assets/README.md)。
 
 ```bash
 python -m pytest -q tests/test_world_contract.py tests/test_scene.py
-node --test tests/world/scene.test.mjs
+node --test tests/world/*.test.mjs
 ```
 
 浏览器验证使用 Playwright。下列命令会启动本地服务并注入合成数据，在 800px 和 1200px 验证 Dashboard 和独立预览。测试覆盖新增物件交互、暂停恢复、素材缺失时的离线降级及渲染器连续更新。可加 `--soak` 验证连续播放 10 分钟。有本机 Chrome 时可用 `--channel chrome` 跳过 Chromium 下载。
@@ -47,11 +55,13 @@ node --test tests/world/scene.test.mjs
 python -m pip install playwright
 python -m playwright install chromium
 python -m tests.world.browser_smoke --output /tmp/mindraft-world-screenshots
+# 以下工作室回归使用本机 Chrome
+python -m tests.world.studio_smoke --output /tmp/mindoria-studio-screenshots
 ```
 
 ## Dashboard 分类笔记
 
-从顶部导航进入「分类笔记」（`/notes.html`），选择领域和子类，按日期从新到旧浏览，每页最多 50 条。点击「打开分类段落」进入阅读页，查看当前段落、相关笔记和同篇其他段落。返回分类列表时会恢复筛选条件和页码。没有可靠日期的笔记排在有日期的笔记之后，按既有处理顺序显示。
+从小屋进入「笔记本」（`/notes.html`），选择领域和子类，按日期从新到旧浏览，每页最多 50 条。点击「打开分类段落」进入阅读页，查看当前段落、相关笔记和同篇其他段落。返回分类列表时会恢复筛选条件和页码。没有可靠日期的笔记排在有日期的笔记之后，按既有处理顺序显示。
 
 `python run.py --dashboard` 可以直接浏览已有 AI 笔记。分类视图会用已有的元数据索引，索引缺失或是旧版本时会临时读取生成文件的 frontmatter。浏览无需模型调用，也无需写入 vault。
 

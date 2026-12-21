@@ -7,7 +7,9 @@
 
 ## 项目定位
 
-Mindraft 是本地运行的个人笔记分析引擎。用户用 Obsidian 在 `notes-vault/raw_notes/` 写 Markdown，运行 `python run.py` 后由 LLM 处理笔记、蒸馏记忆，并通过本地 Dashboard 展示分析结果。双 Repo：`mindraft`（代码）与 `notes-vault`（笔记）通过 `config.yml → notes_vault_path` 关联。
+产品品牌已定为 **Mindoria**，标语为「A little world made of you.」「一个由你构成的小世界。」仓库名和既有技术路径沿用 mindraft。
+
+Mindoria 是本地运行的个人笔记分析引擎。用户用 Obsidian 在 `notes-vault/raw_notes/` 写 Markdown，运行 `python run.py` 后由 LLM 处理笔记、蒸馏记忆，并通过本地 Dashboard 展示分析结果。双 Repo：`mindraft`（代码）与 `notes-vault`（笔记）通过 `config.yml → notes_vault_path` 关联。
 
 核心原则（不可违反）：
 - **原始笔记不可侵犯**：`raw_notes/` 永远只读。
@@ -23,7 +25,7 @@ Mindraft 是本地运行的个人笔记分析引擎。用户用 Obsidian 在 `no
 
 ## 当前状态
 
-- **工作室首发尚未完成（2026-12-18）。** 第 1–4 阶段已验收，原有 37 件和新增 15 件共 52 件（截至 PR #38）。第 5 阶段尚未启动，完成后再做首发检查。第 6–7 阶段留到首发后。工作室编号独立于项目 Phase。
+- **工作室首发尚未完成（2026-12-21）。** 第 1–4 阶段已验收，原有 37 件和新增 15 件共 52 件（截至 PR #38）。第 5 阶段已按定稿原型 `158bb29` 和交接 `5a5a7b8` 在 `codex/studio-dashboard` 实现并复验。[成品对照与验证](doc/dashboard/studio-dashboard/VERIFICATION.md)已通过用户验收（PR #40）。下一步做首发检查，第 6–7 阶段留到首发后。工作室编号独立于项目 Phase。
 - 新会话先读[七阶段路线图](doc/pixel-world/PLAN.md#roadmap)和[当前停点](doc/pixel-world/HANDOFF.md#当前停点)。按任务选择下方工作流。
 - **交接维护。** 阶段变更时在同一 PR 同步本节、路线图、交接、[产品方案 §9](doc/Mindraft.md#studio-release)和[实现日志](doc/mindraft-log.md)。如记录冲突，先核对当前分支、对应 PR 和最新 `origin/main` 的路线图与交接，保留进行中的分支工作。区分分支提案和已合并进度，合并后从更新的 main 核验下一步。
 

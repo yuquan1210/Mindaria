@@ -151,8 +151,9 @@ def make_handler(config, dashboard_dir):
             page = f"""<!doctype html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{heading} · Mindraft</title><script src="/theme.js?v=20261211"></script>
-<link rel="stylesheet" href="/style.css?v=20261212-graph"></head>
+<title>{heading} · Mindoria</title><script src="/theme.js"></script>
+<link rel="stylesheet" href="/world/stage.css"><link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script></head>
 <body><main class="page-width note-document">
 <header class="note-reader-toolbar">
 <a class="icon-button" data-icon="back" href="/notes.html{escape(search)}" aria-label="返回分类笔记" title="返回分类笔记"></a>

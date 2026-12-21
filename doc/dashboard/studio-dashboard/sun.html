@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindoria · 一个由你构成的小世界。</title>
+<link rel="stylesheet" href="world/stage.css">
+<link rel="stylesheet" href="sun.css">
+<body>
+<script>if(new URLSearchParams(location.search).has('welcome'))document.body.classList.add('opening')</script>
+<section class="welcome" aria-label="Mindoria">
+ <h1 id="titlemark" lang="en">Mindoria</h1>
+ <p lang="en">A little world made of you<span class="period">.</span></p>
+ <p>一个由你构成的小世界。</p>
+ <div class="arrival">
+  <button class="spirit" type="button"><canvas></canvas></button>
+  <a class="gold" href="sun.html">进入小屋　▸</a>
+ </div>
+</section>
+<canvas id="meadow" aria-hidden="true"></canvas>
+<canvas id="air" aria-hidden="true"></canvas>
+<header>
+ <div class="brand"><h1><a href="?welcome" aria-label="Mindoria 启动画面">Mindoria</a></h1><time>12 月 18 日　周五</time></div>
+ <div class="controls">
+  <button id="play" aria-label="暂停房间" title="暂停房间" disabled></button>
+  <button id="theme" aria-label="切到夜晚" title="切到夜晚"></button>
+ </div>
+</header>
+<section id="gallery" hidden>
+ <h1>观察室</h1>
+ <p>从笔记里读出的我，是什么样的？</p>
+ <div id="designs"></div>
+</section>
+<main>
+ <div class="house"><div class="world-stage" aria-label="窗边工作室"><img src="room.png" alt="窗边工作室静态示例"></div></div>
+ <section class="message paper">
+  <div class="tag" id="speaker">今日观察 · AI</div>
+  <div class="speech"><button class="spirit" type="button"><canvas></canvas></button><p id="line" aria-live="polite"></p></div>
+  <div class="choices"><button id="turn">换一页　↻</button><button id="read" class="gold"></button></div>
+ </section>
+ <nav aria-label="探索小世界">
+  <button data-open="list"><span data-icon="book"></span>笔记本</button>
+  <button data-open="memory"><span data-icon="memory"></span>观察室</button>
+  <button data-open="map"><span data-icon="map"></span>关系图</button>
+ </nav>
+</main>
+<footer><a href="./?d">初版 D</a>　·　<button data-open="about">交互原型 · 合成示例</button> <span id="status" role="status"></span></footer>
+<dialog aria-labelledby="heading" class="paper">
+ <div class="bar"><button id="back">← 返回</button><h2 id="heading" tabindex="-1"></h2><button id="close" aria-label="回到小屋">×</button></div>
+ <section id="content"><div id="sheet"></div></section>
+</dialog>
+<script type="module" src="sun.mjs"></script>
+</body></html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Mindoria">
+<g transform="translate(0 2) scale(1)" >
+<path d="M7 88V43A43 43 0 0 1 93 43V88Z" fill="#332353" />
+<path d="M15 80V43A35 35 0 0 1 85 43V80Z" fill="#8367ba" />
+<path d="M19 80V43A31 31 0 0 1 81 43V80Z" fill="#382e69" />
+<path d="M18 72L31 57L41 66L56 48L64 57L72 52L82 64V80H18Z" fill="#986dca" />
+<path d="M18 76L34 68L41 72L63 59L82 70V80H18Z" fill="#6051a3" />
+<path d="M51 65Q71 68 54 74Q31 81 72 88H32Q20 80 46 73Q63 68 51 65" fill="#fff0bc" />
+<g transform="translate(48 36) scale(1.9)" >
+<path d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z" fill="#ffefb6" />
+</g>
+<g transform="translate(69 32) scale(0.5)" >
+<path d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z" fill="#fff" />
+</g>
+<g transform="translate(30 45) scale(0.4)" >
+<path d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z" fill="#fff" />
+</g>
+<path d="M2 89H98V95H2Z" fill="#332353" />
+</g>
+
+</svg>

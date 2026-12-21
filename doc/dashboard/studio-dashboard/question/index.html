@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>一瞬的疑问 · Mindoria</title>
+<link rel="stylesheet" href="ui/style.css">
+<link rel="stylesheet" href="study.css">
+<body class="opening">
+<aside id="study" aria-label="问号动效试播">
+  <section id="compare" aria-label="同步放大对照">
+    <h2>一瞬的疑问</h2>
+    <p>三版同步放大 · 点击任一版查看启动页原尺寸</p>
+    <div id="cards">
+      <button data-view="A"><canvas></canvas><span><b>A</b> 错一行</span></button>
+      <button data-view="B"><canvas></canvas><span><b>B</b> 掉一点</span></button>
+      <button data-view="C"><canvas></canvas><span><b>C</b> 牵动背景</span></button>
+    </div>
+  </section>
+  <div id="tools">
+    <div class="switches">
+      <button data-view="compare">并排看</button>
+      <button data-view="A">A</button><button data-view="B">B</button><button data-view="C">C</button>
+      <i></i>
+      <button data-rate="1">原速</button><button data-rate="4">慢放</button>
+      <button id="freeze">定格</button>
+    </div>
+    <label hidden><input aria-label="逐帧查看" type="range" min="0" max="360" step="10" value="160"><output>160 ms</output></label>
+  </div>
+</aside>
+<script type="module" src="study.mjs"></script>
+</body>
+</html>
