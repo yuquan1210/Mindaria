@@ -6,6 +6,25 @@
 
 四种电路每轮有 50% 概率在第 400–480 毫秒切回原景一次，其余轮次不闪。第 660 毫秒直接恢复原景。正式版共 26 项，沿用 15–25 秒的总调度间隔。见[逐帧画面与验证](VERIFICATION.md#circuit-openings)。
 
+<a id="question-study"></a>
+## 试播 · 问号的像素扰动
+
+2026-12-21 · 用户已确认上方四处电路效果（`98ac93e`）。以下三版问号仅供选向。正式版的触发概率与画面保持原样。
+
+![三版同步四倍慢放](../../screenshots/studio-dashboard/question-slow.gif)
+
+| 版本 | 从问号抽走什么 | 原尺寸观感 |
+| --- | --- | --- |
+| A 错一行 | 弯钩中段一行横移，邻行反向错开，停一拍后回弹 | 卡顿最清楚，标语仍然安静，推荐 |
+| B 掉一点 | 下方的点分成两粒，向右下掉几格再收回 | 像丢了两粒像素 |
+| C 牵动背景 | 右上角一小块向右上错开，用附近的景色填补缺口 | 断笔明显，山色变化很轻，手机上尤其细微 |
+
+运行 `python doc/dashboard/studio-dashboard/preview.py`，在预览站点的 `question/` 路径打开[同步对照](question/index.html)。点任一版可看启动页原尺寸，可切换昼夜、原速、四倍慢放与定格。开启减少动态效果时默认停在第 160 毫秒。三版都在第 250 毫秒复原问号，第 360 毫秒恢复句号。仅试播时重复播放，间隔 1.35 秒。动图按试播帧时间放慢四倍，另停留 0.96 秒。
+
+将试播页地址存入 `QUESTION_URL`，运行 `python doc/dashboard/studio-dashboard/question_check.py --url "$QUESTION_URL" --output "$(mktemp -d)"`。Chrome 159 通过 320×568、390×844、568×320、768×1024、1440×900 的昼夜、标语位置、三版差异与复原检查，并通过两档播放速度检查。独立复核后将 C 的断块移到右上角，短横屏定格滑条移至顶部，复验未遮挡芽点。短横屏沿用启动页高度，向下滚动可见完整芽点和入口。试播仅复制公开画面资源，不加载笔记或记忆。
+
+[桌面对照](../../screenshots/studio-dashboard/question-compare-1440.png) · [手机对照](../../screenshots/studio-dashboard/question-compare-390.png) · [A 日景](../../screenshots/studio-dashboard/question-A-1440.png) · [C 夜景](../../screenshots/studio-dashboard/question-C-390.png)
+
 ## 正式版 · 一瞬的疑问
 
 2026-12-20 · 启动页英文标语的句号切成问号 360 毫秒。周围两三个同色小方块短暂跳动，标语位置不变。问号占 4 个抽选位置，其他普通异常各占 1 个。首轮抽中的概率由 1/15 提高到 4/18，仍会避开上一轮。进入小屋后不再触发。下方保留原型记录。

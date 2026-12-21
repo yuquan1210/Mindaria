@@ -18,6 +18,14 @@ with tempfile.TemporaryDirectory() as folder:
     shutil.copytree(root / "logos", Path(folder) / "logos")
     shutil.copytree(root / "spirits", Path(folder) / "spirits")
     dashboard = root.parents[2] / "dashboard"
+    # The punctuation study reuses only public artwork and the empty shell.
+    shutil.copytree(root / "question", Path(folder) / "question")
+    for asset in ("style.css", "icons.mjs", "shell.mjs", "garden/meadow.mjs",
+                  "garden/weather.mjs", "garden/replies.mjs", "garden/hardware.mjs",
+                  "garden/sprout.mjs"):
+        target = Path(folder) / "question" / "ui" / asset
+        target.parent.mkdir(exist_ok=True, parents=True)
+        shutil.copy(dashboard / asset, target)
     for asset in ("assets/assets_manifest.json", "assets/studio.png", "assets/desk.png",
                   "assets/tea.png", "assets/resident.png", "fixtures/studio-furnished-v1.json",
                   "world/stage.css", "world/scene.mjs", "world/sample.mjs",
