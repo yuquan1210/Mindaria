@@ -4,8 +4,8 @@ import { fragment, fragments } from './fragments.mjs';
 // All strings are fictional scenery. Never inspect a note to create an effect.
 export const exhibits = {
   tree: ['树的另一半', '半棵树短暂露出密布的铜线和芯片。'],
-  skyBoard: ['天空的接缝', '右云上闪过一条窄窄的电路。'],
-  grassBoard: ['草地下的回路', '草地里突然闪出一长条电路。'],
+  skyBoard: ['天空的接缝', '一条窄窄的电路从上往下穿过右云。'],
+  grassBoard: ['草地下的回路', '草地下的电路从偏右的一点向两侧展开。'],
   ...fragments,
   cloud: ['被剪开的云', '风把同一朵云吹向了两个方向。'],
   ...shifts,

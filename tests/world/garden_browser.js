@@ -80,26 +80,46 @@ async () => {
         const circuits = ['tree', 'fence', 'skyBoard', 'grassBoard'];
         for (const name of circuits) {
             const layouts = new Set();
-            for (const sample of [0.2, 0.8]) {
+            for (const sample of [0.49, 0.5]) {
                 Math.random = () => sample;
                 const effect = mountCircuit(name, anchors, night());
                 Math.random = seeded;
                 const layer = document.querySelector('.circuit');
-                let initialArea;
+                let previous, fullArea;
                 for (let phase = 0; phase < 8; phase++) {
                     effect.draw(phase);
-                    const blink = sample < 0.5 ? [2, 5].includes(phase) : phase === 4;
+                    const blink = sample < 0.5 && phase === 5;
                     check((layer.getClientRects().length === 0) === blink, 'wrong blink on ' + name);
                     if (name.endsWith('Board')) {
-                        // The whole patch appears immediately. Only edge pixels can move.
-                        const data = layer.getContext('2d').getImageData(0, 0, layer.width, layer.height).data;
-                        let area = 0;
-                        for (let i = 3; i < data.length; i += 4) if (data[i]) area++;
-                        initialArea ??= area;
-                        check(initialArea > 0 && Math.abs(area - initialArea) < initialArea * 0.03, name + ' opening');
+                        const {width, height} = layer;
+                        const data = layer.getContext('2d').getImageData(0, 0, width, height).data;
+                        let left = width, right = 0, top = height, bottom = 0, area = 0;
+                        for (let i = 0; i < width * height; i++) {
+                            if (!data[i * 4 + 3]) continue;
+                            const x = i % width, y = Math.floor(i / width);
+                            left = Math.min(left, x);
+                            right = Math.max(right, x);
+                            top = Math.min(top, y);
+                            bottom = Math.max(bottom, y);
+                            area++;
+                        }
+                        check(area > 0, name + ' empty opening');
+                        if (phase <= 3) {
+                            if (name === 'skyBoard') {
+                                check(top === 3 && (!previous || bottom > previous.bottom), 'sky must open down');
+                            } else if (!previous) {
+                                check(Math.abs((left + right + 1) / 2 - width * 2 / 3) <= 6, 'grass origin');
+                            } else {
+                                check(left < previous.left && right > previous.right, 'grass must open both ways');
+                            }
+                            previous = {left, right, bottom};
+                            fullArea = area;
+                        } else {
+                            check(Math.abs(area - fullArea) < fullArea * 0.03, name + ' retracted after opening');
+                        }
                     }
                 }
-                if (name === 'skyBoard') check(layer.width === 42 && layer.height === 102, 'sky strip size');
+                if (name === 'skyBoard') check(layer.width === 30 && layer.height === 102, 'sky strip size');
                 if (name === 'grassBoard') check(layer.width === 192 && layer.height === 54, 'grass strip size');
                 effect.draw(3);
                 const frame = layer.toDataURL();
@@ -164,7 +184,7 @@ async () => {
             }
             if (board) {
                 check(states.size === 8, 'signal stopped on ' + name);
-                check(['4', '2,5'].includes(hidden.join()), 'wrong blink sequence on ' + name);
+                check(['', '5'].includes(hidden.join()), 'wrong blink sequence on ' + name);
             }
             check(!document.querySelector('.fragment,.circuit,.leak,[data-echo]'), 'lingering effect ' + name);
             check(timers.size === 1, 'timer leak ' + name);

@@ -74,13 +74,13 @@ function clipFence(c, small) {
 // All outlines use landscape pixels. The board underneath keeps its fine
 // pixel pitch when the available space changes.
 const skyBoard = {
-  width: 14, height: 34,
+  width: 10, height: 34,
   blocks: [
-    [5, 1, 6, 5], [3, 3, 7, 10], [8, 6, 4, 9], [2, 10, 5, 8],
-    [5, 13, 6, 17], [1, 16, 12, 4], [3, 18, 6, 10], [10, 22, 2, 4],
-    [2, 25, 4, 5], [4, 29, 6, 4],
+    [4, 1, 4, 6], [2, 3, 5, 10], [6, 6, 3, 8], [1, 10, 4, 8],
+    [3, 12, 5, 17], [1, 16, 8, 4], [2, 18, 4, 10], [7, 22, 2, 4],
+    [1, 25, 4, 5], [3, 29, 4, 4],
   ],
-  edges: [[3, 6], [12, 11], [1, 18], [11, 27], [4, 31]],
+  edges: [[2, 6], [9, 11], [1, 18], [8, 27], [3, 31]],
 };
 const grassBoard = {
   width: 64, height: 18,
@@ -128,9 +128,24 @@ function openingFor(meadow, ground, cloud, board) {
 }
 
 function clipPatch(c, board, phase) {
-  const slip = [0, 1, 0, -1, 0, 0, 1, 0][phase];
+  const slip = [0, 0, 0, -1, 0, 0, 1, 0][phase];
   // Scale the stepped outline on small screens, cropping only the wiring.
   const w = c.canvas.width / 3, h = c.canvas.height / 3;
+  // Reveal the existing wiring on whole landscape rows or columns. Both
+  // sides of the grass reach their ends together despite unequal distances.
+  if (phase < 3) {
+    const progress = [0.12, 0.42, 0.74][phase];
+    c.beginPath();
+    if (board === skyBoard) {
+      c.rect(0, 0, w * 3, Math.round(h * progress) * 3);
+    } else {
+      const origin = Math.round(w * 2 / 3);
+      const left = Math.round(origin * (1 - progress));
+      const right = origin + Math.round((w - origin) * progress);
+      c.rect(left * 3, 0, (right - left) * 3, h * 3);
+    }
+    c.clip();
+  }
   const px = x => Math.round(x * w / board.width) * 3;
   const py = y => Math.round(y * h / board.height) * 3;
   c.beginPath();
@@ -176,7 +191,7 @@ function makeWiring(w, h, centerX, centerY) {
   for (let col = 0; col < columns; col++) {
     for (let y = rand(15); y < h + 8; y += 15 + rand(13)) {
       const pins = 2 + rand(5), clearance = pins + 4;
-      let x = col * span + 7 + rand(span - 14);
+      let x = col * span + (span <= 14 ? Math.floor(span / 2) : 7 + rand(span - 14));
       if (Math.abs(y - tapY) < clearance && x > tapX - clearance && x < tapX + 7 + clearance) {
         x = x < tapX + 4 ? tapX - clearance : tapX + 7 + clearance;
       }
@@ -234,9 +249,8 @@ export function mountCircuit(name, { tree, fence, ground, rightCloud }, night = 
   meadow.after(canvas);
   const c = canvas.getContext('2d');
   const destroy = () => canvas.remove();
-  // Sample once per appearance. Keep the first and last frames visible
-  // and leave two lit frames between the two 80 ms interruptions.
-  const twice = Math.random() < 0.5;
+  // A single optional 80 ms glimpse of the original scene after opening.
+  const blink = Math.random() < 0.5;
   const base = board === skyBoard ? (night ? '#102237' : '#123345') : mask;
   const landscape = () => c.setTransform(scale, 0, 0, scale, -left * scale, -top * scale);
   // Anchor a live trace on the visible crown, rail or centre of the patch.
@@ -260,7 +274,7 @@ export function mountCircuit(name, { tree, fence, ground, rightCloud }, night = 
   }
   const wiring = makeWiring(canvas.width, canvas.height, cx, cy);
   function draw(phase) {
-    canvas.hidden = twice ? phase === 2 || phase === 5 : phase === 4;
+    canvas.hidden = blink && phase === 5;
     const kit = parts(c, phase);
     c.save();
     if (board) {
