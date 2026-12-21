@@ -131,7 +131,7 @@ export function createObservations(data, initial, navigate, save, react, reduced
         save();
     };
     more.onclick = () => navigate('/#observation');
-    $('#last-updated').textContent = data.updated ? ' · 更新于 ' + formatTime(data.updated) : '';
+    $('#last-updated').textContent = data.updated ? ' · 分析于 ' + formatTime(data.updated) : '';
     const observer = new ResizeObserver(measure);
     for (const element of [house, entrances, $('.choices'), $('.site-header')]) observer.observe(element);
     window.addEventListener('resize', measure, {signal});
@@ -174,18 +174,26 @@ function portrait(page, data) {
     const description = profile?.mbti_description?.trim() || '积累一些记忆后，这里会呈现你的性格与状态。';
     const body = text('p', description);
     body.id = 'profile-text';
-    card.append(text('small', '生成于 ' + formatTime(profile?.generated_at)), body);
+    card.append(text('small', profile?.generated_at ? 'AI 侧写 · 生成于 ' + formatTime(profile.generated_at) : 'AI 侧写'), body);
+    if (profile?.mbti_description && !profile.fallback) {
+        const count = data.stats?.total_notes;
+        const scope = Number.isInteger(count) && count > 0 ? '已处理 ' + count + ' 篇笔记。' : '';
+        card.append(text('small', scope + '这是一种推测，偶尔做过的事未必是习惯。', 'inference'));
+    }
     page.append(card);
-    if (profile?.fallback) page.append(text('p', '本次侧写生成失败，仅供参考。'));
-    page.append(text('h3', '回看最近的笔记'), text('small', 'AI 整理，按处理时间列出，供你自行对照。'));
+    if (profile?.fallback) page.append(text('p', '侧写生成失败。检查终端提示后重新运行 python run.py --analyze。'));
+    page.append(text('h3', '回看最近的笔记'), text('small', '按处理顺序列出。优先显示原笔记文件名中的日期。'));
     const list = text('div', '');
     list.id = 'recent-notes-list';
     for (const note of notes) {
         const row = text(note.href ? 'a' : 'div', '', 'line');
-        const time = formatTime(note.processed_at);
+        const date = String(note.filename || '').match(/^(\d{4}-\d\d-\d\d)(?!\d)/)?.[1];
+        const day = Date.parse(date);
+        const time = Number.isFinite(day) && new Date(day).toISOString().startsWith(date)
+            ? date : '处理于 ' + formatTime(note.processed_at);
         const category = domainLabels[note.category] || note.category || '';
         if (note.href) row.setAttribute('href', note.href);
-        row.append(text('small', time), text('b', formatNoteTitle(note)), text('small', category), note.href ? '›' : '');
+        row.append(text('small', time, time === date ? 'journal-date' : ''), text('b', formatNoteTitle(note)), text('small', category), note.href ? '›' : '');
         list.append(row);
     }
     if (!notes.length) list.append(text('p', '还没有近期笔记。'));
@@ -193,8 +201,8 @@ function portrait(page, data) {
 }
 
 function domainsPage(page, {summaries}) {
-    page.append(text('small', `生成于 ${formatTime(summaries?.generated_at)}`));
-    if (summaries?.fallback) page.append(text('p', '本次观察生成失败，仅供参考。'));
+    page.append(text('small', summaries?.generated_at ? 'AI 观察 · 生成于 ' + formatTime(summaries.generated_at) : 'AI 观察'));
+    if (summaries?.fallback) page.append(text('p', '观察生成失败。检查终端提示后重新运行 python run.py --analyze。'));
     const tags = text('ul', '');
     tags.id = 'active-tags-list';
     for (const [tag, info] of activeTags(summaries)) {

@@ -98,8 +98,15 @@ function enter() {
         reduced, loaded, suspend: playback, initialReader, updateTitle, index, card: key => observations.current(key),
         info(sheet) {
             sheet.append(text('small', $('#world-source').textContent + $('#last-updated').textContent),
-                text('p', scene?.description || $('#world-status').textContent || $('#world-source').textContent),
-                text('p', '观察和侧写由 AI 根据记忆生成。小屋里的笔记摘述与关联理由来自 AI 整理的内容，可打开对应段落核对。'));
+                text('p', scene?.description || $('#world-status').textContent || $('#world-source').textContent));
+            if ($('#empty-state')) {
+                sheet.append(text('h3', '第一次分析'),
+                    text('p', '按 README 设置 config.yml 中的笔记库路径。在库内的 raw_notes/ 直接放入一篇 .md 笔记，正文至少 20 个有效字符。'),
+                    text('p', '在项目目录激活虚拟环境，加载模型密钥后运行 python run.py --analyze。笔记和记忆会发送给所选模型服务，可能计费。'),
+                    text('p', '完成后刷新本页。只想浏览时运行 python run.py --dashboard，无需密钥。'));
+            } else {
+                sheet.append(text('p', '观察和侧写由 AI 根据记忆生成，可能有误。生成日期与写作日期可能不同。点圆箭头翻页，打开段落可找到原笔记文件名。'));
+            }
         },
     });
     initialReader = null;

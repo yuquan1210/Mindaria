@@ -87,6 +87,7 @@ def process_new_notes(config: dict, dry_run: bool = False):
     groups = group_notes_for_processing(new_notes, config)
     logger.info(f"待处理 {len(new_notes)} 篇笔记，分为 {len(groups)} 组")
 
+    succeeded = 0
     for group in groups:
         # Phase 1 每组只有一篇笔记
         note = group[0]
@@ -122,12 +123,15 @@ def process_new_notes(config: dict, dry_run: bool = False):
             memory = candidate
             written_paths = []  # Checkpoint committed; never roll back successful outputs.
             compress_memory(memory, llm, config, dry_run)
+            succeeded += 1
             logger.info(f"✓ 已处理 {note['name']} → {output_count} 份文件，分类：{categories}")
         except Exception as e:
             _remove_uncommitted_notes(written_paths)
             logger.error(f"处理笔记 {note['name']} 失败：{_friendly_error(e)}（已跳过该笔记，下次运行时会重新处理）")
             continue
 
+    if succeeded < len(groups):
+        logger.warning("本轮 %d/%d 组处理成功。请检查上方错误，修复后重跑 --analyze 补齐失败项。", succeeded, len(groups))
     return memory
 
 

@@ -18,16 +18,18 @@ function lastWeek(now) {
 
 export function homePages(data, now = new Date()) {
     const {summaries, notes, nodes} = data;
-    const empty = !data.stats?.total_notes && !data.profile && !nodes.length && !summaries && !notes.length;
+    const empty = !data.stats?.total_notes && !data.profile?.mbti_description && !nodes.length
+        && !summaries?.daily_insight && !summaries?.fallback && !notes.length;
     const first = {key: 'home', label: '小屋', empty};
     if (summaries?.daily_insight || summaries?.fallback) {
-        first.label = withDate('最近的你', summaries.generated_at);
+        first.label = withDate('最近的你 · AI 生成', summaries.generated_at);
         first.body = summaries.fallback ? '这次未能生成观察，可以先看看最近的笔记。' : summaries.daily_insight;
     } else {
-        first.action = '打开观察室';
-        first.href = '/#memory';
-        first.body = data.failed.length ? '部分资料暂时无法读取，可以先浏览笔记本。' : empty
-            ? '写下第一篇笔记后，运行 python run.py --analyze，让小屋认识你。'
+        const failed = data.failed.length > 0;
+        first.action = failed ? '打开笔记本' : empty ? '如何开始' : '打开观察室';
+        first.href = failed ? '/notes.html' : empty ? '/#about' : '/#memory';
+        first.body = failed ? '部分资料暂时无法读取，可以先浏览笔记本。' : empty
+            ? '还没有分析结果。把 Markdown 笔记放进 raw_notes/，配置好模型后运行 python run.py --analyze。'
             : '还没有每日观察，先去观察室看看吧。';
     }
     const previous = lastWeek(now);

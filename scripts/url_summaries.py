@@ -72,8 +72,9 @@ def summarize_url(config, raw_name, url, *, dry_run=False):
             article = fetch_article(url)
         except ArticleFetchError as exc:
             raise URLSummaryError(f"网页摘要未生成：{exc}") from exc
+        llm = get_llm(config)
         try:
-            result = call_with_retry(get_llm(config), URL_SUMMARY_ROLE, json.dumps(article, ensure_ascii=False),
+            result = call_with_retry(llm, URL_SUMMARY_ROLE, json.dumps(article, ensure_ascii=False),
                                      URL_SUMMARY_SCHEMA)
         except Exception as exc:
             raise URLSummaryError("网页摘要模型调用或校验失败，可稍后重试") from exc

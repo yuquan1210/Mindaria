@@ -35,10 +35,18 @@ def _note_data(config: dict, memory: dict, *, dry_run: bool = False) -> dict:
     return {"stats": stats, "recent_notes": recent_notes}
 
 
+def vault_id(config):
+    """Bind each independently written projection to its source without exporting a local path."""
+    path = Path(config["notes_vault_path"]).expanduser().resolve()
+    # A different directory may replace a vault at the same configured path.
+    identity = f"{path}:{path.stat().st_ino}"
+    return hashlib.sha256(identity.encode("utf-8")).hexdigest()
+
+
 def export_note_data(config: dict, memory: dict):
     """Update the note projections after refreshing one entry."""
     for name, data in _note_data(config, memory).items():
-        safe_write_json(DASHBOARD_DATA_DIR / f"{name}.json", data)
+        safe_write_json(DASHBOARD_DATA_DIR / f"{name}.json", {**data, "vault_id": vault_id(config)})
 
 
 def generate_dashboard_data(config: dict, dry_run: bool = False, memory=None):
@@ -58,14 +66,23 @@ def generate_dashboard_data(config: dict, dry_run: bool = False, memory=None):
         memory = _load_memory(get_memory_path(config))
     maybe_generate_weekly_snapshot(memory, config, dry_run)
     memory_hash = _memory_hash(memory)
-    cached = not dry_run and _dashboard_up_to_date(dashboard_data_dir, memory_hash)
+    owner = vault_id(config)
+    cached = not dry_run and _dashboard_up_to_date(dashboard_data_dir, memory_hash, owner)
     note_data = _note_data(config, memory, dry_run=dry_run)
 
     # 调用 LLM 生成 summaries
-    if cached:
+    if not memory["meta"]["processed_notes"] and not observations(memory["active_memory"]) and not any(
+        memory["active_memory"].get("_condensed", {}).values()
+    ):
+        logger.info("还没有可用于观察的记忆，跳过摘要和侧写")
+        summaries = {"daily_insight": "", "domain_summaries": {}}
+        profile = {"mbti_description": ""}
+    elif cached:
+        logger.info("记忆未变化，复用上次摘要与侧写")
         summaries = json.loads((dashboard_data_dir / "summaries.json").read_text(encoding="utf-8"))
         profile = json.loads((dashboard_data_dir / "profile.json").read_text(encoding="utf-8"))
     else:
+        logger.info("正在生成摘要与侧写…")
         summaries = _generate_summaries(memory, config)
         profile = {"generated_at": summaries["generated_at"], "fallback": summaries["fallback"],
                    "mbti_description": summaries.pop("mbti_description", "性格描述暂不可用，请稍后重试。")}
@@ -96,12 +113,9 @@ def generate_dashboard_data(config: dict, dry_run: bool = False, memory=None):
 
     dashboard_data_dir.mkdir(parents=True, exist_ok=True)
 
-    safe_write_json(str(dashboard_data_dir / "summaries.json"), summaries)
-    for name, data in note_data.items():
-        safe_write_json(dashboard_data_dir / f"{name}.json", data)
-    safe_write_json(str(dashboard_data_dir / "profile.json"), profile)
-    safe_write_json(str(dashboard_data_dir / "roadmap.json"), roadmap)
-    safe_write_json(str(dashboard_data_dir / "config.json"), config_json)
+    exports = {"summaries": summaries, **note_data, "profile": profile, "roadmap": roadmap, "config": config_json}
+    for name, payload in exports.items():
+        safe_write_json(dashboard_data_dir / f"{name}.json", {**payload, "vault_id": owner})
 
     logger.info("Dashboard 数据已生成到 %s", dashboard_data_dir)
 
@@ -112,7 +126,7 @@ def _memory_hash(memory: dict) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def _dashboard_up_to_date(dashboard_data_dir: Path, memory_hash: str) -> bool:
+def _dashboard_up_to_date(dashboard_data_dir: Path, memory_hash: str, owner: str) -> bool:
     """dashboard/data 已基于当前 memory 生成且数据文件齐全时返回 True。"""
     config_path = dashboard_data_dir / "config.json"
     if not config_path.exists():
@@ -122,9 +136,11 @@ def _dashboard_up_to_date(dashboard_data_dir: Path, memory_hash: str) -> bool:
         return False
     try:
         existing = json.loads(config_path.read_text(encoding="utf-8"))
+        if not isinstance(existing, dict) or existing.get("vault_id", owner) != owner:
+            return False
         for name in data_files:
             data = json.loads((dashboard_data_dir / name).read_text(encoding="utf-8"))
-            if not isinstance(data, dict) or data.get("fallback"):
+            if not isinstance(data, dict) or data.get("fallback") or data.get("vault_id", owner) != owner:
                 return False
             if name in {"summaries.json", "profile.json"} and data.get("memory_hash") != memory_hash:
                 return False

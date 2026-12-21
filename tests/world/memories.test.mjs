@@ -19,7 +19,7 @@ test('last week uses the local ISO week, including the year boundary', () => {
     const {first, weeks} = homePages({...data, nodes: [
         snapshot('2025-W40'), snapshot('2026-W01'), {trigger: 'compression', description: 'archive'},
     ]}, new Date(2026, 0, 5));
-    assert.equal(first.label, '最近的你 · 2026/01/06');
+    assert.equal(first.label, '最近的你 · AI 生成 · 2026/01/06');
     assert.equal(weeks.length, 2);
     const recent = homePages({...data, notes: [{href: href(1)}]}).first;
     assert.equal(recent.action, undefined);
