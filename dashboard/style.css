@@ -605,40 +605,10 @@ body.opening > header {
   position: relative;
   visibility: hidden;
 }
-[data-echo='question'] .period::after {
-  content: '?';
+[data-echo='question'] .period canvas {
   position: absolute;
-  left: 0;
   visibility: visible;
-}
-/* Three small rows of ink slip around the punctuation, never the text. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-echo='question'] .period::before {
-    content: '';
-    position: absolute;
-    visibility: visible;
-    pointer-events: none;
-    left: 0;
-    top: .35em;
-    width: .1em;
-    height: .1em;
-    animation: question-pixels 360ms steps(1, end) both;
-  }
-}
-@keyframes question-pixels {
-  0%, 75% {
-    box-shadow: -.09em .11em, .54em -.06em, .64em -.06em;
-    opacity: .75;
-  }
-  22% {
-    box-shadow: -.16em -.07em, .45em .22em, .55em .22em;
-    opacity: .9;
-  }
-  49%, 90% {
-    box-shadow: .5em .07em, .14em -.24em;
-    opacity: .48;
-  }
-  100% { opacity: 0; }
+  pointer-events: none;
 }
 .night .welcome > p {
   color: #fff5dc;

@@ -92,15 +92,16 @@ def check_reading(page, url, output, width):
             assert height_px > width_px if name == 'skyBoard' else width_px >= 3 * height_px
         shot(name)
         board.evaluate('el => el.remove()')
-    page.evaluate('''() => {
+    mark = page.evaluate_handle('''async () => {
+        const {mountQuestion} = await import('/garden/question.mjs');
         document.body.dataset.echo = 'question';
-        const period = document.querySelector('.period');
-        const animation = period.getAnimations({subtree: true})[0];
-        animation.pause();
-        animation.currentTime = 110;
+        const mark = mountQuestion(false);
+        mark.draw(2);
+        return mark;
     }''')
     shot('question')
-    page.evaluate('delete document.body.dataset.echo')
+    mark.evaluate('m => { m.destroy(); delete document.body.dataset.echo; }')
+    mark.dispose()
     click('#theme')
     shot('welcome-night')
     click('#theme')

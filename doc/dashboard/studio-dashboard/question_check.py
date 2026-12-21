@@ -7,6 +7,7 @@ from playwright.sync_api import sync_playwright
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--url', required=True, help='Root of the isolated question study')
 parser.add_argument('--output', type=Path, required=True)
+parser.add_argument('--dashboard-url', help='Also compare the selected C against a local Dashboard')
 args = parser.parse_args()
 args.output.mkdir(exist_ok=True, parents=True)
 
@@ -64,14 +65,46 @@ def check(page, width):
     assert not errors, errors
 
 
+def compare_selected(page, dashboard):
+    page.goto(args.url + '#C')
+    dashboard.goto(args.dashboard_url.rstrip('/') + '/#welcome')
+    for tab in (page, dashboard):
+        tab.wait_for_selector('.arrival a')
+    for night in (False, True):
+        if night:
+            for tab in (page, dashboard):
+                tab.click('#theme')
+        def capture(tab):
+            return tab.locator('.period canvas').evaluate("""layer => {
+                const {x,y,width,height} = layer.getBoundingClientRect();
+                return [x,y,width,height,layer.toDataURL()];
+            }""")
+
+        mark = dashboard.evaluate_handle("""async night => {
+            const {mountQuestion} = await import('/garden/question.mjs');
+            document.body.dataset.echo = 'question';
+            return mountQuestion(night);
+        }""", night)
+        for t, offset in [(0, 0), (60, 1), (100, 2), (140, 2), (180, 1), (210, 2), (250, 0), (290, 0)]:
+            page.locator('#tools input').evaluate("""(slider, t) => {
+                slider.value = t;
+                slider.dispatchEvent(new Event('input'));
+            }""", t)
+            mark.evaluate('(mark, offset) => mark.draw(offset)', offset)
+            assert capture(dashboard) == capture(page), (page.viewport_size, night, t)
+        mark.evaluate('mark => { mark.destroy(); delete document.body.dataset.echo; }')
+        mark.dispose()
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
     print(browser.version)
     for w, h in [(320, 568), (390, 844), (568, 320), (768, 1024), (1440, 900)]:
-        page = browser.new_page(viewport=dict(width=w, height=h), reduced_motion='reduce',
-                                device_scale_factor=2 if w == 390 else 1)
-        check(page, w)
-        page.close()
+        with browser.new_context(viewport=dict(width=w, height=h), reduced_motion='reduce',
+                                 color_scheme='light', device_scale_factor=2 if w == 390 else 1) as context:
+            check(context.new_page(), w)
+            if args.dashboard_url:
+                compare_selected(context.new_page(), context.new_page())
         print(w, 'themes, stationary text, three distinct variants and return OK', flush=True)
     page = browser.new_page(reduced_motion='no-preference')
     page.clock.install()

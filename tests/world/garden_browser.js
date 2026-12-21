@@ -65,7 +65,7 @@ async () => {
                 run([...timers.keys()][0]);
                 if (document.body.dataset.echo === 'question') questions++;
                 trial.destroy();
-                check(!timers.size, 'first-draw timer leak');
+                check(!timers.size && !document.querySelector('.period canvas'), 'first-draw cleanup');
             }
             check(questions === 4, 'unexpected question weight ' + questions);
             Math.random = seeded;
@@ -161,8 +161,18 @@ async () => {
             if (name === 'question') {
                 const period = document.querySelector('.period');
                 check(opening && normal === tagline(), 'question shifted the tagline');
-                check(frames.length === 1 && frames[0][1].delay === 360, 'question duration');
-                check(getComputedStyle(period, '::before').animationName === 'question-pixels', 'missing ink');
+                check(frames.map(([, t]) => t.delay).join() === '60,100,180,210,250,360', 'question timing');
+                const mark = period.querySelector('canvas');
+                check(mark.getAttribute('aria-hidden') === 'true' && getComputedStyle(mark).pointerEvents === 'none',
+                    'mark intercepts input');
+                const ink = [mark.toDataURL()];
+                for (const [id] of frames.slice(0, -1)) {
+                    run(id);
+                    check(normal === tagline(), 'hook shifted the tagline');
+                    ink.push(mark.toDataURL());
+                }
+                check(new Set(ink).size === 3 && ink[0] === ink[5] && ink[1] === ink[3] && ink[2] === ink[4],
+                    'hook did not stutter and recover');
             }
             const board = document.querySelector('.circuit');
             const circuit = circuits.includes(name);
@@ -186,7 +196,7 @@ async () => {
                 check(states.size === 8, 'signal stopped on ' + name);
                 check(['', '5'].includes(hidden.join()), 'wrong blink sequence on ' + name);
             }
-            check(!document.querySelector('.fragment,.circuit,.leak,[data-echo]'), 'lingering effect ' + name);
+            check(!document.querySelector('.fragment,.circuit,.leak,.period canvas,[data-echo]'), 'lingering effect ' + name);
             check(timers.size === 1, 'timer leak ' + name);
             if (seen.size === expected.length) break;
         }

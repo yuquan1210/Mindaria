@@ -1,3 +1,4 @@
+import { mountQuestion } from './question.mjs';
 import { mountCircuit } from './circuits.mjs';
 import { shifts, shiftFrames } from './weather.mjs';
 import { fragment, fragments } from './fragments.mjs';
@@ -21,7 +22,7 @@ export const exhibits = {
   memory: ['记忆的底层', '有些记忆的保存期限是永远。', 'room'],
   graph: ['看不见的线', '关系图还在寻找下一处相遇。', 'room'],
   book: ['书页的背面', '未写的下一页已经占好了位置。', 'room'],
-  question: ['一瞬的疑问', '英文标语末尾跳动了几个像素，句号好像变成了问号。'],
+  question: ['一瞬的疑问', '句号变成了问号，弯钩还带走了几格背景。'],
 };
 const snippets = {
   flower: ['petal[4].unfold()', 'bloom(spring % 7)', 'daisy.sleep(false)'],
@@ -170,6 +171,17 @@ export function worldEvents({ paintScene, night, opening, blocked }) {
     if (wired && !circuit) return false;
     running = last = name;
     document.body.dataset.echo = name;
+    if (name === 'question') {
+      const mark = mountQuestion(night());
+      removeOverlay = mark.destroy;
+      mark.draw(0);
+      // Hold the displaced hook through 140 ms, then stutter once on return.
+      for (const [time, offset] of [[60, 1], [100, 2], [180, 1], [210, 2], [250, 0]]) {
+        timers.push(setTimeout(() => mark.draw(offset), time));
+      }
+      finishAfter(360);
+      return true;
+    }
     if (circuit) {
       removeOverlay = circuit.destroy;
       circuit.draw(still ? 3 : 0);
@@ -199,7 +211,7 @@ export function worldEvents({ paintScene, night, opening, blocked }) {
         for (let i = 1; i <= 3; i++) timers.push(setTimeout(() => paintScene(name, i), i * 85));
       }
     }
-    if (!still) finishAfter(name === 'question' ? 360 : cloud ? 440 : sliced ? 480 : 840);
+    if (!still) finishAfter(cloud ? 440 : sliced ? 480 : 840);
     return true;
   }
   function randomEvent() {

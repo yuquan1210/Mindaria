@@ -4,7 +4,7 @@
 
 ## 工作室七阶段路线图
 
-**2026-12-20 · 首发尚未完成。第 4 阶段[轻量盘点](COVERAGE.md)完成，已批准新增 15 件，[4B 运动批](batches/studio-sports/README.md)已验收，[B 批娱乐](batches/studio-entertainment/README.md)已验收，[C 批宠物](batches/studio-pets/README.md)已验收（PR #37），累计 46 件。[D–F 六件合批](batches/studio-finale/README.md)已验收（PR #38），累计 52 件。第 5 阶段已按定稿 `158bb29` 在 `codex/studio-dashboard` 实现并复验，待用户验收，未合并。** 本表维护工作室阶段顺序和发布范围。[开发交接](HANDOFF.md)记录当前任务和交付物，架构决策见 [ADR-021](../mindraft-log.md#adr-021)。这里的编号独立于项目 Phase 4A–4C 和 5A–5D。
+**2026-12-21 · 首发尚未完成。第 4 阶段[轻量盘点](COVERAGE.md)完成，已批准新增 15 件，[4B 运动批](batches/studio-sports/README.md)已验收，[B 批娱乐](batches/studio-entertainment/README.md)已验收，[C 批宠物](batches/studio-pets/README.md)已验收（PR #37），累计 46 件。[D–F 六件合批](batches/studio-finale/README.md)已验收（PR #38），累计 52 件。第 5 阶段已按定稿 `158bb29` 在 `codex/studio-dashboard` 实现并通过验收（PR #40）。** 本表维护工作室阶段顺序和发布范围。[开发交接](HANDOFF.md)记录当前任务和交付物，架构决策见 [ADR-021](../mindraft-log.md#adr-021)。这里的编号独立于项目 Phase 4A–4C 和 5A–5D。
 
 | 阶段 | 交付范围 | 状态 |
 | --- | --- | --- |
@@ -12,8 +12,8 @@
 | 2 | 原有 37 件美术复核与修正 | 已完成 · [六批 37/37](CATALOG.md#美术复核进度) |
 | 3 | 居民四向行走与面向目标交互 | 已完成 · [PR #32](resident/README.md) |
 | 4 | 盘点习惯覆盖，跨类别扩充物件并逐类验收 | **已完成 · 新增 15 件全部验收（PR #35–38）** |
-| 5 | Dashboard 全站重新设计、原型确认、实施与复验 | 进行中 · [成品与复验记录](../dashboard/studio-dashboard/VERIFICATION.md)待用户验收 |
-| 首发 | 前五阶段验收完成后做发布检查 | 尚未发布 |
+| 5 | Dashboard 全站重新设计、原型确认、实施与复验 | 已完成 · [成品与复验记录](../dashboard/studio-dashboard/VERIFICATION.md)（PR #40） |
+| 首发 | 前五阶段均已验收 | 待首发检查，尚未发布 |
 | 6 | 房间整理与布局优化 | 首发后 |
 | 7 | 收纳、轮换与专属交互动画 | 首发后 |
 
