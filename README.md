@@ -10,13 +10,15 @@ A little world made of you.
 
 你照常用 Obsidian 或其他编辑器写 Markdown。想回来时，看看屋里的小人在忙什么，翻一页旧事，或顺着两篇笔记之间的联系读下去。看看就走也很好。
 
-Mindaria 在本地运行。每次分析时，它通过你选择的模型整理笔记、积累记忆，更新小屋和 Dashboard 里的观察、侧写与时间轴。仓库名和存储路径沿用 `mindraft`。
+Mindaria 在本地运行。每次分析时，它通过你选择的模型整理笔记、积累记忆，更新小屋和 Dashboard 里的观察、侧写与时间轴。
 
 ```text
 raw_notes/*.md → 分类重写的 ai_notes/ → 增量记忆与历史归档 → 本地 Dashboard
 ```
 
 ## 第一次打开
+
+从 [GitHub 仓库](https://github.com/yuquan1210/Mindaria) 下载或克隆 Mindaria。已有的 `mindraft` 本地目录可以继续使用，笔记库中的 `.mindraft/` 无需改名。
 
 **先看小屋**　用 Python 3.10 或以上版本，在下载好的项目目录中执行下方命令。浏览器打开后点击「进入小屋」。没有分析结果时会显示离线示例，已有产物则会显示配置的笔记库内容。浏览不需要模型密钥。按 Ctrl+C 停止本地服务。
 
@@ -36,20 +38,20 @@ python run.py --dashboard
 - 分析时配置 DeepSeek、Kimi、OpenAI 或 Anthropic 的 API key。
 - 浏览器。Dashboard 使用静态 HTML/CSS/JS，无需 Node.js 或前端构建。
 
-以下命令适用于 macOS / Linux 的 bash 或 zsh。请在 **mindraft 项目根目录**执行，程序默认从当前目录读取 `config.yml`。
+以下命令适用于 macOS / Linux 的 bash 或 zsh。请在 **项目根目录**执行，程序默认从当前目录读取 `config.yml`。
 
 ## 安装与可选依赖
 
 已按上方命令看过小屋即可跳过基础安装。首次安装时进入项目目录，创建并激活虚拟环境。
 
 ```bash
-cd /path/to/mindraft
+cd /path/to/Mindaria
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-`/path/to/mindraft` 替换为实际路径。`pytest` 是测试依赖，目前未列入 `requirements.txt`，所以需要单独安装。
+`/path/to/Mindaria` 替换为实际路径。`pytest` 是测试依赖，目前未列入 `requirements.txt`，所以需要单独安装。
 
 只有用到对应功能时才安装可选依赖。
 
@@ -132,7 +134,7 @@ set +a
 完成首次配置后，新开终端时按下面的顺序运行。如果 key 已由 shell 导出，可省略加载 `.env` 的三行：
 
 ```bash
-cd /path/to/mindraft
+cd /path/to/Mindaria
 source .venv/bin/activate
 set -a
 source .env
@@ -282,7 +284,7 @@ python run.py --summarize-url 2026-12-12.md 'https://peps.python.org/pep-0008/'
 从新终端执行：
 
 ```bash
-cd /path/to/mindraft
+cd /path/to/Mindaria
 source .venv/bin/activate
 python -m pip install pytest
 python -m pytest tests/ --ignore=tests/test_llm_real.py
@@ -293,7 +295,7 @@ python -m pytest tests/ --ignore=tests/test_llm_real.py
 ### 全量测试（包含真实 API 测试）
 
 ```bash
-cd /path/to/mindraft
+cd /path/to/Mindaria
 source .venv/bin/activate
 set -a
 source .env
@@ -348,7 +350,7 @@ python -m pytest tests/test_memory.py::test_compression_failure_is_noop_and_retr
 | 现象 | 检查方法 |
 | --- | --- |
 | `ModuleNotFoundError` / 找不到 `pytest` | 先 `source .venv/bin/activate`，再执行依赖安装；使用 `python -m pip` 和 `python -m pytest` 确保使用同一环境 |
-| `config.yml` 不存在 | 切换到 mindraft 项目根目录后运行 |
+| `config.yml` 不存在 | 切换到项目根目录后运行 |
 | API 返回 401，或真实测试被 skip | 检查 provider 与变量名是否匹配，并在当前终端执行 `set -a; source .env; set +a`；其他终端设置的 key 不会自动传入当前进程 |
 | 没有新笔记被处理 | 检查 `notes_vault_path`、文件是否直接位于 `raw_notes/`、是否为 `.md`、是否过短或已经处理过 |
 | Dashboard 尚无数据 | 先运行 `python run.py --analyze`，再运行 `python run.py --dashboard` |

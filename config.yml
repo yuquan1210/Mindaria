@@ -1,4 +1,4 @@
-# Mindraft 配置文件
+# Mindaria 配置文件
 # 运行时通过 config.yml 关联 notes-vault 笔记仓库
 
 # 笔记仓库路径（指向 notes-vault 本地路径）
@@ -65,7 +65,7 @@ subcategory_vocabulary:
 # 日志配置
 logging:
   level: INFO                         # DEBUG | INFO | WARNING | ERROR
-  file: logs/process_log.jsonl        # 日志输出路径（相对于 mindraft 项目根目录）
+  file: logs/process_log.jsonl        # 日志输出路径（相对于项目根目录）
 
 # Token 估算方式
 token_estimation: char_ratio           # char_ratio | tiktoken

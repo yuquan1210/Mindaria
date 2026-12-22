@@ -1,4 +1,4 @@
-# Mindraft — AGENTS.md
+# Mindaria — AGENTS.md
 
 > 本文件是 AI Agent 的项目入口，每次会话自动读取。细节文档按需查阅：
 > - `doc/Mindraft.md`（产品方案与阶段设计）
@@ -7,11 +7,11 @@
 
 ## 项目定位
 
-产品品牌已定为 **Mindaria**，标语为「A little world made of you.」「一个由你构成的小世界。」仓库名和既有技术路径沿用 mindraft。
+产品品牌已定为 **Mindaria**，标语为「A little world made of you.」「一个由你构成的小世界。」代码仓库为 [yuquan1210/Mindaria](https://github.com/yuquan1210/Mindaria)。已有本地目录可继续叫 `mindraft`，存储路径和技术标识保持不变。
 
 Mindaria 让写进笔记的日常慢慢长成一个像素小世界。把游戏里的期待、探索和偶遇带进生活回顾。用户可以看小人自己活动，认出习惯留下的物件，也可以沿着笔记之间的联系重读旧事。设计互动时，先说清用户能发现什么，避免让用户为了打卡、收集物件而改变写作习惯。见[产品愿景](doc/Mindraft.md#1-产品愿景)。
 
-用户用 Obsidian 在 `notes-vault/raw_notes/` 写 Markdown，运行 `python run.py` 后由 LLM 处理笔记、蒸馏记忆，并在本地 Dashboard 呈现小屋、笔记和观察。双 Repo：`mindraft`（代码）与 `notes-vault`（笔记）通过 `config.yml → notes_vault_path` 关联。
+用户用 Obsidian 在 `notes-vault/raw_notes/` 写 Markdown，运行 `python run.py` 后由 LLM 处理笔记、蒸馏记忆，并在本地 Dashboard 呈现小屋、笔记和观察。双 Repo：`Mindaria`（代码）与 `notes-vault`（笔记）通过 `config.yml → notes_vault_path` 关联。
 
 核心原则（不可违反）：
 - **原始笔记不可侵犯**：`raw_notes/` 永远只读。
@@ -41,7 +41,7 @@ Mindaria 让写进笔记的日常慢慢长成一个像素小世界。把游戏�
 ## 目录结构
 
 ```
-mindraft/
+Mindaria/
 ├── config.yml            # 主配置（LLM provider、skill 开关、记忆阈值等）
 ├── run.py                # 入口：默认完整流程（笔记 + dashboard 数据 + 起服务）；--analyze / --dashboard / --rebuild / --dry-run
 ├── scripts/
@@ -67,7 +67,7 @@ mindraft/
 └── tests/                # pytest
 ```
 
-关键路径（代码生成，勿手改）：记忆状态在 `{notes_vault}/.mindraft/memory.json`（隐藏目录，ADR-014）；日志在 `mindraft/logs/process_log.jsonl`；进程锁在 `mindraft/.mindraft.lock`；AI 重写笔记写入 `{notes_vault}/ai_notes/`。
+关键路径（代码生成，勿手改）：记忆状态在 `{notes_vault}/.mindraft/memory.json`（隐藏目录，ADR-014）；日志在 `logs/process_log.jsonl`；进程锁在 `.mindraft.lock`；AI 重写笔记写入 `{notes_vault}/ai_notes/`。
 
 ## 常用命令
 

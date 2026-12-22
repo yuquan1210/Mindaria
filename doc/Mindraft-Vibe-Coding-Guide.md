@@ -1,4 +1,4 @@
-# Mindraft — Vibe Coding 实操指南
+# Mindaria — Vibe Coding 实操指南
 
 > 面向首次使用 AI Agent 协作编码的开发者。
 > 目标：用最少的指令，让 Agent 高效实现 Mindaria 产品。
@@ -22,12 +22,15 @@ Agent 的职责：写代码、解决技术细节、输出可运行的结果
 
 ## 第一步：项目初始化
 
-### 1.1 创建 Mindraft 仓库
+### 1.1 获取 Mindaria 仓库
 
-在本地创建 mindraft 项目目录，然后用 Agent 打开它：
+已有本地副本可直接打开原目录。首次获取代码时，以下命令会把项目放在 `~/Developer/GitHub/Mindaria`。
 
 ```
-mkdir ~/Developer/GitHub/mindraft && cd ~/Developer/GitHub/mindraft
+mkdir -p ~/Developer/GitHub
+cd ~/Developer/GitHub
+git clone https://github.com/yuquan1210/Mindaria.git
+cd Mindaria
 ```
 
 ### 1.2 配置 MCP Server（关键）
@@ -36,7 +39,7 @@ MCP (Model Context Protocol) Server 让 Agent 拥有超出聊天窗口的能力�
 
 **VS Code 中配置 MCP Server**：
 
-在 mindraft 项目根目录创建 `.vscode/mcp.json`：
+在项目根目录创建 `.vscode/mcp.json`：
 
 ```json
 {
@@ -46,7 +49,7 @@ MCP (Model Context Protocol) Server 让 Agent 拥有超出聊天窗口的能力�
       "args": [
         "-y",
         "@anthropic-ai/mcp-filesystem@latest",
-        "/Users/你的用户名/Developer/GitHub/mindraft",
+        "/Users/你的用户名/Developer/GitHub/Mindaria",
         "/Users/你的用户名/Developer/GitHub/notes-vault"
       ]
     }
@@ -55,7 +58,7 @@ MCP (Model Context Protocol) Server 让 Agent 拥有超出聊天窗口的能力�
 ```
 
 **为什么需要 filesystem MCP？**
-Mindraft 是双 Repo 架构——代码在 `mindraft/`，笔记在 `notes-vault/`。Agent 需要同时读写两个目录。MCP filesystem server 授予 Agent 对这两个路径的文件操作权限。
+Mindaria 是双 Repo 架构——代码在 `Mindaria/`，笔记在 `notes-vault/`。Agent 需要同时读写两个目录。MCP filesystem server 授予 Agent 对这两个路径的文件操作权限。
 
 **后续阶段可能追加的 MCP Server**：
 
@@ -74,15 +77,15 @@ Mindraft 是双 Repo 架构——代码在 `mindraft/`，笔记在 `notes-vault/
 
 ### 2.1 项目级指令文件（最重要）
 
-在 mindraft 仓库根目录创建 `AGENTS.md`，这是 Agent **每次对话都会自动读取**的上下文。`AGENTS.md` 是通用约定，Kimi Code / Claude Code / Cursor 等主流 Agent 均会自动读取：
+在 Mindaria 仓库根目录查看 `AGENTS.md`，这是 Agent **每次对话都会自动读取**的上下文。`AGENTS.md` 是通用约定，Kimi Code / Claude Code / Cursor 等主流 Agent 均会自动读取：
 
 ```markdown
-# Mindraft 项目指令
+# Mindaria 项目指令
 
 ## 项目概述
 Mindaria 让写下的日常长成一个像素小世界。用户在 Obsidian 中照常写笔记，
 分析后回到小屋，观察习惯留下的痕迹，顺着笔记间的联系重新发现旧事。
-仓库名沿用 mindraft，产品定位见 `doc/Mindraft.md` §1。
+产品定位见 `doc/Mindraft.md` §1。
 
 ## 关键文档
 实现任何功能前，按以下顺序读取文档：
@@ -107,7 +110,7 @@ Mindaria 让写下的日常长成一个像素小世界。用户在 Obsidian 中�
 ### 2.2 把计划文档放进仓库
 
 ```
-mindraft/
+Mindaria/
 ├── AGENTS.md                        ← AI Agent 入口（自动读取：项目定位、硬约束、工作方式）
 ├── doc/
 │   ├── Mindraft.md                  ← 产品方案（按阶段读 §9）
@@ -134,7 +137,7 @@ mindraft/
 你自己需要先完成以下事情，再让 AI 开始实现：
 
 - [ ] 确认 Python 版本 >= 3.11（`python --version` 或 `python3 --version`）
-- [ ] 创建 mindraft 项目目录并进入
+- [ ] 进入 Mindaria 项目目录
 - [ ] 创建并激活虚拟环境（`python -m venv .venv`，然后 `source .venv/bin/activate`）
 - [ ] 确认虚拟环境已激活（命令行前缀应显示 `(.venv)`）
 - [ ] 获取至少一个 LLM API Key（Phase 0 默认用 Kimi，需要 `KIMI_API_KEY`）
@@ -166,20 +169,20 @@ Phase 0 只做基础设施和骨架，**不要**让 AI 提前做以下事情：
 4. 创建一个临时测试脚本（可放在 tests/ 下或直接临时运行），验证 LLM 调用能返回正常响应。这个脚本不要作为项目正式入口。
 
 按顺序实现并创建以下文件：
-1. 目录结构（mindraft/ 和 notes-vault/ 的骨架）
-2. mindraft/requirements.txt（包含 openai、pyyaml、jsonschema、filelock）
-3. mindraft/config.yml
-4. mindraft/scripts/llm/base.py
-5. mindraft/scripts/llm/kimi.py（使用 OpenAI 兼容接口）
-6. mindraft/scripts/llm/openai.py（占位实现即可）
-7. mindraft/scripts/llm/anthropic.py（占位实现即可）
-8. mindraft/scripts/llm_factory.py
-9. mindraft/scripts/utils.py（load_config, safe_write_json, get_process_lock, token_estimate, setup_logging）
-10. mindraft/scripts/schemas.py（PROCESS_NOTE_SCHEMA 和 validate_llm_output）
-11. mindraft/scripts/prompts.py（NOTE_PROCESSOR_ROLE, COMPRESSOR_ROLE, ANALYZER_ROLE, PROFILE_ROLE）
-12. mindraft/run.py（CLI 骨架，支持 --dry-run，含进程锁）
-13. mindraft/.env.example
-14. mindraft/.gitignore
+1. 目录结构（Mindaria/ 和 notes-vault/ 的骨架）
+2. Mindaria/requirements.txt（包含 openai、pyyaml、jsonschema、filelock）
+3. Mindaria/config.yml
+4. Mindaria/scripts/llm/base.py
+5. Mindaria/scripts/llm/kimi.py（使用 OpenAI 兼容接口）
+6. Mindaria/scripts/llm/openai.py（占位实现即可）
+7. Mindaria/scripts/llm/anthropic.py（占位实现即可）
+8. Mindaria/scripts/llm_factory.py
+9. Mindaria/scripts/utils.py（load_config, safe_write_json, get_process_lock, token_estimate, setup_logging）
+10. Mindaria/scripts/schemas.py（PROCESS_NOTE_SCHEMA 和 validate_llm_output）
+11. Mindaria/scripts/prompts.py（NOTE_PROCESSOR_ROLE, COMPRESSOR_ROLE, ANALYZER_ROLE, PROFILE_ROLE）
+12. Mindaria/run.py（CLI 骨架，支持 --dry-run，含进程锁）
+13. Mindaria/.env.example
+14. Mindaria/.gitignore
 
 安装依赖：生成 requirements.txt 后执行 `pip install -r requirements.txt`，并确保后续所有验证命令都在已激活的虚拟环境中运行。
 
@@ -449,7 +452,7 @@ Agent 一次做太多，质量会下降，错误会累积。
 ```
 ┌─ 准备阶段 ──────────────────────────────────┐
 │                                              │
-│  1. 创建 mindraft 仓库                        │
+│  1. 获取 Mindaria 仓库                        │
 │  2. 放入三份文档到 doc/                       │
 │     · Mindraft.md（产品方案）                  │
 │     · mindraft-log.md（实现日志）              │

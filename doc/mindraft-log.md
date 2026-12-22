@@ -9,6 +9,8 @@
 
 **2026-12-22 · 工作室首发检查完成，尚未发布。** [七阶段路线图](pixel-world/PLAN.md#roadmap)第 1–4 阶段已验收，累计 52 件。第 5 阶段已通过验收（PR #40）。[首发评审](first-release/REVIEW.md)已完成（PR #41），发布由用户决定。
 
+**代码仓库更名（2026-12-22）**　GitHub 仓库已更名为 [yuquan1210/Mindaria](https://github.com/yuquan1210/Mindaria)。仓库 ID 和默认分支保持不变。本地 `origin` 已更新，原有工作目录、笔记库、`.mindraft/` 和进程锁路径不变。更新安装说明与找不到配置文件时的目录提示。
+
 **Mindaria 字标与界面（2026-12-22，草稿 PR #42）**　Dashboard 启动画面、小屋、各入口与阅读页标题、离线预览、默认导出标题和 CLI 统一使用 Mindaria。[新旧字标对照](screenshots/mindaria-vision/wordmarks.png)中仅第五个字母有 6 格变化，复用末尾的 a，保留 51×12 画布、轮廓、渐变与微光。沿用原有回访标记和主题偏好，兼容旧导出的默认标题及自定义标题。已用真实库现有产物只读复验[启动](screenshots/mindaria-vision/welcome.png)、进屋、观察室与回访，并独立复核合成场景的[窄屏夜间字标](screenshots/mindaria-vision/welcome-night-390.png)和[小屋](screenshots/mindaria-vision/home-390.png)。离线 pytest 202 项、Node 27 项、1,000 / 5,000 篇固定模型回归通过。
 
 **品牌与产品愿景（2026-12-22）**　用户选定 **Mindaria**，沿用「A little world made of you.」「一个由你构成的小世界。」更新[产品愿景](Mindraft.md#1-产品愿景)、README、协作指引和工作室回访重点。日常记录塑造小屋，用户从熟悉的陈设和小人的行动中发现变化，再沿笔记间的联系回看生活。原型及历史验收记录保留 Mindoria，仓库与技术路径沿用 `mindraft`。首发范围和阶段顺序不变。
