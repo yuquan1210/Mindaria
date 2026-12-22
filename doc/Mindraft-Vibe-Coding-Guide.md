@@ -24,13 +24,13 @@ Agent 的职责：写代码、解决技术细节、输出可运行的结果
 
 ### 1.1 获取 Mindaria 仓库
 
-已有本地副本可直接打开原目录。首次获取代码时，以下命令会把项目放在 `~/Developer/GitHub/Mindaria`。
+已有本地副本可直接打开原目录。首次获取代码时，以下命令会把项目放在 `~/Developer/GitHub/mindaria`。
 
 ```
 mkdir -p ~/Developer/GitHub
 cd ~/Developer/GitHub
-git clone https://github.com/yuquan1210/Mindaria.git
-cd Mindaria
+git clone https://github.com/yuquan1210/mindaria.git
+cd mindaria
 ```
 
 ### 1.2 配置 MCP Server（关键）
@@ -49,7 +49,7 @@ MCP (Model Context Protocol) Server 让 Agent 拥有超出聊天窗口的能力�
       "args": [
         "-y",
         "@anthropic-ai/mcp-filesystem@latest",
-        "/Users/你的用户名/Developer/GitHub/Mindaria",
+        "/Users/你的用户名/Developer/GitHub/mindaria",
         "/Users/你的用户名/Developer/GitHub/notes-vault"
       ]
     }
@@ -58,7 +58,7 @@ MCP (Model Context Protocol) Server 让 Agent 拥有超出聊天窗口的能力�
 ```
 
 **为什么需要 filesystem MCP？**
-Mindaria 是双 Repo 架构——代码在 `Mindaria/`，笔记在 `notes-vault/`。Agent 需要同时读写两个目录。MCP filesystem server 授予 Agent 对这两个路径的文件操作权限。
+Mindaria 是双 Repo 架构——代码在 `mindaria/`，笔记在 `notes-vault/`。Agent 需要同时读写两个目录。MCP filesystem server 授予 Agent 对这两个路径的文件操作权限。
 
 **后续阶段可能追加的 MCP Server**：
 
@@ -110,7 +110,7 @@ Mindaria 让写下的日常长成一个像素小世界。用户在 Obsidian 中�
 ### 2.2 把计划文档放进仓库
 
 ```
-Mindaria/
+mindaria/
 ├── AGENTS.md                        ← AI Agent 入口（自动读取：项目定位、硬约束、工作方式）
 ├── doc/
 │   ├── Mindraft.md                  ← 产品方案（按阶段读 §9）
@@ -169,20 +169,20 @@ Phase 0 只做基础设施和骨架，**不要**让 AI 提前做以下事情：
 4. 创建一个临时测试脚本（可放在 tests/ 下或直接临时运行），验证 LLM 调用能返回正常响应。这个脚本不要作为项目正式入口。
 
 按顺序实现并创建以下文件：
-1. 目录结构（Mindaria/ 和 notes-vault/ 的骨架）
-2. Mindaria/requirements.txt（包含 openai、pyyaml、jsonschema、filelock）
-3. Mindaria/config.yml
-4. Mindaria/scripts/llm/base.py
-5. Mindaria/scripts/llm/kimi.py（使用 OpenAI 兼容接口）
-6. Mindaria/scripts/llm/openai.py（占位实现即可）
-7. Mindaria/scripts/llm/anthropic.py（占位实现即可）
-8. Mindaria/scripts/llm_factory.py
-9. Mindaria/scripts/utils.py（load_config, safe_write_json, get_process_lock, token_estimate, setup_logging）
-10. Mindaria/scripts/schemas.py（PROCESS_NOTE_SCHEMA 和 validate_llm_output）
-11. Mindaria/scripts/prompts.py（NOTE_PROCESSOR_ROLE, COMPRESSOR_ROLE, ANALYZER_ROLE, PROFILE_ROLE）
-12. Mindaria/run.py（CLI 骨架，支持 --dry-run，含进程锁）
-13. Mindaria/.env.example
-14. Mindaria/.gitignore
+1. 目录结构（mindaria/ 和 notes-vault/ 的骨架）
+2. mindaria/requirements.txt（包含 openai、pyyaml、jsonschema、filelock）
+3. mindaria/config.yml
+4. mindaria/scripts/llm/base.py
+5. mindaria/scripts/llm/kimi.py（使用 OpenAI 兼容接口）
+6. mindaria/scripts/llm/openai.py（占位实现即可）
+7. mindaria/scripts/llm/anthropic.py（占位实现即可）
+8. mindaria/scripts/llm_factory.py
+9. mindaria/scripts/utils.py（load_config, safe_write_json, get_process_lock, token_estimate, setup_logging）
+10. mindaria/scripts/schemas.py（PROCESS_NOTE_SCHEMA 和 validate_llm_output）
+11. mindaria/scripts/prompts.py（NOTE_PROCESSOR_ROLE, COMPRESSOR_ROLE, ANALYZER_ROLE, PROFILE_ROLE）
+12. mindaria/run.py（CLI 骨架，支持 --dry-run，含进程锁）
+13. mindaria/.env.example
+14. mindaria/.gitignore
 
 安装依赖：生成 requirements.txt 后执行 `pip install -r requirements.txt`，并确保后续所有验证命令都在已激活的虚拟环境中运行。
 

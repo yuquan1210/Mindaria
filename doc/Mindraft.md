@@ -4,7 +4,7 @@
 
 一个由你构成的小世界。
 
-2026-12-22 确认品牌名 Mindaria，沿用双语标语。代码仓库已更名为 [Mindaria](https://github.com/yuquan1210/Mindaria)，保留原技术标识与存储路径。[工作室定稿](dashboard/studio-dashboard/SUN.md)和验收记录保留当时的名称与字标。
+2026-12-22 确认品牌名 Mindaria，沿用双语标语。代码仓库已更名为 [mindaria](https://github.com/yuquan1210/mindaria)，保留原技术标识与存储路径。[工作室定稿](dashboard/studio-dashboard/SUN.md)和验收记录保留当时的名称与字标。
 
 ## 产品方案文档 v2.1
 
@@ -132,7 +132,7 @@
 
 ```
 ┌──────────────────────────┐     ┌──────────────────────────────┐
-│   Repo 1: notes-vault    │     │  Repo 2: Mindaria            │
+│   Repo 1: notes-vault    │     │  Repo 2: mindaria            │
 │   (Obsidian 管理)         │     │  (产品代码)                   │
 │                          │     │                              │
 │   raw_notes/             │◄────│  config.yml 配置路径          │
@@ -169,10 +169,10 @@ notes-vault/
 
 > 运行日志与进程锁不在笔记仓库：`logs/process_log.jsonl`、`.mindraft.lock`。
 
-### Repo 2：Mindaria
+### Repo 2：mindaria
 
 ```
-Mindaria/
+mindaria/
 │
 ├── skills/                       # AI Skill 配置文件
 │   ├── note_style.yml
@@ -860,7 +860,7 @@ run.py 执行
 **目标**：项目可以启动，能够调用 LLM，基础设施就绪
 
 **实现内容**
-- 目录结构初始化（notes-vault + Mindaria 双 repo 结构）
+- 目录结构初始化（notes-vault + mindaria 双 repo 结构）
 - 虚拟环境配置：创建 `.venv`、生成 `requirements.txt`
 - `config.yml` 配置文件
 - LLM 抽象层（`base.py` + `kimi.py` + `llm_factory.py`）
