@@ -1,6 +1,6 @@
-# 工作室开发交接 · 首发检查待审
+# 工作室开发交接 · 首发检查完成，待发布决定
 
-**2026-12-21 · 首发尚未完成。** [七阶段路线图](PLAN.md#roadmap)第 1–3 阶段已完成。多件放置见 [PR #25](batches/studio-multi-item/README.md)，原有 37 件见[六批验收](CATALOG.md#美术复核进度)，四向行走和交互朝向见 [PR #32](resident/README.md)（合并提交 5320b37）。
+**2026-12-22 · 尚未发布。** [七阶段路线图](PLAN.md#roadmap)第 1–3 阶段已完成。多件放置见 [PR #25](batches/studio-multi-item/README.md)，原有 37 件见[六批验收](CATALOG.md#美术复核进度)，四向行走和交互朝向见 [PR #32](resident/README.md)（合并提交 5320b37）。
 
 ## 当前停点
 
@@ -9,7 +9,9 @@
 1. PR #35 已合并（88fe88b）。PR #36（视觉版 5ebbb85）新增[电视矮柜和主机游戏柜](batches/studio-entertainment/README.md)，两件已通过用户验收，累计 44 件。[C 批宠物](batches/studio-pets/README.md)已验收（PR #37），累计 46 件。以缩小版 5051119 为准。PR #37 已合并（3c63e89）。[D–F 剩余六件](batches/studio-finale/README.md)在 codex/studio-finale（PR #38）统一复验。用户已确认取消学习台和瑜伽套装，分别复用书桌和拉伸垫。用户已验收视觉版 f3fb8d4，采用去掉叉子的居中沙拉碗。第 4 阶段完成，累计 52 件。
 2. [十二组实测](batches/studio-entertainment/replay.md)已补测 S2 的追剧、电影与追剧并存、短视频变体。[D–F 回放](batches/studio-finale/replay.md)已复测 S9、S12，第二轮 S9 自动重试成功。见 [C 批回放](batches/studio-pets/replay.md)。
 3. **第 5 阶段已通过用户验收（PR #40）。** 用户于 2026-12-19 确认 [Mindoria 整体设计](../dashboard/studio-dashboard/SUN.md)，随后确认[首发范围和启动策略](../dashboard/studio-dashboard/IMPLEMENTATION.md)。沿用 `codex/studio-dashboard`，保留定稿 `158bb29` 与交接 `5a5a7b8`，基线 main 为 `5a1b543`（PR #39）。已完成[工作流第 7、8 步](../dashboard/WORKFLOW.md)的工程实现、独立复核、整改和复验。
-4. **[首发评审](../first-release/REVIEW.md)已在 `codex/first-release-review` 完成。下一步由用户审查草稿 PR、决定合并与发布。** 见[第 5 阶段对照与验证](../dashboard/studio-dashboard/VERIFICATION.md)。翻页与返回采用图标，撤下手动暂停，环境异常空闲时平均每 20 秒尝试一次。用户确认四种电路异常，启动页问号采用 C「牵动背景」。室内画面、行为、场景生成、存档及后端业务均未改变。第 6–7 阶段留到首发后。
+4. **[首发评审](../first-release/REVIEW.md)完成（[PR #41](https://github.com/yuquan1210/mindraft/pull/41)）。发布由用户决定。** 见[第 5 阶段对照与验证](../dashboard/studio-dashboard/VERIFICATION.md)。翻页与返回采用图标，撤下手动暂停，环境异常空闲时平均每 20 秒尝试一次。用户确认四种电路异常，启动页问号采用 C「牵动背景」。第 5 阶段保留了室内画面、行为、场景生成、存档及后端业务。
+
+**首发后的下一步。** 先收集实际回访中的例子，按[产品体验计划](PLAN.md#post-release)验证「从一句判断找到依据」，再做关键词重访与续读。接下来让用户从物件了解来历、回到笔记，然后依次进入第 6、7 阶段。长期变化的识别待跨周样本验证后排期。这些功能尚未实施。
 
 ## 历史记录
 

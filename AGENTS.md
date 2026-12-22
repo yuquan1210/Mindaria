@@ -25,7 +25,7 @@ Mindoria 是本地运行的个人笔记分析引擎。用户用 Obsidian 在 `no
 
 ## 当前状态
 
-- **工作室首发尚未完成（2026-12-21）。** 第 1–4 阶段已验收，原有 37 件和新增 15 件共 52 件（截至 PR #38）。第 5 阶段已按定稿原型 `158bb29` 和交接 `5a5a7b8` 在 `codex/studio-dashboard` 实现并复验。[成品对照与验证](doc/dashboard/studio-dashboard/VERIFICATION.md)已通过用户验收（PR #40）。[首发评审](doc/first-release/REVIEW.md)已在 `codex/first-release-review` 完成，待用户审查和决定发布。第 6–7 阶段留到首发后。工作室编号独立于项目 Phase。
+- **工作室首发检查完成，尚未发布（2026-12-22）。** 第 1–4 阶段已验收，原有 37 件和新增 15 件共 52 件（截至 PR #38）。第 5 阶段已按定稿原型 `158bb29` 和交接 `5a5a7b8` 在 `codex/studio-dashboard` 实现并复验。[成品对照与验证](doc/dashboard/studio-dashboard/VERIFICATION.md)已通过用户验收（PR #40）。[首发评审](doc/first-release/REVIEW.md)已完成（PR #41），由用户决定发布。首发后先用实际回访验证[产品体验计划](doc/pixel-world/PLAN.md#post-release)，依次推进判断依据核对、重访与续读、从物件回到记忆，再进入第 6–7 阶段。工作室编号独立于项目 Phase。
 - 新会话先读[七阶段路线图](doc/pixel-world/PLAN.md#roadmap)和[当前停点](doc/pixel-world/HANDOFF.md#当前停点)。按任务选择下方工作流。
 - **交接维护。** 阶段变更时在同一 PR 同步本节、路线图、交接、[产品方案 §9](doc/Mindraft.md#studio-release)和[实现日志](doc/mindraft-log.md)。如记录冲突，先核对当前分支、对应 PR 和最新 `origin/main` 的路线图与交接，保留进行中的分支工作。区分分支提案和已合并进度，合并后从更新的 main 核验下一步。
 
