@@ -61,7 +61,7 @@ def main():
     try:
         config = load_config()
     except FileNotFoundError:
-        parser.error("找不到 config.yml，请在 mindraft 项目根目录运行")
+        parser.error("找不到 config.yml，请在项目根目录运行")
     except yaml.YAMLError:
         parser.error("config.yml 格式错误，请检查缩进和引号")
     if not isinstance(config.get("notes_vault_path"), str) or not config["notes_vault_path"].strip():

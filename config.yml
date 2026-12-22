@@ -1,4 +1,4 @@
-# Mindraft 配置文件
+# Mindaria 配置文件
 # 运行时通过 config.yml 关联 notes-vault 笔记仓库
 
 # 笔记仓库路径（指向 notes-vault 本地路径）
@@ -7,7 +7,7 @@ notes_vault_path: ~/Developer/notes-vault
 # 每篇新原笔记默认生成一份带分类段落的 Markdown。
 ai_note_layout: single_file         # single_file | split
 
-# LLM 配置（改 llm_provider 这一行切换模型）
+# LLM 配置（切换服务时同步设置 llm_provider 和 llm_model）
 llm_provider: deepseek           # kimi | openai | anthropic | deepseek
 llm_model: deepseek-v4-flash
 
@@ -65,7 +65,7 @@ subcategory_vocabulary:
 # 日志配置
 logging:
   level: INFO                         # DEBUG | INFO | WARNING | ERROR
-  file: logs/process_log.jsonl        # 日志输出路径（相对于 mindraft 项目根目录）
+  file: logs/process_log.jsonl        # 日志输出路径（相对于项目根目录）
 
 # Token 估算方式
 token_estimation: char_ratio           # char_ratio | tiktoken
