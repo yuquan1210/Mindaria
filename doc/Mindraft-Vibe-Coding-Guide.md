@@ -1,7 +1,7 @@
 # Mindraft — Vibe Coding 实操指南
 
 > 面向首次使用 AI Agent 协作编码的开发者。
-> 目标：用最少的指令，让 Agent 高效实现 Mindraft 产品。
+> 目标：用最少的指令，让 Agent 高效实现 Mindaria 产品。
 
 ---
 
@@ -80,8 +80,9 @@ Mindraft 是双 Repo 架构——代码在 `mindraft/`，笔记在 `notes-vault/
 # Mindraft 项目指令
 
 ## 项目概述
-Mindraft 是一个本地运行的笔记分析引擎。用户在 Obsidian 中写日常笔记，
-Mindraft 通过 LLM 自动处理、分类、生成洞见和用户画像。
+Mindaria 让写下的日常长成一个像素小世界。用户在 Obsidian 中照常写笔记，
+分析后回到小屋，观察习惯留下的痕迹，顺着笔记间的联系重新发现旧事。
+仓库名沿用 mindraft，产品定位见 `doc/Mindraft.md` §1。
 
 ## 关键文档
 实现任何功能前，按以下顺序读取文档：
