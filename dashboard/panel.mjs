@@ -9,10 +9,9 @@ const titles = {list: '笔记本', memory: '观察室', map: '关系图', reader
     file: '生成笔记', observation: '小屋手记', about: '窗边工作室'};
 
 function route() {
-    if (location.pathname === '/notes.html') return 'list';
+    if (location.pathname === '/notes.html') return new URLSearchParams(location.search).get('file') ? 'file' : 'list';
     if (location.pathname === '/relationships.html') return 'map';
     if (location.pathname.startsWith('/note-sections/')) return 'reader';
-    if (location.pathname.startsWith('/ai_notes/')) return 'file';
     return {'#memory': 'memory', '#timeline': 'memory', '#about': 'about', '#observation': 'observation'}[location.hash];
 }
 
@@ -79,6 +78,8 @@ export function mountPanel({reduced, loaded, suspend, initialReader, updateTitle
         return true;
     }
     function navigate(href, extra = {}, target) {
+        // Reloading the Markdown URL itself would replace the entire app with text/plain.
+        if (href.startsWith('/ai_notes/')) href = '/notes.html?' + new URLSearchParams({file: href});
         if (push(href, extra, target)) render();
     }
 
@@ -220,7 +221,7 @@ export function mountPanel({reduced, loaded, suspend, initialReader, updateTitle
         const a = event.target.closest('a[href]');
         if (!a || a.hasAttribute('data-file') || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        navigate(a.href, {}, a);
+        navigate(a.pathname + a.search + a.hash, {}, a);
     };
     content.addEventListener('scroll', scheduleSave, true);
     sheet.addEventListener('toggle', scheduleSave, true);

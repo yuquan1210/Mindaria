@@ -105,6 +105,7 @@ def exercise(root, size, *, single_file=False):
     print(f"Seeded {size:,} raw notes, {fragments:,} fragments, {len(initial_history):,} archive entries")
 
     config = {**utils.load_config(), "notes_vault_path": str(vault),
+              "llm_provider": "deepseek", "api_keys": {"deepseek": "offline-test"},
               "ai_note_layout": "single_file" if single_file else "split"}
     processor = Mock(spec=BaseLLM)
     summary = Mock(spec=BaseLLM)

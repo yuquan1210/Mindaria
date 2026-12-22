@@ -1425,3 +1425,32 @@ dt.from-house {
   outline-offset: 3px;
   border-radius: 6px;
 }
+
+.boot {
+  margin: 20vh auto;
+  padding: 20px;
+  width: min(92%, 440px);
+  background: var(--cream);
+  border-radius: 12px;
+}
+.line small.journal-date:first-child {
+  white-space: nowrap;
+  flex: none;
+  max-width: none;
+}
+.generated-body {
+  margin-top: 20px;
+}
+.prose-heading {
+  font-size: 1.08em;
+}
+#content .question {
+  display: block;
+  color: var(--accent);
+  font-weight: 600;
+}
+#content .portrait .inference {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-weight: 500;
+}

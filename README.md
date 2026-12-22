@@ -10,6 +10,170 @@ Mindoria（仓库名 mindraft）是本地运行的个人笔记分析引擎。你
 raw_notes/*.md → 分类重写的 ai_notes/ → 增量记忆与历史归档 → 本地 Dashboard
 ```
 
+## 第一次打开
+
+**先看小屋**　用 Python 3.10 或以上版本，在下载好的项目目录中执行下方命令。浏览器打开后点击「进入小屋」。没有分析结果时会显示离线示例，已有产物则会显示配置的笔记库内容。浏览不需要模型密钥。按 Ctrl+C 停止本地服务。
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python run.py --dashboard
+```
+
+**准备分析自己的笔记**　先看[配置笔记目录与模型](#配置笔记目录与模型)。建议先用单独的测试库放一两篇愿意发送给模型的笔记。默认分析会处理所有符合条件的新笔记。原文只读，分类结果写入库内的 `ai_notes/`，记忆和房间写入 `.mindraft/`。分析会向所选模型服务发送笔记、记忆和用于核对关系的段落等内容，可能计费。`--dry-run` 也会调用模型。网页摘要另会读取指定公开网页并发送标题和正文节选。
+
+## 环境要求
+
+- Python 3.10 或以上（代码使用 `match` 和 `X | Y` 类型语法）。
+- 分析时需要一个笔记目录，可直接使用已有的 Obsidian vault，无需将它放进代码仓库。
+- 分析时配置 DeepSeek、Kimi、OpenAI 或 Anthropic 的 API key。
+- 浏览器。Dashboard 使用静态 HTML/CSS/JS，无需 Node.js 或前端构建。
+
+以下命令适用于 macOS / Linux 的 bash 或 zsh。请在 **mindraft 项目根目录**执行，程序默认从当前目录读取 `config.yml`。
+
+## 安装与可选依赖
+
+已按上方命令看过小屋即可跳过基础安装。首次安装时进入项目目录，创建并激活虚拟环境。
+
+```bash
+cd /path/to/mindraft
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+`/path/to/mindraft` 替换为实际路径。`pytest` 是测试依赖，目前未列入 `requirements.txt`，所以需要单独安装。
+
+只有用到对应功能时才安装可选依赖。
+
+```bash
+# llm_provider: anthropic
+python -m pip install anthropic
+
+# token_estimation: tiktoken
+python -m pip install tiktoken
+```
+
+每次打开新终端，都需要重新执行 `source .venv/bin/activate`。退出虚拟环境使用 `deactivate`。
+
+## 配置笔记目录与模型
+
+编辑 `config.yml` 中的以下配置，保留文件中的其余设置：
+
+```yaml
+notes_vault_path: ~/Developer/notes-vault
+llm_provider: deepseek
+llm_model: deepseek-v4-flash
+llm_reasoning_effort: none
+
+dashboard_port: 8765
+```
+
+`llm_model` 应填写所选 provider 账号可用的模型名称；上面展示的是仓库当前配置。`llm_reasoning_effort` 仅用于 DeepSeek。
+
+笔记目录结构如下。请自行创建 `raw_notes/`，并在其中保存 Markdown 文件；其他路径由程序生成：
+
+```text
+notes-vault/
+├── raw_notes/              # 原始 Markdown，Mindraft 永远只读
+│   ├── 2026-09-12.md
+│   └── project-review.md
+├── ai_notes/               # 默认在 by-source/ 中按原笔记生成 Markdown
+└── .mindraft/
+    └── memory.json         # 当前记忆、标签、处理记录与历史归档
+```
+
+`notes_vault_path` 填写包含 `raw_notes/` 的上级目录。`ai_notes/` 与 `.mindraft/` 应为库内实际目录。当前只扫描 `raw_notes/` 直接包含的 `*.md`，不递归扫描子目录。默认会跳过不足 20 字符、只有代码或自然语言过少的草稿，补写后可重试。文件按文件名排序处理；日期格式文件名便于保持时间顺序。
+
+### 配置 API key
+
+可以在当前终端直接导出对应环境变量，例如：
+
+```bash
+export DEEPSEEK_API_KEY='替换为你的真实 API key'
+```
+
+也可以使用项目提供的 `.env.example`。如果还没有 `.env`，复制后编辑：
+
+```bash
+cp .env.example .env
+```
+
+填好所选 provider 的 key 后，在运行程序的**同一终端**加载：
+
+```bash
+set -a
+source .env
+set +a
+```
+
+**程序不会自动加载 `.env`。** 虚拟环境激活也不会加载 API key；`set -a` 让文件中的变量导出给 Python 子进程。每次新开终端需要重新加载，除非你已通过 shell 配置导出这些变量。
+
+| `llm_provider` | 环境变量 |
+| --- | --- |
+| `deepseek` | `DEEPSEEK_API_KEY` |
+| `kimi` | `KIMI_API_KEY` |
+| `openai` | `OPENAI_API_KEY` |
+| `anthropic` | `ANTHROPIC_API_KEY` |
+
+只需配置实际使用的 provider。`.env` 已被 Git 忽略；不要把真实 key 写进受版本控制的 `config.yml`。
+
+分析会将当前笔记及热层记忆发送给所选 LLM provider。本地运行指本地保存数据和提供 Dashboard，并不意味着模型推理离线。
+
+## 日常运行
+
+完成首次配置后，新开终端时按下面的顺序运行。如果 key 已由 shell 导出，可省略加载 `.env` 的三行：
+
+```bash
+cd /path/to/mindraft
+source .venv/bin/activate
+set -a
+source .env
+set +a
+python run.py
+```
+
+终端会显示待处理篇数、每篇结果和摘要进度。大批量导入需要等待多次模型请求，完成后会显示本地服务地址并打开浏览器。出现失败时先看上方报错，修复后重跑 `--analyze` 会补处理失败的笔记。默认地址为 [http://localhost:8765](http://localhost:8765)，端口可在 `config.yml` 修改。
+
+请妥善保管库、项目中的 `dashboard/data/` 和 `logs/`，其中可能包含私人信息。每个代码目录保留一套 Dashboard 导出。切换或移动笔记库后，旧导出可能隐藏。先停止旧服务，确认配置，运行 `python run.py --analyze` 再打开新库。新的导出可能重新请求模型。请勿用通用静态文件服务器分享项目目录。
+
+服务器运行期间保持终端打开，按 **Ctrl+C** 停止。它只监听本机地址。新增笔记不会自动触发分析；写完后再次运行分析命令，刷新 Dashboard 即可。
+
+### 常用命令
+
+下面的命令均在已激活虚拟环境的项目根目录执行：
+
+| 命令 | 行为 |
+| --- | --- |
+| `python run.py` | 处理新笔记、生成 Dashboard 数据、启动服务并打开浏览器 |
+| `python run.py --analyze` | 处理新笔记并生成数据，完成后退出，不启动服务 |
+| `python run.py --summarize-url FILENAME URL` | 为指定笔记中的一条公开网页链接生成摘要 |
+| `python run.py --dashboard` | 仅启动服务展示已有数据，不调用 LLM；无需 API key |
+| `python run.py --dry-run` | 调用 LLM，在内存中模拟处理和分析，不保存业务数据、不启动服务 |
+| `python run.py --help` | 查看命令说明 |
+
+可以保持一个 `--dashboard` 终端运行，在另一个已激活环境并加载 key 的终端执行 `--analyze`，完成后刷新页面。
+
+`--dry-run` **仍会调用真实 API 并可能产生费用**，也会产生运行日志和使用进程锁；它不修改原笔记、AI 笔记、记忆状态或 Dashboard 数据。请检查终端是否出现 error/fallback，而不只看退出码。
+
+`active_memory` 不变且数据文件有效时，普通分析会复用摘要与性格侧写；统计、标签和时间轴仍更新。缺文件或上次生成失败时会重新生成。
+
+### 从头重建（会清空已有分析结果）
+
+`--rebuild` 会删除 `ai_notes/`、记忆状态（包括历史归档）、场景状态、AI 笔记索引、关联记录、网页摘要缓存、Dashboard JSON 数据及处理日志，然后重新分析原始笔记并启动服务。需要保留历史时，应先备份整个笔记目录。普通更新应使用 `--analyze`。
+
+```bash
+python run.py --rebuild
+
+# 重建后退出，不启动服务器
+python run.py --rebuild --analyze
+```
+
+不能将 `--rebuild` 与 `--dry-run` 或 `--dashboard` 组合；`--dashboard` 也不能与 `--analyze` 或 `--dry-run` 组合。
+
+## 功能与进度
+
 工作室首发进度见[七阶段路线图](doc/pixel-world/PLAN.md#roadmap)和[开发交接](doc/pixel-world/HANDOFF.md#当前停点)。
 
 当前已完成 Phase 1–3：笔记处理、Dashboard、两区记忆压缩和跨周快照。
@@ -81,6 +245,8 @@ python run.py --analyze --refresh-note 2026-12-11.md
 
 ### Dashboard 与 Obsidian 相关笔记
 
+小屋日期标明观察生成时间，笔记本和观察室优先使用文件名中的写作日期。AI 可能误读计划、进度和习惯。要核对原文，在笔记库中打开段落顶部提示的 `raw_notes/文件名.md`。「查看整篇 AI 笔记」阅读生成内容，另可在新标签查看生成的 Markdown。小屋里的物件随记忆变化，目前不能点击操作。
+
 在段落阅读页，正文下方的「相关笔记」列出关联理由和目标段落。常规分析从标题、摘要和正文节选选出候选，再核对共同项目、事件或明确延续的证据。已有单文件笔记会参与分析，后续运行复用未变化的关联结果。
 
 常规分析也会把已核验的关联同步到单文件生成 Markdown。在 Obsidian 中打开 `ai_notes/by-source/` 下的生成笔记，点击段落开头的「相关笔记」链接即可跳到另一篇笔记的对应段落，关系两端都可跳转。
@@ -89,7 +255,7 @@ python run.py --analyze --refresh-note 2026-12-11.md
 
 ### Dashboard 笔记关系图
 
-从 Dashboard 顶部的「关系图」查看全库笔记。每篇原始笔记对应一个节点，未关联的节点用空心圆显示。悬停可预览笔记日期、分类和段落摘要，点击节点可固定详情。触屏上轻点节点，也可用「定位笔记」选择。画布支持拖动和缩放。
+从小屋的「关系图」查看全库笔记。每篇原始笔记对应一个节点，未关联的节点用空心圆显示。悬停可预览笔记日期、分类和段落摘要，点击节点可固定详情。触屏上轻点节点，也可用「定位笔记」选择。画布支持拖动和缩放。
 
 点击一条边可查看两篇笔记之间的所有已核验理由，再从详情打开具体段落。未分析的笔记也可定位，分析后会显示已有摘要。从段落点「查看关系图」会定位到该篇笔记。
 
@@ -102,154 +268,6 @@ python run.py --summarize-url 2026-12-12.md 'https://peps.python.org/pep-0008/'
 ```
 
 摘要和来源链接会写在对应单文件生成笔记的开头，可在 Obsidian 中阅读。每份生成笔记显示最近一次成功生成的网页摘要。同一个 URL 再次使用时会复用缓存。无法读取网页时，终端会显示原因，已有摘要保留。可加 `--dry-run` 验证流程，业务文件保持原样。
-
-## 环境要求
-
-- Python 3.10 或以上（代码使用 `match` 和 `X | Y` 类型语法）。
-- 一个笔记目录；可直接使用已有的 Obsidian vault，无需将它放进代码仓库。
-- 一个支持的 LLM provider 的 API key：DeepSeek、Kimi、OpenAI 或 Anthropic。
-- 浏览器。Dashboard 使用静态 HTML/CSS/JS，无需 Node.js 或前端构建。
-
-以下命令适用于 macOS / Linux 的 bash 或 zsh。请在 **mindraft 项目根目录**执行，程序默认从当前目录读取 `config.yml`。
-
-## 首次安装
-
-进入已下载或克隆的项目目录，然后创建并激活虚拟环境：
-
-```bash
-cd /path/to/mindraft
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip install pytest
-```
-
-`/path/to/mindraft` 替换为实际路径。`pytest` 是测试依赖，目前未列入 `requirements.txt`，所以需要单独安装。
-
-只有用到对应功能时才安装可选依赖：
-
-```bash
-# llm_provider: anthropic
-python -m pip install anthropic
-
-# token_estimation: tiktoken
-python -m pip install tiktoken
-```
-
-每次打开新终端，都需要重新执行 `source .venv/bin/activate`。退出虚拟环境使用 `deactivate`。
-
-## 配置笔记目录与模型
-
-编辑 `config.yml` 中的以下配置，保留文件中的其余设置：
-
-```yaml
-notes_vault_path: ~/Developer/notes-vault
-llm_provider: deepseek
-llm_model: deepseek-v4-flash
-llm_reasoning_effort: none
-
-dashboard_port: 8765
-```
-
-`llm_model` 应填写所选 provider 账号可用的模型名称；上面展示的是仓库当前配置。`llm_reasoning_effort` 仅用于 DeepSeek。
-
-笔记目录结构如下。请自行创建 `raw_notes/`，并在其中保存 Markdown 文件；其他路径由程序生成：
-
-```text
-notes-vault/
-├── raw_notes/              # 原始 Markdown，Mindraft 永远只读
-│   ├── 2026-09-12.md
-│   └── project-review.md
-├── ai_notes/               # 默认在 by-source/ 中按原笔记生成 Markdown
-└── .mindraft/
-    └── memory.json         # 当前记忆、标签、处理记录与历史归档
-```
-
-当前只扫描 `raw_notes/` 直接包含的 `*.md`，不递归扫描子目录。文件按文件名排序处理；日期格式文件名便于保持时间顺序。
-
-### 配置 API key
-
-可以在当前终端直接导出对应环境变量，例如：
-
-```bash
-export DEEPSEEK_API_KEY='替换为你的真实 API key'
-```
-
-也可以使用项目提供的 `.env.example`。如果还没有 `.env`，复制后编辑：
-
-```bash
-cp .env.example .env
-```
-
-填好所选 provider 的 key 后，在运行程序的**同一终端**加载：
-
-```bash
-set -a
-source .env
-set +a
-```
-
-**程序不会自动加载 `.env`。** 虚拟环境激活也不会加载 API key；`set -a` 让文件中的变量导出给 Python 子进程。每次新开终端需要重新加载，除非你已通过 shell 配置导出这些变量。
-
-| `llm_provider` | 环境变量 |
-| --- | --- |
-| `deepseek` | `DEEPSEEK_API_KEY` |
-| `kimi` | `KIMI_API_KEY` |
-| `openai` | `OPENAI_API_KEY` |
-| `anthropic` | `ANTHROPIC_API_KEY` |
-
-只需配置实际使用的 provider。`.env` 已被 Git 忽略；不要把真实 key 写进受版本控制的 `config.yml`。
-
-分析会将当前笔记及热层记忆发送给所选 LLM provider。本地运行指本地保存数据和提供 Dashboard，并不意味着模型推理离线。
-
-## 日常运行
-
-完成首次配置后，新开终端时按下面的顺序运行。如果 key 已由 shell 导出，可省略加载 `.env` 的三行：
-
-```bash
-cd /path/to/mindraft
-source .venv/bin/activate
-set -a
-source .env
-set +a
-python run.py
-```
-
-默认流程为：处理新笔记 → 更新记忆与 Dashboard 数据 → 启动本地服务器并打开浏览器。默认地址为 [http://localhost:8765](http://localhost:8765)，端口可在 `config.yml` 修改。
-
-服务器运行期间保持终端打开，按 **Ctrl+C** 停止。它只监听本机地址。新增笔记不会自动触发分析；写完后再次运行分析命令，刷新 Dashboard 即可。
-
-### 常用命令
-
-下面的命令均在已激活虚拟环境的项目根目录执行：
-
-| 命令 | 行为 |
-| --- | --- |
-| `python run.py` | 处理新笔记、生成 Dashboard 数据、启动服务并打开浏览器 |
-| `python run.py --analyze` | 处理新笔记并生成数据，完成后退出，不启动服务 |
-| `python run.py --summarize-url FILENAME URL` | 为指定笔记中的一条公开网页链接生成摘要 |
-| `python run.py --dashboard` | 仅启动服务展示已有数据，不调用 LLM；无需 API key |
-| `python run.py --dry-run` | 调用 LLM，在内存中模拟处理和分析，不保存业务数据、不启动服务 |
-| `python run.py --help` | 查看命令说明 |
-
-可以保持一个 `--dashboard` 终端运行，在另一个已激活环境并加载 key 的终端执行 `--analyze`，完成后刷新页面。
-
-`--dry-run` **仍会调用真实 API 并可能产生费用**，也会产生运行日志和使用进程锁；它不修改原笔记、AI 笔记、记忆状态或 Dashboard 数据。请检查终端是否出现 error/fallback，而不只看退出码。
-
-`active_memory` 不变且数据文件有效时，普通分析会复用摘要与性格侧写；统计、标签和时间轴仍更新。缺文件或上次生成失败时会重新生成。
-
-### 从头重建（会清空已有分析结果）
-
-`--rebuild` 会删除 `ai_notes/`、记忆状态（包括历史归档）、场景状态、AI 笔记索引、关联记录、网页摘要缓存、Dashboard JSON 数据及处理日志，然后重新分析原始笔记并启动服务。需要保留历史时，应先备份整个笔记目录。普通更新应使用 `--analyze`。
-
-```bash
-python run.py --rebuild
-
-# 重建后退出，不启动服务器
-python run.py --rebuild --analyze
-```
-
-不能将 `--rebuild` 与 `--dry-run` 或 `--dashboard` 组合；`--dashboard` 也不能与 `--analyze` 或 `--dry-run` 组合。
 
 ## 运行测试
 
@@ -304,7 +322,7 @@ python -m pytest tests/test_memory.py::test_compression_failure_is_noop_and_retr
 
 - 一篇原笔记可拆分成 1–5 篇 AI 笔记，归入 `work`、`life`、`growth`、`wellbeing`、`identity` 五域。
 - 每个 tag 在一篇原笔记内只计一次，累计至少 3 篇后成为活跃标签。
-- 已处理文件按文件名记录，不会因为原文被编辑而自动重新处理。预筛选跳过的短笔记、空笔记也会记为已处理。
+- 已处理文件按文件名记录，不会因为原文被编辑而自动重新处理。预筛选跳过的草稿另记指纹，补写后自动重新筛选。
 - 热层保留近期观察和较早观察的浓缩文本；压缩前完整热层进入 `history_archive`。token 阈值是软目标，并非硬上限。
 - 周快照在跨周运行时生成，无需周末定时运行；时间轴显示截至归档时的累计笔记数。
 - 核心 JSON 原子保存；普通笔记写入失败会回滚本次产物。但强制终止进程恰好发生在 Markdown 与记忆写入之间时，仍可能留下孤立 AI 笔记。

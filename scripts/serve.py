@@ -9,12 +9,15 @@ from pathlib import Path
 from time import time_ns
 from urllib.parse import parse_qs, quote, unquote, urlencode, urlsplit
 
+from scripts.analyze import _build_roadmap, _memory_hash, _note_data, vault_id
 from scripts.memory_state import load_memory
 from scripts.note_graph import build_note_graph, note_graph_id
 from scripts.note_sections import SECTION_ID, SECTION_ROUTE, read_section_bodies, section_href
 from scripts.recent_notes import build_note_catalog, index_note_documents, unique_sections
 from scripts.related_notes import related_sections
-from scripts.utils import get_ai_note_index_path, get_memory_path, get_relationships_path, pixel_world_enabled
+from scripts.utils import (
+    get_ai_note_index_path, get_memory_path, get_relationships_path, get_scene_state_path, pixel_world_enabled,
+)
 
 logger = logging.getLogger("mindraft")
 
@@ -45,6 +48,35 @@ def _render_note_reader(entry, entries, bodies, links, context, heading):
     return f"""<section id="{section_id}" class="note-reader-section">
 <div class="note-reader-heading"><div><h1>{heading}</h1><p class="note-meta">{category}</p></div>{graph_link}</div>
 <pre>{escape(bodies[section_id])}</pre>{related_html}</section>{sibling_html}"""
+
+
+def _belongs_to_vault(name, payload, config):
+    """Check the actual bytes being served, even if another analysis replaces the file."""
+    if not isinstance(payload, dict):
+        return False
+    if name == "scene.json":
+        state = json.loads(get_scene_state_path(config).read_bytes())
+        return isinstance(state, dict) and state.get("scene") == payload
+    if name not in {"config.json", "summaries.json", "profile.json", "stats.json", "recent_notes.json", "roadmap.json"}:
+        return False
+    if "vault_id" in payload:
+        return payload["vault_id"] == vault_id(config)
+
+    # Legacy exports had no vault binding. Verify against the local read-only
+    # state, including on a first visit after upgrading without reanalysis.
+    memory = load_memory(get_memory_path(config))
+    if not memory["meta"]["processed_notes"]:
+        return False
+    if name in ("config.json", "summaries.json", "profile.json"):
+        if name == "summaries.json" and payload.get("tag_candidates", {}) != memory.get("tag_candidates", {}):
+            return False
+        return payload.get("memory_hash") == _memory_hash(memory)
+    if name == "roadmap.json":
+        return payload == _build_roadmap(memory)
+    if name in ("stats.json", "recent_notes.json"):
+        expected = _note_data(config, memory, dry_run=True)[Path(name).stem]
+        return {**expected, "generated_at": None} == {**payload, "generated_at": None}
+    return False
 
 
 def make_handler(config, dashboard_dir):
@@ -115,6 +147,19 @@ def make_handler(config, dashboard_dir):
                 catalog = build_note_catalog(memory, ai_notes_dir, note_index_path)
                 return self._send_content(json.dumps(catalog, ensure_ascii=False).encode("utf-8"),
                                           "application/json; charset=utf-8")
+            target = Path(self.translate_path(self.path))
+            relative = target.relative_to(dashboard_dir) if target.is_relative_to(dashboard_dir) else None
+            if relative and relative.parts and relative.parts[0].casefold() == "data":
+                try:
+                    if len(relative.parts) != 2 or target.suffix != ".json":
+                        raise ValueError("Unknown export")
+                    body = target.read_bytes()
+                    if _belongs_to_vault(target.name, json.loads(body), config):
+                        return self._send_content(body, "application/json; charset=utf-8")
+                except (OSError, ValueError, KeyError, TypeError):
+                    pass
+                self.send_error(404, "No matching analysis for this vault")
+                return None
             return super().send_head()
 
         def _send_note_section(self, section_id, query):

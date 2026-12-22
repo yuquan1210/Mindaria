@@ -88,6 +88,8 @@ function showNote(details, node, adjacency, nodeById, select) {
             list.append(row);
         }
         details.append(list);
+    } else {
+        details.append(text('p', '这篇笔记暂无已核验的关联。', 'graph-hint'));
     }
     details.append(text('small', 'AI 整理 · ' + node.sections.length + ' 个段落'), summaries);
 }

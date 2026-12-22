@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
-from scripts.analyze import _build_roadmap
+from scripts.analyze import _build_roadmap, vault_id
 from scripts.note_sections import write_section_note, write_url_summary
 from scripts.recent_notes import build_recent_notes
 from scripts.related_notes import generate_related_notes
@@ -71,6 +71,7 @@ def prepare(root, scenario):
         insight = '你开始先问一句，别人到底在哪一步犹豫了。'
         tags = {'散步': {'count': 3, 'status': 'active'}, '报名表': {'count': 1, 'status': 'pending'}}
         shutil.copy(dashboard / 'fixtures/studio-furnished-v1.json', data / 'scene.json')
+        safe_write_json(vault / '.mindraft/scene_state.json', {'scene': json.loads((data / 'scene.json').read_text())})
     if scenario == 'rediscovery':
         # Complete a six-note timeline in generated output only.
         for day, title, words in [('07', '沿河走', '傍晚沿河走到旧桥。'), ('08', '走过小巷', '散步时发现了一家旧书店。')]:
@@ -94,7 +95,7 @@ def prepare(root, scenario):
                           'wellbeing': '写好明天的清单，散步时就能放下白天的事。',
                           'identity': '你愿意分享方法，也希望给别人独立尝试的空间。'}},
     }.items():
-        safe_write_json(data / f'{name}.json', item)
+        safe_write_json(data / f'{name}.json', {**item, 'vault_id': vault_id({'notes_vault_path': vault})})
     return dashboard, vault
 
 

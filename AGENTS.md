@@ -25,7 +25,7 @@ Mindoria 是本地运行的个人笔记分析引擎。用户用 Obsidian 在 `no
 
 ## 当前状态
 
-- **工作室首发尚未完成（2026-12-21）。** 第 1–4 阶段已验收，原有 37 件和新增 15 件共 52 件（截至 PR #38）。第 5 阶段已按定稿原型 `158bb29` 和交接 `5a5a7b8` 在 `codex/studio-dashboard` 实现并复验。[成品对照与验证](doc/dashboard/studio-dashboard/VERIFICATION.md)已通过用户验收（PR #40）。下一步做首发检查，第 6–7 阶段留到首发后。工作室编号独立于项目 Phase。
+- **工作室首发检查完成，尚未发布（2026-12-22）。** 第 1–4 阶段已验收，原有 37 件和新增 15 件共 52 件（截至 PR #38）。第 5 阶段已按定稿原型 `158bb29` 和交接 `5a5a7b8` 在 `codex/studio-dashboard` 实现并复验。[成品对照与验证](doc/dashboard/studio-dashboard/VERIFICATION.md)已通过用户验收（PR #40）。[首发评审](doc/first-release/REVIEW.md)已完成（PR #41），由用户决定发布。首发后先用实际回访验证[产品体验计划](doc/pixel-world/PLAN.md#post-release)，依次推进判断依据核对、重访与续读、从物件回到记忆，再进入第 6–7 阶段。工作室编号独立于项目 Phase。
 - 新会话先读[七阶段路线图](doc/pixel-world/PLAN.md#roadmap)和[当前停点](doc/pixel-world/HANDOFF.md#当前停点)。按任务选择下方工作流。
 - **交接维护。** 阶段变更时在同一 PR 同步本节、路线图、交接、[产品方案 §9](doc/Mindraft.md#studio-release)和[实现日志](doc/mindraft-log.md)。如记录冲突，先核对当前分支、对应 PR 和最新 `origin/main` 的路线图与交接，保留进行中的分支工作。区分分支提案和已合并进度，合并后从更新的 main 核验下一步。
 
@@ -99,6 +99,7 @@ python -m pytest tests/           # 测试（test_llm_real.py 有配置 key 时�
 
 ## 专项工作流
 
+- **首发检查**：收到启动指令后按[首发评审工作流](doc/first-release/WORKFLOW.md)先做无提示体验，再系统检查。收齐反馈后自主修复和复验，重大产品取舍与发布交用户决定。
 - **Dashboard UI**：工作室第 5 阶段按 [Dashboard 设计工作流](doc/dashboard/WORKFLOW.md)从产品目的出发重新设计全站。调研后提出 3–5 个高保真概念，用户选向后深化体验，确认交互原型与范围后再实施、独立复核和复验。保持像素世界画面、行为和后端逻辑不变。
 - **像素世界物件**：新增物件或改变造型、尺寸、采样、位置时按[物件批次工作流](doc/pixel-world/WORKFLOW.md)执行。主 Agent 组织批次、维护记录，使用独立子 Agent 复核成品，完成比例、实景和发布验证后提供实时预览，统一交用户验收。
 - **房间与存档**：按[首发计划](doc/pixel-world/PLAN.md)用笔记与记忆驱动添置。保留已发布 ID、交互和演化记录。涉及旧场景时遵守[兼容与迁移规则](doc/pixel-world/WORKFLOW.md#scene-compatibility)，仅在用户明确选择时用 `--reset-world` 重置场景。

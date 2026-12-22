@@ -103,8 +103,10 @@ def load_config(path: str = "config.yml") -> dict:
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     config = _resolve_env_placeholders(config)
 
+    if not isinstance(config, dict):
+        raise yaml.YAMLError("config.yml 应包含配置项")
     vault_path = config.get("notes_vault_path")
-    if vault_path:
+    if isinstance(vault_path, str) and vault_path:
         config["notes_vault_path"] = str(Path(vault_path).expanduser())
 
     return config

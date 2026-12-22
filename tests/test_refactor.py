@@ -89,11 +89,13 @@ def test_partial_fragment_write_rolls_back(tmp_path):
     assert not list(tmp_path.rglob('*.md'))
 
 
-def test_lock_timeout_prevents_rebuild_and_migration():
+def test_lock_timeout_prevents_rebuild_and_migration(tmp_path):
+    (tmp_path / "raw_notes").mkdir()
+    config = {"notes_vault_path": str(tmp_path), "llm_provider": "deepseek", "api_keys": {"deepseek": "fake"}}
     lock = Mock()
     lock.__enter__ = Mock(side_effect=Timeout('test.lock'))
     lock.__exit__ = Mock()
-    with patch('sys.argv', ['run.py', '--rebuild']), patch('run.load_config', return_value={}), \
+    with patch('sys.argv', ['run.py', '--rebuild']), patch('run.load_config', return_value=config), \
          patch('run.get_process_lock', return_value=lock), patch('scripts.utils.reset_analysis_state') as reset, \
          patch('run.migrate_legacy_analysis_state') as migrate, patch('run.setup_logging') as logs:
         with pytest.raises(SystemExit):
@@ -103,8 +105,9 @@ def test_lock_timeout_prevents_rebuild_and_migration():
     logs.assert_not_called()
 
 
-def test_dashboard_only_does_not_migrate():
-    with patch('sys.argv', ['run.py', '--dashboard']), patch('run.load_config', return_value={}), \
+def test_dashboard_only_does_not_migrate(tmp_path):
+    config = {"notes_vault_path": str(tmp_path)}
+    with patch('sys.argv', ['run.py', '--dashboard']), patch('run.load_config', return_value=config), \
          patch('run.setup_logging'), patch('run.migrate_legacy_analysis_state') as migrate, \
          patch('scripts.serve.start_server') as serve:
         run.main()

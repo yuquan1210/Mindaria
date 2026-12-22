@@ -1,5 +1,8 @@
 import argparse
+import errno
+from pathlib import Path
 
+import yaml
 from filelock import Timeout
 
 from scripts.utils import (
@@ -10,8 +13,21 @@ from scripts.utils import (
 )
 
 
+def _serve(config, logger):
+    from scripts.serve import start_server
+
+    try:
+        start_server(config, open_browser=True)
+    except OSError as exc:
+        if exc.errno != errno.EADDRINUSE:
+            raise
+        logger.error("端口 %s 已被占用。请停止原服务或修改 config.yml 的 dashboard_port，再运行 python run.py --dashboard。",
+                     config.get("dashboard_port", 8765))
+        raise SystemExit(1) from exc
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Mindraft")
+    parser = argparse.ArgumentParser(description="Mindoria · 本地笔记分析与浏览。分析会向配置的模型发送数据，可能产生费用。")
     parser.add_argument("--analyze", action="store_true",
                         help="执行全部 AI 分析（处理新笔记 + 生成 dashboard 数据），不启动服务")
     parser.add_argument("--dashboard", action="store_true",
@@ -21,7 +37,7 @@ def main():
     parser.add_argument("--rebuild", action="store_true",
                         help="清空分析结果（含像素世界状态），从头重新分析")
     parser.add_argument("--dry-run", action="store_true",
-                        help="调用 LLM 但不写入任何业务状态文件、不启动服务")
+                        help="调用真实模型，可能计费。仅记录日志，不保存分析结果、不启动服务")
     parser.add_argument("--refresh-note", metavar="FILENAME",
                         help="仅刷新指定原笔记的单文件产物和 Dashboard 笔记数据")
     parser.add_argument("--summarize-url", nargs=2, metavar=("FILENAME", "URL"),
@@ -42,15 +58,36 @@ def main():
     if args.rebuild and args.dashboard:
         parser.error("--rebuild 会做全部分析，不能与 --dashboard 同时使用")
 
-    config = load_config()
+    try:
+        config = load_config()
+    except FileNotFoundError:
+        parser.error("找不到 config.yml，请在 mindraft 项目根目录运行")
+    except yaml.YAMLError:
+        parser.error("config.yml 格式错误，请检查缩进和引号")
+    if not isinstance(config.get("notes_vault_path"), str) or not config["notes_vault_path"].strip():
+        parser.error("请在 config.yml 中设置 notes_vault_path")
+    vault = Path(config["notes_vault_path"]).expanduser()
+    has_raw = (vault / "raw_notes").is_dir()
+    if any((vault / folder).is_symlink() for folder in ("ai_notes", ".mindraft")):
+        parser.error("ai_notes 和 .mindraft 必须是库内的实际目录，请检查符号链接")
 
     # Display-only mode must not migrate or change analysis state.
     if args.dashboard:
-        from scripts.serve import start_server
-
-        setup_logging(config)
-        start_server(config, open_browser=True)
+        logger = setup_logging(config)
+        if not has_raw:
+            logger.warning("找不到 raw_notes/，请检查 config.yml 的 notes_vault_path。可先浏览离线示例。")
+        _serve(config, logger)
         return
+
+    if not has_raw:
+        parser.error("找不到 raw_notes/。请检查 config.yml 的 notes_vault_path，或先在库内创建 raw_notes/。")
+    if not args.reset_world and not args.summarize_url:
+        from scripts.llm_factory import validate_provider
+
+        try:
+            validate_provider(config)
+        except ValueError as exc:
+            parser.error(str(exc))
 
     lock = get_process_lock()
     try:
@@ -62,7 +99,7 @@ def main():
 
                 removed = reset_analysis_state(config)
             logger = setup_logging(config)
-            logger.info("Mindraft 启动 | dry_run=%s", args.dry_run)
+            logger.info("Mindoria 启动 | dry_run=%s", args.dry_run)
             if args.reset_world:
                 from scripts.utils import reset_world_state
 
@@ -102,6 +139,7 @@ def main():
             from scripts.related_notes import generate_related_notes
             from scripts.scene import generate_scene
 
+            logger.info("分析可能向 %s 发送笔记和记忆并产生费用。需要中断时按 Ctrl+C，重跑可继续。", config["llm_provider"])
             memory = process_new_notes(config, dry_run=args.dry_run)
             generate_dashboard_data(config, dry_run=args.dry_run, memory=memory)
             generate_related_notes(config, dry_run=args.dry_run)
@@ -121,9 +159,7 @@ def main():
 
     # 默认：完整流程，分析完成后启动 dashboard 服务并打开浏览器
     # 注意：服务在进程锁之外启动，避免服务运行期间长期占用 .mindraft.lock
-    from scripts.serve import start_server
-
-    start_server(config, open_browser=True)
+    _serve(config, logger)
 
 
 if __name__ == "__main__":
