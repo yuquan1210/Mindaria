@@ -27,7 +27,7 @@ def snapshot(page, base_url, scene, output=None):
     warnings = []
     page.on("pageerror", lambda error: warnings.append(str(error)))
     page.on("console", lambda message: warnings.append(message.text)
-            if message.type == "warning" and "Mindraft" in message.text else None)
+            if message.type == "warning" and "Mindaria" in message.text else None)
 
     def synthetic_only(route):
         url = urlsplit(route.request.url)

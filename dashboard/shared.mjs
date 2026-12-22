@@ -1,3 +1,4 @@
+export const brandName = 'Mindaria';
 export const domainLabels = {work: '工作', life: '生活', growth: '成长', wellbeing: '身心', identity: '自我'};
 export const domains = Object.keys(domainLabels);
 export const $ = selector => document.querySelector(selector);

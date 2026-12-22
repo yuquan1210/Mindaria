@@ -4,7 +4,7 @@
 
 ## 当前停点
 
-**品牌与体验方向（2026-12-22）。** 产品名改为 **Mindaria**，沿用「A little world made of you.」「一个由你构成的小世界。」按[产品愿景](../Mindraft.md#1-产品愿景)把游戏中的期待和探索融入日常回顾。这次仅更新文档，当前 Dashboard、启动字标和命令行仍显示 Mindoria。下方验收记录沿用当时的名称，界面更名尚未实施。
+**品牌与体验方向（2026-12-22）。** 产品名改为 **Mindaria**，沿用「A little world made of you.」「一个由你构成的小世界。」按[产品愿景](../Mindraft.md#1-产品愿景)把游戏中的期待和探索融入日常回顾。[PR #42](https://github.com/yuquan1210/mindraft/pull/42) 已在同一分支同步 Dashboard、[启动字标](../screenshots/mindaria-vision/welcome.png)和命令行。字标沿用原设计，仅替换第五个字母。下方验收记录沿用当时的名称。
 
 4A [轻量盘点](COVERAGE.md)已完成。用户已确认简化方法，已批准[新增 15 件](COVERAGE.md#已批准清单)。PR #34 已合并（25000de）。[运动批五件](batches/studio-sports/README.md)通过用户验收（PR #35，视觉版 68f03c9），累计 42 件。原有 33 张选址轮廓及新增两张均保留。
 

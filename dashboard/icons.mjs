@@ -1,3 +1,5 @@
+import {brandName} from './shared.mjs';
+
 const colors = {
   x: '#463528',
   y: '#ffcc49',
@@ -124,13 +126,12 @@ export function wordmark() {
     i: ['xx', 'xx', '..', 'xx', 'xx', 'xx', 'xx', 'xx', 'xx'],
     n: ['......', '......', '......', 'xxxxx.', 'xx..xx', 'xx..xx', 'xx..xx', 'xx..xx', 'xx..xx'],
     d: ['....xx', '....xx', '....xx', '.xxxxx', 'xx..xx', 'xx..xx', 'xx..xx', 'xx..xx', '.xxxxx'],
-    o: ['......', '......', '......', '.xxxx.', 'xx..xx', 'xx..xx', 'xx..xx', 'xx..xx', '.xxxx.'],
     r: ['.....', '.....', '.....', 'xx.xx', 'xxx..', 'xx...', 'xx...', 'xx...', 'xx...'],
     a: ['......', '......', '......', '.xxxx.', '....xx', '.xxxxx', 'xx..xx', 'xx..xx', '.xxxxx'],
   };
   let start = 1,
     path = '';
-  for (const letter of 'Mindoria') {
+  for (const letter of brandName) {
     const glyph = glyphs[letter];
     glyph.forEach((row, y) =>
       [...row].forEach((cell, x) => {
@@ -139,7 +140,7 @@ export function wordmark() {
     );
     start += glyph[0].length + 1;
   }
-  return `<svg viewBox="0 0 ${start} 12" role="img" aria-label="Mindoria" shape-rendering="crispEdges">
+  return `<svg viewBox="0 0 ${start} 12" role="img" aria-label="${brandName}" shape-rendering="crispEdges">
  <defs><path id="letters-plain" d="${path}"/><linearGradient id="honey-plain" x2="0" y2="1"><stop stop-color="#fffddd"/><stop offset="0.59" stop-color="#ffe68c"/><stop offset="0.60" stop-color="#ffbf60"/><stop offset="1" stop-color="#ff9754"/></linearGradient></defs>
  <use href="#letters-plain" stroke="#56372a" stroke-width=".85" transform="translate(0 .65)"/>
  <use href="#letters-plain" stroke="#56372a" stroke-width=".85" fill="#56372a"/>

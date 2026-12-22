@@ -354,7 +354,7 @@ python -m pytest tests/test_memory.py::test_compression_failure_is_noop_and_retr
 | Dashboard 尚无数据 | 先运行 `python run.py --analyze`，再运行 `python run.py --dashboard` |
 | 摘要或性格侧写显示 fallback | 查看终端和 `logs/process_log.jsonl`，确认 API/模型可用后重跑 `--analyze` |
 | 端口已被占用 | 停止已有服务，或修改 `config.yml` 的 `dashboard_port` |
-| 另一个 Mindraft 实例正在运行 | 等待分析完成后重试；不要在进程运行时手动删除锁文件 |
+| 另一个 Mindaria 实例正在运行 | 等待分析完成后重试；不要在进程运行时手动删除锁文件 |
 | 记忆状态无法读取 | 检查文件或从备份恢复；程序不会用空记忆覆盖损坏文件 |
 
 ## 代码与设计文档

@@ -1,10 +1,11 @@
-import {$, fetchJson, text} from './shared.mjs';
+import {$, brandName, fetchJson, text} from './shared.mjs';
 import {mountShell} from './shell.mjs';
 import {icon} from './icons.mjs';
 import {garden} from './garden/index.mjs';
 import {createObservations, loadData} from './observations.mjs';
 import {mountPanel} from './panel.mjs';
 
+// Keep the original visit key so returning users still go straight to the room.
 const entered = 'mindoria-entered';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let scene, observations, outside, opening, disposed = false;
@@ -75,7 +76,7 @@ function enter() {
     playback();
     let runtimeTitle;
     function title(value) {
-        const label = typeof value === 'string' && value.trim() && value !== 'Mindraft' ? value : 'Mindoria';
+        const label = typeof value === 'string' && value.trim() && value !== 'Mindraft' ? value : brandName;
         $('#dashboard-title').textContent = label;
         updateTitle();
     }

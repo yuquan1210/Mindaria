@@ -17,6 +17,14 @@ from scripts.utils import get_memory_path, get_scene_state_path, safe_write_json
 from tests.test_analyze import FakeLLM
 
 
+def test_help_shows_product_name(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["run.py", "--help"])
+    with pytest.raises(SystemExit) as exit_info:
+        run.main()
+    assert exit_info.value.code == 0
+    assert "Mindaria" in capsys.readouterr().out
+
+
 @pytest.mark.parametrize("key", ["", "  ", "${DEEPSEEK_API_KEY}", "your_deepseek_api_key_here"])
 def test_missing_key_fails_before_mutation(tmp_path, monkeypatch, capsys, key):
     (tmp_path / "raw_notes").mkdir()
@@ -85,6 +93,7 @@ def test_two_vaults_share_project_but_never_serve_each_others_data(tmp_path, mon
             monkeypatch.setattr(analyze, "get_llm", model)
             analyze.generate_dashboard_data(second)
             model.assert_not_called()
+            assert json.load(urlopen(base + "config.json"))["dashboard_title"] == "Mindaria"
             assert json.load(urlopen(base + "summaries.json"))["daily_insight"] == ""
             hidden("scene.json")
             (tmp_path / "second").rename(tmp_path / "previous")
