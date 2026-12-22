@@ -7,9 +7,11 @@
 
 ## 项目定位
 
-产品品牌已定为 **Mindoria**，标语为「A little world made of you.」「一个由你构成的小世界。」仓库名和既有技术路径沿用 mindraft。
+产品品牌已定为 **Mindaria**，标语为「A little world made of you.」「一个由你构成的小世界。」仓库名和既有技术路径沿用 mindraft。
 
-Mindoria 是本地运行的个人笔记分析引擎。用户用 Obsidian 在 `notes-vault/raw_notes/` 写 Markdown，运行 `python run.py` 后由 LLM 处理笔记、蒸馏记忆，并通过本地 Dashboard 展示分析结果。双 Repo：`mindraft`（代码）与 `notes-vault`（笔记）通过 `config.yml → notes_vault_path` 关联。
+Mindaria 让写进笔记的日常慢慢长成一个像素小世界。把游戏里的期待、探索和偶遇带进生活回顾。用户可以看小人自己活动，认出习惯留下的物件，也可以沿着笔记之间的联系重读旧事。设计互动时，先说清用户能发现什么，避免让用户为了打卡、收集物件而改变写作习惯。见[产品愿景](doc/Mindraft.md#1-产品愿景)。
+
+用户用 Obsidian 在 `notes-vault/raw_notes/` 写 Markdown，运行 `python run.py` 后由 LLM 处理笔记、蒸馏记忆，并在本地 Dashboard 呈现小屋、笔记和观察。双 Repo：`mindraft`（代码）与 `notes-vault`（笔记）通过 `config.yml → notes_vault_path` 关联。
 
 核心原则（不可违反）：
 - **原始笔记不可侵犯**：`raw_notes/` 永远只读。
@@ -94,7 +96,7 @@ python -m pytest tests/           # 测试（test_llm_real.py 有配置 key 时�
 
 - 实现新功能前：读本文件 → 按阶段精读 `doc/Mindraft.md` §9 对应 Phase 的目标与验收标准 → 需要决策依据时查 `doc/mindraft-log.md` 的 ADR。
 - 数据结构与代码细节以 `scripts/` 实际代码为准（`memory_state.py` 定义记忆字段，`schemas.py` 定义校验契约，`process_notes.py` 定义处理流程），不要凭文档中的示例代码实现。
-- 遇到设计或实现问题，先查项目已有证据，再在线搜索同类游戏、设计工具或项目中的相似问题。优先看官方文档、开发者记录、源代码和论文。对照 Mindraft 的网格、交互、数据兼容和交付范围，判断这些做法适用的条件与代价。优先复用适用的做法，有明确缺口时再设计新的方案。
+- 遇到设计或实现问题，先查项目已有证据，再在线搜索同类游戏、设计工具或项目中的相似问题。优先看官方文档、开发者记录、源代码和论文。对照 Mindaria 的网格、交互、数据兼容和交付范围，判断这些做法适用的条件与代价。优先复用适用的做法，有明确缺口时再设计新的方案。
 - 验证改动时按下方 PR 验收规则选择相关自动化测试、真实 vault 场景和合成场景。需要纯离线 Python 回归时，可用 `python -m pytest tests/ --ignore=tests/test_llm_real.py`。
 
 ## 专项工作流

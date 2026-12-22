@@ -1,10 +1,16 @@
-# Mindoria
+# Mindaria
 
 A little world made of you.
 
 一个由你构成的小世界。
 
-Mindoria（仓库名 mindraft）是本地运行的个人笔记分析引擎。你在 Obsidian 或其他编辑器中写 Markdown，Mindoria 通过 LLM 将原始笔记按类别拆分、重写，持续积累记忆，并在本地 Dashboard 展示摘要、性格侧写与成长时间轴。
+**Mindaria 让你写下的日常，在一间像素小屋里慢慢长出来。**
+
+起初，你只是偶尔记下跑完步的心情。几周后再回到小屋，也许会发现角落里多了一双跑鞋。翻到那篇「今天只跑到桥边」的旧笔记，你才意识到，最近已经常常跑过那座桥了。
+
+你照常用 Obsidian 或其他编辑器写 Markdown。想回来时，看看屋里的小人在忙什么，翻一页旧事，或顺着两篇笔记之间的联系读下去。看看就走也很好。
+
+Mindaria 在本地运行。每次分析时，它通过你选择的模型整理笔记、积累记忆，更新小屋和 Dashboard 里的观察、侧写与时间轴。仓库名和存储路径沿用 `mindraft`。
 
 ```text
 raw_notes/*.md → 分类重写的 ai_notes/ → 增量记忆与历史归档 → 本地 Dashboard
@@ -76,7 +82,7 @@ dashboard_port: 8765
 
 ```text
 notes-vault/
-├── raw_notes/              # 原始 Markdown，Mindraft 永远只读
+├── raw_notes/              # 原始 Markdown，Mindaria 永远只读
 │   ├── 2026-09-12.md
 │   └── project-review.md
 ├── ai_notes/               # 默认在 by-source/ 中按原笔记生成 Markdown
@@ -220,7 +226,7 @@ python -m pip install playwright
 python -m playwright install chromium
 python -m tests.world.browser_smoke --output /tmp/mindraft-world-screenshots
 # 以下工作室回归使用本机 Chrome
-python -m tests.world.studio_smoke --output /tmp/mindoria-studio-screenshots
+python -m tests.world.studio_smoke --output /tmp/mindaria-studio-screenshots
 ```
 
 ## Dashboard 分类笔记
@@ -348,7 +354,7 @@ python -m pytest tests/test_memory.py::test_compression_failure_is_noop_and_retr
 | Dashboard 尚无数据 | 先运行 `python run.py --analyze`，再运行 `python run.py --dashboard` |
 | 摘要或性格侧写显示 fallback | 查看终端和 `logs/process_log.jsonl`，确认 API/模型可用后重跑 `--analyze` |
 | 端口已被占用 | 停止已有服务，或修改 `config.yml` 的 `dashboard_port` |
-| 另一个 Mindraft 实例正在运行 | 等待分析完成后重试；不要在进程运行时手动删除锁文件 |
+| 另一个 Mindaria 实例正在运行 | 等待分析完成后重试；不要在进程运行时手动删除锁文件 |
 | 记忆状态无法读取 | 检查文件或从备份恢复；程序不会用空记忆覆盖损坏文件 |
 
 ## 代码与设计文档

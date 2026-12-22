@@ -1,9 +1,10 @@
+import {brandName} from './shared.mjs';
 import {icon, symbol, wordmark} from './icons.mjs';
 
 // Shared by all entry URLs. Only static artwork goes into this template.
 export function mountShell() {
     document.body.innerHTML = `
-    <section class="welcome" aria-label="Mindoria">
+    <section class="welcome" aria-label="${brandName}">
         <h1 id="titlemark" lang="en">${wordmark()}</h1>
         <p lang="en">A little world made of you<span class="period">.</span></p>
         <p>一个由你构成的小世界。</p>
@@ -16,7 +17,7 @@ export function mountShell() {
     <canvas id="air" aria-hidden="true"></canvas>
     <button id="skip">跳到主要内容</button>
     <header class="site-header">
-        <div class="brand"><h1><a id="dashboard-title" href="/#welcome" title="重看启动画面">Mindoria</a></h1><time></time></div>
+        <div class="brand"><h1><a id="dashboard-title" href="/#welcome" title="重看启动画面">${brandName}</a></h1><time></time></div>
         <div class="controls">
             <button id="theme" data-theme-toggle></button>
         </div>

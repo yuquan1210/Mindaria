@@ -8,6 +8,6 @@ try {
     document.getElementById('description').textContent = description;
     status.textContent = '示例场景循环播放中';
 } catch (error) {
-    console.warn('Mindraft world preview failed', error);
+    console.warn('Mindaria world preview failed', error);
     showSampleFallback(room, status);
 }

@@ -1,4 +1,4 @@
-# Mindoria 首发前最后一轮评审
+# Mindaria 首发前最后一轮评审
 
 收到启动指令后执行。目标是亲自从零用到第二天回访，判断一个写 Markdown 的人能否顺利上手、认出自己的生活、信任结果，并找到值得再打开的理由。范围覆盖安装、笔记处理、生成内容、Obsidian 和整个 Dashboard。用户保留重大产品取舍与发布决定。
 
@@ -51,7 +51,7 @@
 ## 新会话启动词
 
 ```text
-Start Mindoria’s final pre-release review on codex/first-release-review.
+Start Mindaria’s final pre-release review on codex/first-release-review.
 Follow doc/first-release/WORKFLOW.md. Use the app yourself from a clean
 install through a return visit. Ask an independent agent with fresh context
 to explore without hints. Record first impressions before opening the checklist.

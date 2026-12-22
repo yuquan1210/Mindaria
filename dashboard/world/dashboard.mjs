@@ -8,7 +8,7 @@ async function mountDashboardScene(room, fixture) {
             return {...await mountScene(room, scene, manifest), generated: true};
         }
     } catch (error) {
-        console.warn('Mindraft generated scene is unavailable', error);
+        console.warn('Mindaria generated scene is unavailable', error);
     }
     if (fixture !== SAMPLE_FIXTURE) throw new Error('Unknown sample fixture');
     return mountScene(room, await readJson('/' + fixture), manifest);
@@ -30,7 +30,7 @@ export async function showWorld(fixture) {
         status.classList.add('visually-hidden');
         return scene;
     } catch (error) {
-        console.warn('Mindoria world preview failed', error);
+        console.warn('Mindaria world preview failed', error);
         document.getElementById('world-source').textContent = '静态示例';
         showSampleFallback(room, status);
         if (room.hidden) section.hidden = true;

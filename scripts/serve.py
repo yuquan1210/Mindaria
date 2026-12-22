@@ -196,7 +196,7 @@ def make_handler(config, dashboard_dir):
             page = f"""<!doctype html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{heading} · Mindoria</title><script src="/theme.js"></script>
+<title>{heading} · Mindaria</title><script src="/theme.js"></script>
 <link rel="stylesheet" href="/world/stage.css"><link rel="stylesheet" href="/style.css">
 <script type="module" src="/app.js"></script></head>
 <body><main class="page-width note-document">

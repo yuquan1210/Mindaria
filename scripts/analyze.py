@@ -92,7 +92,7 @@ def generate_dashboard_data(config: dict, dry_run: bool = False, memory=None):
     roadmap = _build_roadmap(memory)
 
     config_json = {
-        "dashboard_title": "Mindraft",
+        "dashboard_title": "Mindaria",
         "version": "0.3.0",
         "memory_hash": memory_hash,
         "data_files": {

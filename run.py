@@ -27,7 +27,7 @@ def _serve(config, logger):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Mindoria · 本地笔记分析与浏览。分析会向配置的模型发送数据，可能产生费用。")
+    parser = argparse.ArgumentParser(description="Mindaria · 本地笔记分析与浏览。分析会向配置的模型发送数据，可能产生费用。")
     parser.add_argument("--analyze", action="store_true",
                         help="执行全部 AI 分析（处理新笔记 + 生成 dashboard 数据），不启动服务")
     parser.add_argument("--dashboard", action="store_true",
@@ -99,7 +99,7 @@ def main():
 
                 removed = reset_analysis_state(config)
             logger = setup_logging(config)
-            logger.info("Mindoria 启动 | dry_run=%s", args.dry_run)
+            logger.info("Mindaria 启动 | dry_run=%s", args.dry_run)
             if args.reset_world:
                 from scripts.utils import reset_world_state
 
@@ -150,7 +150,7 @@ def main():
     except Timeout:
         import logging
 
-        logging.getLogger("mindraft").error("另一个 Mindraft 实例正在运行，请等待其完成后再试")
+        logging.getLogger("mindraft").error("另一个 Mindaria 实例正在运行，请等待其完成后再试")
         raise SystemExit(1)
 
     # --analyze：只做 AI 分析，不启动服务

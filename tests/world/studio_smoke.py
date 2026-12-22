@@ -1,4 +1,4 @@
-"""Check the Mindoria shell in Chrome against isolated, deterministic vaults."""
+"""Check the Mindaria shell in Chrome against isolated, deterministic vaults."""
 import argparse
 import re
 from contextlib import contextmanager
@@ -45,6 +45,8 @@ def check_reading(page, url, output, width):
         page.screenshot(path=output / f'studio-{name}-{width}.png')
 
     page.goto(url)
+    expect(page.locator('#titlemark svg')).to_have_accessible_name('Mindaria')
+    expect(page.locator('.welcome p[lang=en]')).to_have_text('A little world made of you.')
     shot('welcome')
     # Freeze only the decorative circuit in the isolated test page.
     for name in ('tree', 'fence', 'skyBoard', 'grassBoard'):
@@ -108,6 +110,8 @@ def check_reading(page, url, output, width):
     click('.arrival a')
     page.wait_for_selector('#world-room canvas')
     page.wait_for_timeout(1800)
+    expect(page.locator('#dashboard-title')).to_have_text('Mindaria')
+    expect(page).to_have_title('Mindaria · 一个由你构成的小世界。')
     shot('day')
     expect(page.locator('#world-playback')).to_have_count(0)
     click('#theme')
@@ -144,6 +148,7 @@ def check_reading(page, url, output, width):
     click('details[open] a')
     reader = page.locator('.note-reader-section')
     expect(reader.locator('h1')).to_have_text('报名之后，能取消吗？')
+    expect(page).to_have_title('报名之后，能取消吗？ · Mindaria')
     expect(page.locator('#sheet')).not_to_contain_text('正在读取')
     expect(page.locator('dialog [data-theme-toggle]')).to_have_count(0)
     shot('reading-night')
